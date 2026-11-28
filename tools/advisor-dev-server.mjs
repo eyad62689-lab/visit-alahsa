@@ -1,4 +1,4 @@
-// خادم محلي يحاكي Netlify للمستشار: يخدم dist/ ساكناً ويوجّه /.netlify/functions/advisor إلى الدالة
+// خادم محلي يحاكي Netlify للمستشار: يخدم dist/ ساكناً ويوجّه /api/advisor إلى الدالة
 // netlify/functions/advisor/advisor.mjs مباشرة (بعدّاد في الذاكرة بدل Blobs) — أصل واحد فلا CORS ولا إعادة بناء.
 //
 // التشغيل:  ANTHROPIC_API_KEY=… node tools/advisor-dev-server.mjs      (المنفذ ADVISOR_PORT، الافتراضي 8788)
@@ -19,7 +19,7 @@ const PORT = Number(process.env.ADVISOR_PORT) || 8788;
 const MOCK = process.env.ADVISOR_MOCK === '1' || process.argv.includes('--mock');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const FN_PATH = '/.netlify/functions/advisor';
+const FN_PATH = '/api/advisor'; // مسار config.path في advisor.mjs
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.geojson': 'application/geo+json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.webm': 'video/webm', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.pbf': 'application/octet-stream', '.wasm': 'application/wasm' };
 

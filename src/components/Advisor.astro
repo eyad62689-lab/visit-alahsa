@@ -34,7 +34,7 @@ const brand = t('site.brand');
 const s = (key: keyof typeof ui['ar']): string => (translated ? t(key) : '');
 const chips = ['advisor.chip1', 'advisor.chip2', 'advisor.chip3'].map(own).filter((x): x is string => Boolean(x));
 const dir = isRtl(lang) ? 'rtl' : 'ltr';
-const endpoint = import.meta.env.PUBLIC_ADVISOR_ENDPOINT ?? '/.netlify/functions/advisor';
+const endpoint = import.meta.env.PUBLIC_ADVISOR_ENDPOINT ?? '/api/advisor';
 
 // ——— العش: viewBox 120×52، فوهته قطع ناقص مركزه (60,14) ونصفا قطريه 57×11، وقاعه حتى y=51 ———
 // مولّد حتمي (mulberry32) فالمخرَج ثابت بين البنائين؛ الإحداثيات بمنزلة عشرية واحدة.
@@ -383,7 +383,7 @@ const straws = Array.from({ length: 7 }, () => {
       root.dataset.wired = '1';
       const host: HTMLElement = root; // نسخة مضيَّقة النوع لإغلاقات الدوال المرفوعة
       const lang = root.dataset.lang || 'ar';
-      const endpoint = root.dataset.endpoint || '/.netlify/functions/advisor';
+      const endpoint = root.dataset.endpoint || '/api/advisor';
       const S = (k: string) => root.dataset['s' + k.charAt(0).toUpperCase() + k.slice(1)] || '';
       const fab = root.querySelector<HTMLButtonElement>('.adv-fab')!;
       const panel = root.querySelector<HTMLElement>('.adv')!;

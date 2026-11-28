@@ -49,10 +49,20 @@ async function serperSearch(phrase, lang, apiKey) {
 // أغلب مهلة الدالة المجدولة في رحلات شبكية متعاقبة. ثماني قراءات متزامنة تكفي ولا تضغط المخزن.
 const READ_CONCURRENCY = 8
 
-/** يقرأ حتى cap سجلاً تحت البادئة بترتيب القائمة نفسه؛ السجل التالف يُسقَط ولا يوقف التحليل */
+/** يختار حتى cap مفتاحاً موزّعة على القائمة كلها: المفاتيح تبدأ بالتاريخ ثم الطابع الزمني فالقائمة زمنية
+ *  تصاعدية، والقصّ من أولها كان يحلّل صباح كل يوم وحده فلا يُرى زاحف ينشط مساءً */
+export function spreadSample(items, cap) {
+  if (items.length <= cap) return items.slice()
+  const out = []
+  for (let i = 0; i < cap; i++) out.push(items[Math.floor((i * items.length) / cap)])
+  return out
+}
+
+/** يقرأ عيّنة موزّعة من حتى cap سجلاً تحت البادئة؛ السجل التالف يُسقَط ولا يوقف التحليل.
+ *  total عدد السجلات كلها تحت البادئة (لا عدد العيّنة) */
 export async function listEntries(store, prefix, cap) {
   const { blobs } = await store.list({ prefix })
-  const keys = blobs.slice(0, cap).map((b) => b.key)
+  const keys = spreadSample(blobs, cap).map((b) => b.key)
   const out = new Array(keys.length)
   let next = 0
   async function worker() {
@@ -61,7 +71,7 @@ export async function listEntries(store, prefix, cap) {
     }
   }
   await Promise.all(Array.from({ length: Math.min(READ_CONCURRENCY, keys.length) }, worker))
-  return out.filter(Boolean)
+  return { entries: out.filter(Boolean), total: blobs.length }
 }
 
 const BOTISH_RE = /bot|crawl|spider|scrape|fetch|python|curl|wget|http|go-|axios|scrapy|headless/i
@@ -89,10 +99,13 @@ function analyzeCrawlers(entries) {
 // أو خلية جدول Markdown، وإلا حقن ناشرٌ علامات في بريد المالك أو كسر جدول التقرير.
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const mdCell = (s) => String(s ?? '').replace(/[\r\n]+/g, ' ').replaceAll('\\', '\\\\').replaceAll('|', String.raw`\|`).replace(/[<>]/g, (c) => (c === '<' ? '&lt;' : '&gt;'))
+/** نصّ خارجي (user-agent يكتبه أي زاحف، ومسار يرسله أي متصفح) في شيفرة سطرية: تهريب الخلية ثم استبدال
+ *  العلامة ` حتى لا يغلق النصُّ الشيفرةَ فيُعرض ما بعده رابطاً أو صورة في عارض Markdown */
+export const mdCode = (s) => '`' + mdCell(s).replaceAll('`', "'") + '`'
 /** رابط http(s) صالح فقط يُعرض رابطاً؛ غيره يُعرض نصاً مهرَّباً */
 const safeHttpUrl = (s) => { try { const u = new URL(String(s ?? '')); return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null } catch { return null } }
 
-function buildReport({ now, matches, searched, searchNote, crawl, copySummary, emailNote }) {
+export function buildReport({ now, matches, searched, searchNote, crawl, copySummary, emailNote }) {
   const d = now.toISOString().slice(0, 10)
   const L = []
   L.push(`# تقرير حماية المحتوى الأسبوعي — ${d}`)
@@ -109,22 +122,24 @@ function buildReport({ now, matches, searched, searchNote, crawl, copySummary, e
     L.push('')
   }
   L.push('## ٢) تحليل الزواحف (آخر ٧ أيام)', '')
-  L.push(`سجلات محلَّلة: ${crawl.total} طلباً (البوتات كلها + عيّنة 5% من الزوار).`, '')
+  const crawlScope = crawl.listed > crawl.total ? ` — عيّنة موزّعة على اليوم من ${crawl.listed} مسجَّلاً` : ''
+  L.push(`سجلات محلَّلة: ${crawl.total} طلباً${crawlScope} (البوتات كلها + عيّنة 5% من الزوار).`, '')
   if (crawl.suspects.length === 0) L.push('لا زواحف مشبوهة فوق العتبات المحددة. ✅', '')
   else {
     L.push('**⚠️ زواحف مشبوهة (معدل مرتفع أو UA غير معتاد):**', '')
     L.push('| المصدر | عدد الطلبات |', '| --- | --- |')
-    for (const s of crawl.suspects.slice(0, 15)) L.push(`| \`${s.who.replace(/\|/g, '\\|')}\` | ${s.hits} |`)
+    for (const s of crawl.suspects.slice(0, 15)) L.push(`| ${mdCode(s.who)} | ${s.hits} |`)
     L.push('')
   }
   L.push('أعلى الزواحف نشاطاً:', '')
   L.push('| user-agent | الطلبات |', '| --- | --- |')
-  for (const [ua, n] of crawl.topUa) L.push(`| \`${ua.replace(/\|/g, '\\|')}\` | ${n} |`)
+  for (const [ua, n] of crawl.topUa) L.push(`| ${mdCode(ua)} | ${n} |`)
   L.push('', '## ٣) أحداث النسخ داخل الموقع (الشهر الجاري)', '')
-  L.push(`إجمالي أحداث النسخ: ${copySummary.total} — منها **${copySummary.suspicious} مشبوهاً** (نسخ >400 حرف أو >5 مرات في الجلسة).`, '')
+  const copyScope = copySummary.sampled < copySummary.total ? ` (المشبوه والصفحات من عيّنة موزّعة من ${copySummary.sampled})` : ''
+  L.push(`إجمالي أحداث النسخ: ${copySummary.total} — منها **${copySummary.suspicious} مشبوهاً**${copyScope} (نسخ >400 حرف أو >5 مرات في الجلسة).`, '')
   if (copySummary.topPaths.length) {
     L.push('أكثر الصفحات نسخاً:', '')
-    for (const [p, n] of copySummary.topPaths) L.push(`- \`${p}\` — ${n} مرة`)
+    for (const [p, n] of copySummary.topPaths) L.push(`- ${mdCode(p)} — ${n} مرة`)
     L.push('')
   }
   if (emailNote) L.push('---', '', `> ${emailNote}`, '')
@@ -187,19 +202,23 @@ export default async () => {
   // 2) تحليل سجلات الزحف لآخر أسبوع
   const crawlStore = getStore('crawl-logs')
   const crawlEntries = []
+  let crawlListed = 0
   for (let d = 0; d < CRAWL_SCAN_DAYS; d++) {
     const day = new Date(now.getTime() - d * 86400e3).toISOString().slice(0, 10)
-    crawlEntries.push(...(await listEntries(crawlStore, `${day}/`, Math.ceil(CRAWL_ENTRY_CAP / CRAWL_SCAN_DAYS))))
+    const { entries, total } = await listEntries(crawlStore, `${day}/`, Math.ceil(CRAWL_ENTRY_CAP / CRAWL_SCAN_DAYS))
+    crawlEntries.push(...entries)
+    crawlListed += total
   }
-  const crawl = analyzeCrawlers(crawlEntries)
+  const crawl = { ...analyzeCrawlers(crawlEntries), listed: crawlListed }
 
   // 3) ملخص أحداث النسخ للشهر الجاري
   const copyStore = getStore('copy-logs')
-  const copyEvents = await listEntries(copyStore, `${now.toISOString().slice(0, 7)}/`, 1000)
+  const { entries: copyEvents, total: copyTotal } = await listEntries(copyStore, `${now.toISOString().slice(0, 7)}/`, 1000)
   const pathCounts = new Map()
   for (const e of copyEvents) pathCounts.set(e.path, (pathCounts.get(e.path) || 0) + 1)
   const copySummary = {
-    total: copyEvents.length,
+    total: copyTotal,
+    sampled: copyEvents.length,
     suspicious: copyEvents.filter((e) => e.suspicious).length,
     topPaths: [...pathCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5),
   }

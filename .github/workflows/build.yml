@@ -95,6 +95,8 @@ jobs:
       # اللغة و404 وبيانات التطبيق، ويشغّل axe-core (صفر مخالفات) على الصفحات المعنية.
       # التنقّل الداخلي: tools/test-router-nav.mjs يكرّر تنقّلات ClientRouter بين الصفحات واللغات
       # (البحث، المسارات، «رحلتي») — العلل التي لا تظهر حين تُفتح الصفحة وحدها.
+      # ودوال Netlify (تقرير المسح، التنظيف، ملح التجزئة، حدّ المستشار): tools/test-server-functions.mjs على
+      # خادم Blobs محلي بلا شبكة.
       - name: Acceptance — browser checks on dist (analytics, language suggestion, in-site navigation)
         run: |
           (npm exec --no -- astro preview --host 127.0.0.1 --port 4399 > /tmp/preview.log 2>&1 &)
@@ -110,6 +112,7 @@ jobs:
           node tools/test-hours-prose.mjs
           node tools/test-attraction-hours.mjs
           node tools/test-router-nav.mjs --unit
+          node tools/test-server-functions.mjs
           node tools/test-router-nav.mjs
 
       # الخطوة 3 (الأداء): بوابة Lighthouse بميزانيات حتمية (لا CSS حاجب، لا سيريلي خارج

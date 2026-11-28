@@ -19,7 +19,7 @@ import kb from './kb.generated.json' with { type: 'json' }
 import {
   DEFAULT_MODEL, LIMITS, validateRequest, renderKb, buildSystem, pageContext,
   extractLinks, resolveCards, storeRotation, estimateCostUsd, bump, readSpend, addSpend, dayKey, memoryStore,
-  originAllowed, ipBucket, usageStat, classifyTopics, addStat,
+  originAllowed, ipBucket, usageStat, classifyTopics, addStat, ipHashSalt,
 } from './core.mjs'
 
 const KB_TEXT = {} // بطاقة كل لغة تُصاغ مرة عند أول طلب وتبقى في ذاكرة النسخة الدافئة
@@ -114,7 +114,8 @@ export default async function advisor(req, context) {
   // بلا عنوان لا حدّ يومي ممكن → يُرفض (fail closed). IPv6 يُجمَّع على /64 قبل التجزئة.
   const ip = context?.ip || req.headers.get('x-nf-client-connection-ip') || ''
   if (!ip) return json(400, { error: 'no-ip' }, cors)
-  const salt = process.env.IP_HASH_SALT || ''
+  // ANTHROPIC_API_KEY مفحوص أعلاه، فالملح متاح دائماً هنا (IP_HASH_SALT أو المشتق منه)
+  const salt = ipHashSalt()
   const ipHash = createHash('sha256').update(salt + ipBucket(ip)).digest('hex').slice(0, 24)
   const daily = await bump(st, `ip/${dayKey()}/${ipHash}`, envNum('ADVISOR_DAILY_PER_IP', LIMITS.dailyPerIp))
   if (daily.error) { logStat({ ...stat, outcome: 'cap' }); return json(503, { reason: 'cap' }, cors) }
@@ -181,6 +182,15 @@ export default async function advisor(req, context) {
       ...cors,
     },
   })
+}
+
+// حدّ معدّل المنصة قبل أن تعمل الدالة: فحص Origin ليس مصادقة (أي عميل يرسل الرأس بسطر)، والعدّاد اليومي
+// لكل عنوان وحده يترك من يملك عناوين كثيرة يستنزف السقف الشهري سريعاً. 10 طلبات في الدقيقة لكل عنوان
+// فوق أي محادثة بشرية. حدّ المنصة يلزمه مسار مخصص (لا يُضبط على ‎/.netlify/functions/)؛ الواجهة تطلب
+// ‎/api/advisor (Advisor.astro) وخادم التطوير المحلي كذلك.
+export const config = {
+  path: '/api/advisor',
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 }
 
 /** CORS للتطوير المحلي فقط (معاينة Astro على منفذ غير منفذ الدالة) — في الإنتاج الأصل نفسه فلا رؤوس */

@@ -5,10 +5,9 @@
 // وقت البناء من مصادر الحقيقة نفسها، وبرومبت النظام يلزمه بها ويعلّمه قول «بانتظار التأكيد».
 
 import { isIP } from 'node:net'
+import { randomInt, createHash } from 'node:crypto'
 
 /** اللغات السبع — بالترتيب نفسه في src/i18n/langs.ts */
-import { randomInt } from 'node:crypto'
-
 export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr']
 const LANG_NAME = { ar: 'Arabic', en: 'English', zh: 'Simplified Chinese', de: 'German', ru: 'Russian', ur: 'Urdu', tr: 'Turkish' }
 
@@ -322,6 +321,16 @@ export function originAllowed(origin, allowLocal = true) {
 }
 
 const DOTTED_TAIL_RE = /:((?:\d{1,3}\.){3}\d{1,3})$/
+
+/** ملح تجزئة العنوان (copy-log والمستشار؛ ونظيره في bot-log الطرفية). لا تجزئة بلا ملح أبداً: فضاء IPv4
+ *  (2^32) يُعكس بالقوة الغاشمة في دقائق، فتصير «التجزئة» عنواناً مخزّناً. IP_HASH_SALT أولاً؛ وإن غاب
+ *  فملح مشتق من ANTHROPIC_API_KEY (سرّ خادمي ثابت لا يُخزَّن ولا يصل المتصفح). null = لا سرّ متاح:
+ *  على المستدعي ألا يخزّن تجزئة. */
+export function ipHashSalt(env = process.env) {
+  if (env.IP_HASH_SALT) return env.IP_HASH_SALT
+  if (env.ANTHROPIC_API_KEY) return createHash('sha256').update('va-ip-salt:' + env.ANTHROPIC_API_KEY).digest('hex')
+  return null
+}
 
 /** دلو العنوان للحدّ اليومي: IPv4 كما هو، وIPv6 بأول 64 بتاً (المشترك الواحد يملك بادئة /64 كاملة).
  *  العنوان المضمَّن الحقيقي وحده (::ffff:0:0/96 بصيغتيه المنقوطة والسداسية) يعود IPv4 حتى لا يتشارك دلواً
