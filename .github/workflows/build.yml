@@ -102,6 +102,9 @@ jobs:
           mkdir -p /tmp/pptr && cd /tmp/pptr && npm init -y > /dev/null && npm i puppeteer-core@24.43.1 axe-core@4.14.0 --ignore-scripts --no-audit --no-fund > /dev/null && cd -
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser)"
           export PUPPETEER_DIR=/tmp/pptr CHROME BASE=http://127.0.0.1:4399
+          # سياسة CSP الصارمة (Report-Only في _headers) تُفرض هنا على dist: صفر حجب للسكربتات المضمَّنة
+          node tools/test-csp-hashes.mjs --unit
+          node tools/test-csp-hashes.mjs dist
           node tools/test-analytics-events.mjs
           node tools/test-lang-suggest.mjs
           node tools/test-share-map.mjs

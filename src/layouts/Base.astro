@@ -191,9 +191,12 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
         تنفيذ السكربت والمستند مكتمل، فلا يُرجأ شيء والوجه محمَّل أصلاً.
         يحرسه C66 في check-consistency وميزانية «نستعليق قبل LCP» في lighthouse-gate. */}
     {lang === 'ur' && preloadImage && (
-      <script is:inline define:vars={{ HERO: preloadImage }}>
+      <script is:inline data-hero={preloadImage}>
         (function () {
           if (document.readyState !== 'loading') return;
+          // مسار الصورة في سمة لا في define:vars: نصّ السكربت واحد في كل الصفحات فتكفيه بصمة واحدة في CSP
+          var HERO = document.currentScript && document.currentScript.dataset.hero;
+          if (!HERO) return;
           var TYPE = 'largest-contentful-paint';
           var root = document.documentElement;
           if (!window.PerformanceObserver || (PerformanceObserver.supportedEntryTypes || []).indexOf(TYPE) < 0) return;
