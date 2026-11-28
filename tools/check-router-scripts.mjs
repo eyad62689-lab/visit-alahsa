@@ -29,7 +29,9 @@ function isClassicInline(attrs) {
  */
 function inlineScripts(html) {
   const out = [];
-  const lower = html.toLowerCase();
+  // تصغير ASCII وحده: toLowerCase يحوّل «İ» التركية إلى محرفين فتنزاح المواضع بعدها ويُقصّ كل سكربت
+  // في الصفحات التركية من غير موضعه (C85 كان لا يرى فيها سكربتاً)
+  const lower = html.replace(/[A-Z]+/g, (s) => s.toLowerCase());
   let i = 0;
   for (;;) {
     const open = lower.indexOf('<script', i);
