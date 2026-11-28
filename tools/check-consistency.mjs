@@ -42,6 +42,7 @@ import { checkPausedData, checkPausedRender } from './check-events-paused.mjs';
 import { checkAttractionData, RULINGS as ATTRACTION_RULINGS } from './check-attraction-data.mjs';
 import { checkHoursProse, collectAttractionFiles } from './check-hours-prose.mjs';
 import { checkWorker, readInstalled, readDistWorker, pageWorkerUrl } from './maplibre-worker.mjs';
+import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -2002,6 +2003,20 @@ async function main() {
     const { problems, stats } = checkWorker({ version: installed.version, source: installed.files, ...readDistWorker(DIST, installed.version), pages });
     if (problems.length) fail('C82', `عامل MapLibre: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
     else pass('C82', `عامل MapLibre ${stats.version} في dist يطابق الحزمة المثبّتة (${stats.files} ملف) و${stats.pages} صفحة تشير إليه`);
+  }
+
+  // ── C85: سكربت مضمَّن يسجّل مستمعاً لـClientRouter نصّه ثابت بين الصفحات ──────────────
+  // سكربت define:vars نصّه يتغيّر مع الصفحة أو اللغة، فيعيد ClientRouter تشغيله في كل صفحة جديدة
+  // وتبقى مستمعاته القديمة حيّة بقيم صفحة سابقة (تقدّم المسار في خانة مسار آخر، والبحث بلغة أخرى).
+  // كل صفحة تعمل سليمة إن فُتحت وحدها، فلا يمسكه إلا هذا الفحص واختبار التنقّل tools/test-router-nav.mjs.
+  // المنطق في tools/check-router-scripts.mjs (دالة نقية يختبر كسرها test-router-nav.mjs --unit).
+  {
+    // صفحةً صفحة: لا يُحمل HTML الصفحات كلها معاً (نفدت ذاكرة بناء نتلايفي بذلك)
+    const routerCheck = createRouterScriptCheck();
+    for (const f of await listHtml(DIST)) routerCheck.add(path.relative(DIST, f).split(path.sep).join('/'), await readText(f));
+    const { problems, stats } = routerCheck.result();
+    if (problems.length) fail('C85', `سكربتات التنقّل: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
+    else pass('C85', `${stats.scripts} سكربت define:vars يسجّل مستمعاً للتنقّل في ${stats.pages} صفحة، ونصّ كلٍّ منها واحد في كل الصفحات`);
   }
 
   // ── التقرير ──────────────────────────────────────────────────────────────
