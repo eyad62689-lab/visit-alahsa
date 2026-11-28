@@ -17,7 +17,8 @@ export const REPORT_ONLY = 'Content-Security-Policy-Report-Only'
 // الصفحة عاد (بصمة لكل صفحة) — الإصلاح نقل بياناته إلى سمة data-* لا رفع الحدّ.
 export const MAX_POLICY_LENGTH = 6000
 
-const DIST = path.resolve(process.argv[2] || 'dist')
+// المجلد ثابت لا وسيط: أداة البناء لا تقرأ مساراً حراً من سطر الأوامر
+const DIST = path.resolve('dist')
 
 async function listHtml(dir) {
   const out = []

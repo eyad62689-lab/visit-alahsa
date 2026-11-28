@@ -2,7 +2,7 @@
 //
 //   node tools/test-csp-hashes.mjs --unit
 //       كسر الدوال النقية (csp-hashes.mjs وC86) على نسخ في الذاكرة.
-//   PUPPETEER_DIR=<مجلد puppeteer-core> CHROME=<كروم> node tools/test-csp-hashes.mjs [dist]
+//   PUPPETEER_DIR=<مجلد puppeteer-core> CHROME=<كروم> node tools/test-csp-hashes.mjs
 //       يخدم dist بخادم محلي يرسل السياسة الصارمة من dist/_headers **نافذةً** (لا تقريراً)، ويفتح صفحات
 //       بكل اللغات ويتنقّل بينها بـClientRouter، ويعدّ أحداث securitypolicyviolation: المطلوب صفر، مع
 //       دليل أن السكربتات المضمَّنة عملت فعلاً (لا أن الصفحة صامتة لأن كل شيء حُجب).
@@ -10,7 +10,7 @@
 
 import { createRequire } from 'node:module'
 import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { inlineScripts, isExecutableInline, scriptHash, createHashCollector, strictPolicy, headerInBlock, setHeaderInBlock, parsePolicy } from './csp-hashes.mjs'
 import { checkCspHashes } from './check-csp-hashes.mjs'
@@ -47,8 +47,8 @@ if (process.argv.includes('--unit')) {
 
   const strict = strictPolicy(BASE_POLICY, ["'sha256-AAA='"], '/api/csp-report')
   const sd = parsePolicy(strict)
-  const ss = sd.find(([n]) => n === 'script-src')[1]
-  ok(!ss.includes("'unsafe-inline'") && ss.includes("'sha256-AAA='") && ss.includes("'wasm-unsafe-eval'") && ss.includes('https://www.googletagmanager.com'), 'الصارمة: بلا unsafe-inline ومع البصمات وبقية المصادر', ss.join(' '))
+  const ss = new Set(sd.find(([n]) => n === 'script-src')[1])
+  ok(!ss.has("'unsafe-inline'") && ss.has("'sha256-AAA='") && ss.has("'wasm-unsafe-eval'") && ss.has('https://www.googletagmanager.com'), 'الصارمة: بلا unsafe-inline ومع البصمات وبقية المصادر', [...ss].join(' '))
   ok(sd.find(([n]) => n === 'style-src')[1].includes("'unsafe-inline'"), 'style-src لا يُمسّ')
   ok(/report-uri \/api\/csp-report$/.test(strict), 'report-uri في آخرها')
   ok(strictPolicy(strict, ["'sha256-BBB='"], '/api/csp-report').split("'sha256-").length === 2, 'إعادة التوليد تستبدل البصمات لا تراكمها')
@@ -83,7 +83,8 @@ if (process.argv.includes('--unit')) {
 }
 
 // ── وضع المتصفح ─────────────────────────────────────────────────────────────
-const DIST = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || 'dist')
+// المجلد ثابت لا وسيط (لا مسار حر من سطر الأوامر)
+const DIST = path.resolve('dist')
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const DIR = (process.env.PUPPETEER_DIR ?? '.').replace(/\\/g, '/')
 let puppeteer
@@ -104,16 +105,28 @@ if (process.argv.includes('--break')) {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.webmanifest': 'application/manifest+json', '.pbf': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon' }
-async function resolveFile(urlPath) {
-  let p = decodeURIComponent(urlPath.split('?')[0])
-  if (p.includes('..')) return null
-  let f = path.join(DIST, p)
-  try { if ((await stat(f)).isDirectory()) f = path.join(f, 'index.html') } catch { /* مسار بلا امتداد */ }
-  try { await stat(f); return f } catch { return null }
+// خريطة مغلقة من مسارات dist تُبنى مرة: الخادم يخدم ما فيها وحده، فلا يُركَّب مسار ملف من الطلب
+const FILES = new Map()
+async function indexDist(dir, prefix) {
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, e.name), url = prefix + e.name
+    if (e.isDirectory()) { await indexDist(abs, url + '/') }
+    else {
+      FILES.set(url, abs)
+      if (e.name === 'index.html') FILES.set(prefix, abs)
+    }
+  }
+}
+await indexDist(DIST, '/')
+const NOT_FOUND = FILES.get('/404.html')
+const lookup = (urlPath) => {
+  let p
+  try { p = decodeURIComponent(urlPath.split('?')[0]) } catch { return null }
+  return FILES.get(p) ?? FILES.get(p + '/') ?? null
 }
 const server = createServer(async (req, res) => {
-  const f = await resolveFile(req.url)
-  const file = f ?? path.join(DIST, '404.html')
+  const f = lookup(req.url)
+  const file = f ?? NOT_FOUND
   const body = await readFile(file)
   res.writeHead(f ? 200 : 404, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'Content-Security-Policy': policy, 'Cache-Control': 'no-store' })
   res.end(body)
@@ -167,7 +180,7 @@ try {
   console.log('\n── فتح الصفحات وحدها ──')
   const page = await fresh()
   for (const p of PAGES) {
-    const f = await resolveFile(encodeURI(p))
+    const f = lookup(encodeURI(p))
     if (!f) { ok(false, `${p} موجودة في dist`); continue }
     await page.goto(BASE + encodeURI(p), { waitUntil: 'networkidle0', timeout: 45000 })
     await page.waitForFunction(() => window.__loads > 0, { timeout: 15000 }).catch(() => {})
