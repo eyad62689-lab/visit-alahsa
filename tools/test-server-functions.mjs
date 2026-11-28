@@ -97,6 +97,15 @@ try {
   const derived = core.ipHashSalt({ ANTHROPIC_API_KEY: 'k' })
   check('بلا ملح: ملح مشتق غير فارغ ولا يساوي المفتاح', typeof derived === 'string' && derived.length >= 32 && derived !== 'k', String(derived))
   check('بلا ملح ولا مفتاح: null', core.ipHashSalt({}) === null)
+  // اشتقاق bot-log (WebCrypto في Deno) بالمعاملات نفسها يطابق اشتقاق Node
+  {
+    const enc = new TextEncoder(), H = core.SALT_HKDF
+    const base = await crypto.subtle.importKey('raw', enc.encode('k'), 'HKDF', false, ['deriveBits'])
+    const bits = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode(H.salt), info: enc.encode(H.info) }, base, H.bytes * 8)
+    check('ملح bot-log (WebCrypto) يطابق ملح Node', Buffer.from(bits).toString('hex') === derived)
+    const botSrc0 = readFileSync(join(ROOT, 'netlify/edge-functions/bot-log.mjs'), 'utf8')
+    check('bot-log يشتق بمعاملات SALT_HKDF نفسها', botSrc0.includes(`salt: enc.encode('${H.salt}'), info: enc.encode('${H.info}') }, base, ${H.bytes * 8})`))
+  }
   // copy-log دون أي سرّ: لا يخزّن شيئاً
   const saved = { salt: process.env.IP_HASH_SALT, key: process.env.ANTHROPIC_API_KEY }
   delete process.env.IP_HASH_SALT; delete process.env.ANTHROPIC_API_KEY

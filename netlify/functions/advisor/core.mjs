@@ -5,7 +5,7 @@
 // وقت البناء من مصادر الحقيقة نفسها، وبرومبت النظام يلزمه بها ويعلّمه قول «بانتظار التأكيد».
 
 import { isIP } from 'node:net'
-import { randomInt, createHash } from 'node:crypto'
+import { randomInt, hkdfSync } from 'node:crypto'
 
 /** اللغات السبع — بالترتيب نفسه في src/i18n/langs.ts */
 export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr']
@@ -324,11 +324,13 @@ const DOTTED_TAIL_RE = /:((?:\d{1,3}\.){3}\d{1,3})$/
 
 /** ملح تجزئة العنوان (copy-log والمستشار؛ ونظيره في bot-log الطرفية). لا تجزئة بلا ملح أبداً: فضاء IPv4
  *  (2^32) يُعكس بالقوة الغاشمة في دقائق، فتصير «التجزئة» عنواناً مخزّناً. IP_HASH_SALT أولاً؛ وإن غاب
- *  فملح مشتق من ANTHROPIC_API_KEY (سرّ خادمي ثابت لا يُخزَّن ولا يصل المتصفح). null = لا سرّ متاح:
- *  على المستدعي ألا يخزّن تجزئة. */
+ *  فملح مشتق من ANTHROPIC_API_KEY (سرّ خادمي ثابت لا يُخزَّن ولا يصل المتصفح) بدالة اشتقاق مفاتيح
+ *  (HKDF-SHA256) لا بتجزئة مجردة. null = لا سرّ متاح: على المستدعي ألا يخزّن تجزئة.
+ *  bot-log الطرفية تشتقّه بالمعاملات نفسها عبر crypto.subtle فيتطابق الناتج. */
+export const SALT_HKDF = { salt: 'va-ip-salt', info: 'ip-hash', bytes: 32 }
 export function ipHashSalt(env = process.env) {
   if (env.IP_HASH_SALT) return env.IP_HASH_SALT
-  if (env.ANTHROPIC_API_KEY) return createHash('sha256').update('va-ip-salt:' + env.ANTHROPIC_API_KEY).digest('hex')
+  if (env.ANTHROPIC_API_KEY) return Buffer.from(hkdfSync('sha256', env.ANTHROPIC_API_KEY, SALT_HKDF.salt, SALT_HKDF.info, SALT_HKDF.bytes)).toString('hex')
   return null
 }
 

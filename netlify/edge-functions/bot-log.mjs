@@ -12,14 +12,17 @@ import { classifyBot } from './lib/bot-kinds.mjs'
 const BOT_RE = /bot|crawl|spider|scrape|fetch|slurp|python|curl|wget|httpx|http[-_ ]?client|go-http|node-fetch|axios|scrapy|headless|phantom|selenium|playwright|puppeteer/i
 const SAMPLE_RATE = 0.05
 
-// ملح التجزئة كما في ipHashSalt (advisor/core.mjs): لا تجزئة بلا ملح، فالعنوان يبقى null حين لا سرّ متاحاً
+// ملح التجزئة كما في ipHashSalt (advisor/core.mjs): لا تجزئة بلا ملح، فالعنوان يبقى null حين لا سرّ متاحاً.
+// الاشتقاق من المفتاح بـHKDF-SHA256 بمعاملات SALT_HKDF نفسها فيتطابق الناتج مع دوال Node
 async function ipSalt() {
   const salt = Deno.env.get('IP_HASH_SALT')
   if (salt) return salt
   const key = Deno.env.get('ANTHROPIC_API_KEY')
   if (!key) return null
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('va-ip-salt:' + key))
-  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+  const enc = new TextEncoder()
+  const base = await crypto.subtle.importKey('raw', enc.encode(key), 'HKDF', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode('va-ip-salt'), info: enc.encode('ip-hash') }, base, 256)
+  return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 async function hashIp(ip, salt) {
