@@ -42,7 +42,7 @@ import { checkPausedData, checkPausedRender } from './check-events-paused.mjs';
 import { checkAttractionData, RULINGS as ATTRACTION_RULINGS } from './check-attraction-data.mjs';
 import { checkHoursProse, collectAttractionFiles } from './check-hours-prose.mjs';
 import { checkWorker, readInstalled, readDistWorker, pageWorkerUrl } from './maplibre-worker.mjs';
-import { checkRouterScripts } from './check-router-scripts.mjs';
+import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -2011,9 +2011,10 @@ async function main() {
   // كل صفحة تعمل سليمة إن فُتحت وحدها، فلا يمسكه إلا هذا الفحص واختبار التنقّل tools/test-router-nav.mjs.
   // المنطق في tools/check-router-scripts.mjs (دالة نقية يختبر كسرها test-router-nav.mjs --unit).
   {
-    const pages = [];
-    for (const f of await listHtml(DIST)) pages.push({ rel: path.relative(DIST, f).split(path.sep).join('/'), html: await readText(f) });
-    const { problems, stats } = checkRouterScripts(pages);
+    // صفحةً صفحة: لا يُحمل HTML الصفحات كلها معاً (نفدت ذاكرة بناء نتلايفي بذلك)
+    const routerCheck = createRouterScriptCheck();
+    for (const f of await listHtml(DIST)) routerCheck.add(path.relative(DIST, f).split(path.sep).join('/'), await readText(f));
+    const { problems, stats } = routerCheck.result();
     if (problems.length) fail('C85', `سكربتات التنقّل: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
     else pass('C85', `${stats.scripts} سكربت define:vars يسجّل مستمعاً للتنقّل في ${stats.pages} صفحة، ونصّ كلٍّ منها واحد في كل الصفحات`);
   }

@@ -47,25 +47,43 @@ function inlineScripts(html) {
 }
 
 /**
+ * فاحص تراكمي: تُمرَّر إليه الصفحات واحدةً واحدة ولا يحتفظ إلا بالسكربتات المعنية — حمل HTML الصفحات
+ * كلها معاً في الذاكرة أسقط بناء نتلايفي بنفاد الذاكرة (حدّ 2GB، طلب الدمج 377).
+ */
+export function createRouterScriptCheck() {
+  /** المتن (بعد مقدمة define:vars) ← Map(النص الكامل ← أول صفحة ظهر فيها) */
+  const families = new Map();
+  let scripts = 0, pageCount = 0;
+  return {
+    /** @param {string} rel @param {string} html */
+    add(rel, html) {
+      pageCount++;
+      for (const { attrs, text } of inlineScripts(html)) {
+        if (!isClassicInline(attrs) || !ROUTER_EVENT_RE.test(text)) continue;
+        const pre = PRELUDE_RE.exec(text);
+        if (!pre) continue; // بلا define:vars: النص مصدر ثابت، واحد في كل صفحة
+        scripts++;
+        const body = text.slice(pre[0].length);
+        if (!families.has(body)) families.set(body, new Map());
+        const variants = families.get(body);
+        if (!variants.has(text)) variants.set(text, rel);
+      }
+    },
+    result() { return summarize(families, { pages: pageCount, scripts }); },
+  };
+}
+
+/**
  * @param {{ rel: string, html: string }[]} pages
  * @returns {{ problems: string[], stats: { pages: number, scripts: number, varied: number } }}
  */
 export function checkRouterScripts(pages) {
-  /** المتن (بعد مقدمة define:vars) ← Map(النص الكامل ← أول صفحة ظهر فيها) */
-  const families = new Map();
-  let scripts = 0;
-  for (const { rel, html } of pages) {
-    for (const { attrs, text } of inlineScripts(html)) {
-      if (!isClassicInline(attrs) || !ROUTER_EVENT_RE.test(text)) continue;
-      const pre = PRELUDE_RE.exec(text);
-      if (!pre) continue; // بلا define:vars: النص مصدر ثابت، واحد في كل صفحة
-      scripts++;
-      const body = text.slice(pre[0].length);
-      if (!families.has(body)) families.set(body, new Map());
-      const variants = families.get(body);
-      if (!variants.has(text)) variants.set(text, rel);
-    }
-  }
+  const c = createRouterScriptCheck();
+  for (const { rel, html } of pages) c.add(rel, html);
+  return c.result();
+}
+
+function summarize(families, { pages, scripts }) {
   const problems = [];
   for (const [body, variants] of families) {
     if (variants.size < 2) continue;
@@ -74,5 +92,5 @@ export function checkRouterScripts(pages) {
     const hint = body.trim().slice(0, 50).replace(/\s+/g, ' ');
     problems.push(`سكربت define:vars (${names.join(', ')}) يسجّل مستمعاً للتنقّل ونصّه يختلف بين الصفحات (${variants.size} نسخ، منها ${where}) — «${hint}…»`);
   }
-  return { problems, stats: { pages: pages.length, scripts, varied: problems.length } };
+  return { problems, stats: { pages, scripts, varied: problems.length } };
 }

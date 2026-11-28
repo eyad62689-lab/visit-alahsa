@@ -68,6 +68,8 @@ let puppeteer;
 try { puppeteer = createRequire(`${DIR}/x.js`)('puppeteer-core'); }
 catch { console.error('لم أجد puppeteer-core. ثبّته في مجلد خارج المستودع ومرّر مساره في PUPPETEER_DIR.'); process.exit(2); }
 
+/** مقارنة مجموعتين بلا ترتيب (فرز بمقارِن صريح: الفرز بلا مقارِن يُسقط بوابة Sonar، القاعدة S2871) */
+const sameSet = (a, b) => JSON.stringify([...(a || [])].sort((x, y) => x.localeCompare(y))) === JSON.stringify([...(b || [])].sort((x, y) => x.localeCompare(y)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
 
@@ -162,10 +164,10 @@ try {
     await tick(1);
     const s = await stored();
     ok(JSON.stringify(s[A]) === JSON.stringify([keysA[0]]), 'تقدّم المسار الأول لم يُمسّ', JSON.stringify(s[A]));
-    ok(JSON.stringify((s[B] || []).slice().sort()) === JSON.stringify([keysB[0], keysB[1]].sort()), 'تقدّم المسار الثاني في خانته بمحطتيه', JSON.stringify(s[B]));
+    ok(sameSet(s[B], [keysB[0], keysB[1]]), 'تقدّم المسار الثاني في خانته بمحطتيه', JSON.stringify(s[B]));
     ok(Object.keys(s).every((k) => k === A || k === B), 'لا خانة لمسار لم يُزر', Object.keys(s).join(', '));
     const pressed = await p.$$eval('[data-visit]', (bs) => bs.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.visit));
-    ok(JSON.stringify(pressed.sort()) === JSON.stringify([keysB[0], keysB[1]].sort()), 'الأزرار المضغوطة في الصفحة تطابق تقدّم مسارها', pressed.join(', '));
+    ok(sameSet(pressed, [keysB[0], keysB[1]]), 'الأزرار المضغوطة في الصفحة تطابق تقدّم مسارها', pressed.join(', '));
     await p.done();
   }
 
