@@ -56,6 +56,12 @@ if (process.argv.includes('--unit')) {
   const upper = (s) => s.replace('<script', '<SCRIPT').replace('</script>', '</SCRIPT>');
   r = run([page('a.html', upper(dv({ slug: 'a' }, LISTEN))), page('b.html', dv({ slug: 'b' }, LISTEN))]);
   ok(r.problems.length === 1 && r.stats.scripts === 2, 'وسم <SCRIPT> بأحرف كبيرة يُقرأ');
+  // «İ» التركية تصير محرفين بـtoLowerCase فتنزاح المواضع بعدها: يُقصّ السكربت في غير موضعه
+  const tr = (s) => 'İstanbul İzmir İ ' + s;
+  r = run([page('a.html', tr(dv({ slug: 'a' }, LISTEN))), page('b.html', tr(dv({ slug: 'b' }, LISTEN)))]);
+  ok(r.problems.length === 1 && r.stats.scripts === 2, 'نصّ تركي فيه «İ» قبل السكربت لا يزيح القصّ', JSON.stringify(r));
+  r = run([page('a.html', tr(dv({ GA: 'x' }, LISTEN))), page('b.html', dv({ GA: 'x' }, LISTEN))]);
+  ok(r.problems.length === 0, 'السكربت نفسه في صفحة تركية وغير تركية نصّه واحد', JSON.stringify(r.problems));
   finish();
   process.exit(0);
 }

@@ -13,7 +13,7 @@
 
 import { getStore } from '@netlify/blobs'
 import { createHash, randomUUID } from 'node:crypto'
-import { originAllowed, bump, dayKey, ipBucket } from './advisor/core.mjs'
+import { originAllowed, bump, dayKey, ipBucket, ipHashSalt, LANGS } from './advisor/core.mjs'
 
 const SUSPICIOUS_LENGTH = 400
 const SUSPICIOUS_REPEATS = 5
@@ -41,10 +41,11 @@ export default async (req, context) => {
   const session = clampStr(body.session, 64) || 'no-session'
   const length = clampNum(body.length, 1_000_000)
 
-  // hash الـ IP — لا يلمس التخزين إن غاب الملح والعنوان معاً
+  // hash الـ IP المُملَّح — بلا عنوان أو بلا ملح لا تجزئة، فلا يُخزَّن شيء (تجزئة بلا ملح تُعكس)
   const ip = context?.ip || req.headers.get('x-nf-client-connection-ip') || ''
-  const salt = process.env.IP_HASH_SALT || ''
-  const ipHash = ip ? createHash('sha256').update(salt + ip).digest('hex').slice(0, 32) : null
+  const salt = ipHashSalt()
+  if (!salt) console.error('copy-log: لا IP_HASH_SALT ولا ANTHROPIC_API_KEY — لا تخزين')
+  const ipHash = ip && salt ? createHash('sha256').update(salt + ip).digest('hex').slice(0, 32) : null
 
   const store = getStore('copy-logs')
 
@@ -72,7 +73,7 @@ export default async (req, context) => {
     excerpt: clampStr(body.excerpt, 200),
     length,
     path: clampStr(body.path, 300),
-    lang: body.lang === 'en' ? 'en' : 'ar',
+    lang: LANGS.includes(body.lang) ? body.lang : 'ar',
     ts: clampStr(body.ts, 40) || now.toISOString(),
     session,
     copiesInSession: serverCopies,

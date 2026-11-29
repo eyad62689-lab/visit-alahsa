@@ -12,8 +12,21 @@ import { classifyBot } from './lib/bot-kinds.mjs'
 const BOT_RE = /bot|crawl|spider|scrape|fetch|slurp|python|curl|wget|httpx|http[-_ ]?client|go-http|node-fetch|axios|scrapy|headless|phantom|selenium|playwright|puppeteer/i
 const SAMPLE_RATE = 0.05
 
+// ملح التجزئة كما في ipHashSalt (advisor/core.mjs): لا تجزئة بلا ملح، فالعنوان يبقى null حين لا سرّ متاحاً.
+// الاشتقاق من المفتاح بـHKDF-SHA256 بمعاملات SALT_HKDF نفسها فيتطابق الناتج مع دوال Node
+async function ipSalt() {
+  const salt = Deno.env.get('IP_HASH_SALT')
+  if (salt) return salt
+  const key = Deno.env.get('ANTHROPIC_API_KEY')
+  if (!key) return null
+  const enc = new TextEncoder()
+  const base = await crypto.subtle.importKey('raw', enc.encode(key), 'HKDF', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode('va-ip-salt'), info: enc.encode('ip-hash') }, base, 256)
+  return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
 async function hashIp(ip, salt) {
-  if (!ip) return null
+  if (!ip || !salt) return null
   const data = new TextEncoder().encode(salt + ip)
   const digest = await crypto.subtle.digest('SHA-256', data)
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
@@ -30,7 +43,7 @@ async function logRequest(request, context, ua, isBot) {
     isBot,
     bot,
     botKind,
-    ipHash: await hashIp(context.ip, Deno.env.get('IP_HASH_SALT') || ''),
+    ipHash: await hashIp(context.ip, await ipSalt()),
     country: context.geo?.country?.code || null,
   }
   // مفتاح يومي — يسهّل على theft-scan قصر التحليل على أيام الأسبوع الأخير
