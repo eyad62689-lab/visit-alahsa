@@ -43,6 +43,8 @@ import { checkAttractionData, RULINGS as ATTRACTION_RULINGS } from './check-attr
 import { checkHoursProse, collectAttractionFiles } from './check-hours-prose.mjs';
 import { checkWorker, readInstalled, readDistWorker, pageWorkerUrl } from './maplibre-worker.mjs';
 import { createRouterScriptCheck } from './check-router-scripts.mjs';
+import { createHashCollector } from './csp-hashes.mjs';
+import { checkCspHashes } from './check-csp-hashes.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -2017,6 +2019,18 @@ async function main() {
     const { problems, stats } = routerCheck.result();
     if (problems.length) fail('C85', `سكربتات التنقّل: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
     else pass('C85', `${stats.scripts} سكربت define:vars يسجّل مستمعاً للتنقّل في ${stats.pages} صفحة، ونصّ كلٍّ منها واحد في كل الصفحات`);
+  }
+
+  // ── C86: السياسة الصارمة (بصمات بلا 'unsafe-inline') تغطي كل سكربت مضمَّن ───────────────────
+  // tools/gen-csp-hashes.mjs يكتبها في dist/_headers قبل هذا الفحص؛ هنا تُقابَل بالصفحات المبنية نفسها.
+  // المنطق في tools/check-csp-hashes.mjs (دالة نقية يختبر كسرها tools/test-csp-hashes.mjs).
+  {
+    const hdrPath = path.join(DIST, '_headers');
+    const collector = createHashCollector();
+    for (const f of await listHtml(DIST)) collector.add(path.relative(DIST, f).split(path.sep).join('/'), await readText(f));
+    const { problems, stats } = checkCspHashes({ headers: existsSync(hdrPath) ? await readText(hdrPath) : '', collected: collector.result() });
+    if (problems.length) fail('C86', `بصمات CSP: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
+    else pass('C86', `${stats.distinct} بصمة تغطي ${stats.scripts} سكربتاً مضمَّناً في ${stats.pages} صفحة؛ السياسة الصارمة ${stats.policyLength} محرفاً بلا 'unsafe-inline'، وبقية توجيهاتها كالنافذة`);
   }
 
   // ── التقرير ──────────────────────────────────────────────────────────────

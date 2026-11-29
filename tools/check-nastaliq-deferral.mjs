@@ -23,10 +23,11 @@ export const FAMILY = 'Noto Nastaliq Urdu';
 const HOSTED_ARABIC = ['Cairo', 'Amiri', 'IBM Plex Sans Arabic'];
 const LCP_TYPE = 'largest-contentful-paint';
 
-// نصوص السكربتات المضمَّنة في مقطع HTML — مسحاً بالمواضع لا بنمط يطابق الوسوم
+// السكربتات المضمَّنة في مقطع HTML بسماتها ونصوصها — مسحاً بالمواضع لا بنمط يطابق الوسوم.
+// تصغير ASCII وحده: toLowerCase يحوّل «İ» إلى محرفين فتنزاح المواضع بعدها
 function inlineScripts(html) {
   const out = [];
-  const lower = html.toLowerCase();
+  const lower = html.replace(/[A-Z]+/g, (s) => s.toLowerCase());
   let at = 0;
   for (;;) {
     const open = lower.indexOf('<script', at);
@@ -35,7 +36,8 @@ function inlineScripts(html) {
     if (tagEnd < 0) break;
     const close = lower.indexOf('</script', tagEnd);
     if (close < 0) break;
-    if (!/\ssrc\s*=/.test(html.slice(open, tagEnd))) out.push(html.slice(tagEnd + 1, close));
+    const attrs = html.slice(open + 7, tagEnd);
+    if (!/\ssrc\s*=/.test(attrs)) out.push({ attrs, text: html.slice(tagEnd + 1, close) });
     at = close + 9;
   }
   return out;
@@ -72,7 +74,7 @@ function ruleBody(html, selector) {
   }
 }
 
-const isDeferralScript = (text) => text.includes(WAIT_CLASS) && text.includes(LCP_TYPE);
+const isDeferralScript = ({ text }) => text.includes(WAIT_CLASS) && text.includes(LCP_TYPE);
 
 /**
  * @param {{rel: string, html: string}[]} pages كل صفحات dist (المسار نسبةً إلى dist بشرطات مائلة)
@@ -98,9 +100,11 @@ export function checkNastaliqDeferral(pages) {
     }
     if (scripts.length !== 1) { problems.push(`${rel}: ${scripts.length} سكربت إرجاء في الرأس والمطلوب واحد`); continue; }
     stats.deferred++;
-    const script = scripts[0];
-    const hero = script.match(/\bHERO\s*=\s*"([^"]+)"/)?.[1];
-    if (!hero) problems.push(`${rel}: سكربت الإرجاء لا يحمل مسار صورة الهيرو (HERO)`);
+    const script = scripts[0].text;
+    // المسار في سمة data-hero (نصّ السكربت ثابت فتكفيه بصمة CSP واحدة)، والسكربت يقرؤه منها
+    const hero = scripts[0].attrs.match(/\sdata-hero="([^"]+)"/)?.[1];
+    if (!hero) problems.push(`${rel}: سكربت الإرجاء لا يحمل مسار صورة الهيرو (data-hero)`);
+    if (!/currentScript\.dataset\.hero/.test(script)) problems.push(`${rel}: السكربت لا يقرأ مسار الصورة من سمته data-hero`);
     else if (!preloads.some((a) => a.href === `${hero}.webp`)) problems.push(`${rel}: السكربت ينتظر «${hero}» والمحمَّل مسبقاً ${preloads.map((a) => `«${a.href}»`).join('، ')}`);
     if (!script.includes(`classList.add('${WAIT_CLASS}')`) || !script.includes(`classList.remove('${WAIT_CLASS}')`)) problems.push(`${rel}: السكربت لا يضع الصنف ${WAIT_CLASS} ويرفعه`);
     if (!/setTimeout\(\s*release\s*,\s*\d+\s*\)/.test(script)) problems.push(`${rel}: السكربت بلا مهلة ترفع الصنف إن لم يصل مدخل LCP`);
