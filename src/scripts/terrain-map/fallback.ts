@@ -46,6 +46,8 @@ export async function initLeafletFallback(host: HTMLElement, cfg: TmapCfg, opts:
 
   // prefix صريح: بادئة Leaflet الافتراضية تحمل علماً سياسياً — الإسناد يبقى كاملاً
   const map = L.map(el, { scrollWheelZoom: false, attributionControl: false });
+  // الهدم عند مغادرة الصفحة كما في نواة MapLibre: لا تبقى الطبقات ومستمعو النافذة بعد الاستبدال
+  document.addEventListener('astro:before-swap', () => { try { map.remove(); } catch { /* هُدمت سابقاً */ } }, { once: true });
   L.control.attribution({ prefix: '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',

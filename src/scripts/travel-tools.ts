@@ -277,7 +277,10 @@ function initTools() {
   $<HTMLSelectElement>('time-occ').onchange = convertTime;
   $<HTMLButtonElement>('time-now').onclick = setNow;
   setNow();
-  window.setInterval(updateClocks, 30000);
+  // يُلغى عند مغادرة الصفحة: بعد استبدال ClientRouter يختفي عنصر المدينة فيرمي المؤقّت كل 30 ثانية،
+  // وكل عودة إلى الصفحة كانت تضيف مؤقّتاً آخر
+  const clockTimer = window.setInterval(updateClocks, 30000);
+  document.addEventListener('astro:before-swap', () => window.clearInterval(clockTimer), { once: true });
 
   /* ---------- 3) المصاريف ---------- */
   const blankTrip = (): Trip => ({ people: [], expenses: [], currency: 'SAR' });
