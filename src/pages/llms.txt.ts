@@ -9,7 +9,15 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 import { EVENTS_AR } from '../data/events';
-import { attractionHref, blogHref } from '../lib/routes';
+import { attractionHref, blogHref, STORES_ALT, TOOLS_ALT, MARKETS_ALT } from '../lib/routes';
+import { TRANSPORT_ALT } from '../data/transport-i18n';
+import { EMERGENCY_ALT } from '../data/emergency-i18n';
+import { PAGE as TRANSPORT_PAGE } from '../data/transport';
+import { PAGE as EMERGENCY_PAGE } from '../data/emergency';
+import { PAGE as MARKETS_PAGE } from '../data/farmers-markets';
+import { PAGE as TOOLS_PAGE } from '../data/travel-tools';
+import storesAr from '../data/stores-directory.ar.json';
+import storesEn from '../data/stores-directory.en.json';
 import { isThinAttraction } from '../lib/publish';
 import { LANG_META } from '../i18n/langs';
 import { isUnlisted } from '../i18n/unlisted';
@@ -24,26 +32,38 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection('blog');
 
   const attractionCount = attractions.length;
-  const zhCount = attractions.filter((e) => e.data.title_zh).length;
-  const deCount = attractions.filter((e) => e.data.title_de).length;
-  const ruCount = attractions.filter((e) => e.data.title_ru).length;
+  // listed pages only (not thin/noindex, not unlisted), the same rule as the per-language lists below
+  const listedIn = (lang: 'zh' | 'de' | 'ru') => attractions.filter((e) => e.data[`title_${lang}`] && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, lang))).length;
+  const zhCount = listedIn('zh');
+  const deCount = listedIn('de');
+  const ruCount = listedIn('ru');
+  const trCount = attractions.filter((e) => e.data.title_tr && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, 'tr'))).length;
   // الأوردو: العدد مشتقّ من title_ur، ويُحسب المعلَن وحده — صفحةٌ في src/i18n/unlisted.ts لا تُذكر
   // هنا كما لا تُذكر في hreflang ولا sitemap، فيظهر سطر النسخة الأوردية وقسمها يوم تُعلَن أول صفحة.
   const urListed = attractions.filter((e) => e.data.title_ur && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, 'ur')));
   const urCount = urListed.length;
   const urIndexes = ['/ur/', '/ur/attractions/'].filter((p) => !isUnlisted(p));
+  const deIndexes = ['/de/', '/de/attractions/'].filter((p) => !isUnlisted(p));
+  const trIndexes = ['/tr/', '/tr/attractions/'].filter((p) => !isUnlisted(p));
+  const idx = (paths: string[]) => paths.map((p) => `[${SITE}${p}](${SITE}${p})`).join(' · ');
   const diningCount = (await getCollection('dining')).length;
   const stayCount = (await getCollection('stay')).length;
   // المواسم المتكرّرة وحدها — النصّ أدناه يصفها بالتكرار، والفعالية المؤقتة ليست منها
   const eventCount = EVENTS_AR.filter((e) => !e.oneOff).length;
-  const unescoCount = attractions.filter((e) => e.data.unesco).length;
+  const oneOffCount = EVENTS_AR.filter((e) => e.oneOff).length;
+  // Arabic counted noun: 3-10 take the plural, 11 and above the accusative singular
+  const arCount = (n: number, plural: string, single: string) => `${n} ${n >= 3 && n <= 10 ? plural : single}`;
+  // distinct UNESCO component ids carried by attraction pages
+  const unescoCount = new Set(attractions.map((e) => e.data.unesco).filter(Boolean)).size;
   // المقالات تُعدّ بالموضوع لا بالملف (لكل موضوع ملف عربي وآخر إنجليزي)
   const topicCount = new Set(posts.filter((p) => !p.data.draft).map((p) => p.data.key)).size;
   // قوائم النسخ الجزئية (الخطوة 8): الصفحات المعلَنة فقط — بعنوان معتمد من خط الترجمة
   // ودون عتبة الصفحة الرقيقة (المحجوبة noindex في C23) — مرتبةً كترتيب الفهرس.
   const listed = attractions.filter((e) => !isThinAttraction(e)).sort((a, b) => a.data.order - b.data.order);
-  const langList = (lang: 'zh' | 'de' | 'ru' | 'ur') => [
-    ...listed.filter((e) => e.data[`title_${lang}`] && !isUnlisted(attractionHref(e.data, lang))).map((e) => `- [${e.data[`title_${lang}`]}](${SITE}${encodeURI(attractionHref(e.data, lang))})`),
+  const titleIn = (e: (typeof listed)[number], lang: 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr') =>
+    lang === 'ar' ? e.data.title : e.data[`title_${lang}`];
+  const langList = (lang: 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr') => [
+    ...listed.filter((e) => titleIn(e, lang) && (lang === 'ar' || lang === 'en' || !isUnlisted(attractionHref(e.data, lang)))).map((e) => `- [${titleIn(e, lang)}](${SITE}${encodeURI(attractionHref(e.data, lang))})`),
     // مقالات المدونة بتلك اللغة (الخطوة 10) — بعناوينها المعتمدة من خط ترجمتها
     ...posts.filter((p) => p.data.lang === lang && !p.data.draft).map((p) => `- [${p.data.title}](${SITE}${encodeURI(blogHref(p.data))})`),
   ].join('\n');
@@ -54,21 +74,26 @@ export const GET: APIRoute = async () => {
 
 زوروا الأحساء مبادرة مستقلة — ليست جهة حكومية ولا تمثل أي هيئة رسمية. Visit Al-Ahsa is an independent initiative, not a government body. من نحن: ${SITE}/من-نحن/ | About: ${SITE}/en/about/ | البريد: info@visit-alahsa.com
 
-النسخة العربية على الجذر، والإنجليزية تحت \`/en/\`، ونسخة صينية جزئية تحت \`/zh/\` (${zhCount} معلماً حتى الآن)، ونسخة ألمانية جزئية تحت \`/de/\` (${deCount} ${deCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)، ونسخة روسية جزئية تحت \`/ru/\` (${ruCount} ${ruCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)${urCount ? `، ونسخة أوردية جزئية تحت \`/ur/\` (${urCount} ${urCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)` : ''}.
+النسخة العربية على الجذر، والإنجليزية تحت \`/en/\`، ونسخة صينية جزئية تحت \`/zh/\` (${zhCount} معلماً حتى الآن)، ونسخة ألمانية جزئية تحت \`/de/\` (${deCount} ${deCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)، ونسخة روسية جزئية تحت \`/ru/\` (${ruCount} ${ruCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)${urCount ? `، ونسخة أوردية جزئية تحت \`/ur/\` (${urCount} ${urCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)` : ''}${trCount ? `، ونسخة تركية جزئية تحت \`/tr/\` (${trCount} ${trCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)` : ''}.
 
 ## الأقسام الرئيسية — Main sections
 
 - [المعالم (${attractionCount} معلماً بصفحات مفردة)](${SITE}/معالم/) | [Attractions](${SITE}/en/attractions/): جبل القارة، قصر إبراهيم، مسجد جواثا، العقير، المتاحف، العيون والبحيرات.
 - [الأسواق والمنتزهات والمزارع](${SITE}/أسواق-ومنتزهات-ومزارع/) | [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/): سوق القيصرية، الحدائق، مزارع النخيل والليمون الحساوي.
-- [الفعاليات والمواسم (${eventCount} فعاليات)](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
+- [الفعاليات والمواسم (${arCount(eventCount, 'مواسم متكررة', 'موسماً متكرراً')}${oneOffCount ? ` و${oneOffCount === 1 ? 'فعالية مؤقتة' : oneOffCount === 2 ? 'فعاليتان مؤقتتان' : arCount(oneOffCount, 'فعاليات مؤقتة', 'فعاليةً مؤقتة')}` : ''})](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
 - [ثمار الواحة](${SITE}/ثمار/) | [Oasis Fruits](${SITE}/en/fruits/): تمور الخلاص، الليمون الأحسائي، ومواسم القطاف.
 - [المطبخ الأحسائي](${SITE}/أكلات/) | [Al-Ahsa Cuisine](${SITE}/en/food/): الأرز الأحسائي، المندي، الهريس، خبز التمر وحلويات الواحة.
 - [المطاعم والمقاهي (${diningCount} منشأة بمواقع خرائط قوقل)](${SITE}/مطاعم-ومقاهي/) | [Restaurants & Cafés](${SITE}/en/restaurants-cafes/)
-- [إقامتك في الأحساء (${stayCount} أماكن بمواقع خرائط قوقل)](${SITE}/إقامة/) | [Places to Stay](${SITE}/en/stay/): نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وشاليهات بمسابح خاصة في الهفوف — بطاقات وصفية لا ترشيحات.
-- [المدونة (${topicCount} مقالات بالعربية والإنجليزية)](${SITE}/مدونة/) | [Blog](${SITE}/en/blog/): مسارات 24 و48 ساعة، الحرف اليدوية، الهدايا، وهل تستحق الأحساء الزيارة.
+- [إقامتك في الأحساء (${arCount(stayCount, 'أماكن', 'مكاناً')} بمواقع خرائط قوقل)](${SITE}/إقامة/) | [Places to Stay](${SITE}/en/stay/): نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وشاليهات بمسابح خاصة في الهفوف — بطاقات وصفية لا ترشيحات.
+- [المدونة (${arCount(topicCount, 'مقالات', 'مقالاً')} بالعربية والإنجليزية)](${SITE}/مدونة/) | [Blog](${SITE}/en/blog/): مسارات 24 و48 ساعة، الحرف اليدوية، الهدايا، وهل تستحق الأحساء الزيارة.
 - [خطط لرحلتك](${SITE}/خطط/) | [Plan your trip](${SITE}/en/plan-your-trip/): كيفية الوصول ومسارات مقترحة وأسئلة شائعة.
 - [دليل التأشيرات: تأشيرة زيارة السعودية لرحلة الأحساء](${SITE}${VISA_GUIDE_ALT.ar}) | [Visa guide](${SITE}${VISA_GUIDE_ALT.en}): 8 مسارات، لمن كل مسار وصلاحيته ورابط التقديم الرسمي — بلا رسوم ولا معلومة غير مؤكدة.
-- [واحة الأحساء في اليونسكو](${SITE}/اليونسكو/) | [UNESCO World Heritage](${SITE}/en/unesco/): ${unescoCount} من مكوّنات موقع التراث العالمي 1563 (الاثني عشر) بصفحات مفردة.
+- [${TRANSPORT_PAGE.ar.title}](${SITE}${TRANSPORT_ALT.ar}) | [${TRANSPORT_PAGE.en.title}](${SITE}${TRANSPORT_ALT.en})
+- [${EMERGENCY_PAGE.ar.title}](${SITE}${EMERGENCY_ALT.ar}) | [${EMERGENCY_PAGE.en.title}](${SITE}${EMERGENCY_ALT.en})
+- [${TOOLS_PAGE.ar.title}](${SITE}${TOOLS_ALT.ar}) | [${TOOLS_PAGE.en.title}](${SITE}${TOOLS_ALT.en})
+- [${MARKETS_PAGE.ar.seoTitle}](${SITE}${MARKETS_ALT.ar}) | [${MARKETS_PAGE.en.seoTitle}](${SITE}${MARKETS_ALT.en})
+- [${storesAr.seo.h1}](${SITE}${STORES_ALT.ar}) | [${storesEn.seo.h1}](${SITE}${STORES_ALT.en})
+- [واحة الأحساء في اليونسكو](${SITE}/اليونسكو/) | [UNESCO World Heritage](${SITE}/en/unesco/): مكوّنات موقع التراث العالمي 1563 الاثنا عشر، منها ${unescoCount} لها صفحات معالم مفردة.
 - [مسارات مقترحة (${TRAILS.length} مسارات)](${SITE}/trails/) | [Suggested trails](${SITE}/en/trails/): ${TRAILS.map((t) => t.ar.title).join('، ')}.
 - [خريطة المعالم](${SITE}/خريطة/) | [Map](${SITE}/en/map/) — و[الخريطة التضاريسية 3D](${SITE}/خريطة-تضاريس/) | [Terrain map](${SITE}/en/terrain-map/)
 
@@ -76,16 +101,29 @@ export const GET: APIRoute = async () => {
 
 - [Attractions](${SITE}/en/attractions/) — ${attractionCount} places with individual pages: Jabal Al-Qarah, Qasr Ibrahim, Jawatha Mosque, Al-Uqair, museums, springs and lakes. Each page carries verified opening hours and fees where confirmed (structured as openingHoursSpecification / isAccessibleForFree).
 - [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/) — Al-Qaisariyah Souq, gardens, date-palm and Hasawi-lime farms.
-- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons; dates of an edition are published only once officially confirmed.
+- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffCount ? ` and ${oneOffCount} one-off ${oneOffCount === 1 ? 'event' : 'events'}` : ''}; dates of an edition are published only once officially confirmed.
 - [Oasis Fruits](${SITE}/en/fruits/) — Khalas dates, the Hasawi lime and harvest seasons, with a season table.
 - [Al-Ahsa Cuisine](${SITE}/en/food/) — Hasawi rice, mandi, harees, date bread and oasis sweets.
 - [Restaurants & Cafés](${SITE}/en/restaurants-cafes/) — ${diningCount} places with Google Maps locations; no prices, no rankings.
 - [Places to Stay](${SITE}/en/stay/) — ${stayCount} places with Google Maps locations; descriptive cards, not recommendations.
 - [Blog](${SITE}/en/blog/) — ${topicCount} topics in Arabic and English: 24- and 48-hour itineraries, handicrafts, gifts, and whether Al-Ahsa is worth the visit.
 - [Plan your trip](${SITE}/en/plan-your-trip/) — getting there, suggested routes, FAQ, and a table of verified hours and fees.
-- [UNESCO World Heritage](${SITE}/en/unesco/) — ${unescoCount} of the twelve components of site 1563 (inscribed 2018) with their own pages.
+- [${TRANSPORT_PAGE.en.title}](${SITE}${TRANSPORT_ALT.en})
+- [${EMERGENCY_PAGE.en.title}](${SITE}${EMERGENCY_ALT.en})
+- [${TOOLS_PAGE.en.title}](${SITE}${TOOLS_ALT.en})
+- [${MARKETS_PAGE.en.seoTitle}](${SITE}${MARKETS_ALT.en})
+- [${storesEn.seo.h1}](${SITE}${STORES_ALT.en})
+- [UNESCO World Heritage](${SITE}/en/unesco/) — the twelve components of site 1563 (inscribed 2018); ${unescoCount} of them also have their own attraction pages.
 - [Suggested trails](${SITE}/en/trails/) — ${TRAILS.length} suggested itineraries: ${TRAILS.map((t) => t.en.title).join(', ')}.
 - [Map](${SITE}/en/map/) and [Terrain map](${SITE}/en/terrain-map/)
+
+## ${LANG_META.ar.native} — ${ui.ar['nav.attractions']}
+
+${langList('ar')}
+
+## ${LANG_META.en.native} — ${ui.en['nav.attractions']}
+
+${langList('en')}
 
 ## ${LANG_META.zh.native} — ${ui.zh['nav.attractions']}
 
@@ -94,7 +132,7 @@ ${langList('zh')}
 
 ## ${LANG_META.de.native} — ${ui.de['nav.attractions']}
 
-- [${SITE}/de/](${SITE}/de/)
+- ${idx(deIndexes)}
 ${langList('de')}
 
 ## ${LANG_META.ru.native} — ${ui.ru['nav.attractions']}
@@ -105,6 +143,11 @@ ${urCount || urIndexes.length ? `
 ## ${LANG_META.ur.native}
 
 ${urIndexes.length ? `- ${urIndexes.map((p) => `[${SITE}${p}](${SITE}${p})`).join(' · ')}\n` : ''}${langList('ur')}
+` : ''}${trCount || trIndexes.length ? `
+## ${LANG_META.tr.native} — ${ui.tr['nav.attractions']}
+
+${trIndexes.length ? `- ${idx(trIndexes)}
+` : ''}${langList('tr')}
 ` : ''}
 ## حقائق أساسية — Key facts
 

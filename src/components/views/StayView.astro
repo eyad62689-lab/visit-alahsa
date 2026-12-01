@@ -17,6 +17,8 @@ import Photo from '../Photo.astro';
 import PageHero from '../PageHero.astro';
 import { getCollection } from 'astro:content';
 import { stayHref } from '../../lib/routes';
+import { arPlaces } from '../../lib/seo-title';
+import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { liveFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { localize, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -65,6 +67,14 @@ const PLACES = shown.map((e) => {
   };
 });
 
+// ar/en opening answer: the place count and the count of each kind, from the list the page shows.
+const KIND_ORDER = ['chalet', 'heritage-inn', 'hotel'] as const;
+const kindCounts = KIND_ORDER.map((k) => ({ k, n: PLACES.filter((p) => p.kind === k).length })).filter((x) => x.n > 0);
+const KIND_AR = { chalet: AR_NOUNS.chalet, 'heritage-inn': AR_NOUNS.inn, hotel: AR_NOUNS.hotel } as const;
+const KIND_EN = { chalet: ['chalet', 'chalets'], 'heritage-inn': ['heritage inn', 'heritage inns'], hotel: ['hotel', 'hotels'] } as const;
+const stayAnswerAr = `يضم هذا الدليل ${arPlaces(PLACES.length)} للإقامة في الأحساء: ${joinList(kindCounts.map((x) => arCount(x.n, KIND_AR[x.k])), 'ar')}، من نُزلٍ داخل المدينة القديمة إلى فندقٍ على ساحل العقير، لكلٍّ منها صورته وموقعه على خرائط قوقل. القائمة وصفية لا ترشيحية، وتنمو تباعاً.`;
+const stayAnswerEn = `This guide lists ${enCount(PLACES.length, 'place')} to stay in Al-Ahsa: ${joinList(kindCounts.map((x) => enCount(x.n, KIND_EN[x.k][0], KIND_EN[x.k][1])), 'en')}, from an inn inside the old city to a hotel on the Al-Uqair coast, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.`;
+
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
 // رابط الأسئلة الشائعة يقصد النظير الإنجليزي: صفحة شاطئ العقير بلا نسخة صينية بعد.
 const ZH = {
@@ -99,8 +109,8 @@ const C = localize(lang, {
   ar: {
     heroEyebrow: 'أين تبيت في الواحة',
     title: t('nav.stay'),
-    heroSum: 'فنادق الأحساء وشاليهاتها وأماكن المبيت فيها — من نُزلٍ تراثي داخل المدينة القديمة إلى فندقٍ على ساحل العقير وشاليهاتٍ بمسابح خاصة في الهفوف، لكلٍّ منها صورته وموقعه على خرائط قوقل. القائمة وصفية لا ترشيحية، وتنمو تباعاً.',
-    listH: 'أماكن إقامة في الأحساء',
+    heroSum: stayAnswerAr,
+    listH: 'أين تقيم في الأحساء؟',
     kindLabels: { 'heritage-inn': 'نُزل تراثي', hotel: 'فندق', chalet: 'شاليه' } as Record<string, string>,
     openMaps: t('det.openMaps'),
     newWindow: '(يفتح في خرائط قوقل، نافذة جديدة)',
@@ -128,8 +138,8 @@ const C = localize(lang, {
   en: {
     heroEyebrow: 'Where to stay in the oasis',
     title: 'Places to Stay',
-    heroSum: 'Hotels, chalets and other places to stay in Al-Ahsa — from a heritage inn inside the old city to a hotel on the Al-Uqair coast and chalets with private pools in Hofuf, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.',
-    listH: 'Places to stay in Al-Ahsa',
+    heroSum: stayAnswerEn,
+    listH: 'Where can you stay in Al-Ahsa?',
     kindLabels: { 'heritage-inn': 'Heritage inn', hotel: 'Hotel', chalet: 'Chalet' } as Record<string, string>,
     openMaps: t('det.openMaps'),
     newWindow: '(opens Google Maps in a new window)',

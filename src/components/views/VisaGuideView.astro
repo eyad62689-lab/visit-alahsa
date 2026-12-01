@@ -24,7 +24,7 @@ import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import PageHero from '../PageHero.astro';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
-import { ORG_ID, breadcrumb, absUrl } from '../../lib/schema';
+import { ORG_ID, orgNode, breadcrumb, absUrl } from '../../lib/schema';
 import { VISA_GUIDE_ALT, VISA_UPDATED_ISO, VISA_PREVIEW_NOTE } from '../../lib/visa-guide.mjs';
 import type { Lang } from '../../i18n/ui';
 import { visaGuide, type Rich } from '../../data/visa-guide';
@@ -41,12 +41,21 @@ const homePath = lang === 'ar' ? '/' : `/${lang}/`;
 const planPath = lang === 'ar' ? '/خطط/' : `/${lang}/plan-your-trip/`;
 const isPreview = Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production';
 const isExt = (href: string) => /^https?:\/\//.test(href);
+// First publication of each language page: the day its page file reached main (git history, Riyadh time):
+// ar #82 (2026-09-26); en/zh/de/ru/ur #187 (2026-10-17); tr #275 (2026-11-04).
+const VISA_PUBLISHED: Record<Lang, string> = {
+  ar: '2026-09-26', en: '2026-10-17', zh: '2026-10-17', de: '2026-10-17', ru: '2026-10-17', ur: '2026-10-17', tr: '2026-11-04',
+};
 
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'Article',
-    headline: C.h1, description: C.seo.description, inLanguage: lang, dateModified: VISA_UPDATED_ISO,
-    mainEntityOfPage: absUrl(selfPath), publisher: { '@id': ORG_ID },
+    headline: C.h1, description: C.seo.description, inLanguage: lang,
+    // A page first published after the content date it shows (tr) gets no datePublished: it would
+    // postdate its own dateModified.
+    ...(VISA_PUBLISHED[lang] <= VISA_UPDATED_ISO ? { datePublished: VISA_PUBLISHED[lang] } : {}),
+    dateModified: VISA_UPDATED_ISO,
+    mainEntityOfPage: absUrl(selfPath), author: orgNode(lang), publisher: { '@id': ORG_ID },
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',

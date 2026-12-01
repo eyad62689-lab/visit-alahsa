@@ -33,6 +33,7 @@ import Advisor from '../components/Advisor.astro';
 import LangSuggest from '../components/LangSuggest.astro';
 import { srcsetFor } from '../lib/images';
 import { orgNode, websiteNode, brandName } from '../lib/schema';
+import { pageDateModified } from '../lib/page-dates';
 import { AI_REFERRER_HOSTS } from '../lib/ai-referrers.mjs';
 import { dir, htmlLang, titleSep, useTranslations, type AltLinks } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -95,6 +96,8 @@ const pageId = createHash('sha256')
   .update(`visit-alahsa:${decodeURI(pageUrl).replace(/\/$/, '')}`)
   .digest('hex')
   .slice(0, 12);
+// The page's real last-modified date (same source as its sitemap lastmod); absent when unknown or shared.
+const dateModified = notFound || noindex ? undefined : await pageDateModified(Astro.url.pathname);
 const copyrightYear = new Date().getFullYear();
 // سطر الحقوق نفسه المعروض في التذييل: اسم العلامة بلغة الصفحة والنطاق، والفاصل titleSep.
 const copyrightNotice = `© ${copyrightYear} ${brandName(lang)} ${titleSep(lang)} visit-alahsa.com`;
@@ -104,6 +107,7 @@ const ownershipLd = {
   ...(notFound ? {} : { url: pageUrl }),
   name: title,
   inLanguage: htmlLang(lang),
+  ...(dateModified ? { dateModified } : {}),
   // العقدتان من lib/schema.ts بمعرّفَي @id ثابتين — هما نفس Organization/WebSite
   // المعلنتين في الرئيسية وناشر المدونة، فتلتقي كل الصفحات على كيان واحد.
   isPartOf: websiteNode(lang),

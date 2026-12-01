@@ -45,7 +45,9 @@ const jsonLd = [
       {GAME_IDS.map((id, i) => (
         <article class="ph-card">
           <a class="ph-media" href={HREF[id]} tabindex="-1" aria-hidden="true">
-            <Photo src={GAME_IMAGES[id]} label="" class="ph-photo" eager={i === 0} sizes="(max-width: 720px) 100vw, 33vw" />
+            {/* The image link stays out of the tab order and the accessibility tree (the title link is the
+                focusable one); the image alt is the game title so the link is never nameless. */}
+            <Photo src={GAME_IMAGES[id]} label={C.games[id][0]} class="ph-photo" eager={i === 0} sizes="(max-width: 720px) 100vw, 33vw" />
           </a>
           <div class="ph-body">
             <span class="ph-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

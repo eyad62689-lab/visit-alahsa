@@ -47,8 +47,8 @@ seo:
   place: "المبرز"
   place_en: "Al-Mubarraz"
   benefit: hours
-description: "حديقة عائلية في حي الفيصل بالمبرز ضمن مبادرة «نلعب معاً». تمتد على مساحة تزيد على 2200 متر مربع وتضم أكثر من اثنتي عشرة لعبة متخصصة في الدمج."
-description_en: "A family park in the Faisal district of Al-Mubarraz. Spread over some 2,200 square metres, it holds more than twelve specialised inclusive play units."
+description: "في حي الفيصل بالمبرز تقع حديقة الموسى، التي افتُتحت أواخر نوفمبر 2019م ثانيةَ حدائق مبادرة «نلعب معاً». تضم أكثر من اثنتي عشرة لعبة متخصصة في الدمج."
+description_en: "In the Faisal district of Al-Mubarraz lies Al-Moosa Park, opened in late November 2019 as the second park of the 'We Play Together' (Nalaab Ma'an) initiative."
 district: mubarraz
 openSite: true
 practical:

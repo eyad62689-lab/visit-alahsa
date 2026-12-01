@@ -47,15 +47,16 @@ answer: "مسجد جواثا في الكلابية شمال شرق الهفوف 
 answer_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam, said to be the first place Friday prayer was held after the Prophet's Mosque. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
-# <title> يدوي (ar/en): «من أقدم مساجد الإسلام» في الإجابة، والدخول المجاني في بند الرسوم والإجابة.
-seoTitle: "مسجد جواثا في الأحساء: من أقدم مساجد الإسلام، والدخول مجاني"
+# <title> يدوي (ar/en) يسبق المركَّب: «من أقدم مساجد الإسلام» في الإجابة — الصيغة نفسها باللغتين، وبلا «الدخول مجاني»
+# الذي كان يجاوز بالعنوان العربي حدّ العرض (بقي في الوصف الإنجليزي والإجابة وبند الرسوم).
+seoTitle: "مسجد جواثا في الأحساء: من أقدم مساجد الإسلام"
 seoTitle_en: "Jawatha Mosque in Al-Ahsa: Among the Oldest Mosques in Islam"
 seo:
   place: "الأحساء"
   place_en: "Al-Ahsa"
   benefit: free
 description: "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس."
-description_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person."
+description_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam. Entry is free; the park beside it opens 8 am to midnight."
 location: { lat: 25.469801, lng: 49.678502 }
 sameAs:
   - https://www.wikidata.org/wiki/Q4022355
