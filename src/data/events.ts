@@ -340,7 +340,7 @@ const TEXT_AR: EventTexts = {
     name: 'قرية النخيل', place: 'حي محيرس، المبرز',
     // عنوان صفحة الفعالية ووصفها عن نسختها الجارية (تواريخها وساعاتها وتذاكرها) فيفترقان عن صفحة المعلم
     // «قرية النخيل» (المكان والحجز ودليل الزيارة)؛ بعد انقضاء النسخة يعودان إلى نصّ after (C72: عنوان فريد عبر الصفحات)
-    seoDesc: 'موسم قرية النخيل الجديد في حي محيرس بالمبرز من 11 نوفمبر 2026م إلى 28 فبراير 2027م، يومياً 4 م – 12 منتصف الليل، والتذاكر من 10 ريالات بحجز مسبق.',
+    seoDesc: 'موسم قرية النخيل الجديد في حي محيرس بالمبرز من 11 نوفمبر 2026م إلى 28 فبراير 2027م، يومياً 4 م – 12 منتصف الليل، واحجز تذكرتك من رابط الحجز في الصفحة.',
     seoTitle: 'فعالية قرية النخيل 2026–2027: من 11 نوفمبر إلى 28 فبراير',
     season: 'الشتاء', time: '11 نوفمبر 2026م – 28 فبراير 2027م', span: 'نحو أربعة أشهر',
     after: {
@@ -580,7 +580,7 @@ const TEXT_EN: EventTexts = {
     name: 'Palm Village', place: 'Muhairis district, Al-Mubarraz',
     // Event title and description cover the running edition (dates, hours, tickets), apart from the
     // "Palm Village" attraction page (place, booking, visitor guide); after the edition they fall back to `after` (C72: unique titles)
-    seoDesc: 'The new Palm Village season in Muhairis, Al-Mubarraz: 11 November 2026 – 28 February 2027, daily 4 pm – 12 midnight, tickets from SAR 10, booked ahead.',
+    seoDesc: 'The new Palm Village season in Muhairis, Al-Mubarraz: 11 November 2026 – 28 February 2027, daily 4 pm – 12 midnight. Book your ticket on this page.',
     seoTitle: 'Palm Village 2026–2027 Season: 11 November – 28 February',
     season: 'Winter', time: '11 November 2026 – 28 February 2027', span: 'About four months',
     after: {
