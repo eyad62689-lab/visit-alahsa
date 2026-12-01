@@ -3,32 +3,34 @@
 // One attraction file (src/content/attractions/<slug>.md) feeds seven language pages, so the file's last
 // commit is not each page's date: a commit that only adds Turkish fields leaves the other six pages as they
 // were. For every commit that touched the file, the parsed frontmatter + markdown body before and after the
-// commit are projected onto what each language's detail page (DetailView.astro) renders, and a language is
-// dated by the newest commit whose projection for it differs. Day convention: the UTC day of the committer
-// date, as in git-dates.ts (sitemap lastmod).
+// commit are projected onto what each language's detail page (DetailView.astro) shows in the page body, and a
+// language is dated by the newest commit whose projection for it differs. Head-only content (<title>, meta
+// description, JSON-LD) does not count. Day convention: the UTC day of the committer date, as in
+// git-dates.ts (sitemap lastmod).
 //
 // Field classification (where DetailView.astro renders each field of the attraction schema):
-// - Language L only (L = en/zh/de/ru/ur/tr): every `*_L` key (title, summary, body, area, bestTime,
-//   galleryTitle, cta.label/note, faq[].q/a, practical[].label/value); and for ar/en only: answer,
-//   description, seoTitle, seo.place (head title).
-// - Arabic: the unsuffixed text keys (title, summary, area, bestTime, galleryTitle, cta.label/note,
-//   faq[].q/a, practical[].label/value, answer, description, seoTitle, seo.place), the markdown body, and
-//   `ar` (AR viewer link, Arabic page only).
-// - Fallbacks count for the language that shows them: title/summary/area-in-JSON-LD fall back to `_en`
-//   then Arabic; the zh/de/ru/ur/tr body falls back to body_en; the English body falls back to summary_en;
-//   cta.url_en falls back to cta.url.
-// - All languages: category, unesco, heroImage, gallery, location, mapUrl, sameAs, hoursSpec, fee,
-//   openSite, operatorUrl (when the hours/fees notice shows), practical[].verified and the Arabic
-//   practical label (they gate which rows and the notice show), slug_ar, slug_en, seo.benefit (ar/en head).
-//   district counts for ar/en only (nearby restaurants section).
-// - None (never rendered on the detail page): practical[].source*, sourceUrl, verifiedAt, nextReview;
-//   kicker*, featured, order, tags (index cards and ordering only); YAML comments.
+// - Language L only (L = en/zh/de/ru/ur/tr): every `*_L` key shown in the body (title, summary, body, area,
+//   bestTime, galleryTitle, cta.label/note, faq[].q/a, practical[].label/value); and answer_en (English).
+// - Arabic: the unsuffixed keys shown in the body (title, summary, area, bestTime, galleryTitle,
+//   cta.label/note, faq[].q/a, practical[].label/value, answer), the markdown body, and `ar` (AR viewer
+//   link, Arabic page only).
+// - Fallbacks count for the language that shows them: title/summary fall back to `_en` then Arabic; the
+//   zh/de/ru/ur/tr body falls back to body_en; the English body falls back to summary_en; cta.url_en falls
+//   back to cta.url.
+// - All languages: category, unesco, heroImage, gallery, location, mapUrl, openSite, operatorUrl (when the
+//   hours/fees notice shows), practical[].verified and the Arabic practical label (they gate which rows and
+//   the notice show), slug_ar, slug_en. district counts for ar/en only (nearby restaurants section).
+// - None: head-only fields (seo.place/place_en/benefit, seoTitle/seoTitle_en and description/description_en:
+//   <title> and meta description; sameAs, hoursSpec, fee and the JSON-LD address: JSON-LD only); fields not
+//   rendered on the detail page (practical[].source*, sourceUrl, verifiedAt, nextReview; kicker*, featured,
+//   order, tags: index cards and ordering only); YAML comments.
 // Not covered: content from other files shown on the page (ui.ts strings, nearby cards, trails, articles)
 // and hreflang alternates added when another language's page appears.
 //
 // Git is read in two calls for all attraction files: one `git log --raw` (blob ids before/after each
 // non-merge commit) and one `git cat-file --batch` for those blobs. No date (empty result) when git or the
-// full history is unavailable; the caller then omits the date.
+// full history is unavailable; a file with any version in its history that is missing or does not parse
+// gets no date at all. The caller then omits the date.
 import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 import { gitDates } from './git-dates';
@@ -66,26 +68,21 @@ export function attractionView(data: Rec, body: string, lang: DatedLang): unknow
   const practical = list(data.practical).filter((p) => p.verified === true && (ar || (own(p, 'label') && own(p, 'value'))));
   const notice = data.openSite !== true && practical.some((p) => /المواعيد|الرسوم/.test(String(p.label ?? '')));
   const cta = data.cta ? rec(data.cta) : undefined;
-  const seo = rec(data.seo);
   return {
     title: pick('title'),
     summary: pick('summary'),
-    areaLd: pick('area'),
     area: own(data, 'area'),
     bestTime: own(data, 'bestTime'),
     galleryTitle: own(data, 'galleryTitle'),
     body: ar ? body : lang === 'en' ? (data.body_en ?? data.summary_en ?? '') : (data[`body${sfx}`] ?? data.body_en ?? ''),
     answer: arEn ? own(data, 'answer') : undefined,
-    description: arEn ? own(data, 'description') : undefined,
-    seoTitle: arEn ? own(data, 'seoTitle') : undefined,
-    seo: arEn ? [ar ? seo.place : seo.place_en, seo.benefit] : undefined,
     district: arEn ? data.district : undefined,
     cta: cta && own(cta, 'label') ? [ar ? cta.url : (cta.url_en ?? cta.url), own(cta, 'label'), own(cta, 'note')] : undefined,
     faq: list(data.faq).filter((f) => ar || (own(f, 'q') && own(f, 'a'))).map((f) => [own(f, 'q'), own(f, 'a')]),
     practical: practical.map((p) => [own(p, 'label'), own(p, 'value')]),
     notice: notice ? [true, data.operatorUrl] : false,
     arLink: ar ? data.ar : undefined,
-    shared: [data.category, data.unesco, data.heroImage, data.gallery, data.location, data.mapUrl, data.sameAs, data.hoursSpec, data.fee, data.slug_ar, data.slug_en],
+    shared: [data.category, data.unesco, data.heroImage, data.gallery, data.location, data.mapUrl, data.slug_ar, data.slug_en],
   };
 }
 
@@ -114,6 +111,8 @@ function readBlobs(ids: string[]): Map<string, string> | null {
     const nl = buf.indexOf(10, i);
     if (nl < 0) break;
     const [id, type, size] = buf.subarray(i, nl).toString('utf8').split(' ');
+    // "<id> missing": left out of the map, so the file that needs it gets no date
+    if (type === 'missing') { i = nl + 1; continue; }
     if (type !== 'blob') return null;
     const n = Number(size);
     out.set(id, buf.subarray(nl + 1, nl + 1 + n).toString('utf8'));
@@ -149,25 +148,27 @@ export function attractionLangDates(): Map<string, LangDates> {
   const blobs = readBlobs(ids);
   if (!blobs) return cache;
 
-  const views = new Map<string, unknown[] | null>();
-  const viewsOf = (id: string): unknown[] | null => {
+  // Per-language projections of one blob; null = absent (file not there), undefined = missing or unparsable
+  const views = new Map<string, string[] | undefined>();
+  const viewsOf = (id: string): string[] | null | undefined => {
     if (ZERO.test(id)) return null;
     if (!views.has(id)) {
       const text = blobs.get(id);
       const parsed = text === undefined ? undefined : parseAttraction(text);
-      views.set(id, parsed ? DATED_LANGS.map((l) => JSON.stringify(attractionView(parsed.data, parsed.body, l))) : null);
+      views.set(id, parsed ? DATED_LANGS.map((l) => JSON.stringify(attractionView(parsed.data, parsed.body, l))) : undefined);
     }
-    return views.get(id)!;
+    return views.get(id);
   };
 
-  for (const [path, list2] of changes) {
+  files: for (const [path, list2] of changes) {
     const dates: LangDates = {};
     for (const [d, before, after] of list2) {
+      if (ZERO.test(after)) continue; // file deleted in this commit
       const b = viewsOf(before);
       const a = viewsOf(after);
-      if (ZERO.test(after)) continue; // file deleted in this commit
+      // A version that is missing or does not parse: no reliable date for this file at all.
+      if (a === undefined || b === undefined) continue files;
       DATED_LANGS.forEach((l, i) => {
-        // An unparsable version on either side counts as a change for every language.
         const changed = !a || !b || a[i] !== b[i];
         if (changed && !(dates[l] && dates[l]! >= d)) dates[l] = d;
       });
