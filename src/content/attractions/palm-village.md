@@ -84,20 +84,20 @@ practical:
   - { label: "ساعات الزيارة", value: "يومياً 4 م – 12 منتصف الليل", label_en: "Hours", value_en: "Daily 4 pm – 12 midnight", label_zh: "开放时间", value_zh: "每日 16:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr", label_ru: "Часы работы", value_ru: "Ежедневно 16:00–24:00", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00", source: "صفحة حجز التذاكر الرسمية (واحة للفعاليات)", source_en: "Official ticket booking page (Waha Events)", verifiedAt: "2026-11-26", nextReview: "2027-03-01", verified: true }
   - { label: "المنظّمون", value: "هيئة تطوير الأحساء وأمانة الأحساء", label_en: "Organisers", value_en: "Al-Ahsa Development Authority and Al-Ahsa Municipality", label_zh: "主办单位", value_zh: "哈萨发展管理局、哈萨市政局", label_de: "Veranstalter", value_de: "Al-Ahsa-Entwicklungsbehörde und Kommunalverwaltung von Al-Ahsa", label_ru: "Организаторы", value_ru: "Управление по развитию Аль-Ахсы, муниципалитет Аль-Ахсы", label_ur: "منتظمین", value_ur: "الاحساء کی ترقی کا ادارہ، الاحساء کی بلدیہ", label_tr: "Düzenleyenler", value_tr: "El-Ahsa Geliştirme Kurumu ve El-Ahsa Belediyesi", source: "تأكيد فريق زوروا الأحساء", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-10-19", verified: true }
   - { label: "الرسوم", value: "من 10 ريالات (الأحد – الأربعاء) ومن 15 ريالاً (الخميس – السبت)، بحجز مسبق", label_en: "Fees", value_en: "From SAR 10 (Sunday – Wednesday) and from SAR 15 (Thursday – Saturday), booked in advance", label_zh: "费用", value_zh: "周日至周三 10 沙特里亚尔起，周四至周六 15 沙特里亚尔起，需提前预订", label_de: "Eintritt", value_de: "Ab 10 SAR (Sonntag – Mittwoch) und ab 15 SAR (Donnerstag – Samstag), mit Vorabbuchung", label_ru: "Стоимость входа", value_ru: "От 10 SAR (с воскресенья по среду) и от 15 SAR (с четверга по субботу), билет нужно бронировать заранее", label_ur: "فیس", value_ur: "اتوار سے بدھ تک 10 سعودی ریال سے اور جمعرات سے ہفتہ تک 15 ریال سے، پہلے سے محفوظ کرانے پر", label_tr: "Ücretler", value_tr: "Pazar–çarşamba günleri 10 Suudi riyalinden (SAR), perşembe–cumartesi günleri 15 SAR'dan başlayan fiyatlarla; biletler önceden alınır", source: "صفحة حجز التذاكر الرسمية (واحة للفعاليات)", source_en: "Official ticket booking page (Waha Events)", verifiedAt: "2026-11-07", nextReview: "2027-03-01", verified: true }
-answer: "قرية النخيل وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة، تجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، والدخول بتذاكر تُحجز مسبقاً."
-answer_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the oasis palms, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. Its new edition runs 11 November 2026 – 28 February 2027, with advance tickets."
+answer: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز، تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وتجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
+answer_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa, organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
-# <title> يدوي (ar/en): أبرز استعلام عضوي «قرية النخيل الأحساء» وأسئلة التذاكر والمواعيد والموقع، وكلها في الصفحة: زر الحجز وبند الرسوم، وبند المواعيد، ورابط الموقع؛
-# والصفحة تسمّي الدورة «النسخة» / "edition". بلا أسعار في العنوان.
-seoTitle: "قرية النخيل في الأحساء: التذاكر ومواعيد النسخة والموقع"
-seoTitle_en: "Palm Village in Al-Ahsa: Tickets, Edition Dates & Location"
+# <title> يدوي (ar/en): أبرز الاستعلامات العضوية «قرية النخيل الأحساء» و«قرية النخيل المبرز» و«حجز/تذاكر قرية النخيل» ومواعيدها،
+# وكلها في الصفحة: المكان في area والمتن، وزر الحجز وبند الرسوم، وبندا المواعيد وساعات الزيارة. بلا أسعار في العنوان.
+seoTitle: "قرية النخيل في المبرز بالأحساء: حجز التذاكر والمواعيد"
+seoTitle_en: "Palm Village in Al-Mubarraz, Al-Ahsa: Tickets, Dates & Hours"
 seo:
   place: "المبرز"
   place_en: "Al-Mubarraz"
   benefit: guide
-description: "قرية النخيل وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة، تجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية."
-description_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the oasis palms."
+description: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
+description_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
 faq:
   - q: "متى تقام النسخة الجديدة من قرية النخيل؟"
     a: "من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027، والتذاكر تُحجز مسبقاً عبر صفحة الحجز الرسمية. وتستقبل الزوار يومياً من 4 عصراً حتى منتصف الليل."
@@ -207,7 +207,7 @@ faq:
 
 ## النسخة الجديدة: 11 نوفمبر 2026 – 28 فبراير 2027
 
-**تقام النسخة الجديدة من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027**، وتستقبل
+**تقام [النسخة الجديدة من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027](/فعاليات/قرية-النخيل/)**، وتستقبل
 زوارها يومياً من 4 عصراً حتى منتصف الليل. تقام القرية في موقع ثابت
 بحي محيرس في المبرز، ورابطه على الخريطة في بطاقة الزيارة.
 

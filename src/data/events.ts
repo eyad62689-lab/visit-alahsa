@@ -338,17 +338,19 @@ const TEXT_AR: EventTexts = {
   'palm-village': {
     slug: 'قرية-النخيل',
     name: 'قرية النخيل', place: 'حي محيرس، المبرز',
-    seoDesc: 'قرية النخيل — حي محيرس، المبرز. من 11 نوفمبر 2026م إلى 28 فبراير 2027م، والتذاكر من 10 ريالات. متاجر التمور، مطاعم ومقاهٍ محلية، أجنحة الحرفيين.',
-    // عنوان الصفحة يميّزها عن صفحة المعلم «قرية النخيل» (C72: عنوان فريد عبر الصفحات)
-    seoTitle: 'فعالية قرية النخيل بالأحساء: الموسم والموقع',
+    // عنوان صفحة الفعالية ووصفها عن نسختها الجارية (تواريخها وساعاتها وتذاكرها) فيفترقان عن صفحة المعلم
+    // «قرية النخيل» (المكان والحجز ودليل الزيارة)؛ بعد انقضاء النسخة يعودان إلى نصّ after (C72: عنوان فريد عبر الصفحات)
+    seoDesc: 'موسم قرية النخيل الجديد في حي محيرس بالمبرز من 11 نوفمبر 2026م إلى 28 فبراير 2027م، يومياً 4 م – 12 منتصف الليل، والتذاكر من 10 ريالات بحجز مسبق.',
+    seoTitle: 'فعالية قرية النخيل 2026–2027: من 11 نوفمبر إلى 28 فبراير',
     season: 'الشتاء', time: '11 نوفمبر 2026م – 28 فبراير 2027م', span: 'نحو أربعة أشهر',
     after: {
       time: 'نوفمبر – فبراير تقريباً', span: 'عدة أشهر',
+      seoTitle: 'فعالية قرية النخيل بالأحساء: الموسم والموقع',
       seoDesc: 'قرية النخيل — حي محيرس، المبرز. الشتاء. متاجر التمور، مطاعم ومقاهٍ محلية، أجنحة الحرفيين (الخوصيات)، تسويق المنتجات الريفية.',
     },
     org: 'هيئة تطوير الأحساء، أمانة الأحساء',
     hours: 'يومياً 4 م – 12 منتصف الليل',
-    related: [{ label: 'قرية النخيل', href: '/معالم/قرية-النخيل/' }],
+    related: [{ label: 'دليل زيارة قرية النخيل في المبرز', href: '/معالم/قرية-النخيل/' }],
     acts: ['متاجر التمور', 'مطاعم ومقاهٍ محلية', 'أجنحة الحرفيين (الخوصيات)', 'تسويق المنتجات الريفية'],
   },
   lomi: {
@@ -576,17 +578,19 @@ const TEXT_EN: EventTexts = {
   'palm-village': {
     slug: 'palm-village',
     name: 'Palm Village', place: 'Muhairis district, Al-Mubarraz',
-    seoDesc: 'Palm Village — Muhairis district, Al-Mubarraz. 11 November 2026 – 28 February 2027, tickets from SAR 10. Date shops, local restaurants & cafés, craft pavilions.',
-    // Distinguishes the event page title from the "Palm Village" attraction page (C72: unique titles)
-    seoTitle: 'Palm Village Event in Al-Ahsa: Season & Location',
+    // Event title and description cover the running edition (dates, hours, tickets), apart from the
+    // "Palm Village" attraction page (place, booking, visitor guide); after the edition they fall back to `after` (C72: unique titles)
+    seoDesc: 'The new Palm Village season in Muhairis, Al-Mubarraz: 11 November 2026 – 28 February 2027, daily 4 pm – 12 midnight, tickets from SAR 10, booked ahead.',
+    seoTitle: 'Palm Village 2026–2027 Season: 11 November – 28 February',
     season: 'Winter', time: '11 November 2026 – 28 February 2027', span: 'About four months',
     after: {
       time: 'Around November – February', span: 'Several months',
+      seoTitle: 'Palm Village Event in Al-Ahsa: Season & Location',
       seoDesc: 'Palm Village — Muhairis district, Al-Mubarraz. Winter. Date shops, Local restaurants & cafés, Artisan pavilions (palm-frond crafts).',
     },
     org: 'Al-Ahsa Development Authority, Al-Ahsa Municipality',
     hours: 'Daily 4 pm – 12 midnight',
-    related: [{ label: 'Palm Village', href: '/en/attractions/palm-village/' }],
+    related: [{ label: 'Palm Village visitor guide, Al-Mubarraz', href: '/en/attractions/palm-village/' }],
     acts: ['Date shops', 'Local restaurants & cafés', 'Artisan pavilions (palm-frond crafts)', 'Rural products market'],
   },
   lomi: {
