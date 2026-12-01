@@ -42,11 +42,14 @@ export const ORG_SOCIAL: readonly OrgSocial[] = [
 ];
 /** المعبّأ رابطه فقط، بالترتيب نفسه. */
 export const orgSocialLinks = (): OrgSocial[] => ORG_SOCIAL.filter((p) => p.url.trim() !== '');
+/** The brand's other-language name plus the domain: shared by Organization and WebSite. */
+const brandAltNames = (lang: Lang): string[] =>
+  lang === 'ar' ? ['Visit Al-Ahsa', 'visit-alahsa.com'] : ['زوروا الأحساء', 'visit-alahsa.com'];
 export const orgNode = (lang: Lang) => ({
   '@type': 'Organization',
   '@id': ORG_ID,
   name: brandName(lang),
-  alternateName: lang === 'ar' ? ['Visit Al-Ahsa', 'visit-alahsa.com'] : ['زوروا الأحساء', 'visit-alahsa.com'],
+  alternateName: brandAltNames(lang),
   description: ORG_DESC[lang],
   url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`,
@@ -60,6 +63,7 @@ export const websiteNode = (lang: Lang) => ({
   '@type': 'WebSite',
   '@id': `${SITE}/#website`,
   name: brandName(lang),
+  alternateName: brandAltNames(lang),
   url: `${SITE}/`,
   publisher: { '@id': ORG_ID },
 });
