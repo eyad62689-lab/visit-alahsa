@@ -40,7 +40,7 @@ const durCounts = (['half-day', 'full-day'] as const)
   .map((d) => ({ d, n: TRAILS.filter((x) => x.suggestedDuration === d).length }))
   .filter((x) => x.n > 0);
 const DUR_AR = { 'half-day': 'لنصف يوم', 'full-day': 'ليوم كامل' } as const;
-const heroTitle = ar ? 'مسارات مقترحة في الأحساء' : lang === 'en' ? 'Suggested Trails in Al-Ahsa' : title;
+const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : title;
 const heroLead = ar
   ? `${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة لاستكشاف الأحساء، منها ${joinList(durCounts.map((x) => `${x.n} ${DUR_AR[x.d]}`), 'ar')}، يجمع كلٌّ منها معالم الأحساء في رحلة بموضوع واحد، بمحطات مرتّبة ومصادر لكل محطة.`
   : lang === 'en'
