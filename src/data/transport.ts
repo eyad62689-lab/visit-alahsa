@@ -74,7 +74,7 @@ const AR: TransportPage = {
   checked: ' — آخر تحقق:',
   newWindow: '(يفتح في نافذة جديدة)',
   groups: [
-    { h: 'الوصول إلى الأحساء', sections: [
+    { h: 'كيف تصل إلى الأحساء؟', sections: [
       { id: 'air', h: 'بالطائرة',
         paras: [
           'رمز مطار الأحساء الدولي HOF، وتسمّيه شركات الطيران «الهفوف». تعرض طيران أديل في صفحاتها رحلات بين الهفوف ووجهات منها جدة والمدينة المنورة؛ ابحث بتاريخ رحلتك في محرك الحجز لمعرفة الرحلات المتاحة، المباشرة منها وغير المباشرة، وأسعارها.',
@@ -124,7 +124,7 @@ const AR: TransportPage = {
         ],
         src: [{ label: 'هيئة الزكاة والضريبة والجمارك: الإدخال المؤقت للسيارات السياحية الأجنبية', href: U.zatcaCars }, { label: 'جسر الملك فهد: الخدمات الإلكترونية', href: U.kfcaE }, { label: 'جسر الملك فهد: المساعدة على الطريق', href: U.kfcaRoad }] },
     ] },
-    { h: 'التنقل داخل الأحساء', sections: [
+    { h: 'كيف تتنقّل داخل الأحساء؟', sections: [
       { id: 'city-bus', h: 'حافلات الأحساء',
         paras: [
           ['تشغّل سابتكو حافلات الأحساء يومياً من 5:30 صباحاً إلى 11:30 مساءً، والحافلات مجهّزة لذوي الإعاقة. اشترِ التذكرة من تطبيق «حافلات الأحساء» أو ببطاقة الحافلة، ومرّر البطاقة أو رمز التطبيق على جهاز القراءة عند الصعود. للاستفسار: ', { tel: '920000877' }, '.'],
@@ -201,7 +201,7 @@ const EN: TransportPage = {
   checked: ' — last checked:',
   newWindow: '(opens in a new window)',
   groups: [
-    { h: 'Getting to Al-Ahsa', sections: [
+    { h: 'How do you get to Al-Ahsa?', sections: [
       { id: 'air', h: 'By air',
         paras: [
           'Al-Ahsa International Airport uses the code HOF, and airlines list it as Hofuf. flyadeal’s pages show flights between Hofuf and destinations including Jeddah and Medina; search your travel date in its booking tool to see which flights are available, whether they are non-stop, and their fares.',
@@ -251,7 +251,7 @@ const EN: TransportPage = {
         ],
         src: [{ label: 'ZATCA: temporary admission of foreign tourist vehicles', href: U.zatcaCars }, { label: 'King Fahd Causeway: e-services', href: U.kfcaE }, { label: 'King Fahd Causeway: roadside assistance', href: U.kfcaRoad }] },
     ] },
-    { h: 'Getting around Al-Ahsa', sections: [
+    { h: 'How do you get around Al-Ahsa?', sections: [
       { id: 'city-bus', h: 'Al-Ahsa city buses',
         paras: [
           ['SAPTCO runs Al-Ahsa buses daily from 5:30 AM to 11:30 PM, and the buses are equipped for passengers with disabilities. Buy tickets in the Hafilat Al Ahsa app or with a bus card, and swipe the card or the code in the app over the reader when boarding. Enquiries: ', { tel: '920000877' }, '.'],

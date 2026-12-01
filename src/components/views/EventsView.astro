@@ -17,19 +17,27 @@ import { altHref, localize, titleSep, useTranslations, type AltLinks } from '../
 import { ui, type Lang } from '../../i18n/ui';
 import { EVENTS_AR, EVENTS_DE, EVENTS_EN, EVENTS_RU, EVENTS_TR, EVENTS_UR, EVENTS_ZH, evStatus, evView, type Ev } from '../../data/events';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
+import { arCount, enCount, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
 const t = useTranslations(lang);
 const ar = lang === 'ar';
 
-
+// Opening answer (ar/en): counts derived from the event data at build time. Limited-time
+// events are counted apart because their cards leave the page once they end.
+const nRecurring = EVENTS_AR.filter((e) => !e.oneOff).length;
+const hasOneOff = EVENTS_AR.some((e) => e.oneOff);
+// the adjective follows the counted noun: dual with 2, feminine singular otherwise
+const evAr = (n: number, adj: string, adjDual: string) => (n === 1 ? `فعالية ${adj} واحدة` : `${arCount(n, AR_NOUNS.event)} ${n === 2 ? adjDual : adj}`);
+const answerAr = `في هذه الصفحة ${evAr(nRecurring, 'سنوية', 'سنويتان')} في الأحساء تعود كل عام في موسمها${hasOneOff ? '، وما يُعلَن من فعاليات مؤقتة' : ''}، لكلٍّ منها موسمها وموقعها والجهات المنظّمة لها وأبرز أنشطتها.`;
+const answerEn = `This page lists ${enCount(nRecurring, 'annual event')} in Al-Ahsa that return each year in their season${hasOneOff ? ', plus limited-time events as they are announced' : ''}, each with its season, location, organisers and highlights.`;
 
 const C = localize(lang, {
   ar: {
     eyebrow: 'مواسم الواحة',
     title: 'فعاليات الأحساء ومهرجاناتها',
-    lead: 'من سوق القيصرية إلى مزارع النخيل، تنبض الأحساء بمواسمَ تُحيي تراثها على مدار العام — مهرجانات الأحساء ومواسم الأحساء السياحية، من مهرجان البشت الحساوي إلى مهرجان التمور المصنّعة بالأحساء، تعود كلَّ سنةٍ في موسمها.',
+    lead: `${answerAr} من سوق القيصرية إلى مزارع النخيل، تنبض الأحساء بمواسمَ تُحيي تراثها على مدار العام — مهرجانات الأحساء ومواسم الأحساء السياحية، من مهرجان البشت الحساوي إلى مهرجان التمور المصنّعة بالأحساء.`,
     notice: 'تتكرّر هذه الفعاليات سنوياً في مواسمها التقريبية، وقد تختلف مواعيدها وتفاصيلها من عامٍ لآخر بحسب تنظيم كل نسخة. يُرجى التأكد من إعلانات الجهات المنظّمة والقنوات الرسمية قبل الزيارة.',
     placeK: 'الموقع',
     mapK: 'الخريطة ↗',
@@ -67,7 +75,7 @@ const C = localize(lang, {
   en: {
     eyebrow: 'Seasons of the oasis',
     title: 'Festivals & Events',
-    lead: 'From Qaisariyah Souq to the palm groves, Al-Ahsa pulses with seasons that revive its heritage all year round — celebrations and festivals that return each year in their season.',
+    lead: `${answerEn} From Qaisariyah Souq to the palm groves, Al-Ahsa pulses with seasons that revive its heritage all year round.`,
     notice: 'These events recur annually in their approximate seasons; official dates and details may vary from year to year with each edition. Please confirm via the organisers’ announcements and official channels before visiting.',
     placeK: 'Location',
     mapK: 'Map ↗',
@@ -400,7 +408,7 @@ const jsonLd = [
 <Base title={`${C.seoTitle} ${titleSep(lang)} ${t('site.brand')}`} description={C.seoDesc} lang={lang} alt={alt} jsonLd={jsonLd} preloadImage="/img/hero-events">
   <Header lang={lang} alt={alt} />
   <main id="main">
-    <PageHero eyebrow={C.eyebrow} title={C.title} lead={C.lead} leadWidth={60}
+    <PageHero eyebrow={C.eyebrow} title={lang === 'en' ? 'Al-Ahsa Events' : C.title} lead={C.lead} leadWidth={60}
       poster="/img/hero-events" video="/video/hero-events.mp4" lang={lang} />
 
     <section class="sec" id="events">

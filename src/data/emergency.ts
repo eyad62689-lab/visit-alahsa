@@ -88,7 +88,7 @@ export const PAGE: Record<EmergencyLang, Page> = {
       '«زوروا الأحساء» دليل سياحي مستقل؛ البريد وواتساب الموقع والمساعد «بلبل» ليست قنوات لاستقبال بلاغات الطوارئ.',
     ],
     call: 'اتصل',
-    coreH: 'أرقام الطوارئ الأساسية',
+    coreH: 'ما أرقام الطوارئ في الأحساء؟',
     coreHead: ['الحالة', 'الرقم', 'الجهة'],
     core: [
       { when: 'خطر مباشر أو حالة طارئة تحتاج تدخل الجهات المختصة', n: '911', who: 'العمليات الأمنية الموحدة في المنطقة الشرقية' },
@@ -103,7 +103,7 @@ export const PAGE: Record<EmergencyLang, Page> = {
     coreSrc: [{ label: 'المنصة الوطنية لأرقام الطوارئ', href: S.platform }, { label: 'واس عن مركز 911 بالمنطقة الشرقية', href: S.spa911 }],
     sections: [
       {
-        id: 'what-to-say', h: 'ماذا تقول عند الاتصال',
+        id: 'what-to-say', h: 'ماذا تقول عند الاتصال بالطوارئ؟',
         steps: [
           { lead: 'الموقع أولاً', text: 'الأحساء، ثم المدينة أو القرية، والحي، واسم الطريق أو المعلم وأقرب مدخل. على الطرق اذكر اتجاه السير وأقرب مخرج أو لوحة كيلومترية.' },
           { lead: 'ماذا حدث', text: 'حادث، إصابة، حريق، شخص مفقود، أو خطر آخر.' },
@@ -257,7 +257,7 @@ export const PAGE: Record<EmergencyLang, Page> = {
       'Visit Al-Ahsa is an independent tourism guide. The site’s email, its WhatsApp and the Bulbul assistant are not channels for reporting emergencies.',
     ],
     call: 'Call',
-    coreH: 'Main emergency numbers',
+    coreH: 'What are the emergency numbers in Al-Ahsa?',
     coreHead: ['Situation', 'Number', 'Service'],
     core: [
       { when: 'Immediate danger or an emergency that needs the authorities', n: '911', who: 'Unified Security Operations, Eastern Province' },
@@ -272,7 +272,7 @@ export const PAGE: Record<EmergencyLang, Page> = {
     coreSrc: [{ label: 'National Platform emergency numbers', href: S.platform }, { label: 'SPA on the 911 centre in the Eastern Province', href: S.spa911 }],
     sections: [
       {
-        id: 'what-to-say', h: 'What to say when you call',
+        id: 'what-to-say', h: 'What should you say when you call?',
         steps: [
           { lead: 'Location first', text: 'Al-Ahsa, then the town or village, the district, and the name of the road or landmark and the nearest entrance. On highways, give your direction of travel and the nearest exit or kilometre marker.' },
           { lead: 'What happened', text: 'An accident, an injury, a fire, a missing person, or another danger.' },
