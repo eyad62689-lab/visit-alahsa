@@ -7,6 +7,7 @@ import ShareButton from '../ShareButton.astro';
 import { getCollection } from 'astro:content';
 import { catLabel, CATEGORY_ORDER } from '../../lib/categories';
 import { attractionHref, staticHref, TRANSPORT_ALL } from '../../lib/routes';
+import { arCount, AR_NOUNS } from '../../lib/ar-count';
 import { srcsetFor } from '../../lib/images';
 import { DIST_LABELS } from '../../lib/distance';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -82,12 +83,14 @@ const viewBounds = [[pct(lats, 0.05), pct(lngs, 0.05)], [pct(lats, 0.95), pct(ln
 const leadRaw = t('map.lead.a');
 const leadParts = leadRaw.includes('{n}') ? leadRaw.split('{n}') : null;
 const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.length} ${leadRaw}`;
-// ar/en: the H1 names the place, and one line says where Al-Ahsa is (wording from the home and transport pages).
+// ar/en: the H1 names the place, and the lead (count first) says where Al-Ahsa is, in the home page's
+// wording, with a link to the transport page.
 const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
+const arSights = arCount(points.length, AR_NOUNS.sight);
 const loc = ar
-  ? { pre: 'تقع الأحساء في المنطقة الشرقية من المملكة العربية السعودية، ويتوقف قطار الشرق بين الرياض والدمام في الهفوف؛ وتفاصيل الوصول في صفحة ', link: 'الوصول والتنقل', post: '.', href: TRANSPORT_ALL.ar }
+  ? { word: /^\d/.test(arSights) ? arSights.replace(/^\d+ /, '') : null, phrase: arSights, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي معلم لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
   : lang === 'en'
-    ? { pre: 'Al-Ahsa lies in Saudi Arabia’s Eastern Province, and the East train line between Riyadh and Dammam stops at Hofuf; for every way in, see ', link: 'getting to and around Al-Ahsa', post: '.', href: TRANSPORT_ALL.en }
+    ? { word: points.length === 1 ? 'sight' : 'sights', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
     : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
@@ -111,9 +114,11 @@ const jsonLd = [
     <div class="container map-head">
       <span class="eyebrow">{t('map.eyebrow')}</span>
       <h1 class="map-title">{mapH1}</h1>
-      <p class="map-sum">{leadParts
-        ? <>{leadParts[0]}<bdi>{num(points.length)}</bdi>{leadParts.slice(1).join(num(points.length))}</>
-        : <><bdi>{num(points.length)}</bdi> {leadRaw}</>}{loc && <> {loc.pre}<a href={loc.href}>{loc.link}</a>{loc.post}</>}</p>
+      <p class="map-sum">{loc
+        ? <>{loc.word != null ? <><bdi>{num(points.length)}</bdi> {loc.word}</> : loc.phrase}{loc.pre}<a href={loc.href}>{loc.link}</a>{loc.post}</>
+        : leadParts
+          ? <>{leadParts[0]}<bdi>{num(points.length)}</bdi>{leadParts.slice(1).join(num(points.length))}</>
+          : <><bdi>{num(points.length)}</bdi> {leadRaw}</>}</p>
       <div class="map-tools">
         <input id="map-search" class="map-search" type="search" placeholder={t('map.search.ph')} aria-label={t('map.search.ph')} autocomplete="off" />
         <div class="chips" id="map-chips" role="group" aria-label={t('map.filter.aria')}>

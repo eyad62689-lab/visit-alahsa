@@ -76,9 +76,9 @@ const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
 const leisureEn = leisure && lang === 'en';
 const heroLead = leisure && ar
-  ? `في هذه الصفحة ${arPlaces(items.length)} للتسوق والتنزّه في الأحساء: ${joinList(groups.map((g) => `${catLabel(g.cat, 'ar')} (${g.list.length})`), 'ar')}، لكلٍّ منها صفحته وموقعه على الخريطة. ${tx('lead')}`
+  ? `في الأحساء ${arPlaces(items.length)}: ${joinList(groups.map((g) => `${catLabel(g.cat, 'ar')} (${g.list.length})`), 'ar')}.`
   : leisureEn
-    ? `This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map((g) => `${catLabel(g.cat, 'en').toLowerCase()} (${g.list.length})`), 'en')}, each with its own page and its spot on the map. ${tx('lead')}`
+    ? `This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map((g) => `${catLabel(g.cat, 'en').toLowerCase()} (${g.list.length})`), 'en')}.`
     : lead;
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
