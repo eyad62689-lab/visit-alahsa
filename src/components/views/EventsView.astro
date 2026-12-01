@@ -27,11 +27,11 @@ const ar = lang === 'ar';
 // Opening answer (ar/en): counts derived from the event data at build time. Limited-time
 // events are counted apart because their cards leave the page once they end.
 const nRecurring = EVENTS_AR.filter((e) => !e.oneOff).length;
-const nOneOff = EVENTS_AR.filter((e) => e.oneOff).length;
+const hasOneOff = EVENTS_AR.some((e) => e.oneOff);
 // the adjective follows the counted noun: dual with 2, feminine singular otherwise
-const evAr = (n: number, adj: string, adjDual: string) => `${arCount(n, AR_NOUNS.event)} ${n === 2 ? adjDual : adj}`;
-const answerAr = `في هذه الصفحة ${evAr(nRecurring, 'سنوية', 'سنويتان')} في الأحساء تعود كل عام في موسمها${nOneOff ? `، و${evAr(nOneOff, 'مؤقتة معلنة', 'مؤقتتان معلنتان')}` : ''}، لكلٍّ منها موسمها وموقعها والجهات المنظّمة لها وأبرز أنشطتها.`;
-const answerEn = `This page lists ${enCount(nRecurring, 'annual event')} in Al-Ahsa that return each year in their season${nOneOff ? `, plus ${enCount(nOneOff, 'announced limited-time event')}` : ''}, each with its season, location, organisers and highlights.`;
+const evAr = (n: number, adj: string, adjDual: string) => (n === 1 ? `فعالية ${adj} واحدة` : `${arCount(n, AR_NOUNS.event)} ${n === 2 ? adjDual : adj}`);
+const answerAr = `في هذه الصفحة ${evAr(nRecurring, 'سنوية', 'سنويتان')} في الأحساء تعود كل عام في موسمها${hasOneOff ? '، وما يُعلَن من فعاليات مؤقتة' : ''}، لكلٍّ منها موسمها وموقعها والجهات المنظّمة لها وأبرز أنشطتها.`;
+const answerEn = `This page lists ${enCount(nRecurring, 'annual event')} in Al-Ahsa that return each year in their season${hasOneOff ? ', plus limited-time events as they are announced' : ''}, each with its season, location, organisers and highlights.`;
 
 const C = localize(lang, {
   ar: {
