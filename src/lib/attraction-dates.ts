@@ -99,9 +99,11 @@ const GIT_CANDIDATES = [
 ];
 let gitPath: string | null | undefined;
 
-/** Absolute path of the first git executable found in GIT_CANDIDATES; null when none exists. */
+/** Absolute path of the first git executable found in GIT_CANDIDATES; null when none exists (warned once). */
 function gitExecutable(): string | null {
-  if (gitPath === undefined) gitPath = GIT_CANDIDATES.find((p) => existsSync(p)) ?? null;
+  if (gitPath !== undefined) return gitPath;
+  gitPath = GIT_CANDIDATES.find((p) => existsSync(p)) ?? null;
+  if (!gitPath) console.warn('[attraction-dates] No git executable found in the fixed locations; attraction pages will carry no last-updated date.');
   return gitPath;
 }
 
