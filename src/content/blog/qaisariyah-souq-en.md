@@ -13,9 +13,9 @@ faq:
   - q: "When was Qaisariyah Souq in Hofuf built?"
     a: "The Saudi Press Agency states that the building of Qaisariyah Souq goes back to 1238 AH/1822 CE, \"according to what some sources relate\", and quotes the Governor of Al-Ahsa as saying its history spans more than 200 years. The oldest description of the souq that we have found was written by the traveller Palgrave about his journey of 1862–1863, and the souq was then renewed between 1917 and 1923, according to the ICOMOS evaluation."
   - q: "Where is Qaisariyah Souq, and how many shops does it have?"
-    a: "Qaisariyah Souq is in the Al-Rifaa district in the centre of Hofuf, Al-Ahsa. According to the Saudi Press Agency it has 14 entrance gates and holds more than 422 shops."
+    a: "Qaisariyah Souq is in the Al-Rifaa district in the centre of Hofuf, Al-Ahsa. According to the Saudi Press Agency it has 14 entrance gates and holds about 422 shops."
   - q: "Is Qaisariyah Souq on the World Heritage List?"
-    a: "What is inscribed on the World Heritage List is Al-Ahsa Oasis as a whole. Its inscription was announced on 29 June 2018, and it consists of twelve component parts. Qaisariyah Souq is one of its landmarks: the World Heritage Committee's decision mentions it by name as an example of the oasis's traditional historic souqs."
+    a: "What is inscribed on the World Heritage List is Al-Ahsa Oasis as a whole. Its inscription was announced on 29 June 2018, and it consists of twelve component parts. Qaisariyah Souq is one of these twelve component parts, and the World Heritage Committee's decision mentions it by name as an example of the oasis's traditional historic souqs."
   - q: "What does the name \"Qaisariyah\" mean?"
     a: "According to The Encyclopaedia of Islam, the word \"qaisariyah\" is of Greek origin, an abbreviation of a phrase meaning \"the imperial market\", and it is applied to public buildings laid out as arcades with shops, workshops and warehouses. Souqs in Cairo, Fez and Granada have carried the same name."
 ---
@@ -26,7 +26,7 @@ But the souq you walk through today was built anew after a fire that consumed mo
 
 ## Where Is Qaisariyah Souq?
 
-[Qaisariyah Souq](/en/attractions/qaisariyah/) lies in [the Al-Rifaa district of Hofuf](https://www.spa.gov.sa/1880556), and SPA places it in the centre of the city, on the western side of the district. The agency states that the souq has [14 entrance gates and holds more than 422 shops](https://www.spa.gov.sa/N2238945).
+[Qaisariyah Souq](/en/attractions/qaisariyah/) lies in [the Al-Rifaa district of Hofuf](https://www.spa.gov.sa/1880556), and SPA places it in the centre of the city, on the western side of the district. The agency states that the souq has [14 entrance gates and holds about 422 shops](https://www.spa.gov.sa/N2238945).
 
 ## When Was Qaisariyah Souq Built?
 
@@ -48,15 +48,17 @@ In a book published in 1926, R. E. Cheesman described in Hofuf [a long new colon
 
 ## What Is the "Kabank" of the Qaisariyah Souq Shops?
 
-Historians, as reported by SPA, mention a small detail worth looking for with your own eyes in Qaisariyah Souq. The shop doors are called "kabank" (كبنك), and each door is made of three pieces: two pieces on which the shopkeeper sits, and in which he places the "quffa", a basket made of palm fronds, to keep rice and coffee, and a third piece that is lifted upwards.
+Historians, as reported by SPA, mention a small detail of the shops of Qaisariyah Souq. The shop doors were called "kabank" (كبنك), and each door was made of three pieces: two pieces on which the shopkeeper used to sit, and in which he placed the "quffa", a basket made of palm fronds, to keep rice and coffee, and a third piece that is lifted upwards.
 
 ## The Qaisariyah Souq Fire of 2001 and Its Return
 
-Al-Jazirah newspaper reported in its issue of Friday 19 October 2001 that [a fire broke out in the Qaisariyah on Thursday morning](https://www.al-jazirah.com/2001/20011019/ln31.htm) and consumed more than 80% of its shops. According to the newspaper, the fire began at about 5:40 on the southern side of the souq and then spread as far as the northern side.
+The Saudi newspaper Al-Jazirah reported in its issue of Friday 19 October 2001 that [a fire broke out in the Qaisariyah on Thursday morning](https://www.al-jazirah.com/2001/20011019/ln31.htm) and consumed more than 80% of its shops. According to the newspaper, the fire began at about 5:40 on the southern side of the souq and then spread as far as the northern side.
 
-In the same report, Al-Jazirah described the Qaisariyah that burned as built of mud, with roofs of palm trunks.
+In the same report, the newspaper described the Qaisariyah that burned as built of mud, with roofs of palm trunks.
 
-Then the souq returned. Saudipedia states that Qaisariyah Souq was [built anew](https://saudipedia.com/ar/سوق-القيصرية-التاريخي) "in its traditional architectural style", and that its design was preserved.
+These descriptions belong to different times: Palgrave's from before the renewal, Cheesman's from after it, and the newspaper's of the souq that burned in 2001.
+
+Then the souq returned to business about a decade after the fire. Saudipedia states that Qaisariyah Souq was [built anew](https://saudipedia.com/ar/سوق-القيصرية-التاريخي) "in its traditional architectural style", and that its design was preserved.
 
 On 16 May 2017, SPA reported that the souq, which had been rebuilt and rehabilitated and is managed by Al-Ahsa Municipality, won [the Architectural Heritage Award (second place) from the Arab Towns Organization](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351) in its 13th cycle, at a ceremony held in Doha.
 
@@ -64,7 +66,7 @@ In February 2026, the "Layali Al-Qaisariyah 2026" festival opened in Qaisariyah 
 
 ## Is Qaisariyah Souq on the World Heritage List?
 
-What is inscribed on the list is Al-Ahsa Oasis as a whole, not the souq alone. On 29 June 2018, [the inscription of Al-Ahsa Oasis was announced in Manama](https://www.spa.gov.sa/w712214) on the World Heritage List, the fifth Saudi site to join it. [The World Heritage Committee's decision](https://whc.unesco.org/en/decisions/7129) inscribes "Al-Ahsa Oasis, an Evolving Cultural Landscape" and states that it consists of twelve component parts.
+What is inscribed on the list is Al-Ahsa Oasis as a whole, not the souq alone. On 29 June 2018, [the inscription of Al-Ahsa Oasis was announced in Manama](https://www.spa.gov.sa/w712214) on the World Heritage List, the fifth Saudi site to join it. [The World Heritage Committee's decision](https://whc.unesco.org/en/decisions/7129) inscribes "Al-Ahsa Oasis, an Evolving Cultural Landscape" and states that it consists of twelve component parts. Qaisariyah Souq is one of these component parts, numbered 1563-005 on the list.
 
 The souq is present in the decision by name: when it lists what the integrity of the site rests on, it mentions the traditional historic souqs and gives the Qaisariyah in Hofuf as its example. SPA counts it among the landmarks that qualified the oasis for the list, along with [Amiriah School](/en/attractions/ameeriah/), [Jawatha Mosque](/en/attractions/jawatha-mosque/), [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) and [Bayt Al-Bay'ah](/en/attractions/baiah/).
 
@@ -99,19 +101,18 @@ Both souqs burned and were rebuilt. They share the name and the type of market, 
 ## Before You Visit Qaisariyah Souq
 
 - **Opening hours change.** You will find them up to date on the [Qaisariyah Souq page](/en/attractions/qaisariyah/). Check them before you go, especially on Fridays, when the hours differ from the rest of the week.
-- **Look for the "kabank".** Stand in front of a shop door and study its three pieces, and remember that two of them are the shopkeeper's seat.
 - **Make it the close of your day.** The [one day in Al-Ahsa](/en/blog/one-day-in-al-ahsa/) itinerary places Qaisariyah Souq in the evening, and the [48 hours in Al-Ahsa](/en/blog/48-hours-in-al-ahsa/) itinerary ends its first day there.
 - **If you have come to shop**, read our article on [what to buy in Al-Ahsa](/en/blog/al-ahsa-souvenirs-guide/) before your visit, and open the [map of landmarks](/en/map/) to see what lies near the souq.
 
 ## In Brief
 
-- Qaisariyah Souq is in the Al-Rifaa district in the centre of Hofuf, Al-Ahsa; it has 14 gates and holds more than 422 shops.
+- Qaisariyah Souq is in the Al-Rifaa district in the centre of Hofuf, Al-Ahsa; it has 14 gates and holds about 422 shops.
 - Its building goes back to 1238 AH/1822 CE "according to what some sources relate", as SPA puts it, and the oldest description of it that we found was written by Palgrave about his journey of 1862–1863.
-- It was renewed between 1917 and 1923 according to the ICOMOS evaluation, burned in 2001, and was then built anew in its traditional style.
-- It is one of the landmarks of Al-Ahsa Oasis, inscribed on the World Heritage List since 2018; what is inscribed is the oasis, not the souq alone.
+- It was renewed between 1917 and 1923 according to the ICOMOS evaluation; in 2001 a fire consumed most of it, and it was then built anew in its traditional style.
+- It is one of the twelve component parts of Al-Ahsa Oasis, inscribed on the World Heritage List since 2018; what is inscribed is the oasis, not the souq alone.
 - Its name is of Greek origin according to The Encyclopaedia of Islam, and souqs in Cairo, Fez and Granada have carried it.
 
-A souq that burned, then returned, and is still selling.
+A souq that fire mostly consumed, that then returned, and that is still selling.
 
 ## Sources
 
@@ -122,7 +123,7 @@ A souq that burned, then returned, and is still selling.
 5. Zwemer's description of the "Kaisariyeh or bazaar of Hofhoof" and its goods. S. M. Zwemer, "Arabia: The Cradle of Islam", Fleming H. Revell, 1900, p. 114. [Internet Archive](https://archive.org/download/arabiacradleofis00zwem/arabiacradleofis00zwem_djvu.txt)
 6. The renewal of the Qaisariyah between 1917 and 1923. ICOMOS evaluation of the nomination of Al-Ahsa Oasis, 2018 (PDF file). [UNESCO World Heritage Centre](https://whc.unesco.org/document/168727)
 7. Cheesman's description of the new colonnade and the "new bazaar". R. E. Cheesman, "In Unknown Arabia", Macmillan, 1926, p. 73. [Internet Archive](https://archive.org/download/in.ernet.dli.2015.498934/2015.498934.in-unknown_djvu.txt)
-8. The materials of the old building, and the report of the fire in the issue of Friday 19 October 2001. [Al-Jazirah newspaper](https://www.al-jazirah.com/2001/20011019/ln31.htm)
+8. The materials of the old building, and the report of the fire in the issue of Friday 19 October 2001. [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2001/20011019/ln31.htm)
 9. The rebuilding of the souq in its style after it burned in 1422 AH/2001 CE, and the souq's crafts. [Saudipedia](https://saudipedia.com/ar/سوق-القيصرية-التاريخي)
 10. The Architectural Heritage Award from the Arab Towns Organization (report of 16 May 2017). [Saudi Press Agency](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351)
 11. The announcement in Manama on 29 June 2018 of the inscription of Al-Ahsa Oasis, and the oasis's landmarks. [Saudi Press Agency](https://www.spa.gov.sa/w712214)
