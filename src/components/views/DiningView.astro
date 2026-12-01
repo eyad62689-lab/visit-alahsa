@@ -14,7 +14,8 @@ import OpenNowBadge from '../OpenNowBadge.astro';
 import { getCollection } from 'astro:content';
 import { diningHref } from '../../lib/routes';
 import { DISTRICT_NAMES } from '../../data/districts';
-import { diningIndexTitle } from '../../lib/seo-title';
+import { diningIndexTitle, arPlaces } from '../../lib/seo-title';
+import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { loadLive, liveFor, hoursData, hoursFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { SOCIAL_ICON } from '../../lib/social-icons';
@@ -79,6 +80,34 @@ const CAFES = diningEntries.filter((e) => e.data.kind === 'cafe').map(toPlace);
 // المخابز التقليدية (دفعة 2026-09-01): نوعٌ ثالث لا مطعمٌ ولا مقهى — مخبز
 // الخبز الأحمر الحساوي (خبز التمر) يُقصد للشراء لا للجلوس.
 const BAKERIES = diningEntries.filter((e) => e.data.kind === 'bakery').map(toPlace);
+
+// Opening answer and the Hofuf / Al-Mubarraz questions (ar/en): every count and name is derived
+// from the collection at build time, so the text follows the list as it grows.
+const HOFUF_DISTRICTS = ['alkoot', 'downtown', 'rafah-north', 'khalidiyah', 'rawdah', 'mazrou', 'uwaimriyah', 'olaya', 'khudud'] as const;
+const nPlaces = RESTAURANTS.length + CAFES.length + BAKERIES.length;
+const hofufByDistrict = HOFUF_DISTRICTS
+  .map((k) => ({ k, n: diningEntries.filter((e) => e.data.district === k).length }))
+  .filter((x) => x.n > 0);
+const nHofuf = hofufByDistrict.reduce((s, x) => s + x.n, 0);
+const mubarrazEntries = diningEntries.filter((e) => e.data.district === 'mubarraz');
+const hasQarah = diningEntries.some((e) => e.data.district === 'qarah');
+const townsAr = ['الهفوف', ...(mubarrazEntries.length ? ['المبرز'] : []), ...(hasQarah ? ['القارة'] : [])].join(' و');
+const townsEn = joinList(['Hofuf', ...(mubarrazEntries.length ? ['Al-Mubarraz'] : []), ...(hasQarah ? ['Al-Qarah'] : [])], 'en');
+const countsAr = `${arCount(RESTAURANTS.length, AR_NOUNS.restaurant)} و${arCount(CAFES.length, AR_NOUNS.cafe)} و${arCount(BAKERIES.length, AR_NOUNS.bakery)} للخبز الأحمر`;
+const countsEn = `${enCount(RESTAURANTS.length, 'restaurant')}, ${enCount(CAFES.length, 'café')} and ${enCount(BAKERIES.length, 'red-bread bakery', 'red-bread bakeries')}`;
+type DiningFaq = { q: string; a: string; linkText?: string; linkHref?: string };
+const hofufFaq: Record<'ar' | 'en', DiningFaq> = {
+  ar: { q: 'أين آكل في الهفوف؟',
+    a: `في أحياء الهفوف ${arPlaces(nHofuf)} من هذه القائمة: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.ar[x.k]} (${x.n})`), 'ar')}. اختر الحي من قائمة «الموقع» أعلى القائمة لتعرض أماكنه وحدها، ولكل بطاقة موقعها على خرائط قوقل.` },
+  en: { q: 'Where can I eat in Hofuf?',
+    a: `${enCount(nHofuf, 'place')} on this list ${nHofuf === 1 ? 'is' : 'are'} in Hofuf’s districts: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.en[x.k]} (${x.n})`), 'en')}. Pick a district in the “Area” menu above the list to show only its places; each card links to its spot on Google Maps.` },
+};
+const mubarrazFaq: Record<'ar' | 'en', DiningFaq> = {
+  ar: { q: 'أين آكل في المبرز؟',
+    a: `في المبرز ${arPlaces(mubarrazEntries.length)} من هذه القائمة: ${joinList(mubarrazEntries.map((e) => e.data.name), 'ar')}، ولكل بطاقة موقعها على خرائط قوقل.` },
+  en: { q: 'Where can I eat in Al-Mubarraz?',
+    a: `${enCount(mubarrazEntries.length, 'place')} on this list ${mubarrazEntries.length === 1 ? 'is' : 'are'} in Al-Mubarraz: ${joinList(mubarrazEntries.map((e) => e.data.name_en), 'en')}; each card links to its spot on Google Maps.` },
+};
 
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
@@ -299,7 +328,7 @@ const C = localize(lang, {
     title: 'المطاعم والمقاهي',
     // مقدمة مُثراة بكلمات السيو المعتمدة (نتائج جيمني 2026-08-22 — مستندات العمل)
     // دون ادعاءات: التنوّع التراثي/العصري ملحوظ من القائمة نفسها.
-    heroSum: 'دليلك إلى موائد الأحساء: مطاعم ومقاهٍ ومخابزُ للخبز الأحمر في الهفوف والمبرز وما حولهما — من الأجواء التراثية والأكل الشعبي إلى المطاعم العصرية والقهوة المختصة — لكلٍّ منها صورته وموقعه على خرائط قوقل، تصل إليه بضغطة واحدة. والقائمة تنمو تباعاً.',
+    heroSum: `في هذا الدليل ${arPlaces(nPlaces)} للأكل والقهوة في الأحساء: ${countsAr} (خبز التمر)، في ${townsAr}، لكلٍّ منها صورته وموقعه على خرائط قوقل. من الأجواء التراثية والأكل الشعبي إلى المطاعم العصرية والقهوة المختصة، والقائمة تنمو تباعاً.`,
     listH: 'المطاعم',
     cafesEyebrow: 'وللقهوة أهلها',
     cafesH: 'المقاهي',
@@ -344,8 +373,8 @@ const C = localize(lang, {
       { q: 'أين أشتري الخبز الأحمر الحساوي؟',
         a: 'في هذه القائمة قسمٌ خاص بمخابز الخبز الأحمر — وهو خبز التمر نفسه — لكلٍّ منها صورته وموقعه على خرائط قوقل.',
         linkText: 'تعرّف على خبز التمر في صفحة المطبخ الأحسائي ←', linkHref: '/أكلات/' },
-      { q: 'أين آكل في المبرز؟',
-        a: 'من هذه القائمة مكانان على طريق عين نجم بالمبرز: بيكينق آب، ومخبز ومقهى دوت. وبقية القائمة في الهفوف.' },
+      hofufFaq.ar,
+      mubarrazFaq.ar,
       { q: 'أين تقع مطاعم ومقاهي هذه القائمة؟',
         a: 'تتوزع بين الهفوف — حي الكوت التراثي ووسط الهفوف التاريخي والرفعة الشمالية والخالدية والروضة والمزروع والعليا والعويمرية وحي الخدود — والمبرز على طريق عين نجم، والقارة شرق الواحة، وكل بطاقة تحمل رابط موقعها الدقيق على خرائط قوقل.' },
       liveRaw
@@ -364,7 +393,7 @@ const C = localize(lang, {
     heroEyebrow: 'From the tables of Al-Ahsa',
     title: 'Restaurants & Cafés',
     // «Al Ahsa» و«Hofuf» بلا واصلة مقصودتان هنا — تغطية تهجئات البحث الإنجليزية
-    heroSum: 'Your guide to dining in Al Ahsa: restaurants, cafés and red-bread bakeries across Hofuf, Al-Mubarraz and beyond — from heritage settings and traditional food to modern spots and specialty coffee — each with its photo and its place on Google Maps, one click or tap away. The list keeps growing.',
+    heroSum: `This guide lists ${nPlaces} places to eat and drink in Al Ahsa: ${countsEn} (red bread is date bread), in ${townsEn}, each with its photo and its place on Google Maps. From heritage settings and traditional food to modern spots and specialty coffee, the list keeps growing.`,
     listH: 'Restaurants',
     cafesEyebrow: 'For the coffee lovers',
     cafesH: 'Cafés',
@@ -407,8 +436,8 @@ const C = localize(lang, {
       { q: 'Where can I buy Hasawi red bread?',
         a: 'This page has a section of its own for the red-bread bakeries — red bread and date bread being the same thing — each with its photo and its spot on Google Maps.',
         linkText: 'Read about date bread on the Al-Ahsa Cuisine page →', linkHref: '/en/food/' },
-      { q: 'Where can I eat in Al-Mubarraz?',
-        a: 'Two places on this list sit on Ain Najm Road in Al-Mubarraz: Baking Up and Dot Bakery & Café. The rest of the list is in Hofuf.' },
+      hofufFaq.en,
+      mubarrazFaq.en,
       { q: 'Where are these restaurants and cafés located?',
         a: 'They are spread between Al Hofuf — the historic Al-Koot district, the historic downtown, Al-Raf‘ah North, Al-Khalidiyah, Al-Rawdah, Al-Mazrou‘, Al-Olaya, Al-Uwaimriyah and Al-Khudud — Al-Mubarraz along Ain Najm Road, and Al-Qarah east of the oasis; each card links to the exact spot on Google Maps.' },
       liveRaw
@@ -593,9 +622,9 @@ const pageTitle = ar
   : zh || de || ru || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `${diningIndexTitle(ALL_PLACES.length, 'en')} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
-  ? 'اكتشف أفضل مطاعم ومقاهي الأحساء في الهفوف والمبرز — من الأكل الشعبي والأجواء التراثية إلى القهوة المختصة، بالصور ومواقع خرائط قوقل المباشرة.'
+  ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
   : zh || de || ru || ur || tr ? C.heroSum
-  : 'Discover the best restaurants and cafés in Al Ahsa — from traditional Hasawi dining to specialty coffee, with photos and direct Google Maps locations.';
+  : `Where to eat in Al Ahsa: ${countsEn} in ${townsEn}, with photos and Google Maps locations.`;
 
 const siteUrl = SITE;
 const selfPath = ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : '/en/restaurants-cafes/';
