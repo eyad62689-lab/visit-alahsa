@@ -14,6 +14,7 @@ import { MARKETS_ALT } from '../../lib/routes';
 import { breadcrumb } from '../../lib/schema';
 import { loadLive, hoursFor, hoursData, fetchedLabel } from '../../lib/places-live';
 import { MARKETS, PAGE, mapsUrl, type MarketsLang } from '../../data/farmers-markets';
+import { arCount, enCount, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -25,6 +26,13 @@ const selfPath = MARKETS_ALT[L];
 const fetched = fetchedLabel(lang);
 const openTxt = ar ? 'مفتوح الآن' : 'Open now';
 const shutTxt = ar ? 'مغلق الآن' : 'Closed now';
+
+// The opening answer counts the markets and their towns from the data (the H1 stays the menu label).
+const nHofuf = MARKETS.filter((m) => m.area.ar.includes('الهفوف')).length;
+const nMubarraz = MARKETS.filter((m) => m.area.ar.includes('المبرز')).length;
+const heroLead = ar
+  ? `${arCount(MARKETS.length, AR_NOUNS.market)} في الأحساء ثبت قيامها، منها ${nHofuf} في الهفوف و${nMubarraz} في المبرز: أسواقٌ يبيع فيها المزارعون محصول الواحة، وأسواقٌ يومية وشعبية يقصدها أهل الأحساء، بمواقعها في خرائط قوقل.`
+  : `${enCount(MARKETS.length, 'market')} in Al-Ahsa confirmed as running, ${nHofuf} in Hofuf and ${nMubarraz} in Al-Mubarraz: markets where growers sell the oasis harvest, and the daily and popular souqs Al-Ahsa’s people shop at, each with its Google Maps location.`;
 
 const cards = MARKETS.map((m) => {
   const lv = loadLive()?.places?.[m.slug];
@@ -56,7 +64,7 @@ const jsonLd = [
 <Base title={`${C.seoTitle} ${titleSep(lang)} ${t('site.brand')}`} description={C.seoDesc} lang={lang} alt={alt} jsonLd={jsonLd}>
   <Header lang={lang} alt={alt} />
   <main id="main">
-    <PageHero eyebrow={C.eyebrow} title={t('nav.markets')} lead={C.lead} leadWidth={60} motif="center" size="compact" lang={lang} />
+    <PageHero eyebrow={C.eyebrow} title={t('nav.markets')} lead={heroLead} leadWidth={60} motif="center" size="compact" lang={lang} />
 
     <section class="container fm">
       <div class="fm-head">

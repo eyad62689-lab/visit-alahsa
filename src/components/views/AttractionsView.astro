@@ -9,6 +9,8 @@ import { getCollection } from 'astro:content';
 import { catLabel } from '../../lib/categories';
 import { attractionHref, marketsHref } from '../../lib/routes';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
+import { arPlaces } from '../../lib/seo-title';
+import { joinList } from '../../lib/ar-count';
 import { ui, type Lang } from '../../i18n/ui';
 
 // النطاق: 'sights' صفحة المعالم (تاريخ/طبيعة/دين)، و'leisure' صفحة الأسواق
@@ -61,6 +63,15 @@ const groups = DISPLAY_ORDER
   .map((cat) => ({ cat, list: items.filter((i) => i.data.category === cat) }))
   .filter((g) => g.list.length > 0);
 
+// Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
+// collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
+const leisureEn = leisure && lang === 'en';
+const heroLead = leisure && ar
+  ? `في هذه الصفحة ${arPlaces(items.length)} للتسوق والتنزّه في الأحساء: ${joinList(groups.map((g) => `${catLabel(g.cat, 'ar')} (${g.list.length})`), 'ar')}، لكلٍّ منها صفحته وموقعه على الخريطة. ${tx('lead')}`
+  : leisureEn
+    ? `This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map((g) => `${catLabel(g.cat, 'en').toLowerCase()} (${g.list.length})`), 'en')}, each with its own page and its spot on the map. ${tx('lead')}`
+    : tx('lead');
+
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
 const heroImg = leisure ? '/img/qaisariyah' : '/img/hero-attractions';
 const heroVideo = leisure ? null : '/video/hero-attractions.mp4';
@@ -112,7 +123,7 @@ const jsonLd = [
 <Base title={`${headTitle} ${titleSep(lang)} ${t('site.brand')}`} description={headDesc} lang={lang} alt={alt} jsonLd={jsonLd} preloadImage={heroImg}>
   <Header lang={lang} alt={alt} />
   <main id="main">
-    <PageHero eyebrow={tx('eyebrow')} title={tx('title')} lead={tx('lead')} leadWidth={56}
+    <PageHero eyebrow={tx('eyebrow')} title={tx('title')} lead={heroLead} leadWidth={56}
       poster={heroImg} video={heroVideo ?? undefined} lang={lang}>
       <a href={mapHref} class="btn btn--gold lh-map">{t('list.map')}</a>
     </PageHero>
