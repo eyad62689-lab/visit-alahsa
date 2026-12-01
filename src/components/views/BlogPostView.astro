@@ -9,6 +9,7 @@ import DetailHero from '../DetailHero.astro';
 import '../../styles/detail.css';
 import { formatDate } from '../../lib/dates';
 import { SITE, orgNode, absUrl, breadcrumb } from '../../lib/schema';
+import { pageDateModified } from '../../lib/page-dates';
 import { htmlLang, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { BLOG_INDEX } from '../../lib/blog';
 import { staticHref } from '../../lib/routes';
@@ -39,7 +40,8 @@ const jsonLd: object[] = [
     inLanguage: htmlLang(lang),
     image: siteUrl + ogImage,
     datePublished: p.pubDate.toISOString().slice(0, 10),
-    ...(p.updatedDate ? { dateModified: p.updatedDate.toISOString().slice(0, 10) } : {}),
+    // The file's own updatedDate, else its pubDate (the same date the sitemap lists for it)
+    dateModified: (await pageDateModified(Astro.url.pathname)) ?? (p.updatedDate ?? p.pubDate).toISOString().slice(0, 10),
     mainEntityOfPage: pageUrl,
     author: orgNode(lang),
     publisher: orgNode(lang),
