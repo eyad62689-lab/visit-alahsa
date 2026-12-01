@@ -58,7 +58,7 @@ In the same report, the newspaper described the Qaisariyah that burned as built 
 
 These descriptions belong to different times: Palgrave's from before the renewal, Cheesman's of the colonnade of the "new bazaar" from after it, and the newspaper's of the souq that burned in 2001. We have not found a source that connects the last two.
 
-Then the souq returned. Saudipedia states that Qaisariyah Souq was [built anew](https://saudipedia.com/ar/سوق-القيصرية-التاريخي) "in its traditional architectural style", and that its design was preserved. According to the newspaper Asharq Al-Awsat, [the souq remained under reconstruction for about ten years](https://aawsat.com/home/article/5433).
+Then the souq returned. Saudipedia states that Qaisariyah Souq was [built anew](https://saudipedia.com/ar/سوق-القيصرية-التاريخي) "in its traditional architectural style", and that its design was preserved.
 
 On 16 May 2017, SPA reported that the souq, which had been rebuilt and rehabilitated and is managed by Al-Ahsa Municipality, won [the Architectural Heritage Award (second place) from the Arab Towns Organization](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351) in its 13th cycle, at a ceremony held in Doha.
 
@@ -125,13 +125,12 @@ A souq mostly consumed by fire, that returned and is still selling.
 7. Cheesman's description of the new colonnade and the "new bazaar". R. E. Cheesman, "In Unknown Arabia", Macmillan, 1926, p. 73. [Internet Archive](https://archive.org/download/in.ernet.dli.2015.498934/2015.498934.in-unknown_djvu.txt)
 8. The materials of the old building, and the report of the fire in the issue of Friday 19 October 2001. [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2001/20011019/ln31.htm)
 9. The rebuilding of the souq in its style after it burned in 1422 AH/2001 CE, and the souq's crafts. [Saudipedia](https://saudipedia.com/ar/سوق-القيصرية-التاريخي)
-10. How long the rebuilding of the souq lasted after the fire (report of 6 October 2013). [Asharq Al-Awsat newspaper](https://aawsat.com/home/article/5433)
-11. The Architectural Heritage Award from the Arab Towns Organization (report of 16 May 2017). [Saudi Press Agency](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351)
-12. The announcement in Manama on 29 June 2018 of the inscription of Al-Ahsa Oasis, and the oasis's landmarks. [Saudi Press Agency](https://www.spa.gov.sa/w712214)
-13. World Heritage Committee Decision 42 COM 8B.16: the inscription of the oasis, its twelve component parts, and the mention of the Qaisariyah. [UNESCO World Heritage Centre](https://whc.unesco.org/en/decisions/7129)
-14. The people of Al-Ahsa celebrating in Qaisariyah Souq the oasis joining the list. [Saudi Press Agency](https://www.spa.gov.sa/1782954)
-15. What is sold and displayed in the souq (report of 25 November 2022). [Saudi Press Agency](https://www.spa.gov.sa/2404283)
-16. The foodstuffs sold in the souq (report of 6 March 2025). [Saudi Press Agency](https://spa.gov.sa/N2276587)
-17. Abdullah Al-Mulla's shop in the Qaisariyah and Al-Taawun Al-Thaqafi Bookshop. [Saudipedia](https://saudipedia.com/مكتبة-التعاون-الثقافي)
-18. The origin and definition of the word "qaisariyah", the qaisariyahs of Cairo and Fez, and the Spanish word. M. Streck, "Ḳaysāriyya", in "The Encyclopaedia of Islam", New (Second) Edition, vol. 4 (Iran–Kha), E. J. Brill, Leiden, 1978, pp. 840–841.
-19. The Qaisariyah of Granada: its goods, the number of its shops, its gates and the fire of 1843. [Patronato de la Alhambra y Generalife](https://www.alhambra-patronato.es/alcaiceria-granada)
+10. The Architectural Heritage Award from the Arab Towns Organization (report of 16 May 2017). [Saudi Press Agency](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351)
+11. The announcement in Manama on 29 June 2018 of the inscription of Al-Ahsa Oasis, and the oasis's landmarks. [Saudi Press Agency](https://www.spa.gov.sa/w712214)
+12. World Heritage Committee Decision 42 COM 8B.16: the inscription of the oasis, its twelve component parts, and the mention of the Qaisariyah. [UNESCO World Heritage Centre](https://whc.unesco.org/en/decisions/7129)
+13. The people of Al-Ahsa celebrating in Qaisariyah Souq the oasis joining the list. [Saudi Press Agency](https://www.spa.gov.sa/1782954)
+14. What is sold and displayed in the souq (report of 25 November 2022). [Saudi Press Agency](https://www.spa.gov.sa/2404283)
+15. The foodstuffs sold in the souq (report of 6 March 2025). [Saudi Press Agency](https://spa.gov.sa/N2276587)
+16. Abdullah Al-Mulla's shop in the Qaisariyah and Al-Taawun Al-Thaqafi Bookshop. [Saudipedia](https://saudipedia.com/مكتبة-التعاون-الثقافي)
+17. The origin and definition of the word "qaisariyah", the qaisariyahs of Cairo and Fez, and the Spanish word. M. Streck, "Ḳaysāriyya", in "The Encyclopaedia of Islam", New (Second) Edition, vol. 4 (Iran–Kha), E. J. Brill, Leiden, 1978, pp. 840–841.
+18. The Qaisariyah of Granada: its goods, the number of its shops, its gates and the fire of 1843. [Patronato de la Alhambra y Generalife](https://www.alhambra-patronato.es/alcaiceria-granada)
