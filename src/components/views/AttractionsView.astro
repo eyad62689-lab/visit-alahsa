@@ -46,8 +46,6 @@ const K = leisure ? 'list2' : 'list';
 // تلك اللغات على عنوان الصفحة وتمهيدها كما هما. صفحة الأسواق والمنتزهات لها مفتاحاها (meta.leisure.*).
 const META = leisure ? 'meta.leisure' : 'meta.attractions';
 const hasMeta = Object.hasOwn(ui[lang], `${META}.title`);
-const headTitle = hasMeta ? t(`${META}.title` as any) : t(`${K}.title` as any);
-const headDesc = hasMeta ? t(`${META}.desc` as any) : t(`${K}.lead` as any);
 const tx = (suffix: string) => t(`${K}.${suffix}` as any);
 
 // ترتيب عرض المجموعات — الأكثر شهرةً أولاً. كل مجموعة قسمٌ بمرساة #cat-<الفئة>
@@ -60,6 +58,18 @@ const items = (await getCollection('attractions'))
 const groups = DISPLAY_ORDER
   .map((cat) => ({ cat, list: items.filter((i) => i.data.category === cat) }))
   .filter((g) => g.list.length > 0);
+
+// رأس الصفحة وتمهيدها: {n} = عدد المعالم المعروضة في الصفحة نفسها (لا رقم مكتوب يدوياً).
+// تمهيد الإجابة المباشرة (العدد ثم المعالم المميّزة بروابطها) لصفحة المعالم بالعربية والإنجليزية فقط؛
+// سائر اللغات وصفحة الأسواق والمنتزهات تبقى على list.lead وتلميح البحث كما هما.
+const withCount = (s: string) => s.replace('{n}', String(items.length));
+const headTitle = hasMeta ? t(`${META}.title` as any) : t(`${K}.title` as any);
+const headDesc = hasMeta ? withCount(t(`${META}.desc` as any)) : t(`${K}.lead` as any);
+const answerLead = !leisure && Object.hasOwn(ui[lang], 'list.countLead');
+const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
+const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
+// فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
+const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (n > 2 ? ', and ' : ' and ') : ', ');
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
 const heroImg = leisure ? '/img/qaisariyah' : '/img/hero-attractions';
@@ -112,14 +122,18 @@ const jsonLd = [
 <Base title={`${headTitle} ${titleSep(lang)} ${t('site.brand')}`} description={headDesc} lang={lang} alt={alt} jsonLd={jsonLd} preloadImage={heroImg}>
   <Header lang={lang} alt={alt} />
   <main id="main">
-    <PageHero eyebrow={tx('eyebrow')} title={tx('title')} lead={tx('lead')} leadWidth={56}
+    <PageHero eyebrow={tx('eyebrow')} title={tx('title')} lead={lead} leadWidth={56}
       poster={heroImg} video={heroVideo ?? undefined} lang={lang}>
       <a href={mapHref} class="btn btn--gold lh-map">{t('list.map')}</a>
     </PageHero>
 
     <section class="container list-body">
       <div class="list-tools">
-        <p class="list-hint">{groupsHint}</p>
+        <p class="list-hint">{topSights.length > 0 && (
+          <>{t('list.top' as any)}{topSights.map((i, idx) => (
+            <>{topSep(idx, topSights.length)}<a href={attractionHref(i.data, lang)}>{pickTitle(i.data)}</a></>
+          ))}{'. '}</>
+        )}{groupsHint}</p>
         <div class="list-sbar">
           <input class="list-search" id="list-search" type="search" placeholder={t('list.search')} aria-label={t('list.searchLabel')} />
         </div>

@@ -172,6 +172,10 @@ export const ui = {
     'list.title': 'معالم الأحساء',
     'list.lead': 'من الأماكن التراثية في الأحساء إلى متاحف الأحساء، ومن جبلٍ مأهولٍ بالكهوف إلى ميناءٍ على الخليج — اختر فئةً وابدأ الاكتشاف.',
     'list.map': 'استعرض على الخريطة',
+    // تمهيد فهرس المعالم وتلميحه — ar/en فقط (تُقرأ بـObject.hasOwn فتبقى اللغات الأخرى على list.lead وتلميحها):
+    // {n} عدد المعالم المعروضة يُشتق من المجموعة وقت البناء، وتلي «أبرزها» المعالمُ المميّزة (featured) بروابطها.
+    'list.countLead': 'يضم هذا الدليل {n} معلماً في الأحساء، من الأماكن التراثية والمتاحف إلى جبلٍ مأهولٍ بالكهوف وميناءٍ على الخليج — اختر فئةً وابدأ الاكتشاف.',
+    'list.top': 'أبرزها:',
     'list.all': 'الكل',
     'list.empty': 'لا توجد معالم مطابقة بعد.',
     'list.search': 'ابحث عن معلم…',
@@ -303,7 +307,7 @@ export const ui = {
     'blog.lead': 'أدلة عملية وحكايات من الواحة: 24 ساعة في الأحساء أو 48 ساعة في الأحساء، وماذا تشتري من الأحساء، وهل تستحق الأحساء الزيارة — وما يعينك على رحلة أوفى.',
     // رأس الصفحة لـSEO (عنوان ووصف نيّة البحث) للفهارس الأربعة — ar/en فقط؛ تُقرأ بـObject.hasOwn فلا تتراجع zh/de/ru/ur إلى الإنجليزية. {n} يُشتق من المجموعة.
     'meta.attractions.title': 'أماكن سياحية في الأحساء: معالم تاريخية وطبيعة ومتاحف',
-    'meta.attractions.desc': 'أماكن سياحية في الأحساء: معالم تاريخية وأماكن تراثية، ومتاحف الأحساء والمساجد والطبيعة والتجارب والحِرف — اختر فئة، وافتح الخريطة، وابدأ الاكتشاف.',
+    'meta.attractions.desc': 'أماكن سياحية في الأحساء: {n} معلماً بين مواقع تاريخية ومتاحف ومساجد وطبيعة وتجارب، من كهوف جبل القارة وقصر إبراهيم إلى مسجد جواثا والعُقير، مع خريطة تفاعلية.',
     'meta.leisure.title': 'الأسواق والمنتزهات والمزارع في الأحساء: دليل التسوق والتنزه',
     'meta.leisure.desc': 'دليل الأسواق والمنتزهات والمزارع في الأحساء: من القيصرية العريقة إلى حدائق الواحة ومزارعها — تسوّق وتنزّه وذُق خيرات الأحساء.',
     'meta.blog.title': 'مدونة الأحساء: جدول يوم أو يومين ودليل التسوق والهدايا',
@@ -570,6 +574,8 @@ export const ui = {
     'list.title': 'Al-Ahsa Attractions',
     'list.lead': 'From a cave-riddled mountain to a port on the Arabian Gulf — pick a category and start exploring.',
     'list.map': 'View on the map',
+    'list.countLead': 'This guide lists {n} places to visit in Al-Ahsa, from a cave-riddled mountain to a port on the Arabian Gulf — pick a category and start exploring.',
+    'list.top': 'Top sights:',
     'list.all': 'All',
     'list.empty': 'No matching attractions yet.',
     'list.search': 'Search attractions…',
@@ -684,8 +690,8 @@ export const ui = {
     'blog.title': 'The Al-Ahsa Blog',
     'blog.lead': 'Practical guides and stories from the oasis — trip plans, experiences, and everything that makes for a fuller visit.',
     // Search-intent head titles/descriptions for the four index pages — ar/en only; read with Object.hasOwn so zh/de/ru/ur never fall back to English. {n} is derived from the collection.
-    'meta.attractions.title': 'Al-Ahsa Tourist Attractions: Things to Do, Museums & Map',
-    'meta.attractions.desc': 'Al-Ahsa tourist attractions and things to do: historic landmarks, museums, mosques, nature and crafts — pick a category, open the map and start exploring.',
+    'meta.attractions.title': 'Places to Visit in Al-Ahsa: Tourist Sights & Things to Do',
+    'meta.attractions.desc': 'Places to visit in Al-Ahsa: {n} tourist attractions, from Jabal Al-Qarah’s caves and Qasr Ibrahim to Jawatha Mosque and Al-Uqair, plus museums and a map.',
     'meta.leisure.title': 'Souqs, Parks & Farms in Al-Ahsa: Shopping & Outings Guide',
     'meta.leisure.desc': 'Guide to Al-Ahsa’s souqs, parks and farms: from the storied Qaisariyah to the oasis gardens and farms — shop, stroll and taste the bounty of Al-Ahsa.',
     'meta.blog.title': 'Al-Ahsa Blog: Visit Guides, Trails & Oasis History',
