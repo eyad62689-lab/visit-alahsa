@@ -32,6 +32,7 @@
 // full history is unavailable; a file with any version in its history that is missing or does not parse
 // gets no date at all. The caller then omits the date.
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import YAML from 'yaml';
 import { gitDates } from './git-dates';
 
@@ -86,9 +87,29 @@ export function attractionView(data: Rec, body: string, lang: DatedLang): unknow
   };
 }
 
+// The git executable is taken from fixed install locations, not looked up on the search path.
+const GIT_CANDIDATES = [
+  '/usr/bin/git',
+  '/usr/local/bin/git',
+  '/opt/homebrew/bin/git',
+  '/bin/git',
+  'C:\\Program Files\\Git\\cmd\\git.exe',
+  'C:\\Program Files\\Git\\bin\\git.exe',
+  'C:\\Program Files\\Git\\mingw64\\bin\\git.exe',
+];
+let gitPath: string | null | undefined;
+
+/** Absolute path of the first git executable found in GIT_CANDIDATES; null when none exists. */
+function gitExecutable(): string | null {
+  if (gitPath === undefined) gitPath = GIT_CANDIDATES.find((p) => existsSync(p)) ?? null;
+  return gitPath;
+}
+
 function git(args: string[], input?: Buffer): Buffer | null {
+  const exe = gitExecutable();
+  if (!exe) return null;
   try {
-    return execFileSync('git', ['-c', 'core.quotepath=off', ...args], {
+    return execFileSync(exe, ['-c', 'core.quotepath=off', ...args], {
       cwd: process.cwd(),
       input,
       maxBuffer: 512 * 1024 * 1024,
