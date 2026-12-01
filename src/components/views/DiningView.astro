@@ -91,22 +91,23 @@ const hofufByDistrict = HOFUF_DISTRICTS
 const nHofuf = hofufByDistrict.reduce((s, x) => s + x.n, 0);
 const mubarrazEntries = diningEntries.filter((e) => e.data.district === 'mubarraz');
 const hasQarah = diningEntries.some((e) => e.data.district === 'qarah');
-const townsAr = ['الهفوف', ...(mubarrazEntries.length ? ['المبرز'] : []), ...(hasQarah ? ['القارة'] : [])].join(' و');
-const townsEn = joinList(['Hofuf', ...(mubarrazEntries.length ? ['Al-Mubarraz'] : []), ...(hasQarah ? ['Al-Qarah'] : [])], 'en');
+// Some places sit outside these towns or carry no location yet, so the list is hedged (as diningIndexTitle is).
+const townsAr = `${['الهفوف', ...(mubarrazEntries.length ? ['المبرز'] : []), ...(hasQarah ? ['القارة'] : [])].join(' و')} وما حولها`;
+const townsEn = joinList(['Hofuf', ...(mubarrazEntries.length ? ['Al-Mubarraz'] : []), ...(hasQarah ? ['Al-Qarah'] : []), 'beyond'], 'en');
 const countsAr = `${arCount(RESTAURANTS.length, AR_NOUNS.restaurant)} و${arCount(CAFES.length, AR_NOUNS.cafe)} و${arCount(BAKERIES.length, AR_NOUNS.bakery)} للخبز الأحمر`;
 const countsEn = `${enCount(RESTAURANTS.length, 'restaurant')}, ${enCount(CAFES.length, 'café')} and ${enCount(BAKERIES.length, 'red-bread bakery', 'red-bread bakeries')}`;
 type DiningFaq = { q: string; a: string; linkText?: string; linkHref?: string };
 const hofufFaq: Record<'ar' | 'en', DiningFaq> = {
   ar: { q: 'أين آكل في الهفوف؟',
-    a: `في أحياء الهفوف ${arPlaces(nHofuf)} من هذه القائمة: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.ar[x.k]} (${x.n})`), 'ar')}. اختر الحي من قائمة «الموقع» أعلى القائمة لتعرض أماكنه وحدها، ولكل بطاقة موقعها على خرائط قوقل.` },
+    a: `تُدرج قائمة «الموقع» فوق البطاقات ${arPlaces(nHofuf)} تحت أحياء الهفوف: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.ar[x.k]} (${x.n})`), 'ar')}. اختر الحي لتعرض أماكنه وحدها، ولكل بطاقة موقعها على خرائط قوقل.` },
   en: { q: 'Where can I eat in Hofuf?',
-    a: `${enCount(nHofuf, 'place')} on this list ${nHofuf === 1 ? 'is' : 'are'} in Hofuf’s districts: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.en[x.k]} (${x.n})`), 'en')}. Pick a district in the “Area” menu above the list to show only its places; each card links to its spot on Google Maps.` },
+    a: `The “Area” menu above the cards lists ${enCount(nHofuf, 'place')} under Hofuf districts: ${joinList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.en[x.k]} (${x.n})`), 'en')}. Pick a district to show only its places; each card links to its spot on Google Maps.` },
 };
 const mubarrazFaq: Record<'ar' | 'en', DiningFaq> = {
   ar: { q: 'أين آكل في المبرز؟',
-    a: `في المبرز ${arPlaces(mubarrazEntries.length)} من هذه القائمة: ${joinList(mubarrazEntries.map((e) => e.data.name), 'ar')}، ولكل بطاقة موقعها على خرائط قوقل.` },
+    a: `تُدرج قائمة «الموقع» فوق البطاقات ${arPlaces(mubarrazEntries.length)} تحت المبرز: ${joinList(mubarrazEntries.map((e) => e.data.name), 'ar')}، ولكل بطاقة موقعها على خرائط قوقل.` },
   en: { q: 'Where can I eat in Al-Mubarraz?',
-    a: `${enCount(mubarrazEntries.length, 'place')} on this list ${mubarrazEntries.length === 1 ? 'is' : 'are'} in Al-Mubarraz: ${joinList(mubarrazEntries.map((e) => e.data.name_en), 'en')}; each card links to its spot on Google Maps.` },
+    a: `The “Area” menu above the cards lists ${enCount(mubarrazEntries.length, 'place')} under Al-Mubarraz: ${joinList(mubarrazEntries.map((e) => e.data.name_en), 'en')}; each card links to its spot on Google Maps.` },
 };
 
 
@@ -393,7 +394,7 @@ const C = localize(lang, {
     heroEyebrow: 'From the tables of Al-Ahsa',
     title: 'Restaurants & Cafés',
     // «Al Ahsa» و«Hofuf» بلا واصلة مقصودتان هنا — تغطية تهجئات البحث الإنجليزية
-    heroSum: `This guide lists ${nPlaces} places to eat and drink in Al Ahsa: ${countsEn} (red bread is date bread), in ${townsEn}, each with its photo and its place on Google Maps. From heritage settings and traditional food to modern spots and specialty coffee, the list keeps growing.`,
+    heroSum: `This guide lists ${nPlaces} places to eat and drink in Al Ahsa: ${countsEn} (red bread is date bread), across ${townsEn}, each with its photo and its place on Google Maps. From heritage settings and traditional food to modern spots and specialty coffee, the list keeps growing.`,
     listH: 'Restaurants',
     cafesEyebrow: 'For the coffee lovers',
     cafesH: 'Cafés',
@@ -624,7 +625,7 @@ const pageTitle = ar
 const description = ar
   ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
   : zh || de || ru || ur || tr ? C.heroSum
-  : `Where to eat in Al Ahsa: ${countsEn} in ${townsEn}, with photos and Google Maps locations.`;
+  : `Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.`;
 
 const siteUrl = SITE;
 const selfPath = ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : '/en/restaurants-cafes/';
