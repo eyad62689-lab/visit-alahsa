@@ -26,10 +26,19 @@ export const AR_NOUNS = {
   trail: { one: 'مسار واحد', two: 'مساران', few: 'مسارات', many: 'مساراً', sing: 'مسار' },
   market: { one: 'سوق واحد', two: 'سوقان', few: 'أسواق', many: 'سوقاً', sing: 'سوق' },
   fruit: { one: 'ثمرة واحدة', two: 'ثمرتان', few: 'ثمار', many: 'ثمرةً', sing: 'ثمرة' },
-  souq: { one: 'سوق واحد', two: 'سوقان', few: 'أسواق', many: 'سوقاً', sing: 'سوق' },
-  park: { one: 'منتزه واحد', two: 'منتزهان', few: 'منتزهات', many: 'منتزهاً', sing: 'منتزه' },
-  farm: { one: 'مزرعة واحدة', two: 'مزرعتان', few: 'مزارع', many: 'مزرعةً', sing: 'مزرعة' },
 } satisfies Record<string, ArNoun>;
+
+/**
+ * A small standalone number (no noun after it) as an Arabic word, agreeing with the gender of the
+ * noun it stands for: «اثنان/أربعة» for a masculine noun, «اثنتان/أربع» for a feminine one.
+ * Numbers above 10 stay as Latin digits.
+ */
+const AR_NUM_M = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة'];
+const AR_NUM_F = ['', 'واحدة', 'اثنتان', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثماني', 'تسع', 'عشر'];
+export function arNumWord(n: number, nounGender: 'm' | 'f'): string {
+  if (n < 1 || n > 10) return String(n);
+  return (nounGender === 'm' ? AR_NUM_M : AR_NUM_F)[n];
+}
 
 /** English count with a regular or given plural. */
 export function enCount(n: number, one: string, many = `${one}s`): string {

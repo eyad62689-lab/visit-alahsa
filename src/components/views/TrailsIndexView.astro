@@ -13,7 +13,7 @@ import { TRAILS, trailAttribution, trailText, trailUnescoNote, trailsSeoDesc } f
 import { ui } from '../../i18n/ui';
 import { trailHref, type TrailLang } from '../../lib/trails';
 import { absUrl, breadcrumb } from '../../lib/schema';
-import { arCount, joinList, AR_NOUNS } from '../../lib/ar-count';
+import { arCount, arNumWord, joinList, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: TrailLang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -42,9 +42,9 @@ const durCounts = (['half-day', 'full-day'] as const)
 const DUR_AR = { 'half-day': 'لنصف يوم', 'full-day': 'ليوم كامل' } as const;
 const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : title;
 const heroLead = ar
-  ? `${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة لاستكشاف الأحساء، منها ${joinList(durCounts.map((x) => `${x.n} ${DUR_AR[x.d]}`), 'ar')}، يجمع كلٌّ منها معالم الأحساء في رحلة بموضوع واحد، بمحطات مرتّبة ومصادر لكل محطة.`
+  ? `في هذه الصفحة ${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة لاستكشاف الواحة: ${durCounts.map((x) => `${arNumWord(x.n, 'm')} ${DUR_AR[x.d]}`).join(' و')}، يجمع كلٌّ منها معالمَ في رحلة بموضوع واحد، بمحطات مرتّبة ومصادر لكل محطة.`
   : lang === 'en'
-    ? `${TRAILS.length} suggested trails for exploring Al-Ahsa (${joinList(durCounts.map((x) => `${x.n} ${x.d}`), 'en')}), each linking its landmarks into a themed trip, with ordered stops and sources for every stop.`
+    ? `This page offers ${TRAILS.length} suggested trails for exploring the oasis: ${joinList(durCounts.map((x) => `${x.n} ${x.d}`), 'en')}, each linking landmarks into a themed trip, with ordered stops and sources for every stop.`
     : t('trails.lead');
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المسارات المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.trails.title');

@@ -14,7 +14,7 @@ import { MARKETS_ALT } from '../../lib/routes';
 import { breadcrumb } from '../../lib/schema';
 import { loadLive, hoursFor, hoursData, fetchedLabel } from '../../lib/places-live';
 import { MARKETS, PAGE, mapsUrl, type MarketsLang } from '../../data/farmers-markets';
-import { arCount, enCount, AR_NOUNS } from '../../lib/ar-count';
+import { arCount, arNumWord, enCount, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -31,8 +31,8 @@ const shutTxt = ar ? 'مغلق الآن' : 'Closed now';
 const nHofuf = MARKETS.filter((m) => m.area.ar.includes('الهفوف')).length;
 const nMubarraz = MARKETS.filter((m) => m.area.ar.includes('المبرز')).length;
 const heroLead = ar
-  ? `${arCount(MARKETS.length, AR_NOUNS.market)} في الأحساء ثبت قيامها، منها ${nHofuf} في الهفوف و${nMubarraz} في المبرز: أسواقٌ يبيع فيها المزارعون محصول الواحة، وأسواقٌ يومية وشعبية يقصدها أهل الأحساء، بمواقعها في خرائط قوقل.`
-  : `${enCount(MARKETS.length, 'market')} in Al-Ahsa confirmed as running, ${nHofuf} in Hofuf and ${nMubarraz} in Al-Mubarraz: markets where growers sell the oasis harvest, and the daily and popular souqs Al-Ahsa’s people shop at, each with its Google Maps location.`;
+  ? `في هذا الدليل ${arCount(MARKETS.length, AR_NOUNS.market)} في الأحساء ثبت قيامها، منها ${arNumWord(nHofuf, 'm')} في الهفوف و${arNumWord(nMubarraz, 'm')} في المبرز: أسواقٌ يبيع فيها المزارعون محصول الواحة، وأسواقٌ يومية وشعبية يقصدها أهل الأحساء، بمواقعها في خرائط قوقل.`
+  : `This guide lists ${enCount(MARKETS.length, 'market')} in Al-Ahsa that are confirmed as running, ${nHofuf} in Hofuf and ${nMubarraz} in Al-Mubarraz: markets where growers sell the oasis harvest, and the daily and popular souqs Al-Ahsa’s people shop at, each with its Google Maps location.`;
 
 const cards = MARKETS.map((m) => {
   const lv = loadLive()?.places?.[m.slug];
