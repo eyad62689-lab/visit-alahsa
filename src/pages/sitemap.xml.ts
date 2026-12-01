@@ -11,7 +11,11 @@ export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://visit-alahsa.com');
   const abs = (p: string) => new URL(p, base).href;
   const pairs = await sitemapPairs();
-  const lm = (p: Pair) => (p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : '');
+  // Per-URL date when the pair carries one (attraction pages), else the pair's date
+  const lm = (p: Pair, url: string) => {
+    const d = p.urlDates ? p.urlDates[url] : p.lastmod;
+    return d ? `<lastmod>${d}</lastmod>` : '';
+  };
   // صورة الهيرو (jpg بجوار webp في public/img) بإدخال image:image — صفحات المعالم والفعاليات والمقالات
   const img = (p: Pair) => (p.image ? `\n    <image:image><image:loc>${abs(`${p.image}.jpg`)}</image:loc></image:image>` : '');
   const alts = (p: Pair) => {
@@ -30,13 +34,13 @@ export const GET: APIRoute = async ({ site }) => {
 
   const urls: string[] = [];
   for (const p of pairs) {
-    urls.push(`  <url><loc>${abs(p.ar)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.en) urls.push(`  <url><loc>${abs(p.en)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.zh) urls.push(`  <url><loc>${abs(p.zh)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.de) urls.push(`  <url><loc>${abs(p.de)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.ru) urls.push(`  <url><loc>${abs(p.ru)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.ur) urls.push(`  <url><loc>${abs(p.ur)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
-    if (p.tr) urls.push(`  <url><loc>${abs(p.tr)}</loc>${lm(p)}${alts(p)}${img(p)}</url>`);
+    urls.push(`  <url><loc>${abs(p.ar)}</loc>${lm(p, p.ar)}${alts(p)}${img(p)}</url>`);
+    if (p.en) urls.push(`  <url><loc>${abs(p.en)}</loc>${lm(p, p.en)}${alts(p)}${img(p)}</url>`);
+    if (p.zh) urls.push(`  <url><loc>${abs(p.zh)}</loc>${lm(p, p.zh)}${alts(p)}${img(p)}</url>`);
+    if (p.de) urls.push(`  <url><loc>${abs(p.de)}</loc>${lm(p, p.de)}${alts(p)}${img(p)}</url>`);
+    if (p.ru) urls.push(`  <url><loc>${abs(p.ru)}</loc>${lm(p, p.ru)}${alts(p)}${img(p)}</url>`);
+    if (p.ur) urls.push(`  <url><loc>${abs(p.ur)}</loc>${lm(p, p.ur)}${alts(p)}${img(p)}</url>`);
+    if (p.tr) urls.push(`  <url><loc>${abs(p.tr)}</loc>${lm(p, p.tr)}${alts(p)}${img(p)}</url>`);
   }
 
   const xml =

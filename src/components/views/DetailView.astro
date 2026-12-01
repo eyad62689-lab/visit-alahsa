@@ -150,7 +150,8 @@ const jsonLd: object[] = [
 // الصفحة الرقيقة (دون عتبة النشر في lib/publish.ts) تبقى للزائر لكنها noindex وخارج
 // sitemap وhreflang حتى يصل متن مصدري — لا صفحة رقيقة مفهرسة بأربع لغات.
 const thin = isThinAttraction(entry);
-// Visible "updated" line: the page's own last-modified date (its sitemap lastmod, never verifiedAt),
+// Visible "updated" line: this language page's own last-modified date (lib/attraction-dates.ts; the same
+// date as its sitemap lastmod and WebPage.dateModified, never verifiedAt), absent when unknown,
 // under the label already translated in every language (blog.updated).
 const pageUpdated = thin ? undefined : await pageDateModified(Astro.url.pathname);
 // بلا صورة خاصة تُترك للافتراضية بلغة الصفحة (Seo.astro يختارها)

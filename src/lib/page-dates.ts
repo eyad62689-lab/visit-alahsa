@@ -13,6 +13,7 @@ import { TRANSPORT_ALT } from '../data/transport-i18n';
 import { publishedGuides } from './guides';
 import { storesLangs } from './stores';
 import { newestDate } from './git-dates';
+import { attractionLangDates, DATED_LANGS } from './attraction-dates';
 import { isThinAttraction } from './publish';
 import { VISA_GUIDE_ALT } from './visa-guide.mjs';
 import { isUnlisted } from '../i18n/unlisted';
@@ -23,8 +24,9 @@ import type { Lang } from '../i18n/ui';
 // image: مسار صورة الهيرو الأساسي بلا امتداد (نمط /img/اسم) — يصير إدخال image:image في كل صفّ لغة للصفحة
 // perPage: false = the lastmod is not the page's own content date (one data file or ui.ts feeds several
 // pages, or the page shows its own editorial "last reviewed/updated" date): a sitemap hint only, never a
-// page's dateModified. dates: each blog file's own date by path.
-export type Pair = { ar: string; en?: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; lastmod?: string; image?: string; perPage?: false; dates?: Record<string, string> };
+// page's dateModified. dates: each blog file's own date by path. urlDates: each URL's own lastmod, replacing
+// the pair's lastmod for every URL of the pair (attraction pages: per-language date, see attraction-dates.ts).
+export type Pair = { ar: string; en?: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; lastmod?: string; image?: string; perPage?: false; dates?: Record<string, string>; urlDates?: Record<string, string> };
 
 let cached: Promise<Pair[]> | null = null;
 /** Every listed page, grouped by language versions, with its lastmod (see git-dates.ts). */
@@ -128,7 +130,14 @@ async function buildPairs(): Promise<Pair[]> {
         : { ar: href('en')!, lastmod, image, dates };
     }),
     // المعالم الرقيقة (lib/publish.ts) noindex فلا تدخل الخريطة بأي لغة
-    ...items.filter((e) => !isThinAttraction(e)).map((e) => ({ ...attractionAlt(e.data), lastmod: e.filePath ? dateOf(e.filePath) : undefined, image: e.data.heroImage })),
+    // Each language page dated by the last commit that changed what that page shows (attraction-dates.ts)
+    ...items.filter((e) => !isThinAttraction(e)).map((e) => {
+      const alt = attractionAlt(e.data);
+      const byLang = (e.filePath && attractionLangDates().get(e.filePath)) || {};
+      const urlDates = Object.fromEntries(DATED_LANGS.flatMap((l) => (alt[l] && byLang[l] ? [[alt[l]!, byLang[l]!]] : [])));
+      const lastmod = Object.values(urlDates).sort((x, y) => x.localeCompare(y)).at(-1);
+      return { ...alt, lastmod, urlDates, image: e.data.heroImage };
+    }),
     // صفحات المنشآت المفردة وأماكن الإقامة — تدخل الخريطة فقط متى عبر متنُها العتبة، تطابقاً
     // مع حارس getStaticPaths. وإن عبرت لغةٌ دون الأخرى دخلت وحدها بلا hreflang،
     // فلا يُعلَن زوجٌ لصفحة غير مولَّدة (docs/قرار-بنية-صفحات-المنشآت.md).
@@ -168,7 +177,8 @@ export async function pageDateModified(pathname: string): Promise<string | undef
       if (p.perPage === false || !p.lastmod) continue;
       for (const k of ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const satisfies readonly Lang[]) {
         const path = p[k];
-        if (path) m.set(path, p.dates?.[path] ?? p.lastmod);
+        const date = path && (p.urlDates ? p.urlDates[path] : (p.dates?.[path] ?? p.lastmod));
+        if (path && date) m.set(path, date);
       }
     }
     return m;
