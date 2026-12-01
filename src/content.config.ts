@@ -235,6 +235,12 @@ const attractions = defineCollection({
     // بدونه يبقى الوصف = answer ثم summary كما كان.
     description: z.string().optional(),
     description_en: z.string().optional(),
+    // offSeasonDescription: the page description once the dated event edition held at this attraction has
+    // ended (EVENT_META venue = this file, endISO passed). Same length bounds as description; its sentences
+    // come from summary or the page body only (never from answer, which is withdrawn with the edition).
+    // Both languages or neither; C24 requires it exactly where a dated edition is linked.
+    offSeasonDescription: z.string().optional(),
+    offSeasonDescription_en: z.string().optional(),
     hoursSpec: z.array(z.object({
       days: z.string().regex(/^(Mo|Tu|We|Th|Fr|Sa|Su)( (Mo|Tu|We|Th|Fr|Sa|Su))*$/),
       opens: z.string().regex(/^\d{2}:\d{2}$/),
@@ -273,6 +279,15 @@ const attractions = defineCollection({
     message: `وصف الصفحة بين ${DESC_MIN} و${DESC_MAX} نقطة ترميز`,
   }).refine((a) => descriptionSourceOk(a, 'ar') && descriptionSourceOk(a, 'en'), {
     message: 'كل جملة من الوصف جزء حرفي من answer إن وُجد، وإلا من summary أو متن الصفحة بلغتها — لا جملة مضافة من خارج الصفحة',
+  }).refine((a) => Boolean(a.offSeasonDescription) === Boolean(a.offSeasonDescription_en), {
+    message: 'offSeasonDescription and offSeasonDescription_en together or neither',
+  }).refine((a) => [a.offSeasonDescription, a.offSeasonDescription_en].every((s) => !s || (cp(s) >= DESC_MIN && cp(s) <= DESC_MAX)), {
+    message: `offSeasonDescription between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => (['ar', 'en'] as const).every((l) => descriptionSourceOk({
+    summary: a.summary, summary_en: a.summary_en, body_en: a.body_en,
+    description: a.offSeasonDescription, description_en: a.offSeasonDescription_en,
+  }, l)), {
+    message: 'every offSeasonDescription sentence is a literal part of summary or the page body in its language (not of answer)',
   }),
 });
 

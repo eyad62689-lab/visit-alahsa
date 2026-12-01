@@ -98,6 +98,11 @@ seo:
   benefit: guide
 description: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
 description_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
+# After the palm-village event edition ends (events.ts endISO), answer/description/seoTitle above are
+# withdrawn: the description becomes the pair below (summary, and the first sentence of body_en) and the
+# title the composed one from seo.
+offSeasonDescription: "وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة: متاجر تمور ومطاعم ومقاهٍ وأجنحة حرف ومتحف النخلة."
+offSeasonDescription_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the palm groves of the Al-Ahsa Oasis."
 faq:
   - q: "متى تقام النسخة الجديدة من قرية النخيل؟"
     a: "من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027، والتذاكر تُحجز مسبقاً عبر صفحة الحجز الرسمية. وتستقبل الزوار يومياً من 4 عصراً حتى منتصف الليل."

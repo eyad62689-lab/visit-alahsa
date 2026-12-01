@@ -1370,16 +1370,44 @@ async function main() {
     const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
     let answerPages = 0;
     let descPages = 0;
+    let editionPages = 0;
     const squash = (t) => t.replace(/\s+/g, ' ').trim();
+    // Dated event editions held at an attraction (EVENT_META venue = attraction file id, with endISO): after
+    // endISO (Saudi day, as editionOver in src/data/events.ts) the page must carry no answer paragraph, the
+    // offSeasonDescription pair as its meta description and not the hand-written seoTitle; before it, the
+    // answer, description and seoTitle as written. The check day is the Riyadh day at check time.
+    const evMeta = parseEventsSource(SOURCES.events).meta;
+    if (!evMeta) problems.push('EVENT_META غير مقروء ثابتاً — تعذّر ربط المعالم بنسخ فعالياتها المؤرَّخة');
+    const checkDay = riyadhDay();
     for (const f of attrFiles) {
       const head = heads[f];
       const slugAr = fmField(head, 'slug_ar');
       const slugEn = fmField(head, 'slug_en');
       if (!slugAr || !slugEn) continue;
-      const src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1] };
+      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(src.ar) !== Boolean(src.en)) problems.push(`${f}: answer بلغة واحدة`);
-      const dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1] };
+      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(dsrc.ar) !== Boolean(dsrc.en)) problems.push(`${f}: description بلغة واحدة`);
+      const osrc = { ar: head.match(/^offSeasonDescription:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^offSeasonDescription_en:\s*"(.*)"\s*$/m)?.[1] };
+      if (Boolean(osrc.ar) !== Boolean(osrc.en)) problems.push(`${f}: offSeasonDescription بلغة واحدة`);
+      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1] };
+      const fileId = f.replace(/\.md$/, '');
+      const dated = Object.entries(evMeta ?? {}).filter(([, m]) => m?.venue === fileId && typeof m?.endISO === 'string');
+      if (dated.length > 1) problems.push(`${f}: ${dated.length} نسخ فعاليات مؤرَّخة في المعلم نفسه (${dated.map(([id]) => id).join('، ')})`);
+      const edition = dated[0];
+      if (edition && (src.ar || dsrc.ar || tsrc.ar || tsrc.en) && !osrc.ar) problems.push(`${f}: تقام فيه نسخة ${edition[0]} المؤرَّخة (حتى ${edition[1].endISO}) بلا offSeasonDescription لما بعدها`);
+      if (!edition && osrc.ar) problems.push(`${f}: offSeasonDescription بلا نسخة فعالية مؤرَّخة في المعلم (venue + endISO في EVENT_META)`);
+      const over = Boolean(edition) && checkDay > edition[1].endISO;
+      if (over) { src = { ar: undefined, en: undefined }; dsrc = osrc; }
+      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`]]) {
+        if (!edition || !tsrc[l]) continue;
+        const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
+        if (!existsSync(fp)) continue;
+        editionPages++;
+        const pageTitle = unesc((await readText(fp)).match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+        if (over && pageTitle.includes(tsrc[l])) problems.push(`${p}: انتهت نسخة ${edition[0]} (${edition[1].endISO}) والعنوان ما زال seoTitle الخاص بها`);
+        if (!over && !pageTitle.startsWith(`${tsrc[l]} `)) problems.push(`${p}: العنوان المنشور لا يبدأ بـseoTitle في المصدر`);
+      }
       const pages = [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, `/${l}/attractions/${slugEn}/`])]
         .map(([l, p]) => [l, p, path.join(DIST, decodeURIComponent(p), 'index.html')]).filter(([, , fp]) => existsSync(fp));
       for (const [l, p, fp] of pages) {
@@ -1460,7 +1488,7 @@ async function main() {
     if (tables < 6 || attrPages < 100 || ldCount < 300 || answerPages < 30 || unescoAll.length < 12 || descPages < 100) fail('C24', `الحارس صار فارغاً: ${tables} جداول، ${attrPages} صفحة معلم، ${ldCount} كتلة ld+json، ${answerPages} فقرة إجابة، ${descPages} وصفاً مخصّصاً، ${unescoAll.length} مكوّن يونسكو — المتوقع ≥6 و≥100 و≥300 و≥30 و≥100 و≥12`);
     else if (hoursPages < 16 || feePages < 40) fail('C24', `المواعيد المبنيَنة في ${hoursPages} صفحة والرسوم في ${feePages} — المتوقع ≥16 و≥40 (تراجع في المصدر؟)`);
     else if (problems.length) fail('C24', `الجداول/المواعيد المبنيَنة/الإجابات/اليونسكو: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
+    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
   }
 
   // ── C25: الربط الداخلي (الخطوة 9 من خطة التفاعل العالمي، ف4) ──

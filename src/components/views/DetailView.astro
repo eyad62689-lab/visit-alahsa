@@ -25,6 +25,7 @@ import ShareButton from '../ShareButton.astro';
 import { mentionsOf } from '../../lib/related';
 import { trailHref, trailsForAttraction } from '../../lib/trails';
 import { trailText, type TrailLang } from '../../data/trails';
+import { venueEditionOver } from '../../data/events';
 
 interface Props { entry: CollectionEntry<'attractions'>; lang: Lang; alt: AltLinks; }
 const { entry, lang, alt } = Astro.props;
@@ -49,7 +50,11 @@ const title = pick(a.title, a.title_en, a.title_zh, a.title_de, a.title_ru, a.ti
 const summary = pick(a.summary, a.summary_en, a.summary_zh, a.summary_de, a.summary_ru, a.summary_ur, a.summary_tr);
 // فقرة الإجابة (الخطوة 8 من خطة التفاعل العالمي): 35–45 كلمة من المتن والبطاقة تتصدّر المتن
 // وتكون وصف الصفحة — عربي/إنجليزي فقط (zh/de/ru عبر خطوط الترجمة حصراً)، ويحرسها C24.
-const answer = ar ? a.answer : lang === 'en' ? a.answer_en : undefined;
+// Attraction hosting a dated event edition (EVENT_META venue + endISO): once that edition ends, the
+// edition-specific answer, description and hand-written title give way to offSeasonDescription and the
+// composed title, at the next build after endISO (single date source: the event's endISO).
+const offSeason = venueEditionOver(entry.id.replace(/\.md$/, ''));
+const answer = offSeason ? undefined : ar ? a.answer : lang === 'en' ? a.answer_en : undefined;
 // عنوان قسم الصور بلغة الصفحة بلا تراجع لغة أخرى: الغائب يعطي العنوان الافتراضي من قاموسها
 const galleryH = (ar ? a.galleryTitle : zh ? a.galleryTitle_zh : de ? a.galleryTitle_de : ru ? a.galleryTitle_ru : ur ? a.galleryTitle_ur : tr ? a.galleryTitle_tr : a.galleryTitle_en) ?? t('det.fromPlace');
 // زر الإجراء الخارجي: لا يظهر في لغة بلا نصّه (لا تراجع لنصّ لغة أخرى)؛ غير العربية تفتح الرابط الإنجليزي
@@ -59,10 +64,12 @@ const cta = a.cta && ctaLabel ? {
   note: ar ? a.cta.note : zh ? a.cta.note_zh : de ? a.cta.note_de : ru ? a.cta.note_ru : ur ? a.cta.note_ur : tr ? a.cta.note_tr : a.cta.note_en,
 } : undefined;
 // وصف الصفحة: description المخصّص (ar/en فقط، جمل حرفية من الإجابة أو النبذة) ثم الإجابة ثم النبذة.
-const customDescription = ar ? a.description : lang === 'en' ? a.description_en : undefined;
+const customDescription = offSeason
+  ? (ar ? a.offSeasonDescription : lang === 'en' ? a.offSeasonDescription_en : undefined)
+  : (ar ? a.description : lang === 'en' ? a.description_en : undefined);
 const description = customDescription ?? answer ?? summary;
 // عنوان <title> المبنيّ بنية (الاسم في المكان: الفائدة) لـar/en فقط؛ بقية اللغات كما هي. H1 والفتات لا يتغيران.
-const seoTitle = ar || lang === 'en' ? attractionTitle(entry, lang) : title;
+const seoTitle = ar || lang === 'en' ? attractionTitle(entry, lang, { editionOver: offSeason }) : title;
 // المعلم الحامل لمعرّف مكوّن يونسكو يربط صفحة المكوّنات بلغة الصفحة (بلغاتها الخمس منذ المرحلة هـ)
 const unescoHref = a.unesco ? staticHref('unesco', lang) : undefined;
 // الشارة برقم المكوّن وشرحه حيث يحمل قاموس اللغة det.unescoNo؛ وإلا الصيغة السابقة (التسمية · الرقم)
