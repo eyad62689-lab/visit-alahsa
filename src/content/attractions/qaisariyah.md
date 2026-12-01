@@ -58,11 +58,12 @@ hoursSpec:
 fee: { free: true }
 answer: "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها، يعود لأكثر من قرنين. متاجره المتراصّة تبيع البشت الحساوي والحِرف من الخوص والفخار والتمور والقهوة والبهارات. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني."
 answer_en: "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs, over two centuries old. Its close-packed shops sell the Hasawi bisht, palm-frond and pottery crafts, dates, coffee and spices. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry."
-# عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
+# عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء» (أكثر الاستعلامات «سوق القيصرية الأحساء»، والهفوف وحيّ الرفعة في الوصف)،
+# والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
-  place: "الهفوف"
-  place_en: "Hofuf"
+  place: "الأحساء"
+  place_en: "Al-Ahsa"
   benefit: hours-fees
 description: "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني."
 description_en: "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry."
