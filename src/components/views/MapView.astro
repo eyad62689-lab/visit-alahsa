@@ -7,7 +7,7 @@ import ShareButton from '../ShareButton.astro';
 import { getCollection } from 'astro:content';
 import { catLabel, CATEGORY_ORDER } from '../../lib/categories';
 import { attractionHref, staticHref, TRANSPORT_ALL } from '../../lib/routes';
-import { arCount, AR_NOUNS } from '../../lib/ar-count';
+import { arPlaces } from '../../lib/seo-title';
 import { srcsetFor } from '../../lib/images';
 import { DIST_LABELS } from '../../lib/distance';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -86,11 +86,12 @@ const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.l
 // ar/en: the H1 names the place, and the lead (count first) says where Al-Ahsa is, in the home page's
 // wording, with a link to the transport page.
 const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
-const arSights = arCount(points.length, AR_NOUNS.sight);
+// the map also plots souqs, parks and farms, so it counts places, not sights (the attractions index's noun)
+const arPlacesN = arPlaces(points.length);
 const loc = ar
-  ? { word: /^\d/.test(arSights) ? arSights.replace(/^\d+ /, '') : null, phrase: arSights, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي معلم لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
+  ? { word: /^\d/.test(arPlacesN) ? arPlacesN.replace(/^\d+ /, '') : null, phrase: arPlacesN, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
   : lang === 'en'
-    ? { word: points.length === 1 ? 'sight' : 'sights', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
+    ? { word: points.length === 1 ? 'place' : 'places', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
     : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.

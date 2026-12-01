@@ -26,7 +26,6 @@ export const AR_NOUNS = {
   trail: { one: 'مسار واحد', two: 'مساران', few: 'مسارات', many: 'مساراً', sing: 'مسار' },
   market: { one: 'سوق واحد', two: 'سوقان', few: 'أسواق', many: 'سوقاً', sing: 'سوق' },
   fruit: { one: 'ثمرة واحدة', two: 'ثمرتان', few: 'ثمار', many: 'ثمرةً', sing: 'ثمرة' },
-  sight: { one: 'معلم واحد', two: 'معلمان', few: 'معالم', many: 'معلماً', sing: 'معلم' },
   district: { one: 'حي واحد', two: 'حيّان', few: 'أحياء', many: 'حياً', sing: 'حي' },
   chalet: { one: 'شاليه واحد', two: 'شاليهان', few: 'شاليهات', many: 'شاليهاً', sing: 'شاليه' },
   inn: { one: 'نُزل تراثي واحد', two: 'نُزلان تراثيان', few: 'نُزل تراثية', many: 'نُزلاً تراثياً', sing: 'نُزل تراثي' },

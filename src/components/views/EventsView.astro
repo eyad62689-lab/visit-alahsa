@@ -34,8 +34,9 @@ const evAr = (n: number, adj: string, adjDual: string) => (n === 1 ? `فعالي
 const firstTwo = (list: Ev[]) => [...list].filter((e) => !e.oneOff).sort((a, b) => a.start - b.start).slice(0, 2).map((e) => e.name);
 const exAr = firstTwo(EVENTS_AR);
 const exEn = firstTwo(EVENTS_EN);
-const answerAr = `تعود إلى الأحساء كل عام ${evAr(nRecurring, 'سنوية', 'سنويتان')} في مواسمها${exAr.length ? `، منها ${exAr.join(' و')}` : ''}${hasOneOff ? '، إلى جانب ما يُعلَن من فعاليات مؤقتة' : ''}؛ ولكلٍّ منها هنا موسمها وموقعها والجهات المنظّمة لها.`;
-const answerEn = `${enCount(nRecurring, 'annual event')} return to Al-Ahsa each year in their season${exEn.length ? `, including ${joinList(exEn, 'en')}` : ''}${hasOneOff ? ', alongside limited-time events as they are announced' : ''}; each lists its season, location and organisers.`;
+const answerAr = `في هذه الصفحة ${evAr(nRecurring, 'سنوية', 'سنويتان')} في الأحساء تعود كل عام في مواسمها${exAr.length ? `، منها ${exAr.join(' و')}` : ''}${hasOneOff ? '، إلى جانب ما يُعلَن من فعاليات مؤقتة' : ''}؛ ولكلٍّ منها موسمها وموقعها والجهات المنظّمة لها.`;
+// event names are quoted titles, so no article is needed whatever the name
+const answerEn = `This page covers ${enCount(nRecurring, 'annual event')} in Al-Ahsa${exEn.length ? `, among them ${joinList(exEn.map((n) => `“${n}”`), 'en')}` : ''}${hasOneOff ? ', alongside limited-time events as they are announced' : ''}; each lists its season, location and organisers.`;
 
 const C = localize(lang, {
   ar: {
