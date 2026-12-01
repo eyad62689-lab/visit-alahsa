@@ -84,7 +84,9 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     gate: {
       title: 'الأحساء: أكبر واحةٍ في العالم تتكشّف لك، فصلاً بعد فصل',
       // الموضع في أول البطل (2026-10-20): القارئ الأعمى الصيني لم يعرف أين الأحساء حتى الفصل الرابع
-      lead: 'في المنطقة الشرقية من المملكة العربية السعودية: ماءٌ تحت الرمل، وجبلٌ تسكنه الكهوف، وأسواقٌ تعاقبت عليها الأجيال. هذا دليل الأحساء السياحي لزيارة الأحساء — مرّر لتبدأ الحكاية.',
+      // definition first (quotable): place, main cities, the two distinctions — facts from oasis-facts.ts and llms.txt key facts.
+      // Length capped by the previous hero: 5 lines at 375 px, 2 lines at 1280 px — shorten the text rather than grow the hero.
+      lead: 'الأحساء (بالإنجليزية: Al-Ahsa) محافظة بالمنطقة الشرقية من المملكة العربية السعودية تضم الهفوف والمبرز، وواحتها أكبر واحة في العالم بحسب غينيس وتراث عالمي لليونسكو منذ 2018.',
       begin: 'ابدأ الحكاية',
       skip: 'انتقل إلى التخطيط',
     },
@@ -156,7 +158,9 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     paths: { attractions: '/en/attractions/', map: '/en/map/', plan: '/en/plan-your-trip/', myTrip: '/en/plan/', trails: '/en/trails/' },
     gate: {
       title: 'Al-Ahsa: The world’s largest oasis, unfolding chapter by chapter',
-      lead: 'In Saudi Arabia’s Eastern Province: water beneath the sand, a mountain of caves, and souqs passed down through generations. Your guide to Al-Ahsa tourist attractions and things to do starts here — scroll to begin.',
+      // no Arabic script here: it made /en/ request the Arabic font faces.
+      // Length capped by the previous hero: 7 lines at 375 px, 3 lines at 1280 px.
+      lead: 'Al-Ahsa, a governorate in Saudi Arabia’s Eastern Province, includes the cities of Hofuf and Al-Mubarraz. Its oasis, the world’s largest per Guinness World Records, has been a UNESCO World Heritage Site since 2018.',
       begin: 'Begin the story',
       skip: 'Skip to planning',
     },
