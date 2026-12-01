@@ -13,6 +13,8 @@ import { catLabel } from '../../lib/categories';
 import { staticHref } from '../../lib/routes';
 import { unescoOasisNode } from '../../lib/schema';
 import { isThinAttraction } from '../../lib/publish';
+import { pageDateModified } from '../../lib/page-dates';
+import { formatDate } from '../../lib/dates';
 import { attractionTitle } from '../../lib/seo-title';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { ui, type Lang } from '../../i18n/ui';
@@ -148,6 +150,10 @@ const jsonLd: object[] = [
 // الصفحة الرقيقة (دون عتبة النشر في lib/publish.ts) تبقى للزائر لكنها noindex وخارج
 // sitemap وhreflang حتى يصل متن مصدري — لا صفحة رقيقة مفهرسة بأربع لغات.
 const thin = isThinAttraction(entry);
+// Visible "updated" line: this language page's own last-modified date (lib/attraction-dates.ts; the same
+// date as its sitemap lastmod and WebPage.dateModified, never verifiedAt), absent when unknown,
+// under the label already translated in every language (blog.updated).
+const pageUpdated = thin ? undefined : await pageDateModified(Astro.url.pathname);
 // بلا صورة خاصة تُترك للافتراضية بلغة الصفحة (Seo.astro يختارها)
 const ogImage = a.heroImage ? `${a.heroImage}.jpg` : undefined;
 
@@ -249,6 +255,7 @@ const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTa
       <article class="prose" data-reveal>
         {answer && <p class="answer" data-answer>{answer}</p>}
         {ar && Content ? <Content /> : bodyBlocks.map((b) => b.tag === 'h2' ? <h2 class="prose-h2">{b.text}</h2> : b.tag === 'h3' ? <h3 class="prose-h3">{b.text}</h3> : <p>{b.text}</p>)}
+        {pageUpdated && <p class="info-note" data-page-updated><time datetime={pageUpdated}>{t('blog.updated')} {formatDate(new Date(`${pageUpdated}T12:00:00Z`), lang)}</time></p>}
       </article>
 
       <aside class="att-aside" data-reveal>

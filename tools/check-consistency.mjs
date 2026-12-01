@@ -710,7 +710,9 @@ async function main() {
   {
     const PALM_CLAIM = [
       { lang: 'ar', re: /أكبر\s+واحة[ٍِ]?\s+نخيل/ },
+      { lang: 'ar', re: /أكبر\s+واحة[ٍِ]?\s+طبيعي/ },
       { lang: 'en', re: /largest\s+(?:natural\s+)?palm\s+oasis/i },
+      { lang: 'en', re: /largest\s+natural\s+oasis/i },
       { lang: 'zh', re: /最大的(?:天然)?(?:椰枣|棕榈)绿洲/ },
       { lang: 'de', re: /größten?\s+Palmenoase/i },
       // الروسية أُضيفت مع دفعة ui.ru (2026-09-05): رصدت المرحلة 4 أن /ru/ كانت بلا حارس
@@ -732,12 +734,30 @@ async function main() {
       }
       if (OK_CLAIM.test(html)) carriers++;
     }
+    // Web app manifests carry the claim too (install prompt, store listings): scan every
+    // site.webmanifest in dist (root Arabic one and the per-language ones).
+    const manifests = [path.join(DIST, 'site.webmanifest')];
+    for (const d of await readdir(DIST, { withFileTypes: true })) {
+      if (d.isDirectory() && existsSync(path.join(DIST, d.name, 'site.webmanifest'))) {
+        manifests.push(path.join(DIST, d.name, 'site.webmanifest'));
+      }
+    }
+    let manifestsScanned = 0;
+    for (const f of manifests) {
+      if (!existsSync(f)) continue;
+      manifestsScanned++;
+      const text = await readText(f);
+      for (const { lang, re } of PALM_CLAIM) {
+        if (re.test(text)) offenders.push(`${path.relative(DIST, f)} (${lang})`);
+      }
+    }
+    if (manifestsScanned === 0) offenders.push('site.webmanifest (missing: nothing scanned)');
     if (offenders.length) {
       fail('C15', `دعوى «واحة نخيل» أو جمع «الواحات» عاد في ${offenders.length} صفحة: ${offenders.slice(0, 4).join(', ')} — غينيس تقول «Largest oasis»`);
     } else if (carriers === 0) {
       fail('C15', 'لا صفحة تحمل دعوى «أكبر واحة في العالم» — الحارس صار فارغاً، تحقّق من الصياغة');
     } else {
-      pass('C15', `دعوى «أكبر واحة في العالم» موحّدة في ${carriers} صفحة — بلا محدِّد نخيل في أي لغة`);
+      pass('C15', `دعوى «أكبر واحة في العالم» موحّدة في ${carriers} صفحة — بلا محدِّد نخيل في أي لغة (و${manifestsScanned} بيانات تطبيق)`);
     }
   }
 
