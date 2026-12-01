@@ -11,7 +11,7 @@ import DataTable from '../DataTable.astro';
 import { practicalTable } from '../../lib/tables';
 import { VISA_LANGS, visaHref } from '../../lib/visa-guide.mjs';
 import { getCollection } from 'astro:content';
-import { blogHref, guidesHref, toolsHref } from '../../lib/routes';
+import { aboutHref, blogHref, guidesHref, toolsHref } from '../../lib/routes';
 import { TRANSPORT_LANGS, transportHref } from '../../data/transport-i18n';
 import { guidesListed } from '../../lib/guides';
 import ChapterPlan from '../home/ChapterPlan.astro';
@@ -35,7 +35,7 @@ const posts = ar || lang === 'en' ? await getCollection('blog', ({ data }) => !d
 const postHref = (key: string) => { const p = posts.find((x) => x.data.key === key); return p ? blogHref(p.data) : null; };
 const ITIN = ar
   ? {
-      h: 'جدول سياحي في الأحساء',
+      h: 'ما الجدول السياحي المناسب لأيامك في الأحساء؟',
       lead: 'ثلاث طرق لترتيب أيامك: جدول ليوم واحد، وجدول ليومين، ومخطّط يبني لك مساراً من يوم إلى ثلاثة أيام.',
       items: [
         { href: postHref('24-hours-itinerary'), h: 'يوم واحد في الأحساء', d: 'جدول 24 ساعة لزائر عابر.' },
@@ -44,7 +44,7 @@ const ITIN = ar
       ],
     }
   : {
-      h: 'Al-Ahsa itineraries',
+      h: 'Which Al-Ahsa itinerary fits your days?',
       lead: 'Three ways to arrange your days: a one-day plan, a two-day plan, and a planner that builds a route for one to three days.',
       items: [
         { href: postHref('24-hours-itinerary'), h: 'One day in Al-Ahsa', d: 'A 24-hour itinerary for the passing visitor.' },
@@ -67,14 +67,14 @@ const C = localize(lang, {
   ar: {
     eyebrow: 'خطّط لرحلتك',
     title: 'كلُّ ما تحتاجه قبل أن تنطلق',
-    lead: 'معلومات عملية موجزة تجعل رحلتك سلسة من الوصول إلى الوداع.',
+    lead: 'يكفي يومٌ واحد لجولة مكثفة على أبرز معالم الأحساء، ويومان لترى الهفوف التراثية ثم الواحة وساحلها. تصلها من الرياض بالقطار أو بالسيارة أو جوّاً، وتجد هنا مخطّطاً يرتّب لك من يوم إلى ثلاثة أيام، وجدولين جاهزين ليوم وليومين، ومعلومات الوصول والمواسم ونصائح الزيارة.',
     getThereH: 'كيف تصل إلى الأحساء؟',
     getThere: [
       { icon: 'air', h: 'جوّاً', d: 'مطار الأحساء الدولي يستقبل رحلاتٍ داخلية ودولية؛ وتتغيّر الوجهات والجداول فيُنصح بالتأكد قبل الحجز. وبديلاً عنه، مطار الملك فهد الدولي بالدمام يبعد نحو ساعتين بالسيارة ويتيح وجهاتٍ أوسع.' },
       { icon: 'road', h: 'برّاً', d: 'تبعد عن الرياض نحو 326 كم (قرابة 3 ساعات و20 دقيقة)، وقريبةٌ من الدمام والخبر عبر شبكة طرقٍ سريعة جيدة.' },
       { icon: 'rail', h: 'بالقطار', d: 'للهفوف محطةٌ على خط سكة حديد الرياض–الدمام (شركة سار). من الرياض هي الأسرع والأريح (نحو ساعتين وعشر دقائق)، ومن الدمام نحو ساعة إلى ساعة ونصف، ويتوقف القطار أيضاً في بقيق القريبة على المسار نفسه — خيارٌ ممتاز للقادمين من العاصمة والمنطقة الشرقية.' },
     ],
-    practicalH: 'معلومات عملية',
+    practicalH: 'ماذا تحتاج أن تعرف قبل زيارة الأحساء؟',
     practical: [
       { k: 'أفضل وقت لزيارة الأحساء', v: 'وجهةٌ على مدار العام؛ الأجواء ألطف من أكتوبر إلى مارس، والصيف موسم خيراتٍ وتجاربَ مسائية.' },
       { k: 'الإقامة', v: 'فنادق ومنتجعات حديثة في الواحة، إضافةً إلى نُزلٍ تراثية تمنح تجربة محلية أصيلة.' },
@@ -92,6 +92,9 @@ const C = localize(lang, {
     faqH: 'أسئلة شائعة',
     faq: [
       { q: 'ماذا يوجد في الأحساء سياحة؟', a: 'الأحساء أكبر واحة في العالم (موسوعة غينيس 2020م) وموقع تراث عالمي مسجّل في اليونسكو منذ 2018م. تجمع بين المعالم الطبيعية كجبل القارة بكهوفه وبحيرة الأصفر والعيون، والتراث العمراني في الهفوف كقصر إبراهيم وسوق القيصرية ومسجد جواثا، إضافةً إلى مزارع النخيل وثمار الواحة وأكلاتها الشعبية — وجهة عائلية تجمع التاريخ والطبيعة والضيافة.' },
+      { more: ['transport'], q: 'أين تقع الأحساء؟', a: 'الأحساء محافظة في المنطقة الشرقية من المملكة العربية السعودية، ومن مدنها الرئيسية الهفوف والمبرز. يمرّ بها قطار الرياض–الدمام، وتصلها الطرق السريعة من الرياض والدمام، وفيها مطار الأحساء الدولي.' },
+      { more: ['srcAr', 'srcEn'], q: 'ما اسم الأحساء بالإنجليزية؟', a: 'تُكتب الأحساء بالإنجليزية Al-Ahsa، وبهذا الاسم سُجّلت واحتها في قائمة اليونسكو للتراث العالمي (Al-Ahsa Oasis). وقد تُكتب Al-Hasa، ومن أسمائها الشائعة بين أهلها «الحسا».' },
+      { more: ['day1', 'day2'], q: 'كم يوماً تكفي لزيارة الأحساء؟', a: 'يومٌ واحد يكفي لجولة مكثفة على أبرز المعالم، ويومان يتيحان لك الهفوف التراثية في يوم والواحة وساحلها في اليوم التالي. وإن كان معك ثلاثة أيام، فمخطّط الرحلة في أعلى هذه الصفحة يرتّب لك مساراً من يوم إلى ثلاثة أيام بحسب ما يشدّك.' },
       { q: 'ما هي أبرز الأماكن السياحية في الأحساء؟', a: 'من أبرزها: جبل القارة وكهوفه وقرية «أرض الحضارات» التراثية، وقصر إبراهيم التاريخي، وسوق القيصرية التراثي، ومسجد جواثا (من أقدم مساجد الإسلام)، وبحيرة الأصفر، وقصر صاهود بالمبرّز. تصفّح صفحة «المعالم» لقائمة كاملة يمكنك إضافتها إلى «معالمي المحفوظة».' },
       { q: 'ما هي مواعيد وأوقات العمل في جبل القارة؟', a: `يفتح يومياً من 8:00 صباحاً حتى 11:00 مساءً (وقد تُمدّد المواعيد في العطلات)، ورسوم الدخول 50 ريالاً للبالغين تُحجز تذاكرها عبر «أرض الحضارات». يُفضّل تأكيد المواعيد قبل الزيارة فقد تتغيّر موسمياً.` },
       { q: 'متى يفتح سوق القيصرية في الأحساء؟', a: `يعمل السوق من السبت إلى الخميس صباحاً من 8 حتى 11:30، ومساءً من 4 حتى 11 مساءً، أما الجمعة فمساءً فقط من 4 حتى 11، والدخول مجاني. وأفضل أوقاته المساء، حين يشتدّ نبض السوق.` },
@@ -103,6 +106,7 @@ const C = localize(lang, {
       { more: 'stay', q: 'ما هي أفضل فنادق وشاليهات الأحساء؟', a: 'تضمّ الأحساء فنادق ومنتجعات حديثة موزّعة في الهفوف والمبرّز، إضافةً إلى نُزلٍ ومنازل تراثية وشاليهات ومزارع للإيجار تمنح تجربة محلية أصيلة وسط النخيل. لاختيار الأنسب لميزانيتك وموقعك، قارن الخيارات والتقييمات عبر منصّات الحجز الموثوقة. (لا نرشّح منشآت بعينها حفاظاً على حياد المعلومة.)' },
       { q: 'بماذا تشتهر الأحساء في الطعام والمنتجات المحلية؟', a: 'تشتهر الأحساء بتمور الخلاص الذهبية (أشهر أصنافها)، والأرز الأحسائي الأحمر، والأكلات الشعبية كالهريس والبلاليط وخبز التمر (الخبز الأحمر). ومن ثمار الواحة: التين الأحسائي واللومي والكنار والرمان السواري. وفي الحِرف يبرز البشت الحساوي المطرّز بخيوط الزري، إلى جانب الفخار والخوص والبخور والعطور من سوق القيصرية.' },
       { q: 'لماذا سميت الأحساء بهذا الاسم؟', a: '«الأحساء» جمعُ «حِسْي»: الماء العذب الذي يجري ويُختزَن تحت طبقةٍ رقيقةٍ من الرمل، تكشفه اليد فلا يلبث أن يفور. وهو وصفٌ دقيق لهذه الأرض: واحةٌ سخيّةٌ بعيونها وأفلاجها ومياهها الجوفية التي جعلتها أكبر واحة في العالم.' },
+      { more: ['about'], q: 'هل «زوروا الأحساء» موقع رسمي؟', a: 'لا. «زوروا الأحساء» مبادرة مستقلة لا تتبع أي جهة حكومية ولا تنطق باسمها، وتذكر المصادر الرسمية وتربطها حيث تعتمد عليها.' },
       { more: 'dining', q: 'ما هي أفضل مطاعم الفطور الشعبي في الأحساء؟', a: 'يُقدَّم الفطور الأحسائي والأكلات الشعبية (الأرز الأحسائي الأحمر، البلاليط، الهريس، خبز التمر (الخبز الأحمر)) في عددٍ من المطاعم التراثية في الهفوف، وتتيح بعض المزارع تجربة فطور أحسائي وسط الطبيعة. ولاختيار الأنسب حالياً ننصح بمراجعة التقييمات المحلية المحدّثة. (لا نرشّح مطاعم بعينها حفاظاً على حياد المعلومة.)' },
     ],
     ctaH: 'جاهز؟ ابدأ بجمع معالمك',
@@ -115,14 +119,14 @@ const C = localize(lang, {
   en: {
     eyebrow: 'Plan your trip',
     title: 'Everything you need before you go',
-    lead: 'Concise, practical information to make your trip smooth from arrival to departure.',
-    getThereH: 'How to get to Al-Ahsa',
+    lead: 'One day is enough for a brisk tour of Al-Ahsa’s highlights; two days let you see heritage Hofuf, then the oasis and its coast. Reach it from Riyadh by train, road or air, and find here a planner for one to three days, ready one-day and two-day itineraries, and practical advice on arrival, seasons and visiting.',
+    getThereH: 'How do you get to Al-Ahsa?',
     getThere: [
       { icon: 'air', h: 'By air', d: 'Al-Ahsa International Airport handles domestic and international flights; routes and schedules change, so confirm before booking. Alternatively, King Fahd International Airport in Dammam is about a two-hour drive away and offers wider connections.' },
       { icon: 'road', h: 'By road', d: 'About 326 km from Riyadh (around 3 hours 20 minutes), and close to Dammam and Khobar via a good highway network.' },
       { icon: 'rail', h: 'By train', d: 'Hofuf has a station on the Riyadh–Dammam railway (SAR). From Riyadh it is the fastest and most comfortable option (around two hours and ten minutes); from Dammam it is roughly one to one and a half hours, and the train also stops at nearby Abqaiq (Buqayq) on the same line — an excellent choice from the capital and the Eastern Province.' },
     ],
-    practicalH: 'Practical information',
+    practicalH: 'What should you know before visiting Al-Ahsa?',
     practical: [
       { k: 'Best time to visit Al-Ahsa', v: 'A year-round destination; the air is gentlest from October to March, while summer is a season of bounty and evening experiences.' },
       { k: 'Accommodation', v: 'Modern hotels and resorts across the oasis, plus heritage inns that offer an authentic local stay.' },
@@ -140,6 +144,8 @@ const C = localize(lang, {
     faqH: 'Frequently asked questions',
     faq: [
       { q: 'Is Al-Ahsa worth visiting?', a: 'Absolutely. Al-Ahsa is the world’s largest oasis (Guinness 2020) and a UNESCO World Heritage Site (2018). It pairs natural wonders — Al-Qarah Mountain’s caves, Al-Asfar Lake and the freshwater springs — with living heritage in Hofuf: Qasr Ibrahim, Qaisariyah Souq and Jawatha Mosque, plus palm groves, oasis fruits and distinctive local cuisine. A welcoming, family-friendly destination blending history, nature and hospitality.' },
+      { more: ['transport', 'srcEn'], q: 'Where is Al-Ahsa?', a: 'Al-Ahsa (Arabic: الأحساء) is a governorate in Saudi Arabia’s Eastern Province; its main cities include Hofuf and Al-Mubarraz. It sits on the Riyadh–Dammam railway, is linked by highway to both cities, and has its own Al-Ahsa International Airport. The name is also written Al-Hasa.' },
+      { more: ['day1', 'day2'], q: 'How many days do you need in Al-Ahsa?', a: 'One day is enough for a brisk tour of the highlights; two days give you heritage Hofuf on one day and the oasis and its coast on the next. With three days, the trip planner at the top of this page builds a route for one to three days around what interests you.' },
       { q: 'What are the best places to visit in Al-Ahsa?', a: 'Highlights include Al-Qarah Mountain with its caves and the “Land of Civilisations” heritage village, the historic Qasr Ibrahim, the heritage Qaisariyah Souq, Jawatha Mosque (one of the earliest mosques in Islam), Al-Asfar Lake, and Qasr Sahood in Al-Mubarraz. Browse the Attractions page for the full list you can add to “My saved places”.' },
       { q: 'What are the opening hours for Al-Qarah Mountain?', a: `It opens daily from 8:00 am to 11:00 pm (hours may be extended on holidays), and admission is SAR 50 for adults, booked through the “Land of Civilisations” heritage village. Hours can change seasonally, so confirm before you go.` },
       { q: 'When does Qaisariyah Souq open?', a: `From Saturday to Thursday the souq trades in the morning from 8 to 11:30 am and in the evening from 4 to 11 pm; on Fridays it opens in the evening only, from 4 to 11 pm. Entry is free. Evenings are the best time, when the market comes alive.` },
@@ -151,6 +157,7 @@ const C = localize(lang, {
       { more: 'stay', q: 'What are the best hotels to stay at in Al-Ahsa?', a: 'Al-Ahsa offers modern hotels and resorts across Hofuf and Al-Mubarraz, alongside heritage inns, chalets and farm stays for an authentic local experience among the palms. To find the best fit for your budget and location, compare options and reviews on trusted booking platforms. (We don’t endorse specific venues, to keep the information neutral.)' },
       { q: 'What is Al-Ahsa famous for?', a: 'Al-Ahsa is famous for its golden Khalas dates (its best-known variety), Hasawi red rice and folk dishes such as harees, balaleet and date bread (also called red bread). Its oasis fruits include the Hasawi fig, lomi, kanar and Suwari pomegranate. In crafts, the Hasawi bisht embroidered with zari thread stands out, along with pottery, palm-frond ware, incense and perfumes from Qaisariyah Souq.' },
       { q: 'How did Al-Ahsa get its name?', a: '“Al-Ahsa” is the plural of “hisy”: the sweet water that runs and gathers beneath a thin layer of sand, which springs up as soon as your hand uncovers it. It is a precise description of this land — a generous oasis of springs, channels and groundwater that made it the largest oasis in the world.' },
+      { more: ['about'], q: 'Is Visit Al-Ahsa an official website?', a: 'No. Visit Al-Ahsa is an independent initiative, not affiliated with or speaking for any government body; it names and links official sources wherever it relies on them.' },
       { more: 'dining', q: 'What are the best traditional restaurants in Al-Ahsa?', a: 'Hasawi breakfasts and folk dishes (Hasawi red rice, balaleet, harees, date bread) are served at several heritage restaurants in Hofuf, and some farms offer a Hasawi breakfast in nature. For the best current pick, check up-to-date local reviews. (We don’t endorse specific restaurants, to keep the information neutral.)' },
     ],
     ctaH: 'Ready? Start gathering your sights',
@@ -416,6 +423,24 @@ const tripHref = ar ? '/رحلتي/' : zh ? '/zh/plan/' : ru ? '/ru/plan/' : de 
 // رابط الفهرس تحت جواب سؤال الإقامة أو المطاعم (الحقل more في البند): التسمية من مفاتيح القائمة القائمة،
 // والجواب نفسه يبقى نصاً خاماً فلا يتغير FAQPage.
 const moreHref = { stay: ar ? '/إقامة/' : `/${lang}/stay/`, dining: ar ? '/مطاعم-ومقاهي/' : `/${lang}/restaurants-cafes/` };
+// ar/en only: further links under an answer (a list of keys); external ones are the cited sources of that answer
+const SAUDIPEDIA_AR = 'https://saudipedia.com/محافظة-الأحساء';
+const SAUDIPEDIA_EN = 'https://saudipedia.com/en/article/2550/geography/provinces-and-cities/al-ahsa-governorate';
+type More = { href: string; label: string; ext?: boolean };
+const MORE: Record<string, More | null> = ar || lang === 'en' ? {
+  transport: TRANSPORT_LANGS.includes(lang) ? { href: transportHref(lang), label: t('plan.transport') } : null,
+  about: { href: aboutHref(lang), label: t('foot.l.aboutSite') },
+  day1: (() => { const h = postHref('24-hours-itinerary'); return h ? { href: h, label: ITIN.items[0].h } : null; })(),
+  day2: (() => { const h = postHref('48-hours-itinerary'); return h ? { href: h, label: ITIN.items[1].h } : null; })(),
+  srcAr: { href: encodeURI(SAUDIPEDIA_AR), label: 'سعوديبيديا: محافظة الأحساء ↗', ext: true },
+  srcEn: { href: SAUDIPEDIA_EN, label: ar ? 'سعوديبيديا بالإنجليزية ↗' : 'Saudipedia: Al-Ahsa Governorate ↗', ext: true },
+} : {};
+const moreLinks = (f: object): More[] => {
+  const m = (f as { more?: string | string[] }).more;
+  if (!m) return [];
+  if (typeof m === 'string') return [{ href: moreHref[m as 'stay' | 'dining'], label: t(m === 'stay' ? 'nav.stay' : 'nav.dining') }];
+  return m.map((k) => MORE[k]).filter((x): x is More => !!x);
+};
 const siteUrl = 'https://visit-alahsa.com';
 const jsonLd = [
   {
@@ -519,7 +544,7 @@ const jsonLd = [
             <details class="faq">
               <summary class="faq-q">{f.q}</summary>
               <p class="faq-a">{f.a}</p>
-              {'more' in f && f.more && <p class="faq-more"><a href={moreHref[f.more as 'stay' | 'dining']}>{t(f.more === 'stay' ? 'nav.stay' : 'nav.dining')}</a></p>}
+              {moreLinks(f).length > 0 && <p class="faq-more">{moreLinks(f).map((l, i) => <Fragment>{i > 0 && ' · '}{l.ext ? <a href={l.href} rel="noopener" target="_blank">{l.label}</a> : <a href={l.href}>{l.label}</a>}</Fragment>)}</p>}
             </details>
           ))}
         </div>
