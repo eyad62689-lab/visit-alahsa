@@ -17,6 +17,7 @@ import { FRUIT_GROUPS_AR, FRUIT_GROUPS_EN, FRUIT_GROUPS_ZH, FRUIT_GROUPS_DE, FRU
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
 import { OASIS_FACTS } from '../../data/oasis-facts';
+import { arCount, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -212,11 +213,14 @@ const TR = {
   methodP2: 'Olgunlaşma zamanları hava koşullarına göre sezondan sezona biraz değişir.',
   groups: FRUIT_GROUPS_TR,
 };
+// number of fruit cards on the page, for the ar/en opening answer
+const nFruits = (ar ? FRUIT_GROUPS_AR : FRUIT_GROUPS_EN).flatMap((g) => g.fruits).length;
+
 const C = localize(lang, {
   ar: {
     heroEyebrow: 'من خيرات الواحة',
     title: 'ثمار الأحساء الموسمية',
-    heroSum: 'في أكبر واحة في العالم، تتعاقب المواسم على البساتين فتهدي زائرها في كل فصل ثمرةً ومذاقاً: من رطب الصيف الذهبي إلى كنار الشتاء ولومي الواحة الشهير.',
+    heroSum: `في واحة الأحساء أكثر من 2.5 مليون نخلة بتسجيل موسوعة غينيس للأرقام القياسية (أكتوبر 2020م)، و400 ألف شجرة فاكهة إلى جانب النخيل بحسب وزارة البيئة والمياه والزراعة. وفي هذه الصفحة ${arCount(nFruits, AR_NOUNS.fruit)} بمواسمها، فأكبر واحة في العالم تهدي زائرها في كل فصل ثمرةً ومذاقاً: من رطب الصيف الذهبي إلى كنار الشتاء ولومي الواحة الشهير.`,
     stats: [
       { n: OASIS_FACTS.palms.short.ar, l: 'نخلة في الواحة' },
       { n: OASIS_FACTS.fruitTrees.short.ar, l: 'شجرة فاكهة إلى جانب النخيل' },
@@ -247,7 +251,7 @@ const C = localize(lang, {
   en: {
     heroEyebrow: 'From the oasis bounty',
     title: 'Seasonal Fruits of Al-Ahsa',
-    heroSum: "In the world’s largest oasis, the seasons take turns over the groves, offering visitors a new fruit and flavour with each one — from golden summer rutab to winter kanar and the oasis’s famous lime.",
+    heroSum: `Al-Ahsa Oasis has more than 2.5 million palm trees, per the Guinness World Records listing (October 2020), and 400,000 fruit trees alongside them, per the Ministry of Environment, Water and Agriculture. This page covers ${nFruits} of its fruits season by season: in the world’s largest oasis, each season brings a new fruit and flavour, from golden summer rutab to winter kanar and the oasis’s famous lime.`,
     stats: [
       { n: OASIS_FACTS.palms.short.en, l: 'palm trees in the oasis' },
       { n: OASIS_FACTS.fruitTrees.short.en, l: 'fruit trees alongside the palms' },
