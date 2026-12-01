@@ -17,7 +17,7 @@ import { altHref, localize, titleSep, useTranslations, type AltLinks } from '../
 import { ui, type Lang } from '../../i18n/ui';
 import { EVENTS_AR, EVENTS_DE, EVENTS_EN, EVENTS_RU, EVENTS_TR, EVENTS_UR, EVENTS_ZH, evStatus, evView, type Ev } from '../../data/events';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
-import { arCount, enCount, AR_NOUNS } from '../../lib/ar-count';
+import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -30,14 +30,18 @@ const nRecurring = EVENTS_AR.filter((e) => !e.oneOff).length;
 const hasOneOff = EVENTS_AR.some((e) => e.oneOff);
 // the adjective follows the counted noun: dual with 2, feminine singular otherwise
 const evAr = (n: number, adj: string, adjDual: string) => (n === 1 ? `فعالية ${adj} واحدة` : `${arCount(n, AR_NOUNS.event)} ${n === 2 ? adjDual : adj}`);
-const answerAr = `في هذه الصفحة ${evAr(nRecurring, 'سنوية', 'سنويتان')} في الأحساء تعود كل عام في موسمها${hasOneOff ? '، وما يُعلَن من فعاليات مؤقتة' : ''}، لكلٍّ منها موسمها وموقعها والجهات المنظّمة لها وأبرز أنشطتها.`;
-const answerEn = `This page lists ${enCount(nRecurring, 'annual event')} in Al-Ahsa that return each year in their season${hasOneOff ? ', plus limited-time events as they are announced' : ''}, each with its season, location, organisers and highlights.`;
+// two examples by a fixed rule: the first annual events in the cards' calendar order (season start month)
+const firstTwo = (list: Ev[]) => [...list].filter((e) => !e.oneOff).sort((a, b) => a.start - b.start).slice(0, 2).map((e) => e.name);
+const exAr = firstTwo(EVENTS_AR);
+const exEn = firstTwo(EVENTS_EN);
+const answerAr = `تعود إلى الأحساء كل عام ${evAr(nRecurring, 'سنوية', 'سنويتان')} في مواسمها${exAr.length ? `، منها ${exAr.join(' و')}` : ''}${hasOneOff ? '، إلى جانب ما يُعلَن من فعاليات مؤقتة' : ''}؛ ولكلٍّ منها هنا موسمها وموقعها والجهات المنظّمة لها.`;
+const answerEn = `${enCount(nRecurring, 'annual event')} return to Al-Ahsa each year in their season${exEn.length ? `, including ${joinList(exEn, 'en')}` : ''}${hasOneOff ? ', alongside limited-time events as they are announced' : ''}; each lists its season, location and organisers.`;
 
 const C = localize(lang, {
   ar: {
     eyebrow: 'مواسم الواحة',
     title: 'فعاليات الأحساء ومهرجاناتها',
-    lead: `${answerAr} من سوق القيصرية إلى مزارع النخيل، تنبض الأحساء بمواسمَ تُحيي تراثها على مدار العام — مهرجانات الأحساء ومواسم الأحساء السياحية، من مهرجان البشت الحساوي إلى مهرجان التمور المصنّعة بالأحساء.`,
+    lead: answerAr,
     notice: 'تتكرّر هذه الفعاليات سنوياً في مواسمها التقريبية، وقد تختلف مواعيدها وتفاصيلها من عامٍ لآخر بحسب تنظيم كل نسخة. يُرجى التأكد من إعلانات الجهات المنظّمة والقنوات الرسمية قبل الزيارة.',
     placeK: 'الموقع',
     mapK: 'الخريطة ↗',
@@ -75,7 +79,7 @@ const C = localize(lang, {
   en: {
     eyebrow: 'Seasons of the oasis',
     title: 'Festivals & Events',
-    lead: `${answerEn} From Qaisariyah Souq to the palm groves, Al-Ahsa pulses with seasons that revive its heritage all year round.`,
+    lead: answerEn,
     notice: 'These events recur annually in their approximate seasons; official dates and details may vary from year to year with each edition. Please confirm via the organisers’ announcements and official channels before visiting.',
     placeK: 'Location',
     mapK: 'Map ↗',
