@@ -208,15 +208,16 @@ const sightsH = near.length ? t('det.nearby.h') : d.district ? C.sightsH.replace
 // العنوان والوصف لـSEO (ar/en فقط؛ بقية اللغات كما هي): الفهرس يسقط من العنوان إن جاوزت النواة 60،
 // والوصف description المخصّص أو تركيب حتمي «النبذة الموقع · النوع» من بيانات الصفحة المنشورة نفسها.
 const seoLang = ar || lang === 'en';
-const seoTitleCore = seoLang
+// ru: the same composition as en from approved ru strings only (kind label, area_ru as published, ru district name)
+const seoTitleCore = seoLang || ru
   ? facilityTitleCore(name, C.indexName, titleSep(lang), {
-      kindLabel: C.kindLabel, place: area, district: d.district ? DISTRICT_NAMES[ar ? 'ar' : 'en'][d.district] : undefined, comma: ar ? '، ' : ', ',
+      kindLabel: C.kindLabel, place: ru ? d.area_ru : area, district: d.district ? DISTRICT_NAMES[ar ? 'ar' : ru ? 'ru' : 'en'][d.district] : undefined, comma: ar ? '، ' : ', ',
     })
   : `${name} ${titleSep(lang)} ${C.indexName}`;
 // عنوان المشاركة يبقى «الاسم — الفهرس» كما كان؛ وغير ar/en حرفياً كما كان (عنوان الصفحة نفسه) فلا يتغيّر بسقوط الفهرس عند الطول
 const shareTitle = seoLang
   ? `${facilityTitleCore(name, C.indexName, titleSep(lang))} ${titleSep(lang)} ${t('site.brand')}`
-  : `${seoTitleCore} ${titleSep(lang)} ${t('site.brand')}`;
+  : `${ru ? `${name} ${titleSep(lang)} ${C.indexName}` : seoTitleCore} ${titleSep(lang)} ${t('site.brand')}`;
 const seoDescription = (ar ? d.description : lang === 'en' ? d.description_en : undefined)
   ?? (seoLang ? composeFacilityDescription(blurb, area || (d.district ? DISTRICT_NAMES[ar ? 'ar' : 'en'][d.district] : undefined), C.kindLabel) : blurb);
 
