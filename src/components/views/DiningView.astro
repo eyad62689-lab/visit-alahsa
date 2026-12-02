@@ -110,19 +110,22 @@ const mubarrazFaq: Record<'ar' | 'en', DiningFaq> = {
     a: `The “${DISTRICT_NAMES.en.mubarraz}” option in the “Area” menu above the cards shows ${enCount(mubarrazEntries.length, 'place')}: ${joinList(mubarrazEntries.map((e) => e.data.name_en), 'en')}; each card links to its spot on Google Maps.` },
 };
 
-// zh/de/ru/ur/tr: the same Al-Mubarraz answer, worded by each language's translation pipeline and filled
-// from the collection as mubarrazFaq is. The menu label is read from DISTRICT_LABEL, which each language
-// block also uses for its districtLabel, so the menu and the answer cannot diverge.
+// zh/de/ru/ur/tr: the same Al-Mubarraz answer, filled from the collection as mubarrazFaq is, plus the
+// "where are these places" answer. The strings below are the approved output of each language's translation
+// pipeline, recorded in <lang>-translation/output/dining-mubarraz-answer/judge.json (final_strings,
+// count_forms, list, and names_ur for Urdu, which sets name_ur on the entries); they change only through
+// that pipeline. The menu label is read from DISTRICT_LABEL, which each language block also uses for its
+// districtLabel, so the menu and the answer cannot diverge.
 const DISTRICT_LABEL = { zh: '区域', de: 'Gebiet', ru: 'Расположение', ur: 'علاقہ', tr: 'Bölge' } as const;
 type FaqLang = keyof typeof DISTRICT_LABEL;
 type MubarrazStrings = { a: string; count: Partial<Record<Intl.LDMLPluralRule, string>>; list: { sep: string; last: string; pair: string }; where: string };
-// BEGIN dining-mubarraz-answer strings (from <lang>-translation/output/dining-mubarraz-answer/draft.json; regenerated mechanically, do not edit by hand)
+// BEGIN dining-mubarraz-answer strings (from <lang>-translation/output/dining-mubarraz-answer/judge.json; regenerated mechanically, do not edit by hand)
 const MUBARRAZ_STRINGS: Record<FaqLang, MubarrazStrings> = {
   zh: {
     a: '选择卡片上方“{menu}”菜单中的“{option}”，即可看到 {count}：{names}；每张卡片均附其谷歌地图位置链接。',
     count: { other: '{n} 家' },
     list: { sep: '、', last: ' 与 ', pair: ' 与 ' },
-    where: '它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。',
+    where: '它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，则位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。',
   },
   de: {
     a: 'Die Option „{option}“ im Menü „{menu}“ über den Karten zeigt {count}: {names}. Jede Karte verlinkt zu ihrem Standort in Google Maps.',
@@ -150,13 +153,18 @@ const MUBARRAZ_STRINGS: Record<FaqLang, MubarrazStrings> = {
   },
 };
 // END dining-mubarraz-answer strings
-const joinWith = (items: string[], j: MubarrazStrings['list']) =>
-  items.length <= 1 ? items.join('') : items.length === 2 ? items.join(j.pair) : `${items.slice(0, -1).join(j.sep)}${j.last}${items[items.length - 1]}`;
+const joinWith = (items: string[], j: MubarrazStrings['list']) => {
+  if (items.length <= 1) return items.join('');
+  if (items.length === 2) return items.join(j.pair);
+  return `${items.slice(0, -1).join(j.sep)}${j.last}${items[items.length - 1]}`;
+};
 // The count phrase follows the CLDR plural category; a category the pipeline gave no form for takes the last form listed.
 const countPhrase = (l: FaqLang, n: number) => {
   const forms = MUBARRAZ_STRINGS[l].count;
-  const form = forms[new Intl.PluralRules(l).select(n)] ?? Object.values(forms).at(-1)!;
-  return form.replace('{n}', String(n));
+  const listed = Object.values(forms);
+  if (listed.length === 0) throw new Error(`DiningView: no count forms for language "${l}"`);
+  const form = forms[new Intl.PluralRules(l).select(n)] ?? listed[listed.length - 1];
+  return form.replaceAll('{n}', String(n));
 };
 // Brand names stay Latin as the cards show them; Urdu writes them in Urdu letters inside a sentence (name_ur),
 // and a Latin fallback is isolated (U+2068 … U+2069) so it cannot reorder the right-to-left list.
@@ -169,7 +177,8 @@ const MUBARRAZ_A = Object.fromEntries((Object.keys(DISTRICT_LABEL) as FaqLang[])
     count: countPhrase(l, mubarrazEntries.length),
     names: joinWith(mubarrazEntries.map((e) => mubarrazName(l, e.data)), MUBARRAZ_STRINGS[l].list),
   };
-  return [l, MUBARRAZ_STRINGS[l].a.replace(/\{(option|menu|count|names)\}/g, (_, k: string) => fill[k])];
+  // one pass over the template, every occurrence, so a filled-in name is never rescanned
+  return [l, MUBARRAZ_STRINGS[l].a.replaceAll(/\{(option|menu|count|names)\}/g, (_, k: string) => fill[k])];
 })) as Record<FaqLang, string>;
 
 

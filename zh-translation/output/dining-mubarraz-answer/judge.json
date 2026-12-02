@@ -1,0 +1,59 @@
+{
+  "batch": "dining-mubarraz-answer",
+  "lang": "zh",
+  "stage": "judge",
+  "round": 1,
+  "score": 96,
+  "breakdown": {
+    "accuracy": 29,
+    "nativeness": 28,
+    "termbase_style": 20,
+    "cultural_fit": 9,
+    "structural_integrity": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_rulings": [
+    { "n": 1, "ruling": "out of scope", "reason": "Ibrahim Palace answer (two places) vs the Old Hofuf answer (7st 咖啡馆 beside the palace) is published text outside this batch; real inconsistency, listed under out_of_scope_notes." },
+    { "n": 2, "ruling": "out of scope", "reason": "The area menu counts (31 vs 26 summed) are published UI, not one of the two strings; listed under out_of_scope_notes." },
+    { "n": 3, "ruling": "source", "reason": "where.a omits 海湾路 (Gulf Road), but the English and Arabic source omit it too; the Hofuf part is published and outside the Al-Mubarraz edit. Nothing added." },
+    { "n": 4, "ruling": "applied", "reason": "The Al-Mubarraz clause is in scope. Added 则 (在穆巴拉兹，则位于……) to mark the contrast with the Hofuf clause and let the clause read as continuing the topic 它们; one character, no fact changed, no termbase or TM term touched. The reader's 有-variant was not taken: 有艾因奈杰姆路沿线 is awkward and would rewrite the published wording beyond the minimal edit." },
+    { "n": 5, "ruling": "out of scope", "reason": "Question wording 老胡富夫城区 vs 胡富夫历史城区 is published and approved text; listed under out_of_scope_notes." },
+    { "n": 6, "ruling": "out of scope", "reason": "Name handling in the Old Hofuf answer is published text; listed under out_of_scope_notes." },
+    { "n": 7, "ruling": "out of scope", "reason": "The bakery section exists on the page but was not part of the reader's cut; the observation only reflects that cut." },
+    { "n": 8, "ruling": "out of scope", "reason": "Space between the answer's full stop and the link text belongs to published answers/link rendering, not to the two strings; listed under out_of_scope_notes." },
+    { "n": 9, "ruling": "rejected", "reason": "The closing clause of mubarraz.a (每张卡片均附其谷歌地图位置链接) is the published page's own wording for the same fact (Ibrahim Palace answer); the brief requires not departing from how the page already says it, and the third fact must be kept." },
+    { "n": 10, "ruling": "rejected", "reason": "Positive confirmation of mubarraz.a (reads cleanly, matches menu count 4 and the four cards); nothing to change." },
+    { "n": 11, "ruling": "out of scope", "reason": "Hours/prices answer is published text; minor nit (各餐厅 vs cafés) noted." },
+    { "n": 12, "ruling": "out of scope", "reason": "Traditional dishes answer is published text; positive apart from point 8." }
+  ],
+  "ruling_counts": { "applied": 1, "rejected": 2, "source": 1, "out_of_scope": 8 },
+  "source_defects": [
+    "where.a (all languages, from the ar/en source): the Hofuf list does not include Gulf Road (海湾路), which the area menu shows with 1 place."
+  ],
+  "out_of_scope_notes": [
+    "Ibrahim Palace answer says 两家 near the palace, while the Old Hofuf answer places 7st 咖啡馆 beside the palace: count inconsistency in published text.",
+    "Area menu: 全部区域 (31) but district counts sum to 26; 5 places carry no district option (may be by design, unexplained to the reader).",
+    "Question 老胡富夫城区 vs menu/answer 胡富夫历史城区: two names for one area in published text.",
+    "Old Hofuf answer: uneven name handling (Ratio Al-Koot and 7st Latin only vs Chinese + Latin for others); reader questions 拜扎纳 for Baithana.",
+    "A half-width space appears between 。 and the link text (前往哈萨美食页面…) in two answers.",
+    "Hours/prices answer says 各餐厅的谷歌地图链接 although most entries are cafés."
+  ],
+  "termbase_additions": [],
+  "notes": [
+    "Grammar checked for the only zh CLDR form (other): 1 → 即可看到 1 家：Ceremony；  2 → 即可看到 2 家：A 与 B；  3+ → A、B 与 C. 家 is invariant; the sentence holds for any count and any names.",
+    "Each of {option}, {menu}, {count}, {names} appears once; no number, name or count-dependent word outside them; labels sit bare inside “”.",
+    "rendered_today re-derived from the built page: the names follow the list order of the build (Ceremony first), not the alphabetical order assumed in draft.json. The template is unchanged.",
+    "Stage termbase_additions in draft.json (萨拉姆区 scope note for Al-Mubarraz; Latin-name list joiner) are left for the coordinator; the judge adds none.",
+    "Stage 4 ran no external zh reference check (recorded as unverified in draft.json); acceptable here since every term is taken from the termbase and the published zh page."
+  ],
+  "strings_changed": [
+    "where.a: 在穆巴拉兹，位于艾因奈杰姆路沿线及萨拉姆区 → 在穆巴拉兹，则位于艾因奈杰姆路沿线及萨拉姆区 (blind reader point 4)."
+  ],
+  "final_strings": {
+    "mubarraz.a": "选择卡片上方“{menu}”菜单中的“{option}”，即可看到 {count}：{names}；每张卡片均附其谷歌地图位置链接。",
+    "where.a": "它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，则位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。"
+  },
+  "count_forms": { "other": "{n} 家" },
+  "list": { "sep": "、", "last": " 与 ", "pair": " 与 " },
+  "rendered_today": "选择卡片上方“区域”菜单中的“穆巴拉兹”，即可看到 4 家：Ceremony、8oz Coffee、Baking Up 与 Dot Bakery & Café；每张卡片均附其谷歌地图位置链接。"
+}
