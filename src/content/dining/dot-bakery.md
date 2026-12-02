@@ -1,6 +1,7 @@
 ---
 name: "مخبز ومقهى دوت"
 name_en: "Dot Bakery & Café"
+name_ur: "مخبز و مقہی ڈاٹ"
 slug_ar: "مخبز-ومقهى-دوت"
 slug_en: "dot-bakery"
 kind: cafe

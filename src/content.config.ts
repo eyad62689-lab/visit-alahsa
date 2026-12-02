@@ -382,6 +382,8 @@ const dining = defineCollection({
     area_tr: z.string().optional(),
     alt_ur: z.string().optional(),
     alt_tr: z.string().optional(),
+    // the venue's name as an Urdu sentence writes it; not a card title
+    name_ur: z.string().optional(),
     img: z.string(),                           // المسار الأساسي بلا امتداد
     maps: z.url(),
     // حسابات المنشأة كما سلّمتها هي نفسها — بلا معاملات تتبّع. تُصيَّر أيقوناتٍ بلا نص

@@ -1,0 +1,20 @@
+{
+  "stage": 1,
+  "strings": {
+    "mubarraz.a": "فہرست کے اوپر “{menu}” والے مینو میں “{option}” کا انتخاب {count} دکھاتا ہے: {names}، اور فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔",
+    "where.a": "یہ جگہیں ہفوف، المبرز اور القارہ میں ہیں۔ ہفوف میں یہ تاریخی محلہ الکوت، ہفوف کے تاریخی مرکز، شمالی الرفعہ، الخالدیہ، الروضہ، المزروع، العلیا، العویمریہ اور محلہ الخدود میں ہیں۔ المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں، اور القارہ الاحساء کے نخلستان کے مشرق میں ہے۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے ٹھیک مقام کا لنک ہے۔"
+  },
+  "count_forms": { "one": "{n} جگہ", "other": "{n} جگہیں" },
+  "list": { "sep": "، ", "last": " اور ", "pair": " اور " },
+  "notes": [
+    "Sources read together: EN 'The “Al-Mubarraz” option in the “Area” menu above the cards shows 4 places: …; each card links to its spot on Google Maps.' and AR (authority) «يعرض خيار «المبرز» في قائمة «الموقع» فوق البطاقات 4 أماكن: …، ولكل بطاقة موقعها على خرائط قوقل.» No divergence of fact between them.",
+    "Counted noun: «جگہ / جگہیں» (feminine), the noun the published /ur/ dining page uses for the entries of this list (heroSum, countPrefix «دکھائی گئی جگہیں», faqs.1.a, faqs.5.a; N680 (4) / N660 (4) «کھانے پینے کی جگہ» for a list that spans kinds). The Mubarraz list spans cafés and a bakery-café, so the published «دو قہوہ خانے» cannot carry a template whose future members may be restaurants; «جگہ» is the page's own cover noun.",
+    "{count} stands as the direct object of a verb that agrees with its own subject («انتخاب … دکھاتا ہے»), so it is in the direct case and nothing outside the placeholder agrees with the number: '1 جگہ' and '4 جگہیں' are both grammatical.",
+    "'Above the cards': the published /ur/ page never says 'card' (no termbase loan «کارڈ»; P16); it calls the set of cards «فہرست» (faqs.1.a, 3.a, 5.a: «فہرست میں ہر جگہ کے ساتھ …»). Hence «فہرست کے اوپر».",
+    "{menu} and {option} sit inside U+201C/U+201D as interface labels do on this page (emptyMsg «“تمام علاقے” چنیں»); the postposition «والے» / the noun «کا انتخاب» stand after the closing mark, so the inserted label takes no suffix (the published “الاحساء کے پکوان” والے صفحے پر build).",
+    "Third fact reused from tm.json (restaurants-cafes ix.faqs.1.a, approved, same English 'Each card links to its spot on Google Maps.'): «فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔» — at this stage joined to the first clause with «، اور»; stage 2 decides whether it stands as its own sentence verbatim.",
+    "«گوگل میپس» as the published page writes it (P16 brand entry).",
+    "where.a: one clause changed, the rest byte-identical to the published answer (DiningView.astro line 509). Before: «المبرز میں یہ عین النجم سڑک پر ہیں». After: «المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں». The road keeps «پر», the district takes «میں» (a road is 'on', a district 'in'; the published answer writes «محلہ الخدود میں», «محلہ الکوت میں» uninflected, so «محلہ السلام میں» follows that precedent). Names byte-identical to the cards' area_ur (baking-up / dot-bakery «عین النجم سڑک، المبرز»; ceremony «محلہ السلام، المبرز»).",
+    "Latin card names inside the Urdu sentence: N660 (1) bars a Latin name inside an Urdu sentence, but the brief fixes {names} as the cards' own Latin names (the /ur/ cards render name_en, DiningView.astro line 65) and fills them at build time; the template itself contains no name. Followed the brief; carried to stage 4 as a conflict for the coordinator."
+  ]
+}
