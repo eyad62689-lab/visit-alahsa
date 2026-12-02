@@ -92,7 +92,7 @@ const heroLead = leisure && ar
     : leisure && ru
       ? `На этой странице — ${ruCount(items.length, RU_NOUNS.place)} для покупок и прогулок в Аль-Ахсе: ${joinRu(groups.map((g) => `${catLabel(g.cat, 'ru').toLocaleLowerCase('ru')} (${g.list.length})`))}.`
       : leisure && de
-        ? `Diese Seite stellt ${deNum(items.length, DE_HUB_NOUNS.place)} zum Einkaufen und Bummeln in Al-Ahsa vor: ${joinDe(groups.map((g) => `${DE_GROUP_LABELS[g.cat as keyof typeof DE_GROUP_LABELS]} (${g.list.length})`))}.`
+        ? `Diese Seite stellt ${deNum(items.length, DE_HUB_NOUNS.place)} zum Einkaufen und Bummeln in Al-Ahsa vor: ${joinDe(groups.map((g) => `${DE_GROUP_LABELS[g.cat as keyof typeof DE_GROUP_LABELS] ?? catLabel(g.cat, 'de')} (${g.list.length})`))}.`
         : lead;
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.

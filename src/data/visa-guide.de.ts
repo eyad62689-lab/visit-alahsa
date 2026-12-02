@@ -1,6 +1,7 @@
 // مولَّد بـtools/translation/apply-visa-guide.mjs من de-translation/output/visa-guide/judge.json (2026-10-17، الدرجة 93) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط de-translation-pipeline ثم يُعاد التطبيق.
 // Traveller-country cards, advice line and first FAQ item: de-translation/output/seo-geo-de-2026-12/dach-traveller/de-final.json.
+// That first FAQ item replaced «Darf ich mit einem Touristenvisum arbeiten?» (still on the en page); apply-visa-guide.mjs stops before dropping it.
 import type { VisaGuideContent } from './visa-guide';
 
 export const VISA_DE: VisaGuideContent = {

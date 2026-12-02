@@ -1691,7 +1691,7 @@ async function main() {
     if (nearDiningPages < 6) fail('C25', `الحارس صار فارغاً: ${nearDiningPages} صفحة معلم تحمل قسم المطاعم القريبة — المتوقع ≥6`);
     else if (posts < 10 || withMentions < 20 || diningChecked < 20 || diningWith < 6) fail('C25', `الحارس صار فارغاً: ${posts} مقالات، ${withMentions} صفحة معلم بمقالات، ${diningChecked} صفحة منشأة (${diningWith} بمعالم حيّ) — المتوقع ≥10 و≥20 و≥20 و≥6`);
     else if (problems.length) fail('C25', `الربط الداخلي: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C25', `${withMentions} صفحة معلم تحمل قسم المقالات (${mentionLinks} رابطاً) مطابقاً للمقالات الـ${posts} التي تذكرها، و${diningWith} من ${diningChecked} صفحة منشأة تعرض معالم حيّها كاملةً (${diningNear} منشأة بمعالم مجاورة مسمّاة في near)، و${nearDiningPages} صفحة معلم (ar/en) تحمل قسم «مطاعم ومقاهٍ قرب هذا المعلم» (${nearDiningLinks} رابطاً) مطابقاً لفهرسها العكسي`);
+    else pass('C25', `${withMentions} صفحة معلم تحمل قسم المقالات (${mentionLinks} رابطاً) مطابقاً للمقالات الـ${posts} التي تذكرها، و${diningWith} من ${diningChecked} صفحة منشأة تعرض معالم حيّها كاملةً (${diningNear} منشأة بمعالم مجاورة مسمّاة في near)، و${nearDiningPages} صفحة معلم (${[...nearLangs].join('/')}) تحمل قسم «مطاعم ومقاهٍ قرب هذا المعلم» (${nearDiningLinks} رابطاً) مطابقاً لفهرسها العكسي`);
   }
 
   // ── C26: تبادل hreflang (الخطوة 10 من خطة التفاعل العالمي — المدونة متعددة اللغات) ──

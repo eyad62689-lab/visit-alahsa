@@ -58,6 +58,15 @@ function jsonLd(page) {
   return out;
 }
 
+/** de money guard (C28 (b)): German currency names/codes (Euro, EUR, CHF, Franken, Rappen, Riyal/Rial), and a fee
+ *  word (Gebühr, Kosten, Preis, inflected, also as the last part of a compound such as «Visumgebühr» or
+ *  «Gesamtkosten», and the verb «kostet») with a figure up to two words later, after an optional colon or dash.
+ *  Explicit letter classes instead of \b (ASCII-only in JS) so ä/ö/ü/ß count as letters: currency names keep a
+ *  left and right boundary («Europa» stays out); fee words keep only the right one («Kostenlos», «Preisgabe»
+ *  stay out). Cases: tools/test-visa-money-de.mjs. Returns the match or null. */
+export const moneyDeMatch = (text) =>
+  text.match(/(?:^|[^a-zäöüß])(?:euro|eur|chf|franken|rappen|riy?al)(?![a-zäöüß])|(?:gebühr(?:en)?|kosten|kostet|preis(?:e|es)?)(?![a-zäöüß])(?:\s+[a-zäöüß]+){0,2}\s*[:—–-]?\s*\d/i);
+
 /** فحص صفحة واحدة بلغتها. */
 function checkPage(lang, page, context) {
   const problems = [];
@@ -79,11 +88,7 @@ function checkPage(lang, page, context) {
   // «платформе» and «Рублевка» out.
   const moneyRu = lang === 'ru' && text.match(/рубл(?![её]в)|₽|ри[ая]л|(?:^|[^а-яё])(?:сбор(?:а|у|ом|ы|ов|ам|ами|ах)?|пошлин(?:а|ы|е|у|ой|ам|ами|ах)?|плат(?:а|ы|е|у|ой|н[а-яё]+|ить|ят|ит))(?![а-яё])(?:\s+[а-яё]+){0,2}\s*[:—–-]?\s*\d/i);
   if (moneyRu) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyRu[0].trim()}»`);
-  // de: German currency names/codes (Euro, EUR, CHF, Franken, Rappen, Riyal/Rial), and a fee word (Gebühr,
-  // Kosten, Preis, inflected) with a figure up to two words later, after an optional colon or dash. Explicit
-  // letter classes instead of \b (ASCII-only in JS) so ä/ö/ü/ß count as letters: «Europa», «Kostenlos» and
-  // «Preisgabe» stay out.
-  const moneyDe = lang === 'de' && text.match(/(?:^|[^a-zäöüß])(?:euro|eur|chf|franken|rappen|ri[ay]al)(?![a-zäöüß])|(?:^|[^a-zäöüß])(?:gebühr(?:en)?|kosten|preis(?:e|es)?)(?![a-zäöüß])(?:\s+[a-zäöüß]+){0,2}\s*[:—–-]?\s*\d/i);
+  const moneyDe = lang === 'de' && moneyDeMatch(text);
   if (moneyDe) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyDe[0].trim()}»`);
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 

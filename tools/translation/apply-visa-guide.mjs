@@ -146,6 +146,16 @@ const dataPath = path.join(ROOT, `src/data/visa-guide.${lang}.ts`);
 try { if (read(dataPath).includes('"russia": {') && !tsOut.includes('"russia": {')) { console.error(`${lang}: the current file carries the Russia card and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 // the same for the traveller-country cards (de: homeCountries, merged by hand until a de round step exists here)
 try { if ((read(dataPath).includes('"homeCountries": [') && !tsOut.includes('"homeCountries": [')) || (read(dataPath).includes('"homeAdvice": [') && !tsOut.includes('"homeAdvice": ['))) { console.error(`${lang}: the current file carries homeCountries cards and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
+// and for FAQ items merged by hand outside this step (de: the D-A-CH visa question, which replaced «Darf ich mit
+// einem Touristenvisum arbeiten?»; batch seo-geo-de-2026-12/dach-traveller): a re-run would restore the old list
+const HAND_FAQ = { de: ['Brauchen Deutsche, Österreicher und Schweizer ein Visum für Saudi-Arabien?'] };
+try {
+  const cur = read(dataPath);
+  for (const q of HAND_FAQ[lang] ?? []) {
+    const key = `"q": ${JSON.stringify(q)}`;
+    if (cur.includes(key) && !tsOut.includes(key)) { console.error(`${lang}: the current file carries the hand-merged FAQ item «${q}» and the new one would not; stopping`); process.exit(1); }
+  }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 writeFileSync(dataPath, tsOut);
 
 // ── التسجيل في visa-guide.ts ──
