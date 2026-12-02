@@ -41,7 +41,7 @@ const durCounts = (['half-day', 'full-day'] as const)
   .map((d) => ({ d, n: TRAILS.filter((x) => x.suggestedDuration === d).length }))
   .filter((x) => x.n > 0);
 const DUR_AR = { 'half-day': 'لنصف يوم', 'full-day': 'ليوم كامل' } as const;
-const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : title;
+const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : lang === 'ru' ? 'Маршруты по Аль-Ахсе' : title;
 const heroLead = ar
   ? `اختر من ${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة: ${durCounts.map((x) => `${arNumWord(x.n, 'm')} ${DUR_AR[x.d]}`).join(' و')}، بمحطات مرتّبة ومصادر لكل محطة.`
   : lang === 'en'

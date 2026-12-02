@@ -86,7 +86,7 @@ const leadParts = leadRaw.includes('{n}') ? leadRaw.split('{n}') : null;
 const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.length} ${leadRaw}`;
 // ar/en: the H1 names the place, and the lead (count first) says where Al-Ahsa is, in the home page's
 // wording, with a link to the transport page.
-const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
+const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : lang === 'ru' ? 'Карта достопримечательностей Аль-Ахсы' : t('map.title');
 // the map also plots souqs, parks and farms, so it counts places, not sights (the attractions index's noun)
 const arPlacesN = arPlaces(points.length);
 const loc = ar

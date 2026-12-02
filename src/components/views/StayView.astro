@@ -303,11 +303,13 @@ const C = localize(lang, {
 // نوع المنشأتين باقٍ في الوصف.
 const pageTitle = ar
   ? `إقامتك في الأحساء: فنادق ونُزل وشاليهات بمسابح خاصة ${titleSep(lang)} ${t('site.brand')}`
-  : zh || de || ru || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : ru ? `Где остановиться в Аль-Ахсе: отели в Эль-Хуфуфе и Эль-Укайре ${titleSep(lang)} ${t('site.brand')}`
+  : zh || de || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `Where to Stay in Al-Ahsa: Hotels in Hofuf and Al-Uqair ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? 'فنادق الأحساء وشاليهاتها: نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وأحد عشر شاليهاً في الهفوف، بالصور ومواقع خرائط قوقل وأزرار التواصل.'
-  : zh || de || ru || ur || tr ? C.heroSum
+  : ru ? 'Отели и шале Аль-Ахсы: исторический гостевой дом в районе Эль-Кут, отель на побережье Эль-Укайр и 11 шале в Эль-Хуфуфе — с фото и точками в Google Картах.'
+  : zh || de || ur || tr ? C.heroSum
   : 'Hotels and chalets in Al-Ahsa: a heritage inn in Hofuf’s Al-Koot district, a hotel on the Al-Uqair coast and eleven chalets, with photos and map locations.';
 
 // أزرار تواصل الشاليهات — ar/en وحدهما لأن الشاليهات لا تُعرض في غيرهما بعد (انظر shown).

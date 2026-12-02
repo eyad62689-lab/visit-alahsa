@@ -620,11 +620,13 @@ const anyHours = ALL_PLACES.some((p) => hoursData(liveFor(p.img)));
 // ar/en: الكلمات المفتاحية ثم اسم العلامة كبقية القوالب (كانت العلامة غائبة عن هذا العنوان).
 const pageTitle = ar
   ? `${diningIndexTitle(ALL_PLACES.length, 'ar')} ${titleSep(lang)} ${t('site.brand')}`
-  : zh || de || ru || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : ru ? `Где поесть в Аль-Ахсе: рестораны, кафе и пекарни ${titleSep(lang)} ${t('site.brand')}`
+  : zh || de || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `${diningIndexTitle(ALL_PLACES.length, 'en')} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
-  : zh || de || ru || ur || tr ? C.heroSum
+  : ru ? 'Где поесть в Аль-Ахсе: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и окрестностях — у каждого фото и точка в Google Картах.'
+  : zh || de || ur || tr ? C.heroSum
   : `Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.`;
 
 const siteUrl = SITE;
