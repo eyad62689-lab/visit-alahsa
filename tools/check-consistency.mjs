@@ -45,6 +45,7 @@ import { checkWorker, readInstalled, readDistWorker, pageWorkerUrl } from './map
 import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { createHashCollector } from './csp-hashes.mjs';
 import { checkCspHashes } from './check-csp-hashes.mjs';
+import { checkRobotsYandex } from './check-robots-yandex.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -2118,6 +2119,20 @@ async function main() {
     const { problems, stats } = checkCspHashes({ headers: existsSync(hdrPath) ? await readText(hdrPath) : '', collected: collector.result() });
     if (problems.length) fail('C86', `بصمات CSP: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
     else pass('C86', `${stats.distinct} بصمة تغطي ${stats.scripts} سكربتاً مضمَّناً في ${stats.pages} صفحة؛ السياسة الصارمة ${stats.policyLength} محرفاً بلا 'unsafe-inline'، وبقية توجيهاتها كالنافذة`);
+  }
+
+  // ── C87: robots.txt لا يحجب الجذر ولا /ru/ عن ياندكس (البحث وإجابات الذكاء الاصطناعي) ──────────
+  // /ru/ مدخل الموقع الرئيسي إلى ياندكس، وYandexAdditional/YandexAdditionalBot يقرّران ظهور المحتوى في
+  // إجاباته الذكية؛ «Disallow: /» تبلغهما عبر مجموعة * أو مجموعة باسمهما تُسقط النسخة الروسية بصمت.
+  // المنطق في tools/check-robots-yandex.mjs (دالة نقية يختبر كسرها tools/test-robots-yandex.mjs).
+  {
+    const robotsPath = path.join(DIST, 'robots.txt');
+    if (!existsSync(robotsPath)) fail('C87', 'robots.txt غير موجود في dist');
+    else {
+      const { problems, stats } = checkRobotsYandex(await readText(robotsPath));
+      if (problems.length) fail('C87', `robots.txt يحجب ياندكس: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
+      else pass('C87', `robots.txt يسمح بـ/ و/ru/ لـ${stats.tokens} رموز (* وYandex وYandexBot وYandexComBot وYandexAdditional وYandexAdditionalBot) في ${stats.checked} فحص مجموعة×مسار، و${stats.yandexGroups} مجموعة باسم ياندكس`);
+    }
   }
 
   // ── التقرير ──────────────────────────────────────────────────────────────

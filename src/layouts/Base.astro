@@ -84,6 +84,15 @@ const t = useTranslations(lang);
 // Google Analytics 4 (GA4). معرّف القياس ثابت للموقع كله.
 const GA_ID = 'G-QB084SK5XJ';
 
+// Yandex Webmaster ownership (meta-tag method): Yandex reads the tag only in the <head> of the site's
+// home page, which is the Arabic root "/". The code is issued per Webmaster account, so it comes from the
+// build environment (Netlify: YANDEX_VERIFICATION), never from the repository. Unset or empty → no tag on
+// any page. A set value must be 8–32 lowercase hex characters, else the build stops (a mistyped code
+// would fail verification silently). Static attributes only, so the CSP (scripts) is not affected.
+const yandexCode = (process.env.YANDEX_VERIFICATION ?? '').trim();
+if (yandexCode && !/^[0-9a-f]{8,32}$/.test(yandexCode)) throw new Error('YANDEX_VERIFICATION must be 8-32 lowercase hex characters');
+const yandexVerification = yandexCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? yandexCode : undefined;
+
 // بصمة الملكية (حماية المحتوى — طبقة ٢): ميتا + JSON-LD + تعليق HTML بمعرّف
 // الصفحة. المعرّف مشتق من المسار بنفس اشتقاق scripts/fingerprint.mjs فيطابق
 // content-fingerprints.json — يُستعمل دليلَ أسبقية عند التقدم ببلاغ سرقة.
@@ -138,6 +147,7 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#006E61" />
+    {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
