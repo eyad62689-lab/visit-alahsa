@@ -15,6 +15,8 @@ import { fillCount } from '../../lib/ru-count';
 import { joinList } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
+import { deNum } from '../../lib/de-count';
+import { DE_HUB_NOUNS, DE_GROUP_LABELS, joinDe } from '../../data/de-nouns';
 import { ui, type Lang } from '../../i18n/ui';
 
 // النطاق: 'sights' صفحة المعالم (تاريخ/طبيعة/دين)، و'leisure' صفحة الأسواق
@@ -87,7 +89,9 @@ const heroLead = leisure && ar
     ? `This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map((g) => `${catLabel(g.cat, 'en').toLowerCase()} (${g.list.length})`), 'en')}.`
     : leisure && ru
       ? `На этой странице — ${ruCount(items.length, RU_NOUNS.place)} для покупок и прогулок в Аль-Ахсе: ${joinRu(groups.map((g) => `${catLabel(g.cat, 'ru').toLocaleLowerCase('ru')} (${g.list.length})`))}.`
-      : lead;
+      : leisure && de
+        ? `Diese Seite stellt ${deNum(items.length, DE_HUB_NOUNS.place)} zum Einkaufen und Bummeln in Al-Ahsa vor: ${joinDe(groups.map((g) => `${DE_GROUP_LABELS[g.cat as keyof typeof DE_GROUP_LABELS]} (${g.list.length})`))}.`
+        : lead;
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
 const heroImg = leisure ? '/img/qaisariyah' : '/img/hero-attractions';

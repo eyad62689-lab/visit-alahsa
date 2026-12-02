@@ -1153,6 +1153,7 @@ export const ui = {
     'list.empty': 'Noch keine passenden Sehenswürdigkeiten.',
     'list.search': 'Sehenswürdigkeiten suchen…',
     'list.searchLabel': 'Sehenswürdigkeiten durchsuchen',
+    'list.countLead': 'Hier finden Sie {n} Sehenswürdigkeiten in Al-Ahsa – vom Berg voller Höhlen bis zum Hafen am Arabischen Golf. Wählen Sie eine Kategorie.',
     'list.top': 'Besonders sehenswert:',
     'meta.attractions.title': 'Sehenswürdigkeiten in Al-Ahsa, Saudi-Arabien',
     'meta.attractions.desc': 'Sehenswürdigkeiten in Al-Ahsa: {n} Orte, von den Höhlen des Jabal al-Qarah über Qasr Ibrahim bis zur Jawatha-Moschee und Al-Uqair, dazu Museen und eine Karte.',

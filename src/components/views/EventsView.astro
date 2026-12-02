@@ -20,6 +20,8 @@ import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
+import { deNum } from '../../lib/de-count';
+import { DE_HUB_NOUNS, joinDe } from '../../data/de-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -43,6 +45,9 @@ const answerEn = `This page covers ${enCount(nRecurring, 'annual event')} in Al-
 // ru: the same rule over the Russian event list
 const exRu = firstTwo(EVENTS_RU);
 const answerRu = `На этой странице — ${ruCount(EVENTS_RU.filter((e) => !e.oneOff).length, RU_NOUNS.annualEvent)} в Аль-Ахсе${exRu.length ? `, в том числе ${joinRu(exRu.map((n) => `«${n}»`))}` : ''}${EVENTS_RU.some((e) => e.oneOff) ? ', а также временные мероприятия, как только о них объявят' : ''}; у каждого указаны сезон, место проведения и организаторы.`;
+// de: the same rule over the German event list
+const exDe = firstTwo(EVENTS_DE);
+const answerDe = `Diese Seite stellt ${deNum(EVENTS_DE.filter((e) => !e.oneOff).length, DE_HUB_NOUNS.annualEvent)} in Al-Ahsa vor${exDe.length ? `, darunter ${joinDe(exDe.map((n) => `„${n}“`))}` : ''}${EVENTS_DE.some((e) => e.oneOff) ? ', dazu befristete Veranstaltungen, sobald sie angekündigt sind' : ''}; zu jeder nennt sie Saison, Ort und Veranstalter.`;
 
 const C = localize(lang, {
   ar: {
@@ -160,7 +165,7 @@ const C = localize(lang, {
     // الكتلة الألمانية — خط de-translation-pipeline (دفعات de-ev-1 وde-ev-4، ج4)
     eyebrow: 'Saisons der Oase',
     title: 'Festivals und Veranstaltungen',
-    lead: 'Vom Qaisariyah-Souk bis zu den Dattelpalmenfarmen ist Al-Ahsa von Saisons geprägt, die sein Erbe das ganze Jahr über beleben. Feste und Festivals kehren jedes Jahr in ihrer Saison wieder.',
+    lead: answerDe,
     notice: 'Diese Veranstaltungen kehren jährlich in ihren ungefähren Saisons wieder. Die offiziellen Termine und Einzelheiten können sich von Ausgabe zu Ausgabe ändern. Bitte bestätigen Sie die Angaben vor Ihrem Besuch anhand der Ankündigungen der Veranstalter und der offiziellen Kanäle.',
     placeK: 'Ort',
     mapK: 'Karte ↗',
@@ -189,7 +194,7 @@ const C = localize(lang, {
     ctaD: 'Verbinden Sie den Festivalbesuch mit den nahegelegenen Sehenswürdigkeiten der Oase, und stellen Sie Ihre Route mit der Merkliste zusammen.',
     ctaBrowse: 'Sehenswürdigkeiten entdecken',
     ctaPlan: 'Reise planen',
-    seoTitle: 'Al-Ahsa: Festivals und Veranstaltungen – Saisons der Oase ganzjährig',
+    seoTitle: 'Festivals und Veranstaltungen in Al-Ahsa',
     seoDesc: 'Al-Ahsas Festivals und Veranstaltungen: Hasawi-Bischt-Festival, Qaisariyah-Nächte, Hasawi-Lomi-Ausstellung u. a. – Saisons und Veranstalter.',
   },
   // @de-events:end
@@ -419,7 +424,7 @@ const jsonLd = [
 <Base title={`${C.seoTitle} ${titleSep(lang)} ${t('site.brand')}`} description={C.seoDesc} lang={lang} alt={alt} jsonLd={jsonLd} preloadImage="/img/hero-events">
   <Header lang={lang} alt={alt} />
   <main id="main">
-    <PageHero eyebrow={C.eyebrow} title={lang === 'en' ? 'Al-Ahsa Events' : lang === 'ru' ? 'Фестивали и мероприятия Аль-Ахсы' : C.title} lead={C.lead} leadWidth={60}
+    <PageHero eyebrow={C.eyebrow} title={lang === 'en' ? 'Al-Ahsa Events' : lang === 'ru' ? 'Фестивали и мероприятия Аль-Ахсы' : lang === 'de' ? 'Festivals und Veranstaltungen in Al-Ahsa' : C.title} lead={C.lead} leadWidth={60}
       poster="/img/hero-events" video="/video/hero-events.mp4" lang={lang} />
 
     <section class="sec" id="events">

@@ -15,3 +15,21 @@ export function joinDe(items: string[]): string {
   if (items.length <= 1) return items.join('');
   return `${items.slice(0, -1).join(', ')} und ${items[items.length - 1]}`;
 }
+
+// Hub answers (batch seo-geo-de-2026-12/hub-answers, de-final.json nouns / groupLabels): [one, other] for deNum.
+export const DE_HUB_NOUNS = {
+  place: ['Ort', 'Orte'],
+  annualEvent: ['jährliche Veranstaltung', 'jährliche Veranstaltungen'],
+  restaurant: ['Restaurant', 'Restaurants'],
+  cafe: ['Café', 'Cafés'],
+  bakery: ['Bäckerei für rotes Brot', 'Bäckereien für rotes Brot'],
+  fruit: ['Frucht der Oase', 'Früchte der Oase'],
+  suggestedTrail: ['empfohlene Route', 'empfohlene Routen'],
+} as const satisfies Record<string, DeForms>;
+
+/** Group labels of the /de/souqs-parks-farms/ answer, by category id. */
+export const DE_GROUP_LABELS = {
+  market: 'traditionelle Souks',
+  parks: 'Parks und Gärten',
+  farm: 'Farmen',
+} as const;

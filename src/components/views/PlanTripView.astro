@@ -31,7 +31,7 @@ const evLang = ar ? 'ar' : lang === 'en' ? 'en' : null;
 
 // جدول سياحي: مقالان منشوران ومخطّط الرئيسية (عربي/إنجليزي فقط). الرابط من مجموعة المدونة بمفتاح المقال
 // فلا يُكتب slug يدوياً، ومقال غير منشور يسقط من القائمة بدل أن يترك رابطاً مكسوراً.
-const posts = ar || lang === 'en' || lang === 'ru' ? await getCollection('blog', ({ data }) => !data.draft && data.lang === lang) : [];
+const posts = ar || lang === 'en' || lang === 'ru' || lang === 'de' ? await getCollection('blog', ({ data }) => !data.draft && data.lang === lang) : [];
 const postHref = (key: string) => { const p = posts.find((x) => x.data.key === key); return p ? blogHref(p.data) : null; };
 const ITIN = ar
   ? {
@@ -53,6 +53,16 @@ const ITIN = ar
         { href: '#ch-plan', h: 'Планировщик поездки', d: 'Ответьте на три вопроса — и получите маршрут на один, два или три дня.' },
       ],
     }
+  : lang === 'de'
+  ? {
+      h: 'Welche Route durch Al-Ahsa passt zu Ihren Reisetagen?',
+      lead: 'Drei Wege, Ihre Tage einzuteilen: ein Plan für einen Tag, ein Plan für zwei Tage und ein Reiseplaner, der Ihnen eine Route für einen bis drei Tage zusammenstellt.',
+      items: [
+        { href: postHref('24-hours-itinerary'), h: 'Ein Tag in Al-Ahsa', d: 'Eine 24-Stunden-Route für Durchreisende.' },
+        { href: postHref('48-hours-itinerary'), h: '48 Stunden in Al-Ahsa', d: 'Ein Plan für zwei Tage: das historische Hofuf, dann die Oase und ihre Küste.' },
+        { href: '#ch-plan', h: 'Reiseplaner', d: 'Beantworten Sie drei Fragen und erhalten Sie eine Route für einen bis drei Tage.' },
+      ],
+    }
   : {
       h: 'Which Al-Ahsa itinerary fits your days?',
       lead: 'Three ways to arrange your days: a one-day plan, a two-day plan, and a planner that builds a route for one to three days.',
@@ -62,7 +72,7 @@ const ITIN = ar
         { href: '#ch-plan', h: 'Trip planner', d: 'Answer three questions and get a route for one to three days.' },
       ],
     };
-const itinItems = ar || lang === 'en' || lang === 'ru' ? ITIN.items.filter((i): i is { href: string; h: string; d: string } => i.href !== null) : [];
+const itinItems = ar || lang === 'en' || lang === 'ru' || lang === 'de' ? ITIN.items.filter((i): i is { href: string; h: string; d: string } => i.href !== null) : [];
 
 /* أيقونات خطّية بلغة أيقونات فئات المعالم نفسها. كانت إيموجي (✈ 🚗 🚆) تُصيَّرها
    ويندوز ملوّنةً — السيارة حمراء والقطار بنفسجي — فتصير الألوان المشبعة الوحيدة
@@ -230,14 +240,14 @@ const C = localize(lang, {
     // الكتلة الألمانية — خط de-translation-pipeline (ج9: de-plan-2 المتن · de-plan-3 الأسئلة)
     eyebrow: 'Reise planen',
     title: 'Alles, was Sie vor Ihrem Besuch brauchen',
-    lead: 'Knappe, praktische Informationen für eine reibungslose Reise – von der Ankunft bis zum Abschied.',
-    getThereH: 'Anreise',
+    lead: 'Ein Tag reicht für Al-Ahsas Höhepunkte, zwei für das historische Hofuf, dann die Oase und ihre Küste.',
+    getThereH: 'Wie kommen Sie nach Al-Ahsa?',
     getThere: [
       { icon: 'air', h: 'Mit dem Flugzeug', d: 'Der Flughafen Al-Ahsa fertigt nationale und internationale Flüge ab. Da sich Strecken und Flugpläne ändern, bestätigen Sie diese am besten vor der Buchung. Alternativ liegt der König-Fahd-Flughafen in Dammam etwa zwei Autostunden entfernt und bietet eine größere Auswahl an Verbindungen.' },
       { icon: 'road', h: 'Mit dem Auto', d: 'Al-Ahsa liegt etwa 326 km von Riad entfernt (rund 3 Stunden 20 Minuten) und ist über ein gut ausgebautes Straßennetz auch von Dammam und Khobar aus leicht erreichbar.' },
       { icon: 'rail', h: 'Mit dem Zug', d: 'Hofuf hat einen Bahnhof an der Bahnstrecke Riad–Dammam, die von der Bahngesellschaft SAR betrieben wird. Von Riad aus ist die Zugfahrt die schnellste und komfortabelste Option (rund zwei Stunden und zehn Minuten). Von Dammam aus dauert sie etwa eine bis anderthalb Stunden. Der Zug hält auf derselben Strecke auch im nahegelegenen Abqaiq (Buqayq) – eine ausgezeichnete Wahl für Reisende aus der Hauptstadt und der Ostprovinz (asch-Scharqiyya).' },
     ],
-    practicalH: 'Praktische Informationen',
+    practicalH: 'Was sollten Sie vor Ihrer Reise nach Al-Ahsa wissen?',
     practical: [
       { k: 'Beste Besuchszeit', v: 'Ein ganzjähriges Reiseziel: Von Oktober bis März ist die Luft am mildesten, der Sommer dagegen eine Saison der Fülle und abendlicher Erlebnisse.' },
       { k: 'Unterkunft', v: 'Moderne Hotels und Resorts in der ganzen Oase sowie Kulturerbe-Gasthäuser, die einen authentischen Aufenthalt vor Ort bieten.' },
@@ -255,6 +265,8 @@ const C = localize(lang, {
     faqH: 'Häufige Fragen',
     faq: [
       { q: 'Was gibt es in Al-Ahsa zu sehen?', a: 'Al-Ahsa ist die größte Oase der Welt (Guinness World Records, 2020) und seit 2018 eine UNESCO-Welterbestätte. Die Oase vereint Naturwunder – die Höhlen des Qarah-Bergs (Jabal al-Qarah), den Al-Asfar-See und die Süßwasserquellen – mit lebendigem Erbe in Hofuf: Qasr Ibrahim, dem Qaisariyah-Souk und der Jawatha-Moschee, dazu Dattelpalmenhaine, Oasenfrüchte und eine unverwechselbare lokale Küche. So wird sie zu einem einladenden, familienfreundlichen Reiseziel, das Geschichte, Natur und Gastfreundschaft verbindet.' },
+      { more: ['transport', 'srcEn'], q: 'Wo liegt Al-Ahsa?', a: 'Al-Ahsa ist ein Gouvernorat in der Ostprovinz Saudi-Arabiens; zu seinen wichtigsten Städten gehören Hofuf und Al-Mubarraz. Es liegt an der Bahnstrecke Riad–Dammam, ist mit beiden Städten über Autobahnen verbunden und hat einen eigenen Flughafen, den Flughafen Al-Ahsa. Der Name wird auch Al-Hasa geschrieben.' },
+      { more: ['day1', 'day2'], q: 'Wie viele Tage brauchen Sie für Al-Ahsa?', a: 'Ein Tag reicht für einen zügigen Rundgang zu den Höhepunkten. Mit zwei Tagen sehen Sie an einem Tag das historische Hofuf und am nächsten die Oase und ihre Küste. Haben Sie drei Tage, stellt Ihnen der Reiseplaner „Ihre Reise planen – in drei Fragen“ oben auf dieser Seite eine Route für einen bis drei Tage zusammen – abgestimmt auf Ihre Interessen.' },
       { q: 'Was sind die bedeutendsten Sehenswürdigkeiten in Al-Ahsa?', a: 'Zu den bedeutendsten zählen der Qarah-Berg mit seinen Höhlen und dem Kulturerbe-Dorf „Land of Civilisations“, der historische Qasr Ibrahim, der traditionsreiche Qaisariyah-Souk, die Jawatha-Moschee (eine der ältesten Moscheen des Islam), der Al-Asfar-See und der Sahood-Palast (Qasr Sahood) in Al-Mubarraz. Auf der Seite „Sehenswürdigkeiten“ finden Sie die vollständige Liste, die Sie auf Ihre Merkliste setzen können.' },
       { q: 'Welche Öffnungszeiten hat der Qarah-Berg?', a: `Er ist täglich von 8:00 bis 23:00 Uhr geöffnet (an Feiertagen möglicherweise länger), und der Eintritt kostet 50 Saudi-Riyal (SAR) für Erwachsene – die Tickets werden über „Land of Civilisations“ gebucht. Die Zeiten können sich saisonal ändern; prüfen Sie sie daher vor Ihrem Besuch.` },
       { q: 'Wann öffnet der Qaisariyah-Souk in Al-Ahsa?', a: `Der Souk hat samstags bis donnerstags von 8:00 bis 11:30 Uhr und von 16:00 bis 23:00 Uhr geöffnet, freitags nur abends von 16:00 bis 23:00 Uhr; der Eintritt ist kostenlos. Am schönsten ist es abends, wenn am meisten los ist.` },
@@ -442,13 +454,13 @@ const SAUDIPEDIA_AR = 'https://saudipedia.com/محافظة-الأحساء';
 const SAUDIPEDIA_EN = 'https://saudipedia.com/en/article/2550/geography/provinces-and-cities/al-ahsa-governorate';
 const SAUDIPEDIA_RU = 'https://saudipedia.com/ru/muhafaza-al%27-ahsa';
 type More = { href: string; label: string; ext?: boolean };
-const MORE: Record<string, More | null> = ar || lang === 'en' || ru ? {
+const MORE: Record<string, More | null> = ar || lang === 'en' || ru || de ? {
   transport: TRANSPORT_LANGS.includes(lang) ? { href: transportHref(lang), label: t('plan.transport') } : null,
   about: ru ? { href: '/ru/legal/', label: t('foot.l.privacy') } : { href: aboutHref(lang), label: t('foot.l.aboutSite') },
   day1: (() => { const h = postHref('24-hours-itinerary'); return h ? { href: h, label: ITIN.items[0].h } : null; })(),
   day2: (() => { const h = postHref('48-hours-itinerary'); return h ? { href: h, label: ITIN.items[1].h } : null; })(),
   srcAr: { href: encodeURI(SAUDIPEDIA_AR), label: 'سعوديبيديا: محافظة الأحساء ↗', ext: true },
-  srcEn: { href: SAUDIPEDIA_EN, label: ar ? 'سعوديبيديا بالإنجليزية ↗' : 'Saudipedia: Al-Ahsa Governorate ↗', ext: true },
+  srcEn: { href: SAUDIPEDIA_EN, label: ar ? 'سعوديبيديا بالإنجليزية ↗' : de ? 'Saudipedia: Al-Ahsa Governorate (englisch) ↗' : 'Saudipedia: Al-Ahsa Governorate ↗', ext: true },
   srcRu: { href: SAUDIPEDIA_RU, label: 'Saudipedia: «Мухафаза Аль-Ахса» ↗', ext: true },
 } : {};
 const moreLinks = (f: object): More[] => {

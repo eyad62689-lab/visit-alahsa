@@ -1,5 +1,6 @@
 // مولَّد من de-translation/output/emergency/judge-amend.json (92، APPROVE) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط de-translation-pipeline ثم يُعاد التطبيق.
+// coreH and the what-to-say heading: de-translation/output/seo-geo-de-2026-12/hub-answers/de-final.json.
 import type { EmergencyPage } from './emergency';
 
 export const EMERGENCY_DE: EmergencyPage = {
@@ -15,7 +16,7 @@ export const EMERGENCY_DE: EmergencyPage = {
     "Visit Al-Ahsa ist ein unabhängiger Online-Reiseführer. Die E-Mail-Adresse der Website, ihr WhatsApp-Kontakt und der Berater Bulbul sind keine Kanäle für Notfallmeldungen."
   ],
   "call": "Anrufen",
-  "coreH": "Die wichtigsten Notrufnummern",
+  "coreH": "Welche Notrufnummern gelten in Al-Ahsa?",
   "coreHead": [
     "Situation",
     "Nummer",
@@ -72,7 +73,7 @@ export const EMERGENCY_DE: EmergencyPage = {
   "sections": [
     {
       "id": "what-to-say",
-      "h": "Was Sie beim Anruf sagen",
+      "h": "Was sagen Sie beim Notruf?",
       "steps": [
         {
           "lead": "Zuerst der Standort",

@@ -1,6 +1,7 @@
 // مولَّد من de-translation/output/transport/judge.json (92، APPROVE) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط de-translation-pipeline ثم يُعاد التطبيق.
 // الفقرة الثانية والمصدر الثالث في قسم access من de-translation/output/transport-assist/judge.json.
+// Lead, group headings and the first Dammam paragraph: de-translation/output/seo-geo-de-2026-12/hub-answers/de-final.json.
 import type { TransportPage } from './transport';
 
 export const TRANSPORT_DE: TransportPage = {
@@ -8,7 +9,7 @@ export const TRANSPORT_DE: TransportPage = {
   "seoDesc": "Anreise nach Al-Ahsa per Flugzeug, Bahn, Bus oder Auto und Mobilität vor Ort: Stadtbus, Taxi, Fahrdienst-Apps, Parken – mit Links zu den offiziellen Betreibern.",
   "eyebrow": "Reise planen",
   "title": "Anreise und Mobilität in Al-Ahsa",
-  "lead": "Wählen Sie zuerst, wie Sie nach Al-Ahsa anreisen, und planen Sie dann Ihre Wege zwischen den Sehenswürdigkeiten. Diese Seite bündelt, was offizielle Stellen und Betreiber veröffentlichen, und verlinkt jede Quelle. Öffnen Sie die Quelle vor der Buchung, denn Zeiten und Preise ändern sich.",
+  "lead": "Nach Al-Ahsa kommen Sie mit dem Flugzeug, der Bahn, dem Fernbus oder dem Auto; vor Ort sind Sie mit Stadtbus, Taxi, Fahrdienst-App oder Mietwagen unterwegs. Zu jedem Verkehrsmittel verlinkt diese Seite die offizielle Quelle. Prüfen Sie sie vor der Buchung, denn Zeiten und Preise ändern sich.",
   "reviewed": "Stand der Informationen:",
   "date": "2026-11-18",
   "tocLabel": "Auf dieser Seite",
@@ -18,7 +19,7 @@ export const TRANSPORT_DE: TransportPage = {
   "newWindow": "(öffnet in einem neuen Fenster)",
   "groups": [
     {
-      "h": "Anreise nach Al-Ahsa",
+      "h": "Wie kommen Sie nach Al-Ahsa?",
       "sections": [
         {
           "id": "air",
@@ -49,7 +50,7 @@ export const TRANSPORT_DE: TransportPage = {
           "id": "dammam",
           "h": "Über den Flughafen Dammam",
           "paras": [
-            "Für Ankünfte am König-Fahd-Flughafen in Dammam nennt die Verkehrsseite des Flughafens Taxis, Fahrdienst-Apps, Mietwagen und Shuttlebusse. Die Züge der Ostlinie halten sowohl am Bahnhof Dammam als auch in Hofuf. Nach der Landung brauchen Sie also einen Transfer vom Flughafen zum Bahnhof; buchen Sie ihn getrennt von der Bahnfahrt."
+            "Für Ankünfte am König-Fahd-Flughafen (auch: Flughafen Dammam) nennt die Verkehrsseite des Flughafens Taxis, Fahrdienst-Apps, Mietwagen und Shuttlebusse. Die Züge der Ostlinie halten sowohl am Bahnhof Dammam als auch in Hofuf. Nach der Landung brauchen Sie also einen Transfer vom Flughafen zum Bahnhof; buchen Sie ihn getrennt von der Bahnfahrt."
           ],
           "links": [
             {
@@ -287,7 +288,7 @@ export const TRANSPORT_DE: TransportPage = {
       ]
     },
     {
-      "h": "Unterwegs in Al-Ahsa",
+      "h": "Wie sind Sie in Al-Ahsa unterwegs?",
       "sections": [
         {
           "id": "city-bus",

@@ -10,3 +10,9 @@ export type DeForms = readonly [one: string, other: string];
 export function deCount(n: number, forms: DeForms): string {
   return n === 1 ? forms[0] : `${n} ${forms[1]}`;
 }
+
+/** "n noun" with the digit for every count, singular for 1 (hub answers, batch seo-geo-de-2026-12/hub-answers:
+ *  deCount(n,[one,other]) => `${n} ${n===1?one:other}`). The forms carry no article. */
+export function deNum(n: number, forms: DeForms): string {
+  return `${n} ${n === 1 ? forms[0] : forms[1]}`;
+}

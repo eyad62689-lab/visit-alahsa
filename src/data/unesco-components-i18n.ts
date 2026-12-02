@@ -54,7 +54,7 @@ export const UNESCO_I18N: Partial<Record<Exclude<Lang, 'ar' | 'en'>, UnescoI18n>
   de: {
     page: {
       title: "Oase Al-Ahsa auf der UNESCO-Welterbeliste",
-      lead: "Die Oase Al-Ahsa wurde 2018 mit zwölf Bestandteilen in die UNESCO-Welterbeliste aufgenommen (Stätte Nr. 1563). Die Bestandteile vereinen die Palmenhaine, Festungen, den Markt, die archäologischen Stätten und den See der Oase und erstrecken sich zusammen über {total} Hektar. Diese Seite stellt die Bestandteile so vor, wie sie aufgenommen wurden. Ein Reiseführer ist sie nicht: Manche Bestandteile sind weite Agrarflächen, andere umzäunte archäologische Areale.",
+      lead: "Die Oase Al-Ahsa (auch: Al-Hasa) wurde 2018 mit zwölf Bestandteilen in die UNESCO-Welterbeliste aufgenommen (Stätte Nr. 1563). Die Bestandteile vereinen die Palmenhaine, Festungen, den Markt, die archäologischen Stätten und den See der Oase und erstrecken sich zusammen über {total} Hektar. Diese Seite stellt die Bestandteile so vor, wie sie aufgenommen wurden. Ein Reiseführer ist sie nicht: Manche Bestandteile sind weite Agrarflächen, andere umzäunte archäologische Areale.",
       comp: "Bestandteil",
       area: "Ausgewiesene Fläche {n} ha",
       noImg: "Noch kein lizenziertes Foto",
