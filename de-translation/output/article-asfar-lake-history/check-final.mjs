@@ -1,0 +1,112 @@
+// Mechanical checks for the German final file against the English source.
+// Usage: node check-final.mjs [file] [--break]   (default file: asfar-lake-history.final.md)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../..');
+const arg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const DE_FILE = path.join(here, arg || 'asfar-lake-history.final.md');
+const EN_FILE = path.join(root, 'src/content/blog/asfar-lake-history-en.md');
+
+const en = fs.readFileSync(EN_FILE, 'utf8');
+const deOrig = fs.readFileSync(DE_FILE, 'utf8');
+
+function split(md) {
+  const m = md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error('no frontmatter');
+  return { fm: m[1], body: m[2] };
+}
+const fmVal = (fm, k) => { const r = fm.match(new RegExp('^' + k + ':\\s*(.*)$', 'm')); return r ? r[1].trim() : null; };
+const extLinks = (s) => [...s.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((x) => x[1]);
+const intLinks = (s) => [...s.matchAll(/\]\((\/[^)\s]*)\)/g)].map((x) => x[1]);
+const blocks = (body) => body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+const sourceLines = (body) => { const i = body.indexOf('## Quellen') >= 0 ? body.indexOf('## Quellen') : body.indexOf('## Sources'); return body.slice(i).split('\n').filter((l) => /^\d+\. /.test(l)); };
+
+function run(de) {
+  const E = split(en), D = split(de);
+  const res = [];
+  const t = (name, ok, info = '') => res.push({ name, ok: !!ok, info });
+  const h2d = (D.body.match(/^## /gm) || []).length, h2e = (E.body.match(/^## /gm) || []).length;
+  t('12 ## headings', h2d === 12 && h2e === 12, `${h2d}/${h2e}`);
+  const xd = extLinks(de), xe = extLinks(en);
+  t('44 external links', xd.length === 44 && xe.length === 44, `${xd.length}/${xe.length}`);
+  t('external links identical in order', xd.length === xe.length && xd.every((u, i) => u === xe[i]));
+  const il = intLinks(D.body);
+  t('5 internal links', il.length === 5, il.length);
+  t('internal links under /de/ with trailing slash', il.every((u) => u.startsWith('/de/') && u.endsWith('/')));
+  const want = ['/de/attractions/asfar/', '/de/unesco/', '/de/blog/tarafa-ibn-al-abd-and-al-ahsa/', '/de/attractions/asfar/', '/de/blog/jabal-al-qarah-guide/'];
+  t('internal link targets', JSON.stringify(il) === JSON.stringify(want), il.join(' '));
+  const sd = sourceLines(D.body), se = sourceLines(E.body);
+  t('22 source lines', sd.length === 22 && se.length === 22, `${sd.length}/${se.length}`);
+  t('no source line identical to EN', sd.every((l) => !se.includes(l)));
+  for (const k of ['key', 'slug', 'pubDate', 'heroImage']) t(`frontmatter ${k} copied`, fmVal(D.fm, k) !== null && fmVal(D.fm, k) === fmVal(E.fm, k), fmVal(D.fm, k));
+  t('lang: de', fmVal(D.fm, 'lang') === 'de');
+  t('no seoDescription', !/^seoDescription:/m.test(D.fm));
+  t('topic', fmVal(D.fm, 'topic') === '"Sehenswürdigkeiten Al-Ahsas"');
+  t('4 FAQ items', (D.fm.match(/^ {2}- q:/gm) || []).length === 4);
+  t('no U+00A0', !de.includes('\u00A0'));
+  t('no Arabic-Indic digits', !/[\u0660-\u0669\u06F0-\u06F9]/.test(de));
+  t('no U+2014', !de.includes('\u2014'));
+  t('no CR', !de.includes('\r'));
+  const bd = blocks(D.body).length, be = blocks(E.body).length;
+  t('paragraph/block count equals source', bd === be, `${bd}/${be}`);
+  const deTxt = D.body + D.fm;
+  t('no straight double quotes in prose', !/"/.test(D.body));
+  const lo = (deTxt.match(/„/g) || []).length, lc = (deTxt.match(/“/g) || []).length;
+  t('German quotes balanced', lo === lc, `${lo}/${lc}`);
+  t('no Persischer Golf / Golfregion', !/Persisch|Golfregion|Golfküste/.test(de));
+  t('no Gelber See / gelb', !/Gelber See|\bgelb/i.test(de));
+  t('no künstlich / natürlicher See / größte natürliche', !/künstlich|natürliche[rn]? See|größte natürliche/i.test(de));
+  t('no osman/ottoman', !/osman|ottoman/i.test(de));
+  t('no du/dein', !/\b(du|dein|deine|dich|dir)\b/.test(de));
+  t('no banned Denglisch', !/\b(Spot|Location|Must-see|Hotspot|Guide|Highlight)\b/.test(de));
+  t('no UNESCO-Welterbekomitee', !de.includes('UNESCO-Welterbekomitee'));
+  t('Al-Asfar-See without space form', !/Al-Asfar See|Al Asfar/.test(de));
+  t('stage-4 fence: no "Planen Sie die Anfahrt"', !de.includes('Planen Sie die Anfahrt'));
+  t('stage-4 fence: no causal weil in epithet', !/dunkler, weil/.test(de));
+  t('gloss Ostküstenlande once', (de.match(/historischen Ostküstenlande/g) || []).length === 1);
+  t('gloss asch-Scharqiyya once', (de.match(/asch-Scharqiyya/g) || []).length === 1);
+  t('Dual gloss once', (de.match(/grammatischen Zweizahl/g) || []).length === 1);
+  return res;
+}
+
+const results = run(deOrig);
+let fail = 0;
+for (const r of results) { if (!r.ok) fail++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.info !== '' ? '  [' + r.info + ']' : ''}`); }
+console.log(`\n${results.length - fail}/${results.length} passed`);
+
+if (process.argv.includes('--break')) {
+  // Mutations applied in memory only; each must make at least one check fail.
+  const muts = [
+    ['drop a heading', (s) => s.replace('\n## Fazit\n', '\nFazit\n')],
+    ['reorder external link', (s) => s.replace('https://shamela.ws/book/122/815', 'https://shamela.ws/book/122/816')],
+    ['internal link without /de/', (s) => s.replace('(/de/unesco/)', '(/unesco/)')],
+    ['internal link no trailing slash', (s) => s.replace('(/de/unesco/)', '(/de/unesco)')],
+    ['source line copied from EN', (s) => s.replace(/^1\. .*$/m, en.match(/^1\. .*$/m)[0])],
+    ['slug changed', (s) => s.replace('slug: "asfar-lake-history"', 'slug: "asfar-see"')],
+    ['lang en', (s) => s.replace('lang: de', 'lang: en')],
+    ['seoDescription added', (s) => s.replace('lang: de', 'seoDescription: "x"\nlang: de')],
+    ['NBSP inserted', (s) => s.replace('2.170 Hektar', '2.170\u00A0Hektar')],
+    ['Arabic-Indic digit', (s) => s.replace('2.170 Hektar', '٢.170 Hektar')],
+    ['merge two paragraphs', (s) => s.replace('Beschluss.\n\n## Der älteste', 'Beschluss.\n## Der älteste')],
+    ['Persischer Golf', (s) => s.replace('Ortslexikon des Arabischen Golfs', 'Ortslexikon des Persischen Golfs')],
+    ['UNESCO- prefix back', (s) => s.replace('nahm das Welterbekomitee', 'nahm das UNESCO-Welterbekomitee')],
+    ['du', (s) => s.replace('Kommen Sie zum', 'Komm du zum')],
+    ['straight quote', (s) => s.replace('„Birkat-al-Asfar“ sei', '"Birkat-al-Asfar" sei')],
+    ['second gloss', (s) => s.replace('der alten Region al-Bahrain zu erklären', 'der alten Region al-Bahrain (der historischen Ostküstenlande) zu erklären')],
+  ];
+  let caught = 0;
+  for (const [name, f] of muts) {
+    const m = f(deOrig);
+    if (m === deOrig) { console.log(`MUTATION NOT APPLIED: ${name}`); continue; }
+    const r = run(m);
+    const hit = r.some((x) => !x.ok);
+    if (hit) caught++;
+    console.log(`${hit ? 'CAUGHT' : 'MISSED'}  ${name}`);
+  }
+  console.log(`\n${caught}/${muts.length} mutations caught`);
+  if (caught !== muts.length) process.exitCode = 1;
+}
+if (fail) process.exitCode = 1;

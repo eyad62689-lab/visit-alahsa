@@ -16,7 +16,7 @@
 
 - [x] ب1 2026-12-02 الإنجليزية: `asfar-lake-history-en.md`، مطابقة النسخة «مُجاز» في الجولة 2 (الجولة 1: مطلوب واحد في اسم جهة). اللقب «kohl of summer, white of winter» على لفظ `src/data/trails.json` القائم.
 - [x] ب2 2026-12-02 zh: حاكم الخط APPROVE 93 (الجولة 1: 89، ثم حلقتا تصحيح وقارئان أعميان). الدفعة `zh-translation/output/article-asfar-lake-history/`.
-- [ ] ب3 de
+- [x] ب3 2026-12-02 de: حاكم الخط APPROVE 93 (الجولة 1: 89، ثم حلقتا تصحيح وقارئان أعميان). الدفعة `de-translation/output/article-asfar-lake-history/`.
 - [x] ب4 2026-12-02 ru: حاكم الخط APPROVE 93 (الجولة 1: 89، ثم حلقتا تصحيح وقارئان أعميان). الدفعة `ru-translation/output/article-asfar-lake-history/`.
 
 ## ملاحظات
