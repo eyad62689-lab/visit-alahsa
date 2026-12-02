@@ -41,7 +41,7 @@ export const SEO_BENEFITS: Record<SeoBenefitKey, { ar: string; en: string; ru?: 
   'hours-fees': { ar: 'المواعيد والرسوم', en: 'Hours & Fees', ru: 'часы работы и вход', de: 'Öffnungszeiten, Eintritt', requires: (a, lang) => !a.openSite && hasHours(a, lang) && hasFees(a, lang) },
   hours: { ar: 'مواعيد الزيارة', en: 'Visiting Hours', ru: 'часы работы', de: 'Öffnungszeiten', requires: (a, lang) => hasHours(a, lang) },
   // الدخول المجاني: fee مجاني في المصدر (يلزمه المخطط ببند رسوم/دخول موثّق) ويظهر ذلك البند بلغة الصفحة
-  free: { ar: 'الدخول مجاني', en: 'Free Entry', ru: 'вход свободный', de: 'Eintritt frei', requires: (a, lang) => Boolean(a.fee && 'free' in a.fee) && hasFees(a, lang) },
+  free: { ar: 'الدخول مجاني', en: 'Free Entry', ru: 'вход свободный', de: 'Besuch kostenlos', requires: (a, lang) => Boolean(a.fee && 'free' in a.fee) && hasFees(a, lang) },
   unesco: { ar: 'ضمن واحة الأحساء في اليونسكو', en: 'Part of UNESCO’s Al-Ahsa Oasis', ru: 'часть объекта ЮНЕСКО «Оазис Аль-Ахса»', de: 'Teil des UNESCO-Welterbes Oase Al-Ahsa', requires: (a) => Boolean(a.unesco) },
   guide: { ar: 'دليل الزيارة', en: 'Visitor Guide', ru: 'путеводитель', de: 'Infos zum Besuch', requires: () => true },
 };

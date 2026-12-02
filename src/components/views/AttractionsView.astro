@@ -79,6 +79,8 @@ const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
 const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
 // فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
 // ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma; de the same with « und »
+// de: a common-noun name keeps its article in the run («… Al-Uqair und die Jawatha-Moschee.»); proper names take none
+const DE_TOP_ARTICLE: Record<string, string> = { 'jawatha-mosque': 'die ' };
 const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : de ? ' und ' : n > 2 ? ', and ' : ' and ') : ', ');
 // Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
@@ -153,7 +155,7 @@ const jsonLd = [
       <div class="list-tools">
         <p class="list-hint">{topSights.length > 0 && (
           <>{t('list.top' as any)}{topSights.map((i, idx) => (
-            <>{topSep(idx, topSights.length)}<a href={attractionHref(i.data, lang)}>{pickTitle(i.data)}</a></>
+            <>{topSep(idx, topSights.length)}{de ? (DE_TOP_ARTICLE[i.id] ?? '') : ''}<a href={attractionHref(i.data, lang)}>{pickTitle(i.data)}</a></>
           ))}{'. '}</>
         )}{groupsHint}</p>
         <div class="list-sbar">

@@ -1,6 +1,6 @@
 ---
 title: "Die Handwerke Al-Ahsas: Bischt, Töpferei und wo sie lebendig sind"
-seoTitle: "Die Handwerke Al-Ahsas: Bischt und Töpferei"
+seoTitle: "Handwerk in Al-Ahsa: Bischt und Töpferei"
 description: "Ein Rundgang durch Al-Ahsas lebendige Handwerke – den mit Zari-Fäden handgestickten Hasawi-Bischt, das Töpferhaus Dougha Al-Gharash und den Handwerker-Souk samt Akademie in Hofuf."
 seoDescription: "Ein Rundgang durch Al-Ahsas lebendige Handwerke: der mit Zari-Fäden bestickte Hasawi-Bischt, das Töpferhaus Dougha Al-Gharash und der Handwerker-Souk in Hofuf."
 lang: de

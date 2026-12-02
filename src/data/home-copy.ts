@@ -305,8 +305,8 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     sep: ' ',
     paths: { attractions: '/de/attractions/', map: '/de/map/', plan: '/de/plan-your-trip/', myTrip: '/de/plan/', trails: '/de/trails/' },
     gate: {
-      title: 'Al-Ahsa: Die größte Oase der Welt öffnet sich Kapitel für Kapitel',
-      lead: 'Al-Ahsa (auch: Al-Hasa) ist ein Gouvernorat in der Ostprovinz Saudi-Arabiens mit den Städten Hofuf und Al-Mubarraz. Seine Oase ist die größte der Welt und seit 2018 UNESCO-Welterbe.',
+      title: 'Al-Ahsa: die größte Oase der Welt, Kapitel für Kapitel',
+      lead: 'Al-Ahsa (auch: Al-Hasa) ist ein Gouvernorat in der Ostprovinz Saudi-Arabiens mit Hofuf und Al-Mubarraz. Seine Oase ist die größte der Welt und seit 2018 UNESCO-Welterbe.',
       begin: 'Die Geschichte beginnen',
       skip: 'Zur Planung springen',
     },

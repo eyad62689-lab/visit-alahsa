@@ -48,6 +48,7 @@ seo:
   benefit: hours-fees
 description: "أول مدرسة حكومية نظامية في الأحساء، انطلقت عام 1356هـ/1937م، ومبناها التاريخي اليوم بيت للثقافة. تخرّجت فيها أجيال من أبناء المنطقة."
 description_en: "Al-Ahsa's first formal government school. On the rise of Umm Al-Khubaisi in the Na'athil district, east of old Hofuf and near the Qaisariyah Souq."
+description_de: "Die erste reguläre staatliche Schule Al-Ahsas, eröffnet 1937. Das Gebäude wurde als „Bait Al-Thaqafa“ (Haus der Kultur) restauriert."
 featured: false
 order: 12
 practical:

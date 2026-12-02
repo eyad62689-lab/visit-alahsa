@@ -1051,6 +1051,7 @@ const TEXT_DE: TranslatedTexts = {
     name: 'Festival der verarbeiteten Datteln', place: 'Festung der Kommunalverwaltung von Al-Ahsa, Hofuf',
     season: 'Winter', time: 'Januar–Februar', span: 'Mehrere Wochen',
     org: 'Kommunalverwaltung von Al-Ahsa, Al-Ahsa-Entwicklungsbehörde',
+    seoDesc: 'Festival der verarbeiteten Datteln – Festung der Kommunalverwaltung von Al-Ahsa, Hofuf. Winter · Januar–Februar. Verkostungs- und Einkaufspavillon, Wettbewerbe.',
     acts: ['Verkostungs- und Einkaufspavillon', 'Pavillons für verarbeitete Dattelerzeugnisse', 'Kulturelle Workshops', 'Wettbewerbe'],
   },
   'palm-village': {
@@ -1121,6 +1122,7 @@ const TEXT_DE: TranslatedTexts = {
     season: 'Winter', time: 'November–Februar', span: 'Verlängerte Saison',
     org: 'Al-Ahsa-Reitsportanlage',
     seoTitle: 'Pferderennen in Al-Ahsa: Saison & Ort',
+    seoDesc: 'Pferderennsaison – Reitsportanlage, Al-Taraf. Winter · November–Februar. Pferderennen, Reitsportveranstaltungen. Veranstalter: Al-Ahsa-Reitsportanlage.',
     acts: ['Pferderennen', 'Reitsportveranstaltungen'],
   },
   'creative-ahsa': {
@@ -1128,6 +1130,7 @@ const TEXT_DE: TranslatedTexts = {
     name: 'Kreativ-Al-Ahsa-Festival', place: 'Traditioneller Freej innerhalb der Festung der Kommunalverwaltung von Al-Ahsa',
     season: 'Frühling', time: 'März–April', span: 'Etwa eine Woche',
     org: 'Kommunalverwaltung von Al-Ahsa',
+    seoDesc: 'Kreativ-Al-Ahsa-Festival – Traditioneller Freej in der Festung der Kommunalverwaltung von Al-Ahsa. Frühling · März–April. Töpferei, Palmwedel-Flechtwaren.',
     acts: ['Töpferei', 'Palmwedel-Flechtwaren', 'Traditionelles Tischlerhandwerk', 'Bildende Kunst', 'Volksdarbietungen'],
   },
 };

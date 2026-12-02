@@ -84,7 +84,7 @@ const stayAnswerRu = `В этом путеводителе — ${ruCount(PLACES.
 
 // de: the same answer from the delivered German template (de-translation-pipeline, seo-geo-de-2026-12/stay-dining)
 const KIND_DE = { chalet: DE_NOUNS.chalet, 'heritage-inn': DE_NOUNS.heritageInn, hotel: DE_NOUNS.hotel } as const;
-const stayAnswerDe = `Hier finden Sie ${deCount(PLACES.length, DE_NOUNS.place)} in Al-Ahsa: ${joinDe(kindCounts.map((x) => deCount(x.n, KIND_DE[x.k])))} – von der Altstadt bis zur Küste von Al-Uqair, jede mit Foto und Standort in Google Maps. Die Liste beschreibt, ohne zu empfehlen, und wächst weiter.`;
+const stayAnswerDe = `Hier finden Sie ${deCount(PLACES.length, DE_NOUNS.place)} in Al-Ahsa: ${joinDe(kindCounts.map((x) => deCount(x.n, KIND_DE[x.k])))} – von der Altstadt bis zur Küste von Al-Uqair, jede mit Foto und Standort in Google Maps. Die Liste ist keine Empfehlung und wird laufend ergänzt.`;
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
 // رابط الأسئلة الشائعة يقصد النظير الإنجليزي: صفحة شاطئ العقير بلا نسخة صينية بعد.
@@ -208,7 +208,7 @@ const C = localize(lang, {
       },
       {
         q: 'Gibt es in Al-Ahsa Chalets mit eigenem Pool?',
-        a: 'Ja – die Liste umfasst elf Chalets in Hofuf und Umgebung, die meisten mit eigenem Pool und Sitzplätzen im Freien. Jeder Eintrag hat eine Schaltfläche zum Anrufen und eine weitere zur Buchungsseite oder zum offiziellen Konto des Chalets; Buchung und Preise regelt das Chalet selbst.',
+        a: 'Ja – die Liste umfasst elf Chalets in Hofuf und Umgebung, die meisten mit eigenem Pool und Sitzplätzen im Freien. Jeder Eintrag hat eine Schaltfläche zum Anrufen und eine weitere zur Buchungsseite oder zum offiziellen Profil des Chalets; Buchung und Preise regelt das Chalet selbst.',
       },
       {
         q: 'Ist diese Liste eine Empfehlung der besten Hotels?',
@@ -339,7 +339,7 @@ const description = ar
 const ACT = ar
   ? { call: 'اتصال', booking: 'صفحة الحجز', instagram: 'حساب إنستقرام', site: 'الحساب الرسمي', callFor: (n: string) => `اتصال بـ${n}` }
   : de
-  ? { call: 'Anrufen', booking: 'Buchungsseite', instagram: 'Instagram', site: 'Offizielles Konto', callFor: (n: string) => `${n} anrufen` }
+  ? { call: 'Anrufen', booking: 'Buchungsseite', instagram: 'Instagram', site: 'Offizielles Profil', callFor: (n: string) => `${n} anrufen` }
   : ru
   ? { call: 'Позвонить', booking: 'Страница бронирования', instagram: 'Instagram', site: 'Официальный аккаунт', callFor: (n: string) => `Позвонить в ${n}` }
   : { call: 'Call', booking: 'Booking page', instagram: 'Instagram', site: 'Official account', callFor: (n: string) => `Call ${n}` };

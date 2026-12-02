@@ -51,7 +51,7 @@ export const VISA_DE: VisaGuideContent = {
       "h": "Mit Schweizer Reisepass: Visum und Einreise",
       "parts": [
         "Mit einem Schweizer Reisepass können Sie das elektronische Touristenvisum (eVisa) auf der offiziellen Plattform visa.visitsaudi.com beantragen: Die Schweiz steht dort in der Liste der berechtigten Länder. Das Eidgenössische Departement für auswärtige Angelegenheiten (EDA) verlinkt diese Plattform ebenfalls in seinen Reisehinweisen.",
-        "Auskunft über die Einreisevorschriften – zugelassene Ausweise, Visum usw. – erteilen laut EDA die zuständigen saudischen Botschaften und Konsulate. Während Ihres Aufenthalts müssen Sie sich jederzeit ausweisen können – mit Ihrem Reisepass oder mit einer Fotokopie des Passes, auf der auch das Visum zu sehen ist."
+        "Eigene Angaben zur Visumpflicht und zur Mindestgültigkeit des Reisepasses macht das EDA nicht: Auskunft über die Einreisevorschriften – zugelassene Ausweise, Visum usw. – erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Während Ihres Aufenthalts müssen Sie sich jederzeit ausweisen können – mit Ihrem Reisepass oder mit einer Fotokopie des Passes, auf der auch das Visum zu sehen ist."
       ],
       "src": [
         "Nach Angaben des EDA und der offiziellen Visumplattform, Stand: 2. Dezember 2026. Die Regeln können sich ändern; prüfen Sie daher vor der Reise die ",
@@ -376,7 +376,7 @@ export const VISA_DE: VisaGuideContent = {
     "items": [
       {
         "q": "Brauchen Deutsche, Österreicher und Schweizer ein Visum für Saudi-Arabien?",
-        "a": "Deutsche und Österreicher brauchen ein Visum, so das Auswärtige Amt und das österreichische Außenministerium (BMEIA). Alle drei Länder – Deutschland, Österreich und die Schweiz – stehen auf der offiziellen Plattform visa.visitsaudi.com in der Liste der berechtigten Länder für das elektronische Touristenvisum (eVisa). Für Schweizer Staatsangehörige verweist das Eidgenössische Departement für auswärtige Angelegenheiten (EDA) bei den Einreisevorschriften an die saudischen Botschaften und Konsulate. Deutsche und Österreicher brauchen einen Reisepass, der noch mindestens sechs Monate gültig ist. Nach Angaben des Auswärtigen Amts, des BMEIA, des EDA und der offiziellen Visumplattform, Stand: 2. Dezember 2026."
+        "a": "Alle drei Länder – Deutschland, Österreich und die Schweiz – stehen auf der offiziellen Plattform visa.visitsaudi.com in der Liste der berechtigten Länder für das elektronische Touristenvisum (eVisa). Deutsche und Österreicher brauchen laut Auswärtigem Amt und österreichischem Außenministerium (BMEIA) ein Visum und einen Reisepass, der noch mindestens sechs Monate gültig ist. Für Schweizer Staatsangehörige macht das Eidgenössische Departement für auswärtige Angelegenheiten (EDA) keine eigenen Angaben zur Visumpflicht und zur Mindestgültigkeit des Reisepasses; Auskunft über die Einreisevorschriften erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Nach Angaben des Auswärtigen Amts, des BMEIA, des EDA und der offiziellen Visumplattform, Stand: 2. Dezember 2026."
       },
       {
         "q": "Wie lange ist das elektronische Touristenvisum für Saudi-Arabien gültig?",

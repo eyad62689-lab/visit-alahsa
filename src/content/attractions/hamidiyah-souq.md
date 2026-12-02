@@ -11,8 +11,8 @@ area_zh: 胡富夫，里法阿北区
 # ومراجعةُ summary_de · body_de · practical[0].value_de · faq[0].a_de · faq[2].q_de: batch-de-3 بدرجة 91/100 (2026-09-11، الدورة 1 من 3)
 title_de: "Al-Hamidiyah-Souk"
 kicker_de: "Historische Stätte"
-summary_de: "Das Souk-Gebäude im Zentrum von Hofuf gehört zum kulturellen Erbe der Stadt und wurde im Rahmen der Entwicklung der historischen Innenstadt wiederaufgebaut. Als Souk ist es nicht mehr in Betrieb; heute ist darin das Sharq-Restaurant untergebracht."
-body_de: "Der Al-Hamidiyah-Souk ist ein Gebäude im Zentrum von Hofuf, im Al-Rifaa-Nord-Viertel an der König-Abdulaziz-Straße. Er wurde im Rahmen der Entwicklung der historischen Innenstadt wiederaufgebaut, ebenso wie der Qaisariyah-Souk; dabei entstand auch der Handwerker-Souk. So wurde er im Herzen der Stadt Teil des Ensembles benachbarter Souk-Gebäude, die zum kulturellen Erbe Hofufs gehören. Heute ist er kein Souk mehr, sondern eine Sehenswürdigkeit dieses Erbes: Der Betrieb als traditioneller Markt ist eingestellt, und im Gebäude ist das Sharq-Restaurant untergebracht. Weitere Angaben zum Gebäude und zu seiner Geschichte werden noch bestätigt und erscheinen hier erst, wenn verlässliche Quellen sie belegen."
+summary_de: "Das Souk-Gebäude im Zentrum von Hofuf gehört zum kulturellen Erbe der Stadt und wurde im Rahmen der Entwicklung der historischen Innenstadt restauriert. Als Souk ist es nicht mehr in Betrieb; heute ist darin das Sharq-Restaurant untergebracht."
+body_de: "Der Al-Hamidiyah-Souk ist ein Gebäude im Zentrum von Hofuf, im Al-Rifaa-Nord-Viertel an der König-Abdulaziz-Straße. Er wurde im Rahmen der Entwicklung der historischen Innenstadt restauriert, während der Qaisariyah-Souk wiederaufgebaut wurde; dabei entstand auch der Handwerker-Souk. So wurde er im Herzen der Stadt Teil des Ensembles benachbarter Souk-Gebäude, die zum kulturellen Erbe Hofufs gehören. Heute ist er kein Souk mehr, sondern eine Sehenswürdigkeit dieses Erbes: Der Betrieb als traditioneller Markt ist eingestellt, und im Gebäude ist das Sharq-Restaurant untergebracht. Weitere Angaben zum Gebäude und zu seiner Geschichte werden noch bestätigt und erscheinen hier erst, wenn verlässliche Quellen sie belegen."
 area_de: "Hofuf, Al-Rifaa-Nord-Viertel"
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 12 بدرجة 90/100 (2026-09-08، السجل في ru-translation/memory/scores.csv)
 title_ru: "Рынок Эль-Хамидия"
@@ -101,7 +101,7 @@ faq:
     q_zh: "哈米迪耶集市与相邻的几座遗产集市有什么关系？"
     a_zh: "哈米迪耶集市是在胡富夫历史城区开发项目中重建的，同一项目还重建了凯撒利亚集市，并新建了手工艺人集市。哈米迪耶集市由此成为老城中心彼此相邻的一片遗产集市的一部分。"
     q_de: "In welchem Verhältnis steht der Al-Hamidiyah-Souk zu den benachbarten Kulturerbe-Souks?"
-    a_de: "Er wurde im Rahmen der Entwicklung der historischen Innenstadt von Hofuf wiederaufgebaut, ebenso wie der Qaisariyah-Souk; dabei entstand auch der Handwerker-Souk."
+    a_de: "Er wurde im Rahmen der Entwicklung der historischen Innenstadt von Hofuf restauriert, während der Qaisariyah-Souk wiederaufgebaut wurde; dabei entstand auch der Handwerker-Souk."
     q_ru: "Как рынок Эль-Хамидия связан с соседними традиционными рынками?"
     a_ru: "Его отстроили заново в рамках развития исторического центра Эль-Хуфуфа — вместе с ним заново отстроили рынок Эль-Кайсария и создали Рынок ремесленников."
     q_ur: "سوق الحمیدیہ کا آس پاس کے روایتی بازاروں سے کیا تعلق ہے؟"
