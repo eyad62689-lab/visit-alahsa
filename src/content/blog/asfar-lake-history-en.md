@@ -1,6 +1,7 @@
 ---
 title: "The History of Al-Asfar Lake in Al-Ahsa: What Do the Documents Say?"
 description: "Is Al-Asfar Lake in Al-Ahsa older than the irrigation and drainage project? What the documents say, with their dates: the oldest text we found that names it, from 1908, al-Azhari's old text, and what remains unproven about its name."
+seoTitle: "History of Al-Asfar Lake in Al-Ahsa: What Documents Say"
 seoDescription: "Is Al-Asfar Lake in Al-Ahsa older than the irrigation and drainage project? What the documents say: the 1908 text, al-Azhari, and its name."
 lang: en
 key: asfar-lake-history
@@ -13,7 +14,7 @@ faq:
   - q: "Is Al-Asfar Lake natural or man-made?"
     a: "The documents do not support a one-word answer. The name \"Birkat al-Asfar\" appears in Lorimer's book of 1908 as a place where the surplus of the Sulaisil river ends, and Al-Ansari's book of 1960 calls it \"the famous lake\". After the irrigation and drainage network began operating in 1971, the main drain D2 came to run towards it, and the World Heritage Committee's decision of 2018 counts \"an agricultural drainage lake\" among the components of the oasis; in the table of components that lake is Al-Asfar Lake."
   - q: "What is the oldest text that mentions Al-Asfar Lake by name?"
-    a: "The oldest text we have found that carries the name is Lorimer's Gulf Gazetteer, published in 1908, which has \"Birkat-al-Asfar\", that is, the pool of al-Asfar. The oldest printed Arabic mention we have found is in Al-Ansari's book Tuhfat al-Mustafid, in its first edition of 1379 AH/1960 CE."
+    a: "The oldest text we have found that carries the name is Lorimer's Gazetteer, published in 1908, which has \"Birkat-al-Asfar\", that is, the pool of al-Asfar. The oldest printed Arabic mention we have found is in Al-Ansari's book Tuhfat al-Mustafid, in its first edition of 1379 AH/1960 CE."
   - q: "Is Al-Asfar Lake the lake that al-Azhari mentioned?"
     a: "Al-Azhari (d. 370 AH) mentioned in Tahdhib al-Lugha a lake \"at the gate of Al-Ahsa\" and did not name it. The earliest writer we have found who identifies it with Al-Asfar Lake is Al-Ansari in 1960. The identification is possible, and we have not found an old text that proves it."
   - q: "Why is Al-Asfar Lake called by this name?"
@@ -34,7 +35,7 @@ But the lake's name is far older than the decision.
 
 ## The Oldest Text That Names Al-Asfar Lake: 1908
 
-The oldest text we have found that carries the name of Al-Asfar Lake is in English. In the Gulf Gazetteer of J. G. Lorimer, published in Calcutta in 1908, a description of Al-Ahsa Oasis says that in some parts of it there are marshes and large stagnant pools, [the most notable being "Birkat-al-Asfar"](https://archive.org/download/in.ernet.dli.2015.206964/2015.206964.Gazetteer-Of_djvu.txt), that is, the pool of al-Asfar.
+The oldest text we have found that carries the name of Al-Asfar Lake is in English. In the Gazetteer of J. G. Lorimer, published in Calcutta in 1908, a description of Al-Ahsa Oasis says that in some parts of it there are marshes and large stagnant pools, [the most notable being "Birkat-al-Asfar"](https://archive.org/download/in.ernet.dli.2015.206964/2015.206964.Gazetteer-Of_djvu.txt), that is, the pool of al-Asfar.
 
 And when he describes the Sulaisil river, Lorimer writes that whatever of its water is not used up in irrigation ends in Birkat al-Asfar.
 
@@ -114,7 +115,7 @@ A name older than the project, water that the project came to pour into it, and 
 
 1. World Heritage Committee Decision 42 COM 8B.16 inscribing Al-Ahsa Oasis, and the description of its components (Manama, 2018). [UNESCO World Heritage Centre](https://whc.unesco.org/archive/2018/whc18-42com-18-en.pdf)
 2. Table of components of site 1563: the number of the Al-Asfar Lake component, its boundary and its buffer zone. [UNESCO World Heritage Centre](https://whc.unesco.org/archive/2018/whc18-42com-8B-en.pdf)
-3. The mention of "Birkat-al-Asfar" and the surplus of the Sulaisil river ending in it. J. G. Lorimer, Gulf Gazetteer, vol. 2, Calcutta, 1908, pp. 644 and 655. [Internet Archive](https://archive.org/download/in.ernet.dli.2015.206964/2015.206964.Gazetteer-Of_djvu.txt)
+3. The mention of "Birkat-al-Asfar" and the surplus of the Sulaisil river ending in it. J. G. Lorimer, Gazetteer, vol. 2, Calcutta, 1908, pp. 644 and 655. [Internet Archive](https://archive.org/download/in.ernet.dli.2015.206964/2015.206964.Gazetteer-Of_djvu.txt)
 4. "The famous lake called al-Asfar" and the quotation of al-Azhari's statement about it. Muhammad bin Abdullah Al Abdulqadir Al-Ansari, "تحفة المستفيد بتاريخ الأحساء في القديم والجديد" (Tuhfat al-Mustafid), 1st ed., Matabi' al-Riyadh, 1379 AH/1960 CE, p. 47. [Internet Archive](https://archive.org/details/1379-1960/page/n66)
 5. The sabkhas of Birkat al-Asfar, the blocking of their outlet by sand, and the lake that formed. William Tracy, "The Restless Sands", May/June 1965 issue. [Aramco World](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm)
 6. The sabkha of al-Asfar before the reclamation of the 1960s, and its lake. Mohammed A. Al-Jabr, "Agriculture in al-Hassa Oasis, Saudi Arabia", master's thesis, 1984. [Durham University](https://etheses.durham.ac.uk/id/eprint/7146/1/7146_4328.PDF)
