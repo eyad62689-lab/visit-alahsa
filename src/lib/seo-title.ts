@@ -25,7 +25,8 @@ export function attractionTitle(entry: TitleSource, lang: SeoLang, opts: { editi
   // عنوان مكتوب يدوياً (للعنوان <title> وحده): يسبق التركيب من seo
   // After the dated edition held at the attraction ends, the hand-written title (written for that
   // edition: tickets, dates) is dropped and the composed title applies.
-  const override = opts.editionOver ? undefined : lang === 'ar' ? a.seoTitle : a.seoTitle_en;
+  const ownTitle = lang === 'ar' ? a.seoTitle : a.seoTitle_en;
+  const override = opts.editionOver ? undefined : ownTitle;
   if (override) return override;
   const seo = a.seo;
   if (!seo) return title;

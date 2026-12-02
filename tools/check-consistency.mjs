@@ -1440,7 +1440,7 @@ async function main() {
         const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
         if (!existsSync(fp)) continue;
         editionPages++;
-        const pageTitle = unesc((await readText(fp)).match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+        const pageTitle = unesc(readFileSync(fp, 'utf8').match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
         if (over && pageTitle.includes(tsrc[l])) problems.push(`${p}: انتهت نسخة ${edition[0]} (${edition[1].endISO}) والعنوان ما زال seoTitle الخاص بها`);
         if (!over && !pageTitle.startsWith(`${tsrc[l]} `)) problems.push(`${p}: العنوان المنشور لا يبدأ بـseoTitle في المصدر`);
       }
