@@ -46,7 +46,7 @@ import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { createHashCollector } from './csp-hashes.mjs';
 import { checkCspHashes } from './check-csp-hashes.mjs';
 import { checkRobotsYandex } from './check-robots-yandex.mjs';
-import { ANSWER_WORDS_RU } from '../src/lib/seo-len.mjs';
+import { ANSWER_WORDS_RU, ANSWER_WORDS_DE } from '../src/lib/seo-len.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -1407,15 +1407,18 @@ async function main() {
       if (!slugAr || !slugEn) continue;
       // ru (answer_ru / description_ru / seoTitle_ru, ru-translation-pipeline): read the same way and held to the
       // same rules on the ru page; each only beside its ar/en pair (also enforced by the content schema).
-      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^answer_ru:\s*"(.*)"\s*$/m)?.[1] };
+      // de (answer_de / description_de / seoTitle_de, de-translation-pipeline): the same rules as ru, on the de page.
+      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^answer_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^answer_de:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(src.ar) !== Boolean(src.en)) problems.push(`${f}: answer بلغة واحدة`);
       if (src.ru && !src.en) problems.push(`${f}: answer_ru بلا answer/answer_en`);
-      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^description_ru:\s*"(.*)"\s*$/m)?.[1] };
+      if (src.de && !src.en) problems.push(`${f}: answer_de بلا answer/answer_en`);
+      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^description_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^description_de:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(dsrc.ar) !== Boolean(dsrc.en)) problems.push(`${f}: description بلغة واحدة`);
       if (dsrc.ru && !dsrc.en) problems.push(`${f}: description_ru بلا description/description_en`);
+      if (dsrc.de && !dsrc.en) problems.push(`${f}: description_de بلا description/description_en`);
       const osrc = { ar: head.match(/^offSeasonDescription:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^offSeasonDescription_en:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(osrc.ar) !== Boolean(osrc.en)) problems.push(`${f}: offSeasonDescription بلغة واحدة`);
-      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^seoTitle_ru:\s*"(.*)"\s*$/m)?.[1] };
+      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^seoTitle_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^seoTitle_de:\s*"(.*)"\s*$/m)?.[1] };
       const fileId = f.replace(/\.md$/, '');
       const dated = Object.entries(evMeta ?? {}).filter(([, m]) => m?.venue === fileId && typeof m?.endISO === 'string');
       if (dated.length > 1) problems.push(`${f}: ${dated.length} نسخ فعاليات مؤرَّخة في المعلم نفسه (${dated.map(([id]) => id).join('، ')})`);
@@ -1424,8 +1427,8 @@ async function main() {
       if (!edition && osrc.ar) problems.push(`${f}: offSeasonDescription بلا نسخة فعالية مؤرَّخة في المعلم (venue + endISO في EVENT_META)`);
       const over = Boolean(edition) && checkDay > edition[1].endISO;
       const answerSrc = src;
-      // after the edition: no answer in any language; ru has no offSeason pair, so its page falls back to the summary
-      if (over) { src = { ar: undefined, en: undefined, ru: undefined }; dsrc = osrc; }
+      // after the edition: no answer in any language; ru/de have no offSeason pair, so their pages fall back to the summary
+      if (over) { src = { ar: undefined, en: undefined, ru: undefined, de: undefined }; dsrc = osrc; }
       // Advisor knowledge card (dist/data/advisor-kb.json): carries the answer as its ar/en summary while the
       // edition runs, and no trace of it after endISO.
       if (edition && answerSrc.ar) {
@@ -1442,7 +1445,7 @@ async function main() {
           }
         }
       }
-      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ['ru', `/ru/attractions/${slugEn}/`]]) {
+      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ['ru', `/ru/attractions/${slugEn}/`], ['de', `/de/attractions/${slugEn}/`]]) {
         if (!edition || !tsrc[l]) continue;
         const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
         if (!existsSync(fp)) continue;
@@ -1456,8 +1459,8 @@ async function main() {
       for (const [l, p, fp] of pages) {
         const html = await readText(fp);
         const found = [...html.matchAll(/<p class="answer"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unesc(stripTags(m[1], ' ')).trim());
-        const want = l === 'ar' || l === 'en' || l === 'ru' ? src[l] : undefined;
-        const dWant = l === 'ar' || l === 'en' || l === 'ru' ? dsrc[l] : undefined;
+        const want = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? src[l] : undefined;
+        const dWant = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? dsrc[l] : undefined;
         if (dWant) {
           descPages++;
           const metaDesc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
@@ -1483,13 +1486,14 @@ async function main() {
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
         const words = wc(want);
-        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : [35, 45];
+        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : [35, 45];
         if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
-        // ru without description_ru: the meta description is the published summary (DetailView), never the answer
+        // ru/de without description_ru/_de: the meta description is the published summary (DetailView), never the answer
         const ahSumD = unesc(stripTags(html.match(/<p class="ah-sum"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', ' ')).trim();
-        if (!dWant && l !== 'ru' && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
-        if (!dWant && l === 'ru' && (!ahSumD || desc !== ahSumD)) problems.push(`${p}: وصف الصفحة ليس الملخص المنشور (لا description_ru)`);
+        const sumDesc = l === 'ru' || l === 'de';
+        if (!dWant && !sumDesc && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
+        if (!dWant && sumDesc && (!ahSumD || desc !== ahSumD)) problems.push(`${p}: وصف الصفحة ليس الملخص المنشور (لا description_${l})`);
         const prose = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
         const aside = html.match(/<aside\b[^>]*\bclass="att-aside"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
         if (!prose || !aside) { problems.push(`${p}: تعذّر عزل المتن أو بطاقة الزيارة لفحص أرقام الإجابة`); continue; }

@@ -4,7 +4,7 @@ import { defineCollection } from 'astro:content';
 import { DISTRICTS, DISTRICT_MENTION } from './data/districts';
 import { GUIDE_SPECIALTIES, GUIDE_LANGUAGES } from './data/guides';
 import { SEO_BENEFIT_KEYS, SEO_BENEFITS } from './data/seo-benefits';
-import { titleLen, SEO_LIMITS, ANSWER_WORDS_RU } from './lib/seo-len.mjs';
+import { titleLen, SEO_LIMITS, ANSWER_WORDS_RU, ANSWER_WORDS_DE } from './lib/seo-len.mjs';
 // z من astro/zod لا astro:content: التصدير القديم مهمل في Astro 7 (38 تحذيراً في astro check)
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
@@ -43,6 +43,14 @@ const descriptionSourceOkRu = (a: { description_ru?: string; answer_ru?: string;
   if (!d) return true;
   if (a.answer_ru) return sentencesOf(d).every((x) => a.answer_ru!.includes(x));
   const src = [a.summary_ru, a.body_ru].filter((t): t is string => Boolean(t));
+  return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
+};
+// German (scaffold, de-translation-pipeline only): the same rule on the de fields.
+const descriptionSourceOkDe = (a: { description_de?: string; answer_de?: string; summary_de?: string; body_de?: string }): boolean => {
+  const d = a.description_de;
+  if (!d) return true;
+  if (a.answer_de) return sentencesOf(d).every((x) => a.answer_de!.includes(x));
+  const src = [a.summary_de, a.body_de].filter((t): t is string => Boolean(t));
   return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
 };
 
@@ -229,6 +237,10 @@ const attractions = defineCollection({
     // ANSWER_WORDS_RU words, rendered first in the ru body and as the ru meta description; C24 guards its
     // numbers against the ru page body and visit card, as for ar/en.
     answer_ru: z.string().optional(),
+    // answer_de: the German answer paragraph (de-translation-pipeline only), on the answer_ru precedent:
+    // only beside answer/answer_en and title_de, ANSWER_WORDS_DE words, rendered first in the de body; C24
+    // guards its numbers against the de page body and visit card.
+    answer_de: z.string().optional(),
     // ── بنية العنوان والوصف لـSEO (ar/en فقط) ──
     // seo: «[العنوان] في [المكان]: [الفائدة]» يُركَّب في src/lib/seo-title.ts. المكان وارد حرفياً في
     // area/title (أو «الأحساء») والفائدة من معجم src/data/seo-benefits.ts بشرط دليلها على المدخل نفسه —
@@ -238,6 +250,9 @@ const attractions = defineCollection({
       place_en: z.string().optional(),
       // place_ru: Russian locative phrase with its preposition (declined per the termbase), only beside place_en
       place_ru: z.string().optional(),
+      // place_de: German place name after «in» (termbase form), only beside place_en; without it the
+      // termbase form for place_en applies (PLACE_DE in src/lib/seo-title.ts)
+      place_de: z.string().optional(),
       benefit: z.enum(SEO_BENEFIT_KEYS).optional(),
     }).optional(),
     // seoTitle/seoTitle_en: نواة <title> مكتوبة يدوياً (ar/en فقط) تحلّ محل المركَّب أعلاه حين يلزم الجمع بين أكثر من فائدة
@@ -248,6 +263,8 @@ const attractions = defineCollection({
     // seoTitle_ru: hand-written ru <title> core (ru-translation-pipeline), same 30–60 bounds; dropped like
     // seoTitle_en once a dated edition held here ends.
     seoTitle_ru: z.string().optional(),
+    // seoTitle_de: hand-written de <title> core (de-translation-pipeline), same rules as seoTitle_ru.
+    seoTitle_de: z.string().optional(),
     // description: وصف الصفحة (120–158 نقطة ترميز)، جمل حرفية من answer إن وُجد وإلا من summary ومتن الصفحة
     // (descriptionSourceOk أدناه؛ المتن العربي يحرسه C24 على dist). عربي وإنجليزي معاً أو لا شيء.
     // بدونه يبقى الوصف = answer ثم summary كما كان.
@@ -257,6 +274,9 @@ const attractions = defineCollection({
     // bounds, sentences literal from answer_ru or else summary_ru/body_ru (descriptionSourceOkRu); not used
     // after a dated edition held here ends (the ru page then falls back to its summary).
     description_ru: z.string().optional(),
+    // description_de: de meta description (de-translation-pipeline), same rules as description_ru
+    // (descriptionSourceOkDe); without it the de page keeps its summary as the description.
+    description_de: z.string().optional(),
     // offSeasonDescription: the page description once the dated event edition held at this attraction has
     // ended (EVENT_META venue = this file, endISO passed). Same length bounds as description; its sentences
     // come from summary or the page body only (never from answer, which is withdrawn with the edition).
@@ -325,6 +345,21 @@ const attractions = defineCollection({
     message: 'seoTitle_ru only with title_ru, between 30 and 60 code points (C72 bounds)',
   }).refine((a) => !a.seo?.place_ru || (Boolean(a.seo.place_en) && /^(в|во|на) \S/.test(a.seo.place_ru)), {
     message: 'seo.place_ru only beside seo.place_en, as a locative phrase starting with «в», «во» or «на»',
+  // ── German SEO fields (scaffold): the same rules as the Russian ones, on the de fields ──
+  }).refine((a) => !a.answer_de || (Boolean(a.answer_en) && Boolean(a.title_de)), {
+    message: 'answer_de only beside answer/answer_en and title_de',
+  }).refine((a) => !a.answer_de || (wc(a.answer_de) >= ANSWER_WORDS_DE.min && wc(a.answer_de) <= ANSWER_WORDS_DE.max), {
+    message: `answer_de between ${ANSWER_WORDS_DE.min} and ${ANSWER_WORDS_DE.max} words`,
+  }).refine((a) => !a.description_de || (Boolean(a.description_en) && Boolean(a.title_de)), {
+    message: 'description_de only beside description/description_en and title_de',
+  }).refine((a) => !a.description_de || (cp(a.description_de) >= DESC_MIN && cp(a.description_de) <= DESC_MAX), {
+    message: `description_de between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => descriptionSourceOkDe(a), {
+    message: 'every description_de sentence is a literal part of answer_de if present, else of summary_de or body_de',
+  }).refine((a) => !a.seoTitle_de || (Boolean(a.title_de) && titleLen(a.seoTitle_de) >= SEO_LIMITS.titleMin && titleLen(a.seoTitle_de) <= SEO_LIMITS.titleMax), {
+    message: 'seoTitle_de only with title_de, between 30 and 60 code points (C72 bounds)',
+  }).refine((a) => !a.seo?.place_de || (Boolean(a.seo.place_en) && (a.seo.place_de === 'Al-Ahsa' || `${a.area_de ?? ''} ${a.title_de ?? ''}`.includes(a.seo.place_de))), {
+    message: 'seo.place_de only beside seo.place_en, literally in area_de or title_de, or equal to "Al-Ahsa"',
   }),
 });
 
