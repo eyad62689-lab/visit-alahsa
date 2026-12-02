@@ -8,6 +8,10 @@
 //
 // الشروط تقرأ البنية نفسها التي تعرضها DetailView (shownPractical/showsHoursFee):
 // بند practical موثّق (verified)، ولصفحة الإنجليزية أن يحمل label_en وvalue_en (وإلا لا يظهر البند).
+//
+// Russian (scaffold): each entry may carry an optional `ru` string from ru-translation-pipeline. Without it
+// the ru title stays the plain page title; with it, the ru title uses it only when the evidence holds for
+// the ru page (practical rows shown in Russian need label_ru and value_ru, as DetailView.shownPractical).
 
 export const SEO_BENEFIT_KEYS = ['hours-fees', 'hours', 'free', 'unesco', 'guide'] as const;
 export type SeoBenefitKey = (typeof SEO_BENEFIT_KEYS)[number];
@@ -17,19 +21,19 @@ export interface BenefitSource {
   openSite?: boolean;
   unesco?: string;
   fee?: { free?: true; amount?: number; min?: number };
-  practical: ReadonlyArray<{ label: string; label_en?: string; value_en?: string; verified?: boolean }>;
+  practical: ReadonlyArray<{ label: string; label_en?: string; value_en?: string; label_ru?: string; value_ru?: string; verified?: boolean }>;
 }
 
-export type BenefitLang = 'ar' | 'en';
+export type BenefitLang = 'ar' | 'en' | 'ru';
 
 // بنود البطاقة الظاهرة بلغة الصفحة: موثّقة، وللإنجليزية بترجمتها (DetailView.shownPractical)
 const shown = (a: BenefitSource, lang: BenefitLang) =>
-  a.practical.filter((p) => p.verified && (lang === 'ar' || (p.label_en && p.value_en)));
+  a.practical.filter((p) => p.verified && (lang === 'ar' || (lang === 'ru' ? p.label_ru && p.value_ru : p.label_en && p.value_en)));
 
 const hasHours = (a: BenefitSource, lang: BenefitLang) => shown(a, lang).some((p) => /المواعيد|ساعات/.test(p.label));
 const hasFees = (a: BenefitSource, lang: BenefitLang) => shown(a, lang).some((p) => /الرسوم|الدخول/.test(p.label));
 
-export const SEO_BENEFITS: Record<SeoBenefitKey, { ar: string; en: string; requires: (a: BenefitSource, lang: BenefitLang) => boolean }> = {
+export const SEO_BENEFITS: Record<SeoBenefitKey, { ar: string; en: string; ru?: string; requires: (a: BenefitSource, lang: BenefitLang) => boolean }> = {
   // المواعيد والرسوم معاً: بنداهما موثّقان ويظهران في البطاقة، والموقع ليس مفتوحاً (يعرض سطر المواعيد والرسوم)
   'hours-fees': { ar: 'المواعيد والرسوم', en: 'Hours & Fees', requires: (a, lang) => !a.openSite && hasHours(a, lang) && hasFees(a, lang) },
   hours: { ar: 'مواعيد الزيارة', en: 'Visiting Hours', requires: (a, lang) => hasHours(a, lang) },
