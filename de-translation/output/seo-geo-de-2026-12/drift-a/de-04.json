@@ -1,0 +1,376 @@
+{
+  "_stage": "04-benchmarker+fact-fence",
+  "_by": "independent stage agent (prompts/04-benchmarker.md; Gulf line read as superseded by O-GULF 2026-10-27)",
+  "_date": "2026-12-02",
+  "_changed": [
+    {
+      "id": "jabal.body_de",
+      "before": "tagsüber im Fastenmonat Ramadan",
+      "after": "tagsüber im Ramadan",
+      "why": "FENCE: stage-3 gloss \"Fastenmonat\" removed — en \"in Ramadan\" / ar «في نهارات رمضان» carry no fasting; Ramadan is a Duden word and is published bare (tm: food d3.pre „Ramadan-Tafeln“, „Ramadan, Winternächte …“). Precedent de-blog-8 runde_1 (Falaj): pulling an explanation the source does not carry into the text is a Tatsachenzusatz."
+    },
+    {
+      "id": "jabal.faq[1].a_de",
+      "before": "Der Eintritt kostet für Erwachsene",
+      "after": "Der Eintritt zum Jabal al-Qarah kostet für Erwachsene",
+      "why": "Detached FAQPage field names its subject (de-blog-7 Nr. 3, de-blog-8 runde_1); the other 17 answers already do. No fact change."
+    },
+    {
+      "id": "jabal.faq[2].a_de",
+      "before": "eine milde Temperatur: Im Hochsommer",
+      "after": "eine milde Temperatur von rund 20 °C: Im Hochsommer",
+      "why": "RESTORE: ar authority «اعتدال حراري يقارب 20°م طوال العام» carries ~20 °C, en dropped it. Precedent jameed-fix J3 (a fact the field's own source carries is written; Arabic arbiter). Wording = body („bei rund 20 °C“) and tm jabal-al-qarah-guide faq („Temperatur von rund 20 °C: Im Hochsommer … im tiefsten Winter“). 20 is in body_de ⇒ C21 holds. Winter, not night (C16) intact."
+    },
+    {
+      "id": "jabal.faq[4].q_de",
+      "before": "Wann besuchen Sie den Jabal al-Qarah am besten?",
+      "after": "Wann besuche ich den Jabal al-Qarah am besten?",
+      "why": "FAQ questions are the visitor's voice; a Sie-question about the reader was already rejected by stage 2 (qasr faq[0]). Published pattern (U2, src/content): asfar.md, qaisariyah.md, uqair-beach.md „Wann besuche ich … am besten?“."
+    },
+    {
+      "id": "uqair.faq[2].q_de",
+      "before": "Wann ist die beste Zeit für einen Besuch in Al-Uqair?",
+      "after": "Wann besuche ich Al-Uqair am besten?",
+      "why": "Nominalstil („Wann ist die beste Zeit für einen Besuch in …“) → published question pattern of the neighbour uqair-beach.md („Wann besuche ich den Al-Uqair-Strand am besten?“); same form as jabal faq[4] in this batch."
+    },
+    {
+      "id": "jawatha.faq[0].q_de",
+      "before": "Kostet die Jawatha-Moschee Eintritt?",
+      "after": "Muss ich für die Jawatha-Moschee Eintritt zahlen?",
+      "why": "Published fee-question pattern (U2, src/content, 4 pages: asfar, hubail, delfoon, qaisariyah „Muss ich für … Eintritt zahlen?“; qaisariyah is likewise an unticketed place). „Kostet X Eintritt?“ (a building that costs) is the calque of en \"Is there a fee\"."
+    },
+    {
+      "id": "qasr.faq[1].q_de",
+      "before": "Kostet Qasr Ibrahim Eintritt?",
+      "after": "Muss ich für Qasr Ibrahim Eintritt zahlen?",
+      "why": "Same as jawatha.faq[0].q_de — one fee-question form across the batch and the published pages."
+    },
+    {
+      "id": "uqair.faq[0].q_de",
+      "before": "Wird in Al-Uqair Eintritt erhoben?",
+      "after": "Muss ich für Al-Uqair Eintritt zahlen?",
+      "why": "Same as jawatha.faq[0].q_de; „Eintritt erhoben“ is Amtsdeutsch."
+    }
+  ],
+  "_fence_removed": [
+    {
+      "id": "jabal.body_de",
+      "text": "Fastenmonat (in „tagsüber im Fastenmonat Ramadan“)",
+      "origin": "stage 3 gloss; not in en/ar (see _changed[0])"
+    }
+  ],
+  "_fence_restored": [
+    {
+      "id": "jabal.faq[2].a_de",
+      "text": "von rund 20 °C",
+      "origin": "ar «يقارب 20°م» dropped by en a_en and by stages 1–3 (flagged by stage 3)"
+    }
+  ],
+  "_decisions": [
+    {
+      "id": "jabal.body_de (Fastenmonat)",
+      "decision": "REMOVED (fence). Ramadan stays bare.",
+      "precedent": "de-blog-8 runde_1 Falaj ruling (an explanation the source does not carry is a Tatsachenzusatz); published bare „Ramadan“ (tm food d3.pre); Duden lemma — gloss_regel does not require a gloss for an established German word."
+    },
+    {
+      "id": "jabal.body_de (Gouvernorat Al-Ahsa)",
+      "decision": "KEPT „die Palmen des Gouvernorats Al-Ahsa“.",
+      "precedent": "ar «نخيل المحافظة» / en \"the governorate's palms\" refer to this page's governorate; naming the referent the source carries is not a new fact (de-blog-5 Korrektur 4; de-blog-7 Stufe 7 „Wo die Quelle den Bezug führt, wird er eingesetzt“); form per termbase „Al-Ahsa Governorate → das Gouvernorat Al-Ahsa“ (de.wikipedia „Gouvernorat al-Hasa“)."
+    },
+    {
+      "id": "jabal.faq[2].a_de",
+      "decision": "ADDED „von rund 20 °C“ from the Arabic authority.",
+      "precedent": "jameed-fix J3 (fact carried by the field's own source is written); Arabic is arbiter (SKILL.md, BRIEF 5); wording bound by body_de and tm jabal-al-qarah-guide faq (U2)."
+    },
+    {
+      "id": "jabal.summary_de",
+      "decision": "KEPT stage-3 form „Höhlen des Jabal al-Qarah in der Oase, von der Zeit geformt: sommers kühl, winters warm.“ (88 ≤ 90). Every candidate keeping „im Herzen der Oase“ measured 92–100 chars.",
+      "precedent": "hero cap is a hard layout constraint (BRIEF-COMMON); de-blog-7 Nr. 1 (an image is transferred, not spelled: „heart of“ → location „in der Oase“ keeps the fact, loses only the image); „von der Zeit geformt“ replaces the stock defect „gemeißelt“ (de-blog-8 runde_1 collection list). „sommers/winters“ vs published „im Sommer/im Winter“ (24-hours-itinerary): same statement, no contradiction, so de-blog-7 Nr. 5 (neighbour binds) is not breached; logged for the sweep."
+    },
+    {
+      "id": "jawatha.faq[0].a_de / faq[1].a_de",
+      "decision": "KEPT „Jawatha-Park“.",
+      "precedent": "de-blog-7 Nr. 3 + de-blog-8 runde_1 (a detached FAQPage field names its subject); the name is on the same page (body_de/en/ar «منتزه جواثا السياحي»); termbase „Jawatha Park → der Jawatha-Park“; jawatha-adjacent A1 („benachbart“/„neben“) respected."
+    },
+    {
+      "id": "uqair.faq[1].a_de",
+      "decision": "KEPT „An der Küste Saudi-Arabiens am Arabischen Golf, im Osten von Al-Ahsa.“",
+      "precedent": "de-blog-8 runde_1 (detached field carries its geography: coasts get their country); O-GULF R7 form verbatim; published neighbour worth-visiting-de.md uses the same phrase; country is on the page (summary_de „Ostküste Saudi-Arabiens“). „im Osten von Al-Ahsa“ (ar «في شرق الأحساء») kept against area_de „östlich von Al-Ahsa“ — source-level, logged as defect."
+    },
+    {
+      "id": "jabal.faq[0].a_de / body hours",
+      "decision": "KEPT „täglich 8:00–23:00 Uhr“ (card form) while qasr/jawatha prose uses „von 8 bis 16/24 Uhr“.",
+      "precedent": "brief hard constraint + owner ruling 2026-10-22 (card 8:00–23:00 Uhr); de-blog-6 „bis in prose“ ruling applies to the other two pages. Cross-page inconsistency logged, not fixed here."
+    },
+    {
+      "id": "jawatha.faq[3].a_de",
+      "decision": "KEPT verbatim „Im Dorf Al-Kilabiyah, nordöstlich von Hofuf.“",
+      "precedent": "de-blog-7 Nr. 5 (neighbour binds): identical published jawatha-park faq[3].a_de; de-blog-8 „die Stadt Hofuf“ refinement collected for the sweep."
+    },
+    {
+      "id": "jabal.body_de (Al-Tuwaither vs en Al-Tuwaithir)",
+      "decision": "KEPT „Al-Tuwaither“.",
+      "precedent": "termbase entry Al-Tuwaither (9 en occurrences in tuwaither.md/shaban.md, published de shaban.md summary/body/area „Al-Tuwaither“); U2 neighbour binding. body_en „Al-Tuwaithir“ is a one-off en spelling — logged as source defect."
+    },
+    {
+      "id": "jabal.body_de (Naqa)",
+      "decision": "KEPT „Naqa“ (owner ruling 2026-10-22 «النقا»; official English „An Naqa“; body_en „Al-Naqa“). Termbase amendment proposed; blog/jabal-qarah-de.md:28 („die Höhlen Naqah, Eid und Mahyoub“) still says Naqah — out of this batch's scope, collected for a sweep that touches both (de-blog-7 Nr. 5). Since the owner ruling fixes the spelling, the correction is the right form and the stock is swept, not the batch rolled back (de-blog-8 runde_2 U1).",
+      "precedent": "owner-decisions-2026-10-22.md; de-blog-8 runde_2 U1; de-blog-7 Nr. 4 (enumeration form for names readable as German words)."
+    },
+    {
+      "id": "jabal.body_de (Dorf Al-Qarah vs ar «بلدة القارة»)",
+      "decision": "KEPT „im Dorf Al-Qarah“.",
+      "precedent": "termbase „Al-Qarah (village) → im Dorf Al-Qarah“; the same ar body calls Al-Qarah one of «أربع قرى»; owner Al-Kilabiyah precedent 2026-10-08 (village on all pages). Logged as source inconsistency."
+    },
+    {
+      "id": "FAQ questions (fee / best time)",
+      "decision": "Aligned to the published FAQ question pattern in the visitor's voice: „Muss ich für … Eintritt zahlen?“, „Wann besuche ich … am besten?“.",
+      "precedent": "U2 (src/content measured: 4× „Muss ich für … Eintritt zahlen?“, 3× „Wann besuche ich … am besten?“, incl. neighbour uqair-beach.md); stage 2's own rejection of reader-addressed Sie-questions (qasr faq[0])."
+    },
+    {
+      "id": "qasr.body_de",
+      "decision": "KEPT approved text + „(die Al-Qubba-Moschee)“; de-blog-8 „die Palastfestung“ NOT applied.",
+      "precedent": "brief guard „(der Ibrahim-Palast)“ before „Kein Palast“ (check-ibrahim-materials-intro); Klammerzusatz im Nominativ (de-blog-6 Korrektur 9)."
+    },
+    {
+      "id": "qasr.faq[3].a_de",
+      "decision": "KEPT „eine Moschee mit Kuppel“ (en \"domed\"); ar «بقبّة أنيقة» adjective not added.",
+      "precedent": "de-blog-7 Nr. 1: divergence in an image/attribute, not a fact; the body already carries „anmutiger Kuppel“."
+    },
+    {
+      "id": "jawatha.summary_de",
+      "decision": "KEPT (160 ≤ 163); „der Überlieferung nach“ kept from the approved summary although the new en/ar summary has no hedge.",
+      "precedent": "approved old_de for the unchanged clause; body_en \"is said to be\" / ar «ويُذكر»; U3 „nach der Moschee in Medina“."
+    }
+  ],
+  "_fact_trace": {
+    "jabal.summary_de": [
+      "Jabal al-Qarah ← en/ar summary",
+      "Oase ← «في قلب الواحة»",
+      "sommers kühl, winters warm ← «تبرد في الصيف وتدفأ في الشتاء»"
+    ],
+    "jabal.body_de": [
+      "Hofuf, östlich ← «شرق الهفوف»",
+      "Tafelberg/Sedimentgestein/Erosion ← «تلّ مسطّح القمة من صخور رسوبية نحتتها عوامل التعرية»",
+      "Bestandteil 01, 2018, UNESCO ← «المكوّن الأول … عام 2018»",
+      "größte Oase der Welt ← «أكبر واحة في العالم»",
+      "„Al-Shaban“ ← «جبل الشبعان» (termbase historic use)",
+      "Al-Tuwaither, Al-Dalwah, Al-Tahimiyah, Al-Qarah ← «التويثير والدالوة والتهيمية والقارة»",
+      "Ramadan ← «نهارات رمضان»",
+      "2016, Januar 2018, Pfad/Freizeitpfad/Informationshalle ← ar/en History",
+      "2020, 10 Prozent ← «بحسب تغطية عام 2020، نحو 10%»",
+      "Saudipedia, 12 Höhlen; Nashab, Naqa, Eid, Mahyoub, Bu Saleh ← «12 مغارة … النشاب … النقا … العيد … المهيوب … بوصالح»",
+      "Saudi-Arabische Tourismusbehörde, 28 Längsgänge, 1,5 Kilometer ← «28 ممراً طولياً … 1.5 كيلومتر»",
+      "rund 20 °C, mehr als 40 °C ← «قريبة من 20°م … يتجاوز الخارج 40°م»",
+      "Gouvernorat Al-Ahsa ← «نخيل المحافظة»",
+      "Töpfer-Werkstätten ← STA",
+      "Al-Yaum 2023: Moschee, Café, Geschenkladen, Beleuchtung, Fußgängerbrücke ← ar/en",
+      "Al-Yaum (2023) ganzjährig; Wiedehopf, Bienenfresser, Bülbül, Vogelzug ← «الهدهد والوروار والبلبل، في موسم الهجرة»",
+      "Dorf Al-Qarah, Dougha Al-Gharash ← «بلدة القارة … دوغة الغراش»",
+      "täglich 8:00–23:00 Uhr, Feiertage ← card / «8:00 ص – 11:00 م (قد تُمدّد في العطلات)»",
+      "50 Saudi-Riyal, Erwachsene, ein Ticket, „Land of Civilisations“, über das Dorf verkauft ← card / ar",
+      "Führungen (STA), Höhlenforscher, Al-Yaum Vorsicht/Führer ← ar/en Tips",
+      "Reiseführer zu den Höhlen, „48 Stunden in Al-Ahsa“ ← ar/en links (raw text)"
+    ],
+    "jabal.faq[0].a_de": [
+      "täglich 8:00–23:00 Uhr ← card; Feiertage ← card/ar «وقد تُمدّد في العطلات»"
+    ],
+    "jabal.faq[1].a_de": [
+      "50 Saudi-Riyal (SAR), Erwachsene ← card/ar «50 ريالاً للبالغين»",
+      "„Land of Civilisations“ ← «عبر «أرض الحضارات»»"
+    ],
+    "jabal.faq[2].a_de": [
+      "rund 20 °C ← ar «يقارب 20°م» (en silent); body_de",
+      "ganzjährig, Hochsommer Kühle, tiefster Winter Wärme ← «طوال العام … ذروة القيظ … قلب الشتاء»"
+    ],
+    "jabal.faq[4].a_de": [
+      "Tagsüber ← «فترة النهار» = bestTime_de"
+    ],
+    "jabal.faq[5].a_de": [
+      "Bestandteil 01 (die Östliche Oase) ← «المكوّن الأول (الواحة الشرقية)»",
+      "2018, Welterbeliste ← ar/en",
+      "site name ← termbase (Deutsche UNESCO-Kommission)"
+    ],
+    "jawatha.summary_de": [
+      "älteste Moscheen Al-Ahsas und des Islams ← «من أقدم المساجد في الأحساء والإسلام»",
+      "erstes Freitagsgebet nach der Moschee in Medina ← «أوّل ما أُقيمت فيه جمعةٌ بعد المدينة»"
+    ],
+    "jawatha.body_de": [
+      "Prophetenmoschee in Medina, Banu Abd al-Qais ← ar/en",
+      "Projekt von Prinz Mohammed bin Salman; Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla, Hubaish ← termbase/ar",
+      "Jawatha-Park, grüne Anlage, Familienausflüge ← «منتزه جواثا السياحي … منتزه أخضر وجهة للنزهات العائلية»"
+    ],
+    "jawatha.faq[0].a_de": [
+      "Moschee kostenlos; Park 10 bis 15 Saudi-Riyal (SAR) pro Person ← card „Moschee: kostenlos · Park: 10–15 SAR“ / «من 10 إلى 15 ريالاً للفرد»",
+      "Jawatha-Park ← body (same page)"
+    ],
+    "jawatha.faq[1].a_de": [
+      "8 bis 24 Uhr ← card „8–24 Uhr“ / «من 8 ص إلى 12 منتصف الليل»"
+    ],
+    "jawatha.faq[2].a_de": [
+      "älteste Moscheen des Islams; erste Freitagsgebet nach der Prophetenmoschee in Medina; Banu Abd al-Qais ← ar/en"
+    ],
+    "jawatha.faq[3].a_de": [
+      "Dorf Al-Kilabiyah, nordöstlich von Hofuf ← «قرية الكلابية شمال شرق الهفوف»"
+    ],
+    "jawatha.faq[4].a_de": [
+      "Projekt + three mosques ← ar/en"
+    ],
+    "qasr.body_de": [
+      "Hofuf, Moschee mit Kuppel (Al-Qubba-Moschee), Kasernen, Wachtürme, Ställe, Lagerräume, Lehm/Stroh, Palmstämme, Chandal-Holz, Steine, Wendeltreppe, Mihrab, 2018 UNESCO ← ar/en"
+    ],
+    "qasr.faq[0].a_de": [
+      "samstags bis donnerstags 8 bis 16 Uhr, freitags geschlossen ← card „Sa.–Do. 8–16 Uhr · Fr. geschlossen“"
+    ],
+    "qasr.faq[1].a_de": [
+      "kostenlos ← card"
+    ],
+    "qasr.faq[2].a_de": [
+      "Ein bis zwei Stunden ← card"
+    ],
+    "qasr.faq[3].a_de": [
+      "Festung, eine Mauer, Moschee mit Kuppel, Kasernen, Wachtürme, Ställe, Lagerräume, 2018 ← ar/en; 2018 in body_de"
+    ],
+    "uqair.faq[0].a_de": [
+      "frei zugänglich, kein Eintrittsgeld ← card / «موقع عام مفتوح بلا رسوم دخول»"
+    ],
+    "uqair.faq[1].a_de": [
+      "Küste des Arabischen Golfs, Osten von Al-Ahsa ← «على ساحل الخليج العربي في شرق الأحساء»",
+      "Saudi-Arabien ← summary_de (detached-geography ruling)"
+    ],
+    "uqair.faq[2].a_de": [
+      "Sonnenuntergang, weißer Sand, Blau des Wassers ← «قبيل الغروب …» = bestTime_de"
+    ],
+    "uqair.faq[3].a_de": [
+      "Lehmbauten, alter Hafen, Festung, weißer Sand, Wasser des Arabischen Golfs ← ar/en (O-GULF)"
+    ],
+    "q_de (all 18)": [
+      "no numbers; names only from termbase (Jabal al-Qarah, Jawatha-Moschee, Qasr Ibrahim, Al-Uqair, UNESCO-Welterbestätte Oase Al-Ahsa)"
+    ]
+  },
+  "_termbase_proposals": [
+    {
+      "en": "Naqa Cave (كهف النقا) — AMENDMENT of „Naqah Cave (كهف الناقة) → die Naqah-Höhle“",
+      "de": "die Naqa-Höhle · in Aufzählung: „die Höhlen Nashab, Naqa, Eid, Mahyoub und Bu Saleh“",
+      "artikel": "die",
+      "ar": "كهف النقا",
+      "source": "Owner ruling 2026-10-22 (docs/attractions/jabal-al-qarah/reviews/owner-decisions-2026-10-22.md: «النقا» per Saudi Tourism Authority, not «الناقة»); official English „An Naqa“; jabal-al-qarah.md body_en „Al-Naqa“; termbase stage-4 note (en.wikipedia „An Naqa“). No German-language source (unesco.de/at name no caves; de.wikipedia no article).",
+      "note": "SUPERSEDES „Naqah“. Article al- dropped as for Eid/Mahyoub. Open stock: src/content/blog/jabal-qarah-de.md:28 „die Höhlen Naqah, Eid und Mahyoub“ (and blog/jabal-qarah-zh.md „Naqah“) — collect for a sweep (de-blog-7 Nr. 5, de-blog-8 U1).",
+      "status": "verified (owner ruling); German form unverified in German sources"
+    },
+    {
+      "en": "Nashab Cave (كهف النشاب)",
+      "de": "die Nashab-Höhle · in Aufzählung „die Höhlen Nashab, …“",
+      "artikel": "die",
+      "ar": "كهف النشاب",
+      "source": "jabal-al-qarah.md body_en „Al-Nashab“, ar «كهف النشاب» (Saudipedia via the page). Web: no German-language mention found (de.wikipedia no Qarah article; unesco.de no cave names). Umschrift per naming_policy.default, article dropped as for Eid/Mahyoub; Genus via „die Höhle“.",
+      "note": "Not readable as a German word ⇒ Durchkopplung „Nashab-Höhle“ allowed (contrast Eid, de-blog-7 Nr. 4).",
+      "status": "pending"
+    },
+    {
+      "en": "Bu Saleh Cave (كهف بوصالح)",
+      "de": "die Bu-Saleh-Höhle · in Aufzählung „… und Bu Saleh“",
+      "artikel": "die",
+      "ar": "كهف بوصالح",
+      "source": "jabal-al-qarah.md body_en „Bu Saleh“, ar «كهف بوصالح». No German source found. Umschrift of the en version; Durchkopplung of the two-word name per Duden (Bu-Saleh-Höhle).",
+      "note": "„Bu“ is not «ال», keep it. Only enumeration use so far.",
+      "status": "pending"
+    },
+    {
+      "en": "Al-Dalwah (village)",
+      "de": "Al-Dalwah",
+      "artikel": "— (Ortsname, artikellos: „das Dorf Al-Dalwah“)",
+      "ar": "الدالوة",
+      "source": "jabal-al-qarah.md body_en „Al-Dalwah“, ar «الدالوة». Web 2026-12-02: en.wikipedia „2014 al-Dalwah attack“, Asharq Al-Awsat „Dalwah“, Saudipedia (four villages around Al-Qarah Mountain); no German-language lemma (German press variants „Dalwa“ unverified). naming_policy.default (en website spelling), pattern of „Al-Tuwaither“/„Al-Qarah (village)“.",
+      "note": "No Durchkopplung („im Dorf Al-Dalwah“).",
+      "status": "pending"
+    },
+    {
+      "en": "hoopoe (الهدهد)",
+      "de": "der Wiedehopf",
+      "artikel": "der",
+      "ar": "الهدهد",
+      "source": "de.wikipedia „Wiedehopf“: „Der Wiedehopf (Upupa epops) ist eine von drei Arten aus der Vogelfamilie der Wiedehopfe“ (fetched 2026-12-02).",
+      "note": "In „Vögel wie Wiedehopf, Bienenfresser und Bülbül“ articleless enumeration.",
+      "status": "verified"
+    },
+    {
+      "en": "bee-eater (الوروار)",
+      "de": "der Bienenfresser",
+      "artikel": "der",
+      "ar": "الوروار",
+      "source": "de.wikipedia „Bienenfresser“ (disambiguation: family Meropidae and species Merops apiaster); Duden: der Bienenfresser.",
+      "note": "Source names no species — keep the generic word, do not add „Europäischer“.",
+      "status": "verified"
+    },
+    {
+      "en": "bulbul (البلبل — bird, generic)",
+      "de": "der Bülbül (Pl. die Bülbüls)",
+      "artikel": "der",
+      "ar": "البلبل",
+      "source": "de.wikipedia „Bülbüls“ (Pycnonotidae; singular „Bülbül“ in the etymology section, fetched 2026-12-02); genus as in termbase „white-eared bulbul → der Weißohrbülbül“.",
+      "note": "Generic bird name; not „Nachtigall“ (poetic sense), not the species Weißohrbülbül (source does not specify), not the site's advisor „Bulbul“.",
+      "status": "verified"
+    },
+    {
+      "en": "Al-Tuwaither — NOTE on existing entry",
+      "de": "Al-Tuwaither (unchanged)",
+      "artikel": "—",
+      "ar": "التويثير",
+      "source": "existing entry; published de shaban.md",
+      "note": "Append: jabal-al-qarah.md body_en spells „Al-Tuwaithir“ (one-off, 2026-10-22 rewrite); German keeps „Al-Tuwaither“ (drift-a 2026-12-02).",
+      "status": "note"
+    }
+  ],
+  "_source_defects": [
+    "jabal.faq[2].a_en omits «يقارب 20°م» carried by the Arabic authority; German follows Arabic.",
+    "jabal-al-qarah.md body_en „Al-Tuwaithir“ vs „Al-Tuwaither“ in tuwaither.md/shaban.md (en) and termbase.",
+    "jabal-al-qarah.md: ar calls Al-Qarah «قرية» (History) and «بلدة» (Getting there), en „town“; German keeps „Dorf“.",
+    "al-uqair.md: area_en „east of Al-Ahsa“ vs faq[1] „in eastern Al-Ahsa“ («في شرق الأحساء») — inside vs outside; German mirrors each field.",
+    "qasr-ibrahim.md faq[3]: ar «بقبّة أنيقة» vs en „domed“ (attribute only).",
+    "jabal-al-qarah.md: bestTime/faq[4] „during the daytime“ vs body „year-round destination“ (Al-Yaum) — both sourced, different questions; noted for the blind reader.",
+    "jawatha-mosque.md summary_en/ar give the Medina primacy without hedge, body says „is said to be“ / «ويُذكر»; German keeps the hedge in both.",
+    "Stock (out of scope): blog/jabal-qarah-de.md:28 „Naqah“ vs owner ruling «النقا»."
+  ],
+  "jabal.summary_de": "Höhlen des Jabal al-Qarah in der Oase, von der Zeit geformt: sommers kühl, winters warm.",
+  "jabal.body_de": "Jabal al-Qarah (der Qarah-Berg) erhebt sich östlich von Hofuf inmitten einer grünen, palmenreichen Oase, doch sein Geheimnis liegt nicht in der Höhe, sondern in seinen Höhlen. Geformt hat ihn die Erosion: ein Tafelberg aus Sedimentgestein, durchzogen von Höhlen und Gängen, die im Hochsommer angenehme Kühle bewahren und im Winter stille Wärme. Der Berg liegt innerhalb des Bestandteils 01 der Stätte „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“, die 2018 in die Welterbeliste der UNESCO aufgenommen wurde. Al-Ahsa ist die größte Oase der Welt.\n\n## Geschichte\n\nFrüher hieß der Qarah-Berg „Al-Shaban“. Vier historische Dörfer umgeben ihn – Al-Tuwaither, Al-Dalwah, Al-Tahimiyah und Al-Qarah –, und nach dem letzten von ihnen ist der Berg benannt. Bevor sich Klimaanlagen verbreiteten, suchten die Bewohner der umliegenden Dörfer in seinen Höhlen Zuflucht vor der Sommerhitze, vor allem tagsüber im Ramadan. Im Jahr 2016 wurde das Kultur- und Tourismusprojekt „Land of Civilisations“ teilweise eröffnet; die offizielle Eröffnung folgte im Januar 2018, mit einem touristischen Pfad, einem Freizeitpfad und einer Informationshalle. Berichten aus dem Jahr 2020 zufolge nimmt das Projekt etwa 10 Prozent der Fläche des Berges ein.\n\n## Was Sie erwartet\n\nLaut Saudipedia, der saudischen Online-Enzyklopädie, birgt der Qarah-Berg 12 Höhlen von unterschiedlicher Form und Länge, darunter die Höhlen Nashab, Naqa, Eid, Mahyoub und Bu Saleh. Nach Angaben der Saudi-Arabischen Tourismusbehörde verlaufen in diesen Höhlen 28 Längsgänge, die sich über 1,5 Kilometer erstrecken. In der Nashab-Höhle kreuzen sich lange, schmale und hohe Gänge im rechten Winkel, und ihre Galerien steigen durch Öffnungen, die Tageslicht einlassen, bis an die Oberfläche des Berges. Hier stehen Sie zwischen zwei Wänden, die beinahe Ihre Schultern streifen; dann öffnet sich der Fels zu einer hohen Halle, in die ein Lichtstrahl dringt. Saudipedia zufolge bleibt die Temperatur in den Höhlen bei rund 20 °C, auch wenn draußen mehr als 40 °C herrschen. Die Verwitterung hat im Gestein des Berges pilzartige Gebilde geschaffen, und vom Gipfel blicken Sie über die Palmen des Gouvernorats Al-Ahsa und die umliegenden Ortschaften.\n\nNach Angaben der Saudi-Arabischen Tourismusbehörde nutzen traditionelle Töpfer einige Höhlen als Werkstätten. Wie die Zeitung Al-Yaum 2023 berichtete, verfügt der Bergpark über eine Moschee, ein Café und einen Geschenkladen; zudem wurden am Berg eine Beleuchtung und eine Fußgängerbrücke installiert.\n\n## Die beste Zeit für einen Besuch\n\nDie Zeitung Al-Yaum (2023) beschreibt den Jabal al-Qarah dank der Atmosphäre seiner Höhlen als ganzjähriges Reiseziel und als guten Ort, um zur Zeit des Vogelzugs Vögel wie Wiedehopf, Bienenfresser und Bülbül zu beobachten.\n\n## Anfahrt\n\nDer Berg liegt im Dorf Al-Qarah, in dem sich auch das Töpferhaus Dougha Al-Gharash befindet. Den Berg finden Sie auf der Karte der Sehenswürdigkeiten.\n\n## Öffnungszeiten und Eintritt am Jabal al-Qarah\n\nDer Berg ist täglich 8:00–23:00 Uhr geöffnet (an Feiertagen möglicherweise länger). Der Eintritt kostet für Erwachsene 50 Saudi-Riyal (SAR); ein Ticket gilt für den Qarah-Berg sowie das Kulturerbe-Dorf „Land of Civilisations“ und wird über das Dorf verkauft. Die Einzelheiten stehen bei „Besuchsinformationen“ auf dieser Seite.\n\n## Tipps für Ihren Besuch\n\nDie Saudi-Arabische Tourismusbehörde weist darauf hin, dass Führungen angeboten werden, die Ihnen die Geschichte des Jabal al-Qarah näherbringen. Ein Höhlenforscher warnt, dass einige Höhlenrouten schwierig sind und Fachleute oder Ortskundige aus der Umgebung erfordern. Die Zeitung Al-Yaum rät allen, die den Berg besteigen, zur Vorsicht und zur Begleitung durch einen Führer. Lesen Sie vor dem Besuch unseren Reiseführer zu den Höhlen des Jabal al-Qarah, und wenn Sie den Berg in eine längere Reise einbinden möchten, sehen Sie sich die Route „48 Stunden in Al-Ahsa“ an.",
+  "jabal.faq[0].q_de": "Welche Öffnungszeiten hat der Jabal al-Qarah?",
+  "jabal.faq[0].a_de": "Der Jabal al-Qarah ist täglich 8:00–23:00 Uhr geöffnet, an Feiertagen möglicherweise länger.",
+  "jabal.faq[1].q_de": "Was kostet der Eintritt zum Jabal al-Qarah?",
+  "jabal.faq[1].a_de": "Der Eintritt zum Jabal al-Qarah kostet für Erwachsene 50 Saudi-Riyal (SAR); die Tickets werden über das Kulturerbe-Dorf „Land of Civilisations“ verkauft.",
+  "jabal.faq[2].q_de": "Warum sind die Höhlen des Jabal al-Qarah für ihre milde Temperatur bekannt?",
+  "jabal.faq[2].a_de": "Die Höhlen des Jabal al-Qarah halten das ganze Jahr über eine milde Temperatur von rund 20 °C: Im Hochsommer bewahren sie sanfte Kühle, im tiefsten Winter stille Wärme.",
+  "jabal.faq[4].q_de": "Wann besuche ich den Jabal al-Qarah am besten?",
+  "jabal.faq[4].a_de": "Tagsüber.",
+  "jabal.faq[5].q_de": "Gehört der Jabal al-Qarah zur UNESCO-Welterbestätte Oase Al-Ahsa?",
+  "jabal.faq[5].a_de": "Ja. Der Jabal al-Qarah liegt innerhalb des Bestandteils 01 (die Östliche Oase) der Stätte „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“, die 2018 in die Welterbeliste aufgenommen wurde.",
+  "jawatha.summary_de": "Eine der ältesten Moscheen Al-Ahsas und des Islams – der Überlieferung nach der erste Ort nach der Moschee in Medina, an dem ein Freitagsgebet abgehalten wurde.",
+  "jawatha.body_de": "Die Jawatha-Moschee nimmt einen Rang ein, den nur wenige Stätten erreichen: Sie zählt zu den ältesten Moscheen des Islams, und der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde – von den Banu Abd al-Qais, die dieses Land besiedelten. Was von ihrem schlichten Lehmbau erhalten ist, trägt eine Würde, die weit über seine Größe hinausgeht. Treten Sie vor ihre Bögen und Mauern, und Sie rufen Jahrhunderte des Gebets und der Zusammenkunft in einer Oase herauf, deren Menschen zu den Ersten gehörten, die den Islam annahmen. Die historische Jawatha-Moschee wurde im Rahmen des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen restauriert, gemeinsam mit den Moscheen Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla und Hubaish in Al-Ahsa. Neben der Moschee liegt der Jawatha-Park, eine grüne Anlage und ein Ziel für Familienausflüge. Ein Besuch der Moschee ist mehr eine Reise durch die Zeit als die Besichtigung eines Bauwerks – ein Augenblick, der Sie mit einer tiefen Wurzel der Geschichte dieses Ortes verbindet.",
+  "jawatha.faq[0].q_de": "Muss ich für die Jawatha-Moschee Eintritt zahlen?",
+  "jawatha.faq[0].a_de": "Nein. Der Besuch der Moschee ist kostenlos; der Eintritt in den benachbarten Jawatha-Park kostet 10 bis 15 Saudi-Riyal (SAR) pro Person.",
+  "jawatha.faq[1].q_de": "Wann ist der Park neben der Jawatha-Moschee geöffnet?",
+  "jawatha.faq[1].a_de": "Der Jawatha-Park neben der Moschee ist von 8 bis 24 Uhr geöffnet.",
+  "jawatha.faq[2].q_de": "Warum ist die Jawatha-Moschee so bedeutend?",
+  "jawatha.faq[2].a_de": "Die Jawatha-Moschee zählt zu den ältesten Moscheen des Islams. Der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde – von den Banu Abd al-Qais.",
+  "jawatha.faq[3].q_de": "Wo liegt die Jawatha-Moschee?",
+  "jawatha.faq[3].a_de": "Im Dorf Al-Kilabiyah, nordöstlich von Hofuf.",
+  "jawatha.faq[4].q_de": "Wurde die Jawatha-Moschee restauriert?",
+  "jawatha.faq[4].a_de": "Ja. Die Jawatha-Moschee wurde im Rahmen des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen restauriert, gemeinsam mit den Moscheen Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla und Hubaish in Al-Ahsa.",
+  "qasr.body_de": "Im Herzen von Hofuf steht Qasr Ibrahim (der Ibrahim-Palast) als Zeuge jahrhundertelangen Wandels. Kein Palast im prunkvollen Sinne, sondern eine Festung, die hinter einer einzigen Mauer vereinte, was selten zusammenkommt: eine Moschee mit anmutiger Kuppel (die Al-Qubba-Moschee), Kasernen, Wachtürme, Ställe und Lagerräume. Errichtet wurde die Festung in der traditionellen Bauweise der Region am Arabischen Golf: Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen, Chandal-Holz (Bauholz, das früher in die Region am Arabischen Golf eingeführt wurde) und Steinen; zum Minarett führt eine steinerne Wendeltreppe hinauf. Gehen Sie durch den weiten Hof, sehen Sie, wie die Kuppel den Mihrab (die Gebetsnische) beschattet, und Sie lesen Schichten von Geschichte, die sich Generation für Generation angesammelt haben. Heute zählt die Festung zu den bedeutendsten Kulturdenkmälern Al-Ahsas und gehört zu jenem städtischen Gefüge, dem die Oase ihre Aufnahme in die Welterbeliste der UNESCO im Jahr 2018 verdankt.",
+  "qasr.faq[0].q_de": "Welche Öffnungszeiten hat Qasr Ibrahim?",
+  "qasr.faq[0].a_de": "Qasr Ibrahim ist samstags bis donnerstags von 8 bis 16 Uhr geöffnet und freitags geschlossen.",
+  "qasr.faq[1].q_de": "Muss ich für Qasr Ibrahim Eintritt zahlen?",
+  "qasr.faq[1].a_de": "Nein, der Eintritt in Qasr Ibrahim ist kostenlos.",
+  "qasr.faq[2].q_de": "Wie lange dauert ein Besuch von Qasr Ibrahim?",
+  "qasr.faq[2].a_de": "Ein bis zwei Stunden.",
+  "qasr.faq[3].q_de": "Was befindet sich in Qasr Ibrahim?",
+  "qasr.faq[3].a_de": "Qasr Ibrahim ist eine Festung, die hinter einer einzigen Mauer eine Moschee mit Kuppel, Kasernen, Wachtürme, Ställe und Lagerräume vereint. Die Festung gehört zu jenem städtischen Gefüge, dem die Oase ihre Aufnahme in die Welterbeliste der UNESCO im Jahr 2018 verdankt.",
+  "uqair.faq[0].q_de": "Muss ich für Al-Uqair Eintritt zahlen?",
+  "uqair.faq[0].a_de": "Nein. Al-Uqair ist ein frei zugängliches öffentliches Gelände ohne Eintrittsgeld.",
+  "uqair.faq[1].q_de": "Wo liegt Al-Uqair?",
+  "uqair.faq[1].a_de": "An der Küste Saudi-Arabiens am Arabischen Golf, im Osten von Al-Ahsa.",
+  "uqair.faq[2].q_de": "Wann besuche ich Al-Uqair am besten?",
+  "uqair.faq[2].a_de": "Kurz vor Sonnenuntergang, wenn der weiße Sand vor dem Blau des Wassers leuchtet.",
+  "uqair.faq[3].q_de": "Was gibt es in Al-Uqair zu sehen?",
+  "uqair.faq[3].a_de": "In Al-Uqair sehen Sie die Reste der Lehmbauten des alten Hafens und seine Festung, dazu weichen weißen Sand, der bis an das Wasser des Arabischen Golfs reicht."
+}
