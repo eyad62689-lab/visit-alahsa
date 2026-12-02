@@ -110,6 +110,68 @@ const mubarrazFaq: Record<'ar' | 'en', DiningFaq> = {
     a: `The “${DISTRICT_NAMES.en.mubarraz}” option in the “Area” menu above the cards shows ${enCount(mubarrazEntries.length, 'place')}: ${joinList(mubarrazEntries.map((e) => e.data.name_en), 'en')}; each card links to its spot on Google Maps.` },
 };
 
+// zh/de/ru/ur/tr: the same Al-Mubarraz answer, worded by each language's translation pipeline and filled
+// from the collection as mubarrazFaq is. The menu label is read from DISTRICT_LABEL, which each language
+// block also uses for its districtLabel, so the menu and the answer cannot diverge.
+const DISTRICT_LABEL = { zh: '区域', de: 'Gebiet', ru: 'Расположение', ur: 'علاقہ', tr: 'Bölge' } as const;
+type FaqLang = keyof typeof DISTRICT_LABEL;
+type MubarrazStrings = { a: string; count: Partial<Record<Intl.LDMLPluralRule, string>>; list: { sep: string; last: string; pair: string }; where: string };
+// BEGIN dining-mubarraz-answer strings (from <lang>-translation/output/dining-mubarraz-answer/draft.json; regenerated mechanically, do not edit by hand)
+const MUBARRAZ_STRINGS: Record<FaqLang, MubarrazStrings> = {
+  zh: {
+    a: '选择卡片上方“{menu}”菜单中的“{option}”，即可看到 {count}：{names}；每张卡片均附其谷歌地图位置链接。',
+    count: { other: '{n} 家' },
+    list: { sep: '、', last: ' 与 ', pair: ' 与 ' },
+    where: '它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。',
+  },
+  de: {
+    a: 'Die Option „{option}“ im Menü „{menu}“ über den Karten zeigt {count}: {names}. Jede Karte verlinkt zu ihrem Standort in Google Maps.',
+    count: { one: '{n} Ort', other: '{n} Orte' },
+    list: { sep: ', ', last: ' und ', pair: ' und ' },
+    where: 'Sie verteilen sich zwischen Hofuf (das historische Al-Koot-Viertel, das historische Zentrum von Hofuf, das Al-Rifaa-Nord-Viertel, Al-Khalidiyah, Al-Rawdah, Al-Mazrou\', Al-Olaya, das Al-Uwaimriyah-Viertel und das Al-Khudud-Viertel), Al-Mubarraz (an der Ain-Najm-Straße und im Al-Salam-Viertel) und Al-Qarah östlich der Oase; jede Karte verlinkt zur genauen Stelle in Google Maps.',
+  },
+  ru: {
+    a: 'Если в меню «{menu}» над карточками выбрать «{option}», вы увидите {count}: {names}. У каждой карточки — ссылка на её точку на Google Картах.',
+    count: { one: '{n} место', few: '{n} места', many: '{n} мест' },
+    list: { sep: ', ', last: ' и ', pair: ' и ' },
+    where: 'Все они находятся в Эль-Хуфуфе, Эль-Мубарразе и Эль-Каре. В Эль-Хуфуфе это исторический район Эль-Кут, исторический центр Эль-Хуфуфа, район Эр-Рифаа аш-Шамалия, Эль-Халидия, Эр-Рауда, Эль-Мазру, Эль-Улья, район Эль-Увеймирия и район Эль-Худуд; в Эль-Мубарразе — на дороге на Айн-Наджм и в районе Эс-Салям; в Эль-Каре — к востоку от оазиса. У каждой карточки — ссылка на точное место на Google Картах.',
+  },
+  ur: {
+    a: 'فہرست کے اوپر “{menu}” والے مینو میں “{option}” چنیں تو آپ {count} دیکھیں گے: {names}۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔',
+    count: { one: '{n} جگہ', other: '{n} جگہیں' },
+    list: { sep: '، ', last: ' اور ', pair: ' اور ' },
+    where: 'یہ جگہیں ہفوف، المبرز اور القارہ میں ہیں۔ ہفوف میں یہ تاریخی محلہ الکوت، ہفوف کے تاریخی مرکز، شمالی الرفعہ، الخالدیہ، الروضہ، المزروع، العلیا، العویمریہ اور محلہ الخدود میں ہیں۔ المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں، اور القارہ الاحساء کے نخلستان کے مشرق میں ہے۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے ٹھیک مقام کا لنک ہے۔',
+  },
+  tr: {
+    a: 'Kartların üstündeki “{menu}” menüsünde “{option}” seçeneği {count} gösterir: {names}. Her kart mekânın Google Haritalar\'daki konumuna bağlantı verir.',
+    count: { one: '{n} yer', other: '{n} yer' },
+    list: { sep: ', ', last: ' ve ', pair: ' ve ' },
+    where: 'Mekânlar Hüfuf\'ta, Müberrez\'de (Ayn en-Necm Yolu ve Es-Selam mahallesi) ve vahanın doğusundaki El-Kare\'de bulunur. Hüfuf\'ta şu bölgelerde yer alırlar: tarihî El-Kut mahallesi, Hüfuf tarihî merkezi, Kuzey er-Rifa mahallesi, El-Halidiye mahallesi, Er-Ravda mahallesi, El-Mezru mahallesi, El-Ulya mahallesi, El-Uveymiriye mahallesi ve El-Hudud mahallesi. Her kart mekânın tam konumuna Google Haritalar\'da bağlantı verir.',
+  },
+};
+// END dining-mubarraz-answer strings
+const joinWith = (items: string[], j: MubarrazStrings['list']) =>
+  items.length <= 1 ? items.join('') : items.length === 2 ? items.join(j.pair) : `${items.slice(0, -1).join(j.sep)}${j.last}${items[items.length - 1]}`;
+// The count phrase follows the CLDR plural category; a category the pipeline gave no form for takes the last form listed.
+const countPhrase = (l: FaqLang, n: number) => {
+  const forms = MUBARRAZ_STRINGS[l].count;
+  const form = forms[new Intl.PluralRules(l).select(n)] ?? Object.values(forms).at(-1)!;
+  return form.replace('{n}', String(n));
+};
+// Brand names stay Latin as the cards show them; Urdu writes them in Urdu letters inside a sentence (name_ur),
+// and a Latin fallback is isolated (U+2068 … U+2069) so it cannot reorder the right-to-left list.
+const mubarrazName = (l: FaqLang, d: (typeof mubarrazEntries)[number]['data']) =>
+  l === 'ur' ? (d.name_ur ?? `\u2068${d.name_en}\u2069`) : d.name_en;
+const MUBARRAZ_A = Object.fromEntries((Object.keys(DISTRICT_LABEL) as FaqLang[]).map((l) => {
+  const fill: Record<string, string> = {
+    option: DISTRICT_NAMES[l].mubarraz,
+    menu: DISTRICT_LABEL[l],
+    count: countPhrase(l, mubarrazEntries.length),
+    names: joinWith(mubarrazEntries.map((e) => mubarrazName(l, e.data)), MUBARRAZ_STRINGS[l].list),
+  };
+  return [l, MUBARRAZ_STRINGS[l].a.replace(/\{(option|menu|count|names)\}/g, (_, k: string) => fill[k])];
+})) as Record<FaqLang, string>;
+
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
 // روابط الأسئلة الشائعة تقصد صفحة المطبخ الصينية القائمة /zh/food/؛ والعنصران
@@ -135,7 +197,7 @@ const ZH = {
   kindRestaurants: '餐厅',
   kindCafes: '咖啡馆',
   kindBakeries: '烘焙坊',
-  districtLabel: '区域',
+  districtLabel: DISTRICT_LABEL.zh,
   districtAll: '全部区域',
   districtNames: DISTRICT_NAMES.zh as Record<string, string>,
   openNow: '营业中',
@@ -161,9 +223,9 @@ const ZH = {
       a: '本页设有“红面包”烘焙坊专区（“红面包”就是椰枣面包），每家均附照片及其谷歌地图位置。',
       linkText: '前往哈萨美食页面了解椰枣面包 →', linkHref: '/zh/food/' },
     { q: '在穆巴拉兹可以去哪里用餐？',
-      a: '本列表中有两家位于穆巴拉兹艾因奈杰姆路：Baking Up 与 Dot 烘焙咖啡馆；其余场所均在胡富夫。' },
+      a: MUBARRAZ_A.zh },
     { q: '本列表中的餐厅与咖啡馆分布在哪些区域？',
-      a: '它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，位于艾因奈杰姆路沿线；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。' },
+      a: MUBARRAZ_STRINGS.zh.where },
     liveRaw
       ? { q: '评分与营业时间从何而来？',
           a: `评分与营业时间均直接取自谷歌地图（最后更新于 ${fetchedLabel}），可能随时变动；如需最新信息，请打开各场所的谷歌地图链接。本页不展示价格。` }
@@ -201,7 +263,7 @@ const DE = {
   kindRestaurants: 'Restaurants',
   kindCafes: 'Cafés',
   kindBakeries: 'Bäckereien',
-  districtLabel: 'Gebiet',
+  districtLabel: DISTRICT_LABEL.de,
   districtAll: 'Alle Gebiete',
   districtNames: DISTRICT_NAMES.de as Record<string, string>,
   openNow: 'Jetzt geöffnet',
@@ -238,11 +300,11 @@ const DE = {
     },
     {
       q: 'Wo kann ich in Al-Mubarraz essen?',
-      a: 'Zwei Orte auf dieser Liste liegen an der Ain-Najm-Straße in Al-Mubarraz: Baking Up und Dot Bakery & Café. Der Rest der Liste befindet sich in Hofuf.',
+      a: MUBARRAZ_A.de,
     },
     {
       q: 'Wo befinden sich diese Restaurants und Cafés?',
-      a: 'Sie verteilen sich zwischen Hofuf (das historische Al-Koot-Viertel, das historische Zentrum von Hofuf, das Al-Rifaa-Nord-Viertel, Al-Khalidiyah, Al-Rawdah, Al-Mazrou\', Al-Olaya, das Al-Uwaimriyah-Viertel und das Al-Khudud-Viertel), Al-Mubarraz an der Ain-Najm-Straße und Al-Qarah östlich der Oase; jede Karte verlinkt zur genauen Stelle in Google Maps.',
+      a: MUBARRAZ_STRINGS.de.where,
     },
     liveRaw
       ? { q: 'Woher stammen die Bewertungen und Öffnungszeiten?',
@@ -281,7 +343,7 @@ const RU = {
   kindRestaurants: 'Рестораны',
   kindCafes: 'Кафе',
   kindBakeries: 'Пекарни',
-  districtLabel: 'Расположение',
+  districtLabel: DISTRICT_LABEL.ru,
   districtAll: 'Все места',
   districtNames: DISTRICT_NAMES.ru as Record<string, string>,
   openNow: 'Открыто сейчас',
@@ -307,9 +369,9 @@ const RU = {
       a: 'На этой странице есть отдельный раздел с пекарнями красного хлеба — это тот же финиковый хлеб — у каждой пекарни своё фото и точка на Google Картах.',
       linkText: 'Подробнее о финиковом хлебе — на странице «Кухня Аль-Ахсы» →', linkHref: '/ru/food/' },
     { q: 'Где поесть в Эль-Мубарразе?',
-      a: 'Два места из этого списка находятся на дороге на Айн-Наджм в Эль-Мубарразе: Baking Up и Dot Bakery & Café. Остальные — в Эль-Хуфуфе.' },
+      a: MUBARRAZ_A.ru },
     { q: 'Где находятся рестораны и кафе из этого списка?',
-      a: 'Все они находятся в Эль-Хуфуфе, Эль-Мубарразе и Эль-Каре. В Эль-Хуфуфе это исторический район Эль-Кут, исторический центр Эль-Хуфуфа, район Эр-Рифаа аш-Шамалия, Эль-Халидия, Эр-Рауда, Эль-Мазру, Эль-Улья, район Эль-Увеймирия и район Эль-Худуд; в Эль-Мубарразе — на дороге на Айн-Наджм; в Эль-Каре — к востоку от оазиса. У каждой карточки — ссылка на точное место на Google Картах.' },
+      a: MUBARRAZ_STRINGS.ru.where },
     liveRaw
       ? { q: 'Откуда берутся рейтинги и часы работы?',
           a: `Рейтинги и часы работы берутся прямо из Google Карт (последнее обновление: ${fetchedLabel}) и могут меняться — для самых свежих сведений переходите по ссылке на Google Карты у каждого места. Цены не указываются.` }
@@ -478,7 +540,7 @@ const C = localize(lang, {
     kindRestaurants: 'کھانے کی جگہیں',
     kindCafes: 'قہوہ خانے',
     kindBakeries: 'تندور',
-    districtLabel: 'علاقہ',
+    districtLabel: DISTRICT_LABEL.ur,
     districtAll: 'تمام علاقے',
     districtNames: DISTRICT_NAMES.ur as Record<string, string>,
     openNow: 'ابھی کھلا ہے',
@@ -504,9 +566,9 @@ const C = localize(lang, {
         a: 'اس فہرست میں لال روٹی کے تندوروں کا ایک الگ حصہ ہے، اور لال روٹی سے مراد کھجور کی روٹی ہی ہے۔ ہر تندور کے ساتھ اس کی تصویر ہے، اور گوگل میپس پر اس کا مقام بھی۔',
         linkText: '“الاحساء کے پکوان” والے صفحے پر کھجور کی روٹی کے بارے میں پڑھیں ←', linkHref: '/ur/food/' },
       { q: 'المبرز میں کھانا کہاں کھائیں؟',
-        a: 'اس فہرست کے دو قہوہ خانے المبرز میں عین النجم سڑک پر ہیں: بیکنگ اپ اور مخبز و مقہی ڈاٹ۔ فہرست کی باقی جگہیں ہفوف میں ہیں۔' },
+        a: MUBARRAZ_A.ur },
       { q: 'اس فہرست کی کھانے کی جگہیں اور قہوہ خانے کہاں واقع ہیں؟',
-        a: 'یہ جگہیں ہفوف، المبرز اور القارہ میں ہیں۔ ہفوف میں یہ تاریخی محلہ الکوت، ہفوف کے تاریخی مرکز، شمالی الرفعہ، الخالدیہ، الروضہ، المزروع، العلیا، العویمریہ اور محلہ الخدود میں ہیں۔ المبرز میں یہ عین النجم سڑک پر ہیں، اور القارہ الاحساء کے نخلستان کے مشرق میں ہے۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے ٹھیک مقام کا لنک ہے۔' },
+        a: MUBARRAZ_STRINGS.ur.where },
       liveRaw
         ? { q: 'درجہ بندی اور اوقات کہاں سے لیے گئے ہیں؟',
             a: `درجہ بندی اور اوقات براہ راست گوگل میپس سے لیے گئے ہیں (آخری تازہ کاری: ${fetchedLabel}) اور بدل سکتے ہیں۔ تازہ ترین معلومات کے لیے ہر جگہ کا گوگل میپس والا لنک کھولیں۔ یہاں قیمتیں نہیں دی گئیں۔` }
@@ -541,7 +603,7 @@ const C = localize(lang, {
     kindRestaurants: 'Restoranlar',
     kindCafes: 'Kafeler',
     kindBakeries: 'Fırınlar',
-    districtLabel: 'Bölge',
+    districtLabel: DISTRICT_LABEL.tr,
     districtAll: 'Tüm bölgeler',
     districtNames: DISTRICT_NAMES.tr as Record<string, string>,
     openNow: 'Şu anda açık',
@@ -567,9 +629,9 @@ const C = localize(lang, {
         a: 'Bu sayfada hurma ekmeği fırınlarına ait ayrı bir bölüm var; hurma ekmeği ile “kırmızı ekmek” aynı ekmektir. Her fırının fotoğrafı ve Google Haritalar\'daki konumu yer alır.',
         linkText: 'Hurma ekmeği hakkında El-Ahsa mutfağı sayfasında okuyun →', linkHref: '/tr/food/' },
       { q: 'Müberrez\'de nerede yemek yiyebilirim?',
-        a: 'Bu listedeki iki yer Müberrez\'de, Ayn en-Necm Yolu üzerindedir: Baking Up ve Dot Bakery & Café. Listenin geri kalanı Hüfuf\'tadır.' },
+        a: MUBARRAZ_A.tr },
       { q: 'Bu restoran ve kafeler nerede yer alıyor?',
-        a: 'Mekânlar Hüfuf\'ta, Ayn en-Necm Yolu boyunca Müberrez\'de ve vahanın doğusundaki El-Kare\'de bulunur. Hüfuf\'ta şu bölgelerde yer alırlar: tarihî El-Kut mahallesi, Hüfuf tarihî merkezi, Kuzey er-Rifa mahallesi, El-Halidiye mahallesi, Er-Ravda mahallesi, El-Mezru mahallesi, El-Ulya mahallesi, El-Uveymiriye mahallesi ve El-Hudud mahallesi. Her kart mekânın tam konumuna Google Haritalar\'da bağlantı verir.' },
+        a: MUBARRAZ_STRINGS.tr.where },
       liveRaw
         ? { q: 'Puanlar ve çalışma saatleri nereden geliyor?',
             a: `Puanlar ve çalışma saatleri doğrudan Google Haritalar'dan alınır (son güncelleme: ${fetchedLabel}) ve değişebilir; en güncel bilgi için her mekânın Google Haritalar bağlantısına bakın. Fiyatlar yer almaz.` }

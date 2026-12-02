@@ -1,6 +1,7 @@
 ---
 name: "إيت أوز كوفي"
 name_en: "8oz Coffee"
+name_ur: "ایٹ اوز کافی"
 slug_ar: "إيت-أوز-كوفي"
 slug_en: "8oz-coffee"
 kind: cafe
