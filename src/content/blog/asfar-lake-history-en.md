@@ -12,13 +12,13 @@ heroImage: /img/asfar
 tags: ["Al-Asfar Lake", "Al-Ahsa history", "World Heritage", "Al-Ahsa Oasis", "Nature in Al-Ahsa"]
 faq:
   - q: "Is Al-Asfar Lake natural or man-made?"
-    a: "The documents do not support a one-word answer. The name \"Birkat al-Asfar\" appears in Lorimer's book of 1908 as a place where the surplus of the Sulaisil river ends, and Al-Ansari's book of 1960 calls it \"the famous lake\". After the irrigation and drainage network began operating in 1971, the main drain D2 came to run towards it, and the World Heritage Committee's decision of 2018 counts \"an agricultural drainage lake\" among the components of the oasis; in the table of components that lake is Al-Asfar Lake."
+    a: "The documents do not support a one-word answer. The name \"Birkat al-Asfar\" appears in Lorimer's book of 1908 as a place where the surplus of the Sulaisil river ends, and Al-Ansari's book of 1960 calls it \"the famous lake\". After the irrigation and drainage network began operating in 1971, the main drain D2 came to run towards it, and the World Heritage Committee's decision of 2018 counts \"an agricultural drainage lake\" among the components of the oasis; in the table of components that lake is Al-Asfar Lake. And the documents we opened do not say that the irrigation and drainage project created it from nothing."
   - q: "What is the oldest text that mentions Al-Asfar Lake by name?"
     a: "The oldest text we have found that carries the name is Lorimer's Gazetteer, published in 1908, which has \"Birkat-al-Asfar\", that is, the pool of al-Asfar. The oldest printed Arabic mention we have found is in Al-Ansari's book Tuhfat al-Mustafid, in its first edition of 1379 AH/1960 CE."
   - q: "Is Al-Asfar Lake the lake that al-Azhari mentioned?"
-    a: "Al-Azhari (d. 370 AH) mentioned in Tahdhib al-Lugha a lake \"at the gate of Al-Ahsa\" and did not name it. The earliest writer we have found who identifies it with Al-Asfar Lake is Al-Ansari in 1960. The identification is possible, and we have not found an old text that proves it."
+    a: "Al-Azhari (d. 370 AH/c. 980 CE) mentioned in Tahdhib al-Lugha a lake \"at the gate of Al-Ahsa\" and did not name it. The earliest writer we have found who identifies it with Al-Asfar Lake is Al-Ansari in 1960. The identification is possible, and we have not found an old text that proves it."
   - q: "Why is Al-Asfar Lake called by this name?"
-    a: "The reason for the name of Al-Asfar Lake has not been established. Lorimer in 1908 and Al-Ansari in 1960 give the name and do not explain it. The Saudi newspaper Al-Jazirah published in 2018 that it took its name from \"al-Asfar al-Tha'labi\"; the newspaper gave no source for that, and we have not found an old text that links the lake to a person."
+    a: "The reason for the name of Al-Asfar Lake has not been established. Lorimer in 1908 and Al-Ansari in 1960 give the name and do not explain it. The Saudi newspaper Al-Jazirah published in 2018 that it took its name from \"al-Asfar al-Tha'labi\"; the newspaper gave no source for that, and we have not found an old text that links the lake to a person. As for explaining the name by the colour, we have found no reliable source for it."
 ---
 
 You reach it shortly before sunset, with sand all around you, and there it is: water stretching out in the middle of the desert, and birds returning to it. This is [Al-Asfar Lake](/en/attractions/asfar/), east of Al-Ahsa Oasis, and the first thing anyone who sees it asks is: where did all this water come from? And since when?
@@ -39,35 +39,35 @@ The oldest text we have found that carries the name of Al-Asfar Lake is in Engli
 
 And when he describes the Sulaisil river, Lorimer writes that whatever of its water is not used up in irrigation ends in Birkat al-Asfar.
 
-So the name was known, and the place was where the surplus of the Sulaisil river ended, more than sixty years before the irrigation and drainage project began operating.
+So the name was known, and the place was where the surplus of the Sulaisil river ended, more than sixty years before the irrigation and drainage project began operating in 1971.
 
 ## "The Famous Lake": Al-Asfar Lake in Al-Ansari's Book of 1960
 
 The oldest printed Arabic mention we have found of the name of Al-Asfar Lake is in the book Tuhfat al-Mustafid bi-Tarikh al-Ahsa fi al-Qadim wa al-Jadid by Muhammad bin Abdullah Al Abdulqadir Al-Ansari, in its first edition of 1379 AH/1960 CE. On page 47 he mentions rivers whose surplus ends [in "the famous lake called al-Asfar"](https://archive.org/details/1379-1960/page/n66), which lies at the far end of the eastern villages of Al-Ahsa.
 
-So Al-Ansari describes it as "famous" more than ten years before the project began operating. He estimates it at three miles, and says its water is "murr zu'aq", bitter and briny; zu'aq is intensely salty water. This estimate agrees with that of the early lexicographer al-Azhari, whose statement Al-Ansari quotes immediately afterwards. His text comes below.
+So Al-Ansari describes it as "famous" more than ten years before the project began operating. He estimates it at three miles, without saying whether that is its length or its width, and says its water is "murr zu'aq", bitter and briny; zu'aq is intensely salty water. Both the figure and the word "zu'aq" are in the early lexicographer al-Azhari's description of his lake, which he estimates at "three miles by three", and Al-Ansari quotes al-Azhari's statement immediately after describing the lake. So we do not count Al-Ansari's estimate as a measurement taken in 1960. Al-Azhari's text comes below.
 
 ## The Sabkha of al-Asfar Before the Project: The Descriptions of 1965 and 1984
 
 In the May/June 1965 issue of Aramco World magazine, William Tracy wrote that the drains of the oasis run east to shallow depressions, or sabkhas, [called Birkat al-Asfar](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm). A sabkha is low-lying salt ground. These sabkhas, as he describes them, used to empty their water through a narrow neck about six miles north of the farms.
 
-Then the advancing sand blocked that outlet, the water backed up, and it formed a lake. Tracy says that it sometimes reached what he described in the words "two miles square", with a depth of six feet, and that it quickly became a foul-smelling swamp.
+Then the advancing sand blocked that outlet, the water backed up, and it formed a lake. Tracy says that it sometimes reached what he described in the words "two miles square", with a depth of six feet, and that it quickly became a foul-smelling swamp. His words for the area can mean two miles by two, and can mean two square miles.
 
-And in a master's thesis submitted to Durham University in 1984, Mohammed Al-Jabr writes that the sabkha of al-Asfar was one of the main sabkhas of the oasis before the reclamation of the 1960s, and that [part of it was occupied by Al-Asfar Lake](https://etheses.durham.ac.uk/id/eprint/7146/1/7146_4328.PDF). He places the sabkha north-east of the oasis, lying about 10 metres below the surface of the land around it.
+And in a master's thesis submitted to Durham University in 1984, Mohammed Al-Jabr writes that the sabkha of al-Asfar was one of the main sabkhas of the oasis before what he calls the reclamation of the 1960s, and that [part of it was occupied by Al-Asfar Lake](https://etheses.durham.ac.uk/id/eprint/7146/1/7146_4328.PDF). He places the sabkha north-east of the oasis, lying about 10 metres below the surface of the land around it.
 
 Both descriptions mention a sabkha at the edge of the oasis where the water ends, and a lake within it.
 
 ## Did the Irrigation and Drainage Project Create Al-Asfar Lake?
 
-When the irrigation and drainage project began operating, Al-Asfar Lake became the outfall of one of its drains. But the documents we opened do not say that the project created it from nothing. And the only measurement we have found of its water before the project is Tracy's journalistic description of 1965, given above with its qualifier "sometimes".
+When the irrigation and drainage project began operating, Al-Asfar Lake became the outfall of one of its drains. But the documents we opened do not say that the project created it from nothing. And from before the project we have found no description that gives its water an area and a depth except Tracy's journalistic description of 1965, given above with its qualifier "sometimes".
 
 In 1962 [the Kingdom invited the Swiss engineering consultancy Wakuti](https://archive.aramcoworld.com/issue/197006/the.twice-used.water.htm) to study the water problem in the oasis, according to what Aramco World published in its November/December 1970 issue. The firm recommended surface and subsurface drainage channels ending in huge evaporation lakes.
 
-And in 1971 [an irrigation network whose concrete canals extend 1,450 kilometres](https://scialert.net/fulltext/?doi=ajes.2009.1.21) began operating, together with the drainage network, according to a scientific study published in 2009 on the lake and its sabkha. The study states that the drainage water of the eastern sector of the project collects in the main drain D2 and flows towards Al-Asfar Lake. The study calls the lake "an evaporation lake". The drain D1, for its part, runs to Al-Uyun Lake.
+And in 1971 [an irrigation network whose concrete canals extend 1,450 kilometres](https://scialert.net/fulltext/?doi=ajes.2009.1.21) began operating, together with the drainage network, according to a scientific study published in 2009 on the lake and its sabkha. The study states that the drainage water of the eastern sector of the project collects in the main drain D2 and flows towards Al-Asfar Lake. The study calls the lake "an evaporation lake". The drain D1, for its part, runs to Al-Uyun Lake, another evaporation lake outside the oasis.
 
 ## Is Al-Asfar Lake al-Azhari's Lake "at the Gate of Al-Ahsa"?
 
-In the fourth century AH the lexicographer Abu Mansur al-Azhari (d. 370 AH) wrote in Tahdhib al-Lugha of a lake in the area of the villages of the ancient region of al-Bahrayn, ["at the gate of Al-Ahsa"](https://shamela.ws/book/7031/1145). He estimated it at three miles by three, and said that its water "does not recede", that is, it neither diminishes nor sinks away, and that it is "still and briny".
+In the fourth century AH, the tenth century CE, the lexicographer Abu Mansur al-Azhari (d. 370 AH/c. 980 CE) wrote in Tahdhib al-Lugha of a lake in the area of the villages of the ancient region of al-Bahrayn, ["at the gate of Al-Ahsa"](https://shamela.ws/book/7031/1145). He estimated it at three miles by three, and said that its water "does not recede", that is, it neither diminishes nor sinks away, and that it is "still and briny".
 
 Al-Azhari did not name the lake, and did not specify on which side of Al-Ahsa it lay. The earliest writer we have found who identifies it with Al-Asfar Lake is Al-Ansari in Tuhfat al-Mustafid in 1960: after describing "the famous lake called al-Asfar", he quotes al-Azhari's statement about it. And among contemporaries, the newspaper Al-Watan in 2014 quoted the historian Abdulkhaliq Al-Janbi as saying that the large lake [was formerly known as the Lake of Hajar, and currently as Al-Asfar Lake](https://www.alwatan.com.sa/article/211549).
 
@@ -75,15 +75,15 @@ The identification is possible, and we have not found an old text that proves it
 
 ## Was the Region of al-Bahrayn Named After al-Azhari's Lake?
 
-Al-Azhari mentioned the lake "at the gate of Al-Ahsa" in order to explain the name of the ancient region of al-Bahrayn, the region of which [Hajar](/en/blog/tarafa-ibn-al-abd-and-al-ahsa/) was one of the towns. He opened his remarks with the words "I myself say", so it is his own opinion. He says the name was put in the dual because there is a lake in the area of the villages of al-Bahrayn. Centuries after him, Yaqut al-Hamawi (d. 626 AH), in Mu'jam al-Buldan, preferred [al-Azhari's view](https://shamela.ws/book/23735/342) over the others, and gave a separate entry entitled ["The Lake of Hajar"](https://shamela.ws/book/23735/347), in which he refers to him.
+Al-Azhari mentioned the lake "at the gate of Al-Ahsa" in order to explain the name of the ancient region of al-Bahrayn, the region of which [Hajar](/en/blog/tarafa-ibn-al-abd-and-al-ahsa/) was one of the towns. In Arabic "al-Bahrayn" is the dual of "bahr", sea: that is, two seas. So the name invites the question: which two seas? Al-Azhari opened his answer with the words "I myself say", so it is his own opinion. He says the name was put in the dual because there is a lake in the area of the villages of al-Bahrayn. Al-Qalqashandi (d. 821 AH/c. 1418 CE), in Subh al-A'sha, relates al-Azhari's view in words that name both: Hajar was called al-Bahrayn ["after a lake in it near Al-Ahsa and after the salt sea"](https://shamela.ws/book/9429/2264). Centuries after al-Azhari, Yaqut al-Hamawi (d. 626 AH/c. 1229 CE), in Mu'jam al-Buldan, preferred [al-Azhari's view](https://shamela.ws/book/23735/342) over the others, and gave a separate entry entitled ["The Lake of Hajar"](https://shamela.ws/book/23735/347), in which he refers to him.
 
-But the old books hold two other accounts. Al-Hamdani (d. c. 334 AH), who is earlier than al-Azhari, writes in Sifat Jazirat al-Arab that al-Bahrayn [was named on account of its river Muhallim and the river of Ayn al-Jurayb](https://shamela.ws/book/12521/138). And al-Hazimi (d. 584 AH) relates from al-Asma'i that "al-Bahrayn" is [two springs: Muhallim and Qadba](https://shamela.ws/book/122/815), with Hajar on one of them and Qatif on the other.
+But the old books hold two other accounts. Al-Hamdani (d. c. 334 AH/945 CE), who is earlier than al-Azhari, writes in Sifat Jazirat al-Arab that al-Bahrayn [was named on account of its river Muhallim and the river of Ayn al-Jurayb](https://shamela.ws/book/12521/138). And al-Hazimi (d. 584 AH/c. 1188 CE) relates from al-Asma'i that "al-Bahrayn" is [two springs: Muhallim and Qadba](https://shamela.ws/book/122/815), with Hajar on one of them and Qatif on the other.
 
 Three old accounts of one name: a lake, two rivers, and two springs. We present them as they have come down and do not choose between them.
 
 ## Where Did the Name "al-Asfar" Come From?
 
-The reason for the name of Al-Asfar Lake has not been established. Lorimer and Al-Ansari give the name and do not explain it. The Saudi newspaper Al-Jazirah published in 2018 that the lake [took its name from "al-Asfar al-Tha'labi"](https://www.al-jazirah.com/2018/20180824/sy2.htm), whom it describes as the ruler of the region in the Abbasid era; the newspaper gave no source for that, and we have not found an old text that links the lake to a person.
+The reason for the name of Al-Asfar Lake has not been established. Lorimer and Al-Ansari give the name and do not explain it. The Saudi newspaper Al-Jazirah published in 2018 that the lake [took its name from "al-Asfar al-Tha'labi"](https://www.al-jazirah.com/2018/20180824/sy2.htm), whom it describes as the ruler of the region in the Abbasid era; the newspaper gave no source for that, and we have not found an old text that links the lake to a person. "Al-Asfar" is the Arabic word for the colour yellow; explaining the lake's name by it recurs on general websites, and we have found no reliable source for it.
 
 The lake also has a local epithet that does not explain the name but does describe the water. Al-Jazirah states in 2019 that some of the elders of Al-Ahsa call it ["kohl of summer, white of winter"](https://www.al-jazirah.com/2019/20190816/sy2.htm): its colour darkens in summer as agricultural drainage increases, and lightens in winter with the rainwater. The same epithet is the title of [a Saudi Press Agency report](https://www.spa.gov.sa/1901639) on the lake.
 
@@ -97,8 +97,8 @@ Older than that is an assessment dating from 1994, in which the organisation Bir
 
 ## Before You Visit Al-Asfar Lake
 
-- **Getting there carries a condition on the type of vehicle.** You will find it with the rest of the visiting information on the [Al-Asfar Lake page](/en/attractions/asfar/), so check it before you set out.
-- **Choose sunset.** The lake's page on our site counts it as the lake's most beautiful time, when the surface of the water takes on colour. On the same page you will find the season of the migratory birds.
+- **Access is by four-wheel-drive vehicles only.** That is what the [Al-Asfar Lake page](/en/attractions/asfar/) states, along with the rest of the visiting information, so check it before you set out.
+- **Choose sunset.** The lake's page on our site counts it as the lake's most beautiful time, when the surface of the water takes on colour. The same page states that migratory birds stay at the lake from the onset of winter until May.
 - **For another natural landmark in the oasis**, read our article [a guide to visiting Jabal Al-Qarah](/en/blog/jabal-al-qarah-guide/).
 
 ## In Brief
@@ -123,15 +123,16 @@ A name older than the project, water that the project came to pour into it, and 
 8. The start of operation of the irrigation and drainage network in 1971, and the drains D2 and D1. Al-Dakheel et al., 2009. [Asian Journal of Earth Sciences](https://scialert.net/fulltext/?doi=ajes.2009.1.21)
 9. The lake "at the gate of Al-Ahsa" and its description. Al-Azhari (d. 370 AH), "تهذيب اللغة" (Tahdhib al-Lugha), vol. 5, p. 27. [Al-Maktaba Al-Shamela](https://shamela.ws/book/7031/1145)
 10. Al-Janbi's statement on the Lake of Hajar and Al-Asfar Lake (report of 1 January 2014). [Al-Watan newspaper](https://www.alwatan.com.sa/article/211549)
-11. Yaqut's preference for al-Azhari's view on the naming of al-Bahrayn. Yaqut al-Hamawi (d. 626 AH), "معجم البلدان" (Mu'jam al-Buldan), vol. 1, p. 347. [Al-Maktaba Al-Shamela](https://shamela.ws/book/23735/342)
-12. The entry "The Lake of Hajar". Yaqut al-Hamawi, "معجم البلدان" (Mu'jam al-Buldan), vol. 1, p. 352. [Al-Maktaba Al-Shamela](https://shamela.ws/book/23735/347)
-13. The naming of al-Bahrayn after the rivers Muhallim and Ayn al-Jurayb. Al-Hamdani (d. c. 334 AH), "صفة جزيرة العرب" (Sifat Jazirat al-Arab), p. 138. [Al-Maktaba Al-Shamela](https://shamela.ws/book/12521/138)
-14. Al-Hazimi relating from al-Asma'i that al-Bahrayn is two springs. Al-Hazimi (d. 584 AH), "الأماكن" (al-Amakin), p. 880. [Al-Maktaba Al-Shamela](https://shamela.ws/book/122/815)
-15. The account attributing the name to "al-Asfar al-Tha'labi" (issue of 24 August 2018). [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2018/20180824/sy2.htm)
-16. The epithet "kohl of summer, white of winter" and its explanation (issue of 16 August 2019). [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2019/20190816/sy2.htm)
-17. A report entitled "Kohl of summer, white of winter". [Saudi Press Agency](https://www.spa.gov.sa/1901639)
-18. The General Irrigation Organization writing to the Ministry to turn the lake into a reserve (report of 5 January 2019). [Al-Watan newspaper](https://www.alwatan.com.sa/ampArticle/395096)
-19. The allocation of the land of Al-Asfar Lake for the establishment of a nature reserve (report of 12 February 2019). [Ajel newspaper](https://ajel.sa/tourism/djx7bt)
-20. A report entitled "A nature reserve that shelters migratory birds". [Saudi Press Agency](https://www.spa.gov.sa/2199724)
-21. The study to develop the lake (report of 11 January 2022). [Al-Watan newspaper](https://www.alwatan.com.sa/ampArticle/1097551)
-22. The description of the "Al-Hasa lagoons" system, its birds and the proposal to protect it (1994 assessment). [BirdLife International, Key Biodiversity Areas](https://www.keybiodiversityareas.org/site/factsheet/8264)
+11. Al-Qalqashandi relating al-Azhari's view on the naming of al-Bahrayn. Al-Qalqashandi (d. 821 AH), "صبح الأعشى في صناعة الإنشا" (Subh al-A'sha fi Sina'at al-Insha), vol. 5, p. 52. [Al-Maktaba Al-Shamela](https://shamela.ws/book/9429/2264)
+12. Yaqut's preference for al-Azhari's view on the naming of al-Bahrayn. Yaqut al-Hamawi (d. 626 AH), "معجم البلدان" (Mu'jam al-Buldan), vol. 1, p. 347. [Al-Maktaba Al-Shamela](https://shamela.ws/book/23735/342)
+13. The entry "The Lake of Hajar". Yaqut al-Hamawi, "معجم البلدان" (Mu'jam al-Buldan), vol. 1, p. 352. [Al-Maktaba Al-Shamela](https://shamela.ws/book/23735/347)
+14. The naming of al-Bahrayn after the rivers Muhallim and Ayn al-Jurayb. Al-Hamdani (d. c. 334 AH), "صفة جزيرة العرب" (Sifat Jazirat al-Arab), p. 138. [Al-Maktaba Al-Shamela](https://shamela.ws/book/12521/138)
+15. Al-Hazimi relating from al-Asma'i that al-Bahrayn is two springs. Al-Hazimi (d. 584 AH), "الأماكن" (al-Amakin), p. 880. [Al-Maktaba Al-Shamela](https://shamela.ws/book/122/815)
+16. The account attributing the name to "al-Asfar al-Tha'labi" (issue of 24 August 2018). [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2018/20180824/sy2.htm)
+17. The epithet "kohl of summer, white of winter" and its explanation (issue of 16 August 2019). [Al-Jazirah, Saudi newspaper](https://www.al-jazirah.com/2019/20190816/sy2.htm)
+18. A report entitled "Kohl of summer, white of winter". [Saudi Press Agency](https://www.spa.gov.sa/1901639)
+19. The General Irrigation Organization writing to the Ministry to turn the lake into a reserve (report of 5 January 2019). [Al-Watan newspaper](https://www.alwatan.com.sa/ampArticle/395096)
+20. The allocation of the land of Al-Asfar Lake for the establishment of a nature reserve (report of 12 February 2019). [Ajel newspaper](https://ajel.sa/tourism/djx7bt)
+21. A report entitled "A nature reserve that shelters migratory birds". [Saudi Press Agency](https://www.spa.gov.sa/2199724)
+22. The study to develop the lake (report of 11 January 2022). [Al-Watan newspaper](https://www.alwatan.com.sa/ampArticle/1097551)
+23. The description of the "Al-Hasa lagoons" system, its birds and the proposal to protect it (1994 assessment). [BirdLife International, Key Biodiversity Areas](https://www.keybiodiversityareas.org/site/factsheet/8264)
