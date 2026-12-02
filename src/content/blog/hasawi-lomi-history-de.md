@@ -119,7 +119,7 @@ Aufgeführt in der Reihenfolge ihres Vorkommens. Alles, was im Artikel nicht als
 10. AFLP-Analyse und geringe genetische Vielfalt der Limette in Oman (Euphytica 2012). [PubMed](https://pubmed.ncbi.nlm.nih.gov/29527419/)
 11. „banzahir“: persisch für „Gegengift“, Al-Mu'jam Al-Wasit. [Almaany](https://www.almaany.com/ar/dict/ar-ar/بنزهير/)
 12. Die persische Wurzel „badzahr“ und das europäische „bezoar“. [Wörterbuch der Fremdwörter im Arabischen](https://mbtda.com/language/a3jmi/baa.php)
-13. Presseberichterstattung, deren Zahl tragender Limettenbäume von den offiziellen Quellen abweicht. [Zeitung Al-Watan](https://www.alwatan.com.sa/article/1084098)
+13. Presse­bericht­erstattung, deren Zahl tragender Limettenbäume von den offiziellen Quellen abweicht. [Zeitung Al-Watan](https://www.alwatan.com.sa/article/1084098)
 14. Das Pressen der Hasawi-Limette und die Herstellung des „Jameed“, ein überlieferter Sommerbrauch. [Akhbaar 24](https://www.akhbaar24.com/article/detail/615953)
 15. Europäische Behörde für Lebensmittelsicherheit: Kategorisierung der Hexenbesenkrankheit der Limette als Schadorganismus, mit Verweis auf Alhudaib et al. 2009 für Saudi-Arabien. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7009860/)
 16. Al-Ghaithi et al., Plant Pathology (2017): Rückgang der Limettenproduktion in Oman um mehr als 50 %. [Wiley](https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/ppa.12683)
