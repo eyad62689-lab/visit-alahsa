@@ -1379,6 +1379,25 @@ async function main() {
     const evMeta = parseEventsSource(SOURCES.events).meta;
     if (!evMeta) problems.push('EVENT_META غير مقروء ثابتاً — تعذّر ربط المعالم بنسخ فعالياتها المؤرَّخة');
     const checkDay = riyadhDay();
+    const kbPath = path.join(DIST, 'data', 'advisor-kb.json');
+    const kbEntries = existsSync(kbPath) ? (JSON.parse(await readText(kbPath)).entries ?? []) : undefined;
+    let kbEditionCards = 0, offSeasonPrePages = 0;
+    // Sentences of a page description: literal parts of the published summary (.ah-sum) and body (.prose
+    // without the answer paragraph), numbers from the body or the visit card, length 120-158.
+    const descFromPage = (p, html, d, what) => {
+      const out = [];
+      const dLen = [...d].length;
+      if (dLen < 120 || dLen > 158) out.push(`${p}: ${what} ${dLen} نقطة ترميز — المطلوب 120–158`);
+      const prose = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
+      const aside = html.match(/<aside\b[^>]*\bclass="att-aside"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+      const ahSum = unesc(stripTags(html.match(/<p class="ah-sum"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', ' '));
+      if (!prose || !aside || !ahSum) { out.push(`${p}: تعذّر عزل الملخص أو المتن أو بطاقة الزيارة لفحص ${what}`); return out; }
+      const hay = squash(`${ahSum} ${unesc(stripTags(prose, ' '))}`);
+      for (const x of d.split(/[.؟!?。]/).map((y) => squash(y)).filter(Boolean)) if (!hay.includes(x)) out.push(`${p}: جملة من ${what} ليست جزءاً حرفياً من الملخص والمتن المنشورين: «${x.slice(0, 40)}»`);
+      const numText = stripTags(prose + ' ' + aside, ' ');
+      for (const num of d.match(/\d+(?:[:.,]\d+)*/g) ?? []) if (!numInText(numText, num)) out.push(`${p}: الرقم «${num}» في ${what} لا يرد في متن الصفحة ولا بطاقتها`);
+      return out;
+    };
     for (const f of attrFiles) {
       const head = heads[f];
       const slugAr = fmField(head, 'slug_ar');
@@ -1398,7 +1417,24 @@ async function main() {
       if (edition && (src.ar || dsrc.ar || tsrc.ar || tsrc.en) && !osrc.ar) problems.push(`${f}: تقام فيه نسخة ${edition[0]} المؤرَّخة (حتى ${edition[1].endISO}) بلا offSeasonDescription لما بعدها`);
       if (!edition && osrc.ar) problems.push(`${f}: offSeasonDescription بلا نسخة فعالية مؤرَّخة في المعلم (venue + endISO في EVENT_META)`);
       const over = Boolean(edition) && checkDay > edition[1].endISO;
+      const answerSrc = src;
       if (over) { src = { ar: undefined, en: undefined }; dsrc = osrc; }
+      // Advisor knowledge card (dist/data/advisor-kb.json): carries the answer as its ar/en summary while the
+      // edition runs, and no trace of it after endISO.
+      if (edition && answerSrc.ar) {
+        const card = kbEntries?.find((x) => x?.kind === 'attraction' && x?.id === fileId);
+        if (!kbEntries) problems.push('dist/data/advisor-kb.json مفقود — تعذّر فحص بطاقات المعالم ذات النسخ المؤرَّخة');
+        else if (!card) problems.push(`${f}: بلا بطاقة في advisor-kb.json`);
+        else {
+          kbEditionCards++;
+          const cardText = JSON.stringify(card);
+          for (const l of ['ar', 'en']) {
+            const leaked = cardText.includes(JSON.stringify(answerSrc[l]).slice(1, -1));
+            if (over && leaked) problems.push(`advisor-kb.json/${fileId}: انتهت نسخة ${edition[0]} (${edition[1].endISO}) والبطاقة ما زالت تحمل answer${l === 'ar' ? '' : '_en'}`);
+            if (!over && card.summary?.[l] !== answerSrc[l]) problems.push(`advisor-kb.json/${fileId}: ملخّص ${l} لا يطابق answer في المصدر`);
+          }
+        }
+      }
       for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`]]) {
         if (!edition || !tsrc[l]) continue;
         const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
@@ -1418,7 +1454,7 @@ async function main() {
         if (dWant) {
           descPages++;
           const metaDesc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
-          if (metaDesc !== dWant) problems.push(`${p}: وصف الصفحة المنشور لا يطابق description في المصدر`);
+          if (metaDesc !== dWant) problems.push(`${p}: وصف الصفحة المنشور لا يطابق ${over ? 'offSeasonDescription' : 'description'} في المصدر`);
           const dLen = [...dWant].length;
           if (dLen < 120 || dLen > 158) problems.push(`${p}: وصف الصفحة ${dLen} نقطة ترميز — المطلوب 120–158`);
           const prose0 = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
@@ -1433,6 +1469,9 @@ async function main() {
             for (const num of dWant.match(/\d+(?:[:.,]\d+)*/g) ?? []) if (!numInText(dSrcText, num)) problems.push(`${p}: الرقم «${num}» في الوصف لا يرد في متن الصفحة ولا بطاقتها`);
           }
         }
+        // Before endISO the offSeasonDescription pair is not published yet: its sentences are held to the published
+        // summary and body now, so an invented one fails today rather than at the first build after endISO.
+        if (!over && (l === 'ar' || l === 'en') && osrc[l]) { offSeasonPrePages++; problems.push(...descFromPage(p, html, osrc[l], 'offSeasonDescription')); }
         if (!want) { if (found.length) problems.push(`${p}: فقرة إجابة بلا answer بلغتها في المصدر`); continue; }
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
@@ -1488,7 +1527,7 @@ async function main() {
     if (tables < 6 || attrPages < 100 || ldCount < 300 || answerPages < 30 || unescoAll.length < 12 || descPages < 100) fail('C24', `الحارس صار فارغاً: ${tables} جداول، ${attrPages} صفحة معلم، ${ldCount} كتلة ld+json، ${answerPages} فقرة إجابة، ${descPages} وصفاً مخصّصاً، ${unescoAll.length} مكوّن يونسكو — المتوقع ≥6 و≥100 و≥300 و≥30 و≥100 و≥12`);
     else if (hoursPages < 16 || feePages < 40) fail('C24', `المواعيد المبنيَنة في ${hoursPages} صفحة والرسوم في ${feePages} — المتوقع ≥16 و≥40 (تراجع في المصدر؟)`);
     else if (problems.length) fail('C24', `الجداول/المواعيد المبنيَنة/الإجابات/اليونسكو: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
+    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة (و${offSeasonPrePages} وصفاً لما بعد النسخة جمله من ملخص صفحته ومتنها، و${kbEditionCards} بطاقة مستشار بإجابتها أو بدونها)؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
   }
 
   // ── C25: الربط الداخلي (الخطوة 9 من خطة التفاعل العالمي، ف4) ──
