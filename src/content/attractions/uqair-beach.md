@@ -12,7 +12,7 @@ bestTime_zh: "清晨或下午稍晚以后，避开一天中最热的时段。"
 title_de: "Al-Uqair-Strand"
 kicker_de: "Naturlandschaft"
 summary_de: "Ein Strand mit klarem, flachem Wasser und weißem Sand – eines der ältesten Sommerziele am Arabischen Golf."
-body_de: "An der Küste des Arabischen Golfs erstreckt sich der historische Al-Uqair-Strand mit ruhigem, flachem Wasser, weißem Sand und Dünen – eines der ältesten Sommerziele am Arabischen Golf. Daneben liegt der historische Hafen von Al-Uqair, einst das Tor Al-Ahsas zum Meer. Der Strand eignet sich für Familien und für alle, die gern fotografieren; in direkter Nachbarschaft finden Sie Schattendächer und Einrichtungen für Besucher."
+body_de: "Am Arabischen Golf erstreckt sich der historische Al-Uqair-Strand mit ruhigem, flachem Wasser, weißem Sand und Dünen – eines der ältesten Sommerziele an dieser Küste. Daneben liegt der historische Hafen von Al-Uqair, einst das Tor Al-Ahsas zum Meer. Der Strand eignet sich für Familien und für alle, die gern fotografieren; in direkter Nachbarschaft finden Sie Schattendächer und Einrichtungen für Besucher."
 area_de: "Küste von Al-Uqair – östlich von Al-Ahsa"
 bestTime_de: "Am frühen Morgen oder ab dem späten Nachmittag – außerhalb der größten Tageshitze."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 6 بدرجة 91/100 (2026-09-07، السجل في ru-translation/memory/scores.csv)
