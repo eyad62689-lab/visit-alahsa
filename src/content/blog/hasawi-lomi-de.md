@@ -1,6 +1,8 @@
 ---
 title: "Die Hasawi-Limette (Lomi): Die zweite Frucht der Oase und ihre jährliche Ausstellung"
+seoTitle: "Die Hasawi-Limette (Lomi): Die zweite Frucht der Oase"
 description: "Die Hasawi-Limette (Lomi), Al-Ahsas zweites Erzeugnis nach den Datteln: ihre Sommersaison, der Brauch „Jameed“ und ein Reiseführer zur jährlichen Hasawi-Lomi-Ausstellung."
+seoDescription: "Die Hasawi-Limette (Lomi), Al-Ahsas zweites Erzeugnis nach den Datteln: ihre Sommersaison, der Brauch „Jameed“ und Wissenswertes zur Hasawi-Lomi-Ausstellung."
 lang: de
 key: hasawi-lomi
 slug: "hasawi-lomi-lime"

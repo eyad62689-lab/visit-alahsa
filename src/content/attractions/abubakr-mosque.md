@@ -9,6 +9,7 @@ body_zh: "谢赫穆罕默德·本·阿比·伯克尔·穆拉清真寺（“谢�
 area_zh: 库特区——胡富夫
 # الحقول الألمانية: معتمدة من خط de-translation-pipeline — batch-de-4 بدرجة 92/100 (2026-09-12، الدورة 2 من 3)
 title_de: "Moschee des Scheichs Muhammad bin Abi Bakr Al-Mulla"
+seoTitle_de: "Moschee des Scheichs Muhammad bin Abi Bakr Al-Mulla in Hofuf"
 kicker_de: "Religiöse Stätte"
 summary_de: "Eine rund drei Jahrhunderte alte Kulturerbe-Moschee im Herzen des Al-Koot-Viertels, verbunden mit der Gelehrtenfamilie Al-Mulla."
 body_de: "Im Herzen des historischen Al-Koot-Viertels von Hofuf, nahe dem Haus und den religiösen Schulen der Familie Al-Mulla, steht die Moschee des Scheichs Muhammad bin Abi Bakr Al-Mulla, auch Östliche Moschee genannt. Sie zählt zu den ältesten Kulturerbe-Moscheen Al-Ahsas, und ihre Geschichte reicht rund drei Jahrhunderte zurück. Erbaut aus Lehm, Kies und Palmstämmen, war sie lange ein Zentrum der Gelehrsamkeit: Hier wurden Fiqh (islamische Rechtswissenschaft), Koranauslegung und Grammatik unterrichtet, und ihre Imame stammten Generation für Generation aus der Gelehrtenfamilie Al-Mulla. In der ersten Phase des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen wurde sie instand gesetzt; diese Phase wurde 1441 nach der Hidschra (2020 n. Chr.) abgeschlossen. Dabei blieb ihr traditioneller Charakter erhalten, und heute bietet sie rund 125 Betenden Platz."

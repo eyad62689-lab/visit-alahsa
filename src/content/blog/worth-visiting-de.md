@@ -1,6 +1,7 @@
 ---
 title: "Lohnt sich eine Reise nach Al-Ahsa? Eine ehrliche Antwort"
 description: "Eine klare Antwort für alle, die eine Reise nach Al-Ahsa erwägen: was die größte Oase der Welt von jedem anderen Ziel in Saudi-Arabien unterscheidet und wie viele Tage Sie dafür brauchen."
+seoDescription: "Lohnt sich Al-Ahsa? Eine klare Antwort: was die größte Oase der Welt von anderen Zielen in Saudi-Arabien unterscheidet und wie viele Tage Sie dafür brauchen."
 lang: de
 key: worth-visiting
 slug: "is-al-ahsa-worth-visiting"

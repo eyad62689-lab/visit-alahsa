@@ -1,6 +1,7 @@
 ---
 title: "48 Stunden in Al-Ahsa: Zwei-Tage-Route im Rhythmus der Oase"
 description: "Ein praktischer Zwei-Tage-Plan für Al-Ahsa, geordnet nach dem Rhythmus des Tages – ein Tag für das historische Herz von Hofuf, ein Tag für die Oase, ihr Wasser und ihre Küste."
+seoDescription: "Ein praktischer Zwei-Tage-Plan für Al-Ahsa im Rhythmus des Tages – ein Tag für das historische Herz von Hofuf, einer für die Oase, ihr Wasser und ihre Küste."
 lang: de
 key: 48-hours-itinerary
 slug: "48-hours-in-al-ahsa"

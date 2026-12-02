@@ -76,8 +76,8 @@ const answerLead = !leisure && Object.hasOwn(ui[lang], 'list.countLead');
 const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
 const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
 // فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
-// ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma
-const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : n > 2 ? ', and ' : ' and ') : ', ');
+// ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma; de the same with « und »
+const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : de ? ' und ' : n > 2 ? ', and ' : ' and ') : ', ');
 // Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
 const leisureEn = leisure && lang === 'en';

@@ -1,6 +1,8 @@
 ---
 title: "Die Geschichte der Hasawi-Limette: Von Südostasien in die Haine von Al-Ahsa"
+seoTitle: "Geschichte der Hasawi-Limette: Von Südostasien nach Al-Ahsa"
 description: "Die Geschichte der Hasawi-Limette (Lomi) mit Quellen: botanische Identität, erste Heimat, Ankunft im Osten der Arabischen Halbinsel, die Bedeutung des Namens Bin Zuhairi und die Wahrheit hinter der Frage Al-Ahsa oder Qatif."
+seoDescription: "Geschichte der Hasawi-Limette (Lomi) mit Quellen: botanische Identität, erste Heimat, der Weg in den Osten der Arabischen Halbinsel und der Name Bin Zuhairi."
 lang: de
 key: hasawi-lomi-history
 slug: "hasawi-lime-history"

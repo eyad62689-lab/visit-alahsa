@@ -1,0 +1,245 @@
+{
+  "stage": "01-translator",
+  "strings": {
+    "benefit.hours-fees": {
+      "de": "Öffnungszeiten, Eintritt",
+      "len": 24,
+      "note": "Termbase practical labels «Öffnungszeiten · Eintritt» joined with a comma (24 = the ceiling set by „Land of Civilisations“ in Al-Ahsa; with «und» (27) or «&»/«·» (25) that title loses its place). Simulator: ardh-alhadarat 60, jabal-al-qarah 51, jawatha-park 49, qaisariyah 52 – all keep the place. Research: Öffnungszeiten/Eintritt = German form of typed timing/ticket price."
+    },
+    "benefit.hours": {
+      "de": "Öffnungszeiten",
+      "len": 14,
+      "note": "Same label word as the visit card (termbase). Used today by baiah, craftsmen-souq, women-souq (all ≤40 with place)."
+    },
+    "benefit.free": {
+      "de": "Eintritt frei",
+      "len": 13,
+      "note": "Standard German sign wording; avoids «kein Eintritt» (termbase warns it reads as no admission). Simulator: all 13 free titles keep the place, longest umzurainiq 44 core."
+    },
+    "benefit.unesco": {
+      "de": "Teil des UNESCO-Welterbes Oase Al-Ahsa",
+      "len": 38,
+      "note": "Says «Teil des …» (component, not the property) and names the property «Oase Al-Ahsa» (German UNESCO short name, termbase «das UNESCO-Welterbe», not Weltkulturerbe); names Al-Ahsa itself as required. Simulator: asfar 52, khuzam 53 (place dropped by code, redundant); qasr-ibrahim 52 and sahood 53 fall back to the no-place form (with place they would be 66/68) – Al-Ahsa still in the title. Termbase-approved alternative «Bestandteil der Welterbestätte» was 6 longer and drops the typed word UNESCO."
+    },
+    "benefit.guide": {
+      "de": "Reiseführer",
+      "len": 11,
+      "note": "Termbase/global rule «Reiseführer» never «Guide»; ru model путеводитель; already used as a document noun in approved TM (blog Jabal al-Qarah, Lomi «Reiseführer zur …»). 11 chars: all 25 guide titles keep the place, max mushaqar 53. Promises no hours/fees. Alternative if reviewers find it odd on single sights: «Lage und Anfahrt» (16; research «location/directions», page has getting-there + map)."
+    },
+    "attr.abubakr-mosque.seoTitle_de": {
+      "de": "Moschee des Scheichs Muhammad bin Abi Bakr Al-Mulla in Hofuf",
+      "len": 60,
+      "note": "Full termbase title_de (51) + «in Hofuf» = 60, the bound; no room for «Eintritt frei». Core 60, total 76 (target ≤44 infeasible without shortening the name, which the constraint forbids)."
+    },
+    "attr.bubakr-ribat.seoTitle_de": {
+      "de": "Ribat der Familie Al Abi Bakr Al-Mulla in Hofuf: Reiseführer",
+      "len": 60,
+      "note": "Full termbase name + place + guide benefit, mirrors en «… in Hofuf: Visitor Guide». Core exactly 60, total 76. Shorter fallback if wanted: «Ribat der Familie Al Abi Bakr Al-Mulla in Hofuf» (47)."
+    },
+    "ui.meta.attractions.title": {
+      "de": "Sehenswürdigkeiten in Al-Ahsa, Saudi-Arabien",
+      "len": 44,
+      "note": "Primary «Sehenswürdigkeiten in Al-Ahsa» + «Saudi-Arabien» (research §1/§4: «al ahsa saudi arabien» and Saudi-level «saudi arabien sehenswürdigkeiten» are typed; Al-Ahsa+Sehenswürdigkeiten is not) – carries intent beyond the H1. Core 44, total 60."
+    },
+    "ui.meta.attractions.desc": {
+      "de": "Sehenswürdigkeiten in Al-Ahsa: {n} Orte, von den Höhlen des Jabal al-Qarah und Qasr Ibrahim bis zur Jawatha-Moschee und Al-Uqair, dazu Museen und eine Karte.",
+      "len": 156,
+      "note": "Follows en; featured four in termbase forms; «{n} Orte» correct for any n≥2. len with n=41."
+    },
+    "ui.meta.leisure.title": {
+      "de": "Souks, Parks und Farmen in Al-Ahsa",
+      "len": 34,
+      "note": "H1 label + place (contains Al-Ahsa, no «Guide»). Core 34, total 50. en/ar add «shopping & outings guide»; longer option «Souks, Parks und Farmen in Al-Ahsa: Einkaufen und Ausflüge» (58) if the reviewer wants the intent words."
+    },
+    "ui.meta.leisure.desc": {
+      "de": "Souks, Parks und Farmen in Al-Ahsa: vom Qaisariyah-Souk bis zu den Gärten der Oase – kaufen Sie ein, bummeln Sie und kosten Sie, was Al-Ahsa hervorbringt.",
+      "len": 154,
+      "note": "Place/intent prefix + approved list2.lead wording (TM), shortened: dropped «geschichtsträchtigen» and «und Farmen» (Farmen already in prefix) to fit 160."
+    },
+    "ui.meta.blog.title": {
+      "de": "Al-Ahsa-Blog: Reiserouten, Souvenirs und Geschichte",
+      "len": 51,
+      "note": "Topics the 10 posts cover (24/48-hour routes, souvenir guide, history posts). en «Trails» rendered as Reiserouten (posts are routes, not the /trails/ hub). Core 51, total 67 (≤44 only by dropping a topic)."
+    },
+    "ui.meta.blog.desc": {
+      "de": "Praktische Ratgeber aus der Oase Al-Ahsa: Routen für 24 und 48 Stunden, Souvenirs, Handwerk, Geschichte und die Frage, ob sich die Reise lohnt.",
+      "len": 143,
+      "note": "Follows ar (authority lists the posts: 24h, 48h, what to buy, is it worth visiting) + en crafts/history; «Ratgeber» per TM blog wording; only covered topics."
+    },
+    "ui.meta.map.title": {
+      "de": "Karte von Al-Ahsa: alle Sehenswürdigkeiten",
+      "len": 42,
+      "note": "Primary «Karte von Al-Ahsa» (research §4 candidate; typed «al ahsa karte»); no «Oase» (map reaches Al-Uqair/Al-Asfar, ru fence). Lowercase «alle» after colon (not a sentence, Duden). Core 42, total 58."
+    },
+    "ui.meta.map.desc": {
+      "de": "Wo liegt die Oase Al-Ahsa? In der Ostprovinz Saudi-Arabiens. {n} Sehenswürdigkeiten auf einer interaktiven Karte – suchen Sie nach Name oder Kategorie.",
+      "len": 150,
+      "note": "Question form (en/ar «Where Al-Ahsa is»), «Oase Al-Ahsa» typed; termbase «Ostprovinz» without the asch-Scharqiyya gloss (meta, length); «Saudi-Arabien». Dropped «to open any card» for length. len with n=59."
+    },
+    "ui.meta.trails.title": {
+      "de": "Routen durch Al-Ahsa: halbtags und ganztags",
+      "len": 43,
+      "note": "Site term «Route(n)», contains Al-Ahsa; page facts 3 half-day + 2 full-day (ru model angle). Core 43, total 59. en «with ordered stops» moved to the description."
+    },
+    "ui.meta.trails.desc": {
+      "de": "{n} Routen verbinden Sehenswürdigkeiten Al-Ahsas zu Themenausflügen, mit Stationen in fester Reihenfolge und Quellen – wählen Sie, was zu Ihrer Zeit passt.",
+      "len": 153,
+      "note": "Reuses approved trails.lead wording (TM: «verbindet Sehenswürdigkeiten Al-Ahsas zu einem Themenausflug – mit Stationen in fester Reihenfolge»); dropped «empfohlene» for length. len with n=5."
+    },
+    "ui.list.countLead": {
+      "de": "Hier finden Sie {n} Sehenswürdigkeiten in Al-Ahsa – von einem Berg voller Höhlen bis zu einem Hafen am Arabischen Golf. Wählen Sie eine Kategorie.",
+      "len": 145,
+      "note": "Reuses approved list.lead (TM) with count + place; Gulf per C76; «gehen Sie auf Entdeckungsreise» cut to stay ≤146 (145 with n=41, 146 with a 3-digit n)."
+    },
+    "ui.list.top": {
+      "de": "Besonders sehenswert:",
+      "len": 21,
+      "note": "No Top/Highlights; makes no ranking claim. CODE NOTE (from pack): topSep() must give «, » and « und » for de (no serial comma)."
+    },
+    "ev.DE_SEASON_SUFFIX": {
+      "de": " in Al-Ahsa: Saison & Ort",
+      "len": 25,
+      "note": "Follows approved lomi precedent «Saison, Ort & Höhepunkte» (TM) incl. «&». 25 with leading space ≤26; «Festival der verarbeiteten Datteln» + suffix = 59. «Saison und Ort» would be 27 (over)."
+    },
+    "ev.horse-racing.seoTitle": {
+      "de": "Pferderennen in Al-Ahsa: Saison & Ort",
+      "len": 37,
+      "note": "Uses the act «Pferderennen» (TEXT_DE) instead of the name «Pferderennsaison» to avoid «Saison» twice; ends with DE_SEASON_SUFFIX. Core 37, total 53."
+    },
+    "ev.palm-village.seoTitle": {
+      "de": "Palmendorf-Saison 2026–2027: 11. November – 28. Februar",
+      "len": 55,
+      "note": "Termbase «Palmendorf»; dates from TEXT_DE; year range unspaced, date range spaced (multi-word dates). Distinct from the attraction title. Core 55, total 71."
+    },
+    "ev.palm-village.seoDesc": {
+      "de": "Neue Palmendorf-Saison im Muhairis-Viertel, Al-Mubarraz: 11. November 2026 – 28. Februar 2027, täglich 16:00–24:00 Uhr. Tickets über den Link auf dieser Seite.",
+      "len": 159,
+      "note": "Dates/hours exactly as TEXT_DE («Täglich 16:00–24:00 Uhr», lowercased mid-sentence); termbase «das Muhairis-Viertel», «Tickets über …»; no price."
+    },
+    "ev.palm-village.after.seoTitle": {
+      "de": "Palmendorf-Veranstaltung in Al-Ahsa: Saison & Ort",
+      "len": 49,
+      "note": "en «Palm Village Event»; «Veranstaltung» as in termbase tag «Palmendorf (Veranstaltung)» keeps it distinct from the attraction title; ends with DE_SEASON_SUFFIX (guard). Core 49, total 65; shorter «Palmendorf in Al-Ahsa: Saison & Ort» (35) also passes the guard."
+    },
+    "ev.palm-village.after.seoDesc": {
+      "de": "Palmendorf – Muhairis-Viertel, Al-Mubarraz. Winter. Dattelläden, lokale Restaurants und Cafés sowie Handwerker-Pavillons (Palmwedel-Flechtwaren).",
+      "len": 145,
+      "note": "TEXT_DE acts verbatim (badge «Lokale» lowercased in running text); same three acts as en (ar's fourth «Vermarktung ländlicher Erzeugnisse» dropped: 179 over limit). No dates/hours/booking."
+    },
+    "blog.souvenirs.seoTitle": {
+      "de": "Was kauft man in Al-Ahsa? Geschenke und Souvenirs",
+      "len": 49,
+      "note": "Approved title minus «Ratgeber für» (62 → 49). Total 65."
+    },
+    "blog.crafts.seoTitle": {
+      "de": "Die Handwerke Al-Ahsas: Bischt und Töpferei",
+      "len": 43,
+      "note": "Approved title cut as en seoTitle (drops «und wo sie lebendig sind»). Core 43, total 59."
+    },
+    "blog.hasawi-lomi-history.seoTitle": {
+      "de": "Geschichte der Hasawi-Limette: Von Südostasien nach Al-Ahsa",
+      "len": 59,
+      "note": "Approved title shortened per en cut («in die Haine von Al-Ahsa» → «nach Al-Ahsa»); capital «Von» kept as in the approved title. Core 59."
+    },
+    "blog.hasawi-lomi.seoTitle": {
+      "de": "Die Hasawi-Limette (Lomi): Die zweite Frucht der Oase",
+      "len": 53,
+      "note": "Approved title prefix (en/ar seoTitle cut). Core 53."
+    },
+    "blog.tarafa-ibn-al-abd.seoTitle": {
+      "de": "Tarafa ibn al-Abd und Al-Ahsa: Was die Quellen berichten",
+      "len": 56,
+      "note": "Approved wording cut; «klassischen» dropped for length (with it: 67). Core 56."
+    },
+    "blog.24-hours.seoDescription": {
+      "de": "Ein kompakter Tagesplan für Al-Ahsa – am Morgen die Höhlen des Jabal al-Qarah, dann Qasr Ibrahim und das Al-Koot-Viertel, am Abend der Qaisariyah-Souk.",
+      "len": 151,
+      "note": "Shortening of the approved description; «am Vormittag» dropped (en also omits it)."
+    },
+    "blog.48-hours.seoDescription": {
+      "de": "Ein praktischer Zwei-Tage-Plan für Al-Ahsa – ein Tag für das historische Herz von Hofuf, einer für die Oase, ihr Wasser und ihre Küste, im Rhythmus des Tages.",
+      "len": 158,
+      "note": "Approved wording reordered as en; no new fact."
+    },
+    "blog.crafts.seoDescription": {
+      "de": "Rundgang durch Al-Ahsas lebendige Handwerke – den mit Zari-Fäden bestickten Hasawi-Bischt, das Töpferhaus Dougha Al-Gharash und den Handwerker-Souk in Hofuf.",
+      "len": 157,
+      "note": "Approved wording; «samt Akademie» dropped (en omits it); termbase Hasawi-Bischt, Dougha Al-Gharash, Handwerker-Souk."
+    },
+    "blog.hasawi-lomi.seoDescription": {
+      "de": "Die Hasawi-Limette (Lomi), Al-Ahsas zweites Erzeugnis nach den Datteln: ihre Sommersaison, der Brauch „Jameed“ und ein Reiseführer zur Hasawi-Lomi-Ausstellung.",
+      "len": 159,
+      "note": "Approved text minus «jährlichen» (170 → 159). Termbase Hasawi-Limette, Hasawi-Lomi-Ausstellung."
+    },
+    "blog.hasawi-lomi-history.seoDescription": {
+      "de": "Geschichte der Hasawi-Limette (Lomi) mit Quellen: botanische Identität, erste Heimat, der Weg in den Osten der Arabischen Halbinsel und der Name Bin Zuhairi.",
+      "len": 157,
+      "note": "Approved text shortened as en (drops the Al-Ahsa/Qatif question, which en seoDescription also omits)."
+    },
+    "blog.jabal-qarah.seoDescription": {
+      "de": "Alles zum Besuch am Jabal al-Qarah in Al-Ahsa: wie seine von Natur aus kühlen Höhlen entstanden, was rund um den Berg zu sehen ist und wann Sie aufsteigen.",
+      "len": 155,
+      "note": "Approved text shortened; «von Natur aus kühlen» kept verbatim (C16: no day/night claim)."
+    },
+    "blog.qaisariyah-souq.seoDescription": {
+      "de": "Die Geschichte des Qaisariyah-Souks in Hofuf (Al-Ahsa), wie die Quellen sie erzählen: Bau und Erneuerung, der Brand von 2001, die Welterbeliste und sein Name.",
+      "len": 158,
+      "note": "Approved text condensed to noun list as en; «die Welterbeliste» (termbase), no claim that the souq itself is the World Heritage."
+    },
+    "blog.souvenirs.seoDescription": {
+      "de": "Einkaufsratgeber aus dem Herzen der Oase: Khalas-Datteln, Hasawi-Limette, Dattelsirup, Bischt, Töpferwaren und Palmblattgeflecht in Hofufs traditionellen Souks.",
+      "len": 160,
+      "note": "Approved text minus the article «Ein» (164 → 160)."
+    },
+    "blog.tarafa-ibn-al-abd.seoDescription": {
+      "de": "Was verbindet Tarafa ibn al-Abd mit Hajar und Al-Ahsa? Sein Ende und Grab, wie Ibn Qutaiba und Ibn al-Anbari sie überliefern, und was Besucher heute vorfinden.",
+      "len": 159,
+      "note": "Approved text with the Yaqut clause dropped (en omits it); name forms Ibn Qutaiba, Ibn al-Anbari as approved."
+    },
+    "blog.worth-visiting.seoDescription": {
+      "de": "Eine klare Antwort, wenn Sie eine Reise nach Al-Ahsa erwägen: was die größte Oase der Welt in Saudi-Arabien einzigartig macht und wie viele Tage Sie brauchen.",
+      "len": 158,
+      "note": "«die größte Oase der Welt» exactly (C15); approved text condensed; Sie-form."
+    },
+    "legal.seoDesc": {
+      "de": "Rechtliches zu Visit Al-Ahsa: Datenschutzrichtlinie, Nutzungsbedingungen, Haftungsausschluss, Cookie-Richtlinie, geistiges Eigentum und externe Links.",
+      "len": 150,
+      "note": "Section names as the de page headings listed in the pack; «Rechtliches» replaces «Richtlinien und rechtliche Bestimmungen» for length."
+    },
+    "stores.seo.meta_description": {
+      "de": "Entdecken Sie Online-Shops mit echten Produkten aus Al-Ahsa – von Datteln und Kunsthandwerk bis zu Kaffee und Hasawi-Reis, mit direktem Link zu jedem Shop.",
+      "len": 155,
+      "note": "Approved text shortened; terms kept (Online-Shops, Hasawi-Reis, Verzeichnis-idea as «direktem Link»)."
+    },
+    "plan.seoDesc": {
+      "de": "Ihre Al-Ahsa-Reise planen: Anreise per Flugzeug, Auto oder Zug, beste Reisezeit, praktische Informationen, Tipps und häufige Fragen. Planen Sie mit Zuversicht.",
+      "len": 159,
+      "note": "Research primary «Al-Ahsa Reise planen» + «Anreise» (TM title «Al-Ahsa-Reise planen: Anreise, Reisezeit, Tipps»); rest is the approved text."
+    },
+    "trail.historic-hofuf.seoDesc": {
+      "de": "Bauliches Erbe im Herzen der Altstadt: Die Route führt durch das alte Zentrum von Hofuf, zwischen Al-Koot-Viertel und Qaisariyah-Souk. Halber Tag, zu Fuß.",
+      "len": 154,
+      "note": "Tagline + approved intro clause + duration/mode values (ru pattern «Полдня, пешком»); no stop names beyond the intro clause (seoClause precedent)."
+    },
+    "trail.qarah-and-jawatha.seoDesc": {
+      "de": "Höhlen, Töpferei und ein Zeugnis des frühen Islams in den östlichen Dörfern. Drei Stationen: Jabal al-Qarah, Dougha Al-Gharash und die Jawatha-Moschee.",
+      "len": 151,
+      "note": "Approved tagline + stops; third stop shortened to «die Jawatha-Moschee» (full «… und archäologische Stätte» → 175, over), as ru did. Number as word in prose."
+    },
+    "trail.oasis-and-springs.seoDesc": {
+      "de": "Ländliches Leben zwischen Dattelpalmen und Bewässerungskanälen. Erst Haine der Oase und ländliche Farmen, dann natürliche Quellen. Halber Tag, mit dem Auto.",
+      "len": 156,
+      "note": "Approved tagline + stop names (termbase/trail labels) with «Erst … dann» to keep the «und» inside the first stop name unambiguous (ru «затем»); «Zwei Stationen:» dropped for length."
+    },
+    "trail.al-asfar-and-national-park.seoDesc": {
+      "de": "Ein Wald, der den Sand aufhielt, und ein See inmitten der Dünen. Zwei Stationen: Al-Ahsa-Nationalpark und Al-Asfar-See. Ganzer Tag, mit dem Geländewagen.",
+      "len": 153,
+      "note": "Approved tagline + termbase stop names; no «Gelber See» gloss."
+    },
+    "trail.al-uqair-coast.seoDesc": {
+      "de": "Wo Seehandel und Staatsgeschichte aufeinandertrafen. Zwei Stationen: der historische Hafen von Al-Uqair und der Al-Uqair-Strand. Ganzer Tag, mit dem Auto.",
+      "len": 154,
+      "note": "Approved tagline + stop names; Gulf not mentioned (no C76 issue)."
+    }
+  }
+}
