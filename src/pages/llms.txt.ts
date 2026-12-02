@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import { EVENTS_AR, EVENTS_RU } from '../data/events';
 import { sitemapPairs } from '../lib/page-dates';
 import { ruCount as ruNounCount, type RuForms } from '../lib/ru-count';
+import { SIGHT_CATEGORIES } from '../data/attraction-scopes';
 import { attractionHref, blogHref, STORES_ALT, TOOLS_ALT, MARKETS_ALT } from '../lib/routes';
 import { TRANSPORT_ALT } from '../data/transport-i18n';
 import { EMERGENCY_ALT } from '../data/emergency-i18n';
@@ -98,7 +99,8 @@ export const GET: APIRoute = async () => {
     return v;
   };
   const ruCountOf: Record<string, number> = {
-    attractions: ruCount,
+    // what /ru/attractions/ itself lists (its «Здесь N …» lead): the sight categories
+    attractions: attractions.filter((e) => (SIGHT_CATEGORIES as readonly string[]).includes(e.data.category)).length,
     events: EVENTS_RU.length,
     'restaurants-cafes': diningCount,
     stay: (await getCollection('stay')).filter((e) => e.data.blurb_ru).length,
