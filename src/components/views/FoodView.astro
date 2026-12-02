@@ -12,6 +12,7 @@ import PageHero from '../PageHero.astro';
 import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_DE, DISH_GROUPS_RU, DISH_GROUPS_UR, DISH_GROUPS_TR } from '../../data/dishes';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
+import { DINING_INDEX_ALL } from '../../lib/routes';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -42,8 +43,7 @@ const ZH = {
 };
 
 // الكتلة الروسية — خط ru-translation-pipeline (دفعة ru-food 2026-09-09).
-// dineHref يقصد فهرس المطاعم الإنجليزي: لا نظير روسيّ له بعد، وهو تراجع
-// القاموس نفسه — تسمية إنجليزية لصفحة إنجليزية لا وعدٌ مكسور.
+// dineHref يقصد فهرس المطاعم الروسي (مبنيّ منذ 2026-09-18) من routes.ts.
 const RU = {
   heroEyebrow: 'Стол оазиса',
   title: 'Кухня Аль-Ахсы',
@@ -56,7 +56,7 @@ const RU = {
   methodP1: 'Эти описания знакомят с традиционными блюдами и их хорошо известными ингредиентами, а не дают точных рецептов: и пропорции, и названия меняются от дома к дому и от одной местности к другой.',
   methodP2: 'В ресторанах Аль-Ахсы описанные на этой странице блюда подают круглый год. Четыре карточки упоминают Рамадан, зимние ночи, свадебные пиры или приём гостей: такие поводы и времена года говорят о месте этих блюд в застольных традициях Аль-Ахсы, а не о том, когда их подают туристам.',
   dineCta: 'Ищете, где это попробовать? Посмотрите список ресторанов и кафе →',
-  dineHref: '/en/restaurants-cafes/',
+  dineHref: DINING_INDEX_ALL.ru,
   groups: DISH_GROUPS_RU,
 };
 // @de-food:start
