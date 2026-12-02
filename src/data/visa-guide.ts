@@ -32,6 +32,9 @@ export type VisaRoute = {
   cta: { label: string; href: string };
 };
 
+/** A traveller-country card on the visa guide (id → section #vg-<id>). */
+export type HomeCountryCard = { id: string; h: string; parts: string[]; src: Rich };
+
 export type VisaGuideContent = {
   seo: { title: string; description: string };
   h1: string;
@@ -42,6 +45,9 @@ export type VisaGuideContent = {
   /** Optional citizenship card shown first in the article body (ru: visa-free entry for citizens of Russia).
    *  Its source line may link only to that language's own official links (VISA_EXTRA_OFFICIAL_LINKS, C28). */
   russia?: { h: string; parts: string[]; src: Rich };
+  /** Optional traveller-country cards after it, same shape and source rule, one per country, in render order.
+   *  de: exactly the ids of VISA_HOME_CARD_IDS.de (germany, austria, switzerland) or none (C28). */
+  homeCountries?: HomeCountryCard[];
   intro: { h: string; parts: Rich };
   table: { h: string; caption: string; head: [string, string, string, string]; rows: [string, string, string, string][] };
   routes: VisaRoute[];

@@ -144,6 +144,8 @@ const ruSrcLine = ruRound ? '// and ru-translation/output/seo-geo-ru-2026-12/rus
 const tsOut = `// مولَّد بـtools/translation/apply-visa-guide.mjs من ${path.relative(ROOT, path.join(OUT, judgeFile)).split(path.sep).join('/')} (${today}، الدرجة ${judge.score}) — لا يُحرَّر يدوياً؛\n${ruSrcLine}// أي تعديل يمرّ بخط ${lang}-translation-pipeline ثم يُعاد التطبيق.\nimport type { VisaGuideContent } from './visa-guide';\n\nexport const VISA_${UP}: VisaGuideContent = ${JSON.stringify(OUTC, null, 2)};\n`;
 const dataPath = path.join(ROOT, `src/data/visa-guide.${lang}.ts`);
 try { if (read(dataPath).includes('"russia": {') && !tsOut.includes('"russia": {')) { console.error(`${lang}: the current file carries the Russia card and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
+// the same for the traveller-country cards (de: homeCountries, merged by hand until a de round step exists here)
+try { if (read(dataPath).includes('"homeCountries": [') && !tsOut.includes('"homeCountries": [')) { console.error(`${lang}: the current file carries homeCountries cards and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 writeFileSync(dataPath, tsOut);
 
 // ── التسجيل في visa-guide.ts ──

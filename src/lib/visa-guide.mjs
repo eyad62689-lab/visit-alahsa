@@ -48,7 +48,12 @@ export const VISA_OFFICIAL_LINKS = {
  *  strangers on every other language page. ru: the Russian consular page that sources the visa-free card. */
 export const VISA_EXTRA_OFFICIAL_LINKS = {
   ru: { kdmidCountry: 'https://www.kdmid.ru/docs/saudi-arabia/information-about-the-country/' },
+  // de: added together with the three country cards (Auswärtiges Amt, BMEIA, EDA pages that source them);
+  // an entry here without its card fails C28 (c) on /de/visa-guide/.
 };
+
+/** Traveller-country cards (homeCountries) a language page carries: all of these ids or none (C28). */
+export const VISA_HOME_CARD_IDS = { de: ['germany', 'austria', 'switzerland'] };
 
 /** The official link set of one language page: the shared links plus that language's own. */
 export const visaOfficialLinks = (lang) => [...Object.values(VISA_OFFICIAL_LINKS), ...Object.values(VISA_EXTRA_OFFICIAL_LINKS[lang] ?? {})];
