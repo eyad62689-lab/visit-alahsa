@@ -8,7 +8,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-import { EVENTS_AR } from '../data/events';
+import { EVENTS_AR, EVENTS_RU } from '../data/events';
+import { sitemapPairs } from '../lib/page-dates';
+import { ruCount as ruNounCount, type RuForms } from '../lib/ru-count';
 import { attractionHref, blogHref, STORES_ALT, TOOLS_ALT, MARKETS_ALT } from '../lib/routes';
 import { TRANSPORT_ALT } from '../data/transport-i18n';
 import { EMERGENCY_ALT } from '../data/emergency-i18n';
@@ -26,6 +28,35 @@ import { TRAILS } from '../data/trails';
 import { VISA_GUIDE_ALT } from '../lib/visa-guide.mjs';
 
 const SITE = 'https://visit-alahsa.com';
+
+// ── Russian main sections ────────────────────────────────────────────────────
+// The hub list is derived from the sitemap pairs (src/lib/page-dates.ts): every listed /ru/<section>/ page
+// that is not unlisted, minus the home and attractions index (on the line above the list) and the policies
+// page (not a section; the ar/en blocks do not list it either). Each label is an existing approved string
+// of the ru dictionary, keyed by the path segment; a new ru hub without a label here fails the build.
+const RU_HUB_LABEL: Record<string, string> = {
+  'souqs-parks-farms': 'nav.leisure',
+  map: 'nav.map',
+  'terrain-map': 'map.terrain',
+  fruits: 'nav.fruits',
+  food: 'nav.food',
+  'restaurants-cafes': 'nav.dining',
+  stay: 'nav.stay',
+  events: 'nav.events',
+  'plan-your-trip': 'nav.plan',
+  'visa-guide': 'foot.l.visa',
+  unesco: 'foot.l.unesco',
+  'getting-around': 'foot.l.transport',
+  emergency: 'foot.l.emergency',
+  'online-stores': 'nav.stores',
+  trails: 'trails.title',
+  blog: 'blog.title',
+};
+const RU_HUB_SKIP = new Set(['/ru/', '/ru/attractions/', '/ru/legal/']);
+// Russian noun forms [one, few, many] for the counts, keyed like RU_HUB_LABEL (plus 'attractions').
+// Empty until approved forms arrive from ru-translation-pipeline; without forms the count is shown
+// as a bare number in brackets, which needs no Russian wording.
+const RU_COUNT_FORMS: Partial<Record<string, RuForms>> = {};
 
 export const GET: APIRoute = async () => {
   const attractions = await getCollection('attractions');
@@ -57,6 +88,36 @@ export const GET: APIRoute = async () => {
   const unescoCount = new Set(attractions.map((e) => e.data.unesco).filter(Boolean)).size;
   // المقالات تُعدّ بالموضوع لا بالملف (لكل موضوع ملف عربي وآخر إنجليزي)
   const topicCount = new Set(posts.filter((p) => !p.data.draft).map((p) => p.data.key)).size;
+
+  // Russian main sections: links with ru dictionary labels; counts are what each ru page itself lists
+  // (the same rule as the ar/en blocks: derived at build time, never typed by hand).
+  const ruPaths = (await sitemapPairs()).map((p) => p.ru).filter((p): p is string => Boolean(p) && !isUnlisted(p!));
+  const ruLabel = (key: string): string => {
+    const v = (ui.ru as Record<string, string>)[key];
+    if (!v) throw new Error(`llms.txt: ui.ru has no "${key}"`);
+    return v;
+  };
+  const ruCountOf: Record<string, number> = {
+    attractions: ruCount,
+    events: EVENTS_RU.length,
+    'restaurants-cafes': diningCount,
+    stay: (await getCollection('stay')).filter((e) => e.data.blurb_ru).length,
+    trails: ruPaths.filter((p) => /^\/ru\/trails\/[^/]+\/$/.test(p)).length,
+    blog: posts.filter((p) => p.data.lang === 'ru' && !p.data.draft).length,
+  };
+  const ruNum = (key: string): string => {
+    const n = ruCountOf[key];
+    if (n === undefined) return '';
+    const forms = RU_COUNT_FORMS[key];
+    return forms ? ` (${ruNounCount(n, forms)})` : ` (${n})`;
+  };
+  const ruHubs = ruPaths.filter((p) => /^\/ru\/[^/]+\/$/.test(p) && !RU_HUB_SKIP.has(p)).map((p) => {
+    const seg = p.slice(4, -1);
+    const key = RU_HUB_LABEL[seg];
+    if (!key) throw new Error(`llms.txt: no Russian label mapped for ${p} (add it to RU_HUB_LABEL)`);
+    return `- [${ruLabel(key)}${ruNum(seg)}](${SITE}${p})`;
+  });
+  const ruMain = [`- [${ruLabel('crumb.home')}](${SITE}/ru/) · [${ruLabel('nav.attractions')}${ruNum('attractions')}](${SITE}/ru/attractions/)`, ...ruHubs].join('\n');
   // قوائم النسخ الجزئية (الخطوة 8): الصفحات المعلَنة فقط — بعنوان معتمد من خط الترجمة
   // ودون عتبة الصفحة الرقيقة (المحجوبة noindex في C23) — مرتبةً كترتيب الفهرس.
   const listed = attractions.filter((e) => !isThinAttraction(e)).sort((a, b) => a.data.order - b.data.order);
@@ -135,9 +196,12 @@ ${langList('zh')}
 - ${idx(deIndexes)}
 ${langList('de')}
 
+## ${LANG_META.ru.native}
+
+${ruMain}
+
 ## ${LANG_META.ru.native} — ${ui.ru['nav.attractions']}
 
-- [${SITE}/ru/](${SITE}/ru/) · [${SITE}/ru/attractions/](${SITE}/ru/attractions/)
 ${langList('ru')}
 ${urCount || urIndexes.length ? `
 ## ${LANG_META.ur.native}
