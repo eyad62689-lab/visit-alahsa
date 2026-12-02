@@ -15,7 +15,7 @@
 ## المرحلة ب — الترجمة
 
 - [x] ب1 2026-12-02 الإنجليزية: `asfar-lake-history-en.md`، مطابقة النسخة «مُجاز» في الجولة 2 (الجولة 1: مطلوب واحد في اسم جهة). اللقب «kohl of summer, white of winter» على لفظ `src/data/trails.json` القائم.
-- [ ] ب2 zh
+- [x] ب2 2026-12-02 zh: حاكم الخط APPROVE 93 (الجولة 1: 89، ثم حلقتا تصحيح وقارئان أعميان). الدفعة `zh-translation/output/article-asfar-lake-history/`.
 - [ ] ب3 de
 - [ ] ب4 ru
 
