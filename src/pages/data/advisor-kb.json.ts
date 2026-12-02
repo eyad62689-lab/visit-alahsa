@@ -19,7 +19,7 @@ import manifest from '../../data/image-widths.json';
 import { isUnlisted } from '../../i18n/unlisted';
 import { attractionHref, diningHref, blogHref, staticHref, storesHref, guidesHref, aboutHref } from '../../lib/routes';
 import { isThinAttraction, hasDiningPage } from '../../lib/publish';
-import { eventsFor, eventAlt, evView } from '../../data/events';
+import { eventsFor, eventAlt, evView, venueEditionOver } from '../../data/events';
 import { TRAILS, trailText, stopText, type TrailLang } from '../../data/trails';
 import { trailHref, trailsIndexHref } from '../../lib/trails';
 import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_RU, DISH_GROUPS_DE, DISH_GROUPS_UR, DISH_GROUPS_TR, type DishGroup } from '../../data/dishes';
@@ -109,7 +109,9 @@ function attractionEntry(e: Att): KbEntry {
   const hasHours = e.data.practical.some((p) => p.verified && /المواعيد|ساعات/.test(p.label));
   const hasFee = e.data.practical.some((p) => p.verified && /الرسوم|الدخول/.test(p.label));
   // فقرة الإجابة (35–45 كلمة، ar/en) أدقّ من الملخّص وأغنى بالوقائع الموثّقة — تتصدّر حين وُجدت
-  const summary: L = { ...pick(d, 'summary'), ...pick(d, 'answer', ['ar', 'en']) };
+  // The answer of an attraction hosting a dated event edition is edition-specific: withdrawn after endISO
+  // as on the detail page (DetailView.astro), so the card falls back to the summary.
+  const summary: L = { ...pick(d, 'summary'), ...(venueEditionOver(e.id) ? {} : pick(d, 'answer', ['ar', 'en'])) };
   return {
     id: e.id,
     kind: 'attraction',

@@ -19,11 +19,14 @@ interface TitleSource {
   };
 }
 
-export function attractionTitle(entry: TitleSource, lang: SeoLang): string {
+export function attractionTitle(entry: TitleSource, lang: SeoLang, opts: { editionOver?: boolean } = {}): string {
   const a = entry.data;
   const title = lang === 'ar' ? a.title : (a.title_en ?? a.title);
   // عنوان مكتوب يدوياً (للعنوان <title> وحده): يسبق التركيب من seo
-  const override = lang === 'ar' ? a.seoTitle : a.seoTitle_en;
+  // After the dated edition held at the attraction ends, the hand-written title (written for that
+  // edition: tickets, dates) is dropped and the composed title applies.
+  const ownTitle = lang === 'ar' ? a.seoTitle : a.seoTitle_en;
+  const override = opts.editionOver ? undefined : ownTitle;
   if (override) return override;
   const seo = a.seo;
   if (!seo) return title;

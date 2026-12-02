@@ -359,9 +359,9 @@ function specFacts(spec) {
 const isHoursLabel = (label) => typeof label === 'string' && (label.includes('مواعيد') || label.includes('ساعات'));
 /** البند الذي يشترطه المخطط لـhoursSpec: موثّق وعنوانه «المواعيد» أو «ساعات». */
 const isSpecRow = (row) => row?.verified === true && typeof row.label === 'string' && (row.label.includes('المواعيد') || row.label.includes('ساعات'));
-const PROSE_FIELDS = ['answer', 'description', 'summary', 'bestTime'];
+const PROSE_FIELDS = ['answer', 'description', 'offSeasonDescription', 'summary', 'bestTime'];
 /** الحقول القصيرة التي تُقابَل أيامُها بـhoursSpec (هـ): ما يجيب عن «متى يفتح» في جملة أو جملتين. */
-const isDayField = (name) => name.startsWith('answer') || name.startsWith('description') || name.includes('.a');
+const isDayField = (name) => name.startsWith('answer') || name.startsWith('description') || name.startsWith('offSeasonDescription') || name.includes('.a');
 
 /** (أ) و(ب): بنود practical بلغاتها. يعيد أوقات البنود الموثّقة وبنود المواعيد المقابَلة لـhoursSpec. */
 function checkRows(slug, rows, problems, stats) {

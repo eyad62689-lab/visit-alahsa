@@ -103,7 +103,7 @@ export type Ev = {
 };
 
 /** انقضت النسخة المؤكدة؟ — بنهاية اليوم الأخير بتوقيت السعودية (UTC+3، بلا توقيت صيفي) */
-export const editionOver = (ev: Ev, now: Date = new Date()): boolean =>
+export const editionOver = (ev: Pick<Ev, 'endISO'>, now: Date = new Date()): boolean =>
   !!ev.endISO && now.getTime() > Date.parse(`${ev.endISO}T23:59:59+03:00`);
 
 /** العرض الفعّال للفعالية في لحظةٍ ما: النسخة المؤكدة ما دامت قائمة، وبعد انقضائها
@@ -272,6 +272,23 @@ const EVENT_META = {
 } as const satisfies Record<string, EventMeta>;
 
 export type EventId = keyof typeof EVENT_META;
+
+/** The dated edition held at an attraction: the one EVENT_META entry whose venue is the attraction's
+ *  file id and which carries endISO. It is the single date source for the attraction page's
+ *  edition-specific head text (answer, description, seoTitle). More than one dated edition at the
+ *  same venue is ambiguous and fails the build rather than picking one. */
+export function venueEdition(attractionId: string): { id: EventId; endISO: string } | undefined {
+  const hits = (Object.keys(EVENT_META) as EventId[])
+    .filter((id) => (EVENT_META[id] as EventMeta).venue === attractionId && (EVENT_META[id] as EventMeta).endISO);
+  if (hits.length > 1) throw new Error(`events.ts: ${hits.length} dated editions share venue "${attractionId}" (${hits.join(', ')})`);
+  return hits.length ? { id: hits[0], endISO: (EVENT_META[hits[0]] as EventMeta).endISO! } : undefined;
+}
+
+/** Has the dated edition held at this attraction ended (editionOver, Saudi time)? false when none is linked. */
+export const venueEditionOver = (attractionId: string, now: Date = new Date()): boolean => {
+  const ed = venueEdition(attractionId);
+  return !!ed && editionOver(ed, now);
+};
 /** الفعاليات المؤقتة — عربية وإنجليزية فقط (انظر oneOff في Ev). */
 type OneOffId = { [K in EventId]: (typeof EVENT_META)[K] extends { oneOff: true } ? K : never }[EventId];
 /** المواسم المتكرّرة — وحدها لها نصوص zh/de/ru من خطوط الترجمة. */
