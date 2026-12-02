@@ -1583,7 +1583,7 @@ export const ui = {
     'det.verifyNote': '○ Предварительные сведения — их стоит подтвердить, прежде чем на них полагаться.',
     'det.nearby.h': 'Дополните свой день',
     'det.nearDining.h': 'Рестораны и кафе поблизости',
-'det.nearDining.note': 'Заведения в том же районе или, по данным источников, неподалеку.',
+    'det.nearDining.note': 'Заведения в том же районе или, по данным источников, неподалеку.',
     'det.nearDining.k.restaurant': 'Ресторан',
     'det.nearDining.k.cafe': 'Кафе',
     'det.nearDining.k.bakery': 'Пекарня',
