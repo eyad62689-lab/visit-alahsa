@@ -1,7 +1,8 @@
-// مولَّد من ru-translation/output/transport/judge.json (92، APPROVE) — لا يُحرَّر يدوياً؛
-// أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
-// الفقرة الثانية والمصدر الثالث في قسم access من ru-translation/output/transport-assist/judge.json.
-// Lead, group headings and the first air paragraph: ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json.
+// Sources (no generator in tools/; a regeneration must merge all three):
+//   ru-translation/output/transport/judge.json (92، APPROVE) — the page;
+//   ru-translation/output/transport-assist/judge.json — the second paragraph and the third source of the access section;
+//   ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json — the lead, the two group headings and the first air paragraph.
+// لا يُحرَّر يدوياً؛ أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
 import type { TransportPage } from './transport';
 
 export const TRANSPORT_RU: TransportPage = {
@@ -9,7 +10,7 @@ export const TRANSPORT_RU: TransportPage = {
   "seoDesc": "Как добраться до Аль-Ахсы самолётом, поездом, автобусом или машиной и как передвигаться на месте: автобусы, такси, приложения, парковка. Ссылки на перевозчиков.",
   "eyebrow": "План поездки",
   "title": "Транспорт и передвижение в Аль-Ахсе",
-  "lead": "До Аль-Ахсы можно добраться самолётом, поездом, междугородним автобусом или на машине, а ездить по ней — на городском автобусе, такси, через приложения для заказа поездок или на машине напрокат. У каждого варианта — ссылка на официальный источник. Проверьте его перед бронированием: расписание и цены меняются.",
+  "lead": "До Аль-Ахсы можно добраться самолетом, поездом, автобусом или на машине, а ездить по ней — на городском автобусе, такси, через приложения для заказа поездок или на машине напрокат. У каждого варианта — ссылка на официальный источник. Проверьте его перед бронированием: расписание и цены меняются.",
   "reviewed": "Последняя проверка сведений:",
   "date": "2026-11-18",
   "tocLabel": "На этой странице",

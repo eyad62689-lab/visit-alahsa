@@ -261,7 +261,7 @@ const DE = {
 
 // ru opening answer: the same counts as ar/en
 const townsRu = `${['Эль-Хуфуфе', ...(mubarrazEntries.length ? ['Эль-Мубарразе'] : []), ...(hasQarah ? ['Эль-Каре'] : [])].join(', ')} и в округе`;
-const diningAnswerRu = `В этом путеводителе — ${ruCount(nPlaces, RU_NOUNS.place)} в Аль-Ахсе, где можно поесть и выпить кофе: ${ruCount(RESTAURANTS.length, RU_NOUNS.restaurant)}, ${ruCount(CAFES.length, RU_NOUNS.cafe)} и ${ruCount(BAKERIES.length, RU_NOUNS.bakery)} (красный хлеб — это финиковый хлеб). Заведения находятся в ${townsRu}; у каждого — фото и точка на Google Картах. Список постоянно пополняется.`;
+const diningAnswerRu = `В этом путеводителе — ${ruCount(nPlaces, RU_NOUNS.place)} в Аль-Ахсе, где можно поесть и выпить кофе: ${ruCount(RESTAURANTS.length, RU_NOUNS.restaurant)}, ${ruCount(CAFES.length, RU_NOUNS.cafe)} и ${ruCount(BAKERIES.length, RU_NOUNS.bakery)}. Заведения находятся в ${townsRu}; у каждого — фото и точка на Google Картах. Список постоянно пополняется.`;
 // الكتلة الروسية — خط ru-translation-pipeline (دفعتا ru-dining-1 وru-dining-2، الحاكمان 91 و92)
 // النائبان ${fetchedLabel} و${diningEntries.length} يُبنيان كما في الكتلة العربية، وروابط الأسئلة
 // تقصد صفحة المطبخ الروسية /ru/food/. بطاقات المنشآت تتراجع للإنجليزية حتى ب5.

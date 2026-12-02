@@ -10,7 +10,7 @@ blurb: "ساحة فيها مسطحات خضراء ومسبح، وجلسة مظل
 blurb_en: "A yard with lawns and a pool, a shaded seating area and a fire pit, with room for family gatherings."
 alt: "أرجوحة بوسائد أمام مسبح شاليهات سن رايز"
 alt_en: "A cushioned swing seat beside the pool at Sunrise Chalets"
-blurb_ru: "Двор с газонами и бассейном, затенённая зона отдыха и очаг для костра — места хватит для семейных встреч."
+blurb_ru: "Двор с газонами и бассейном, затененная зона отдыха и место для костра — места хватит для семейных встреч."
 area_ru: "Дорога на Бани-Маан, Эль-Хуфуф"
 alt_ru: "Качели с подушками перед бассейном Sunrise Chalets"
 img: /img/stay/chalets/sunrise-chalets

@@ -1,7 +1,8 @@
-// مولَّد من ru-translation/output/emergency/judge-amend.json (92، APPROVE) — لا يُحرَّر يدوياً؛
-// أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
-// coreH and the what-to-say heading: ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json.
-// The russia-embassy section: ru-translation/output/seo-geo-ru-2026-12/russian-traveller/ru-final.json.
+// Sources (no generator in tools/; a regeneration must merge all three, or C28 fails on the embassy section):
+//   ru-translation/output/emergency/judge-amend.json (92، APPROVE) — the page;
+//   ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json — coreH and the what-to-say heading;
+//   ru-translation/output/seo-geo-ru-2026-12/russian-traveller/ru-final.json — the russia-embassy section.
+// لا يُحرَّر يدوياً؛ أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
 import type { EmergencyPage } from './emergency';
 
 export const EMERGENCY_RU: EmergencyPage = {
@@ -292,7 +293,7 @@ export const EMERGENCY_RU: EmergencyPage = {
           "text": "+966-11-481-18-75, +966-11-481-14-32. Консульский отдел: +966-11-481-18-44, consulksa@mail.ru; прием по воскресеньям, вторникам и четвергам, 10:00–13:00."
         },
         {
-          "text": "Сведения Консульского департамента МИД России по состоянию на 2 декабря 2026 года. Контакты могут измениться, поэтому перед обращением сверьтесь с официальной страницей."
+          "text": "По данным Консульского департамента МИД России на 2 декабря 2026 года. Контакты могут измениться, поэтому перед обращением сверьтесь с официальной страницей."
         }
       ],
       "src": [
