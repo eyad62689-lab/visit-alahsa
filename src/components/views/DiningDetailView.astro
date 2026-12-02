@@ -211,7 +211,7 @@ const seoLang = ar || lang === 'en';
 // ru: the same composition as en from approved ru strings only (kind label, area_ru as published, ru district name)
 const seoTitleCore = seoLang || ru
   ? facilityTitleCore(name, C.indexName, titleSep(lang), {
-      kindLabel: C.kindLabel, place: ru ? d.area_ru : area, district: d.district ? DISTRICT_NAMES[ar ? 'ar' : ru ? 'ru' : 'en'][d.district] : undefined, comma: ar ? '، ' : ', ',
+      kindLabel: ru ? C.kindLabel.toLocaleLowerCase('ru') : C.kindLabel, place: ru ? d.area_ru?.replace(/^(Район|Дорога)(?=\s)/, (w) => w.toLocaleLowerCase('ru')) : area, district: d.district ? DISTRICT_NAMES[ar ? 'ar' : ru ? 'ru' : 'en'][d.district] : undefined, comma: ar ? '، ' : ', ',
     })
   : `${name} ${titleSep(lang)} ${C.indexName}`;
 // عنوان المشاركة يبقى «الاسم — الفهرس» كما كان؛ وغير ar/en حرفياً كما كان (عنوان الصفحة نفسه) فلا يتغيّر بسقوط الفهرس عند الطول
