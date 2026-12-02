@@ -18,6 +18,8 @@ import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/u
 import type { Lang } from '../../i18n/ui';
 import { OASIS_FACTS } from '../../data/oasis-facts';
 import { arCount, AR_NOUNS } from '../../lib/ar-count';
+import { ruCount } from '../../lib/ru-count';
+import { RU_NOUNS } from '../../data/ru-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -79,7 +81,7 @@ const ZH = {
 const RU = {
   heroEyebrow: 'Дары оазиса',
   title: 'Сезонные плоды Аль-Ахсы',
-  heroSum: 'В крупнейшем оазисе мира времена года сменяют друг друга в садах, и каждое дарит гостю свой плод и свой вкус — от золотистого летнего рутаба (фиников на стадии перед полной спелостью) до зимнего канара и знаменитого лайма оазиса.',
+  heroSum: `В оазисе Аль-Ахса растёт более ${OASIS_FACTS.palms.short.ru} финиковых пальм. На этой странице — ${ruCount(FRUIT_GROUPS_RU.flatMap((g) => g.fruits).length, RU_NOUNS.fruit)} оазиса по сезонам: от золотистого летнего рутаба (фиников на стадии перед полной спелостью) до зимнего канара и знаменитого лайма Аль-Ахсы.`,
   stats: [
     { n: OASIS_FACTS.palms.short.ru, l: 'финиковых пальм в оазисе' },
     { n: OASIS_FACTS.fruitTrees.short.ru, l: 'плодовых деревьев помимо пальм' },

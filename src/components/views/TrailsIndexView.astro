@@ -15,6 +15,8 @@ import { ui } from '../../i18n/ui';
 import { trailHref, type TrailLang } from '../../lib/trails';
 import { absUrl, breadcrumb } from '../../lib/schema';
 import { arCount, arNumWord, joinList, AR_NOUNS } from '../../lib/ar-count';
+import { ruCount } from '../../lib/ru-count';
+import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
 
 interface Props { lang: TrailLang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -41,12 +43,15 @@ const durCounts = (['half-day', 'full-day'] as const)
   .map((d) => ({ d, n: TRAILS.filter((x) => x.suggestedDuration === d).length }))
   .filter((x) => x.n > 0);
 const DUR_AR = { 'half-day': 'لنصف يوم', 'full-day': 'ليوم كامل' } as const;
+const DUR_RU = { 'half-day': '{n} на полдня', 'full-day': '{n} на целый день' } as const;
 const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : lang === 'ru' ? 'Маршруты по Аль-Ахсе' : title;
 const heroLead = ar
   ? `اختر من ${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة: ${durCounts.map((x) => `${arNumWord(x.n, 'm')} ${DUR_AR[x.d]}`).join(' و')}، بمحطات مرتّبة ومصادر لكل محطة.`
   : lang === 'en'
     ? `Pick from ${TRAILS.length} suggested trails: ${joinList(durCounts.map((x) => `${x.n} ${x.d}`), 'en')}, each with ordered stops and a source for every stop.`
-    : t('trails.lead');
+    : lang === 'ru'
+      ? `На этой странице — ${ruCount(TRAILS.length, RU_NOUNS.suggestedTrail)} по Аль-Ахсе: ${joinRu(durCounts.map((x) => DUR_RU[x.d].replace('{n}', String(x.n))))}. Точки каждого маршрута даны по порядку, и у каждой указан источник.`
+      : t('trails.lead');
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المسارات المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.trails.title');
 const headTitle = hasMeta ? t('meta.trails.title') : title;

@@ -1,5 +1,6 @@
 // مولَّد من ru-translation/output/emergency/judge-amend.json (92، APPROVE) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
+// coreH and the what-to-say heading: ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json.
 import type { EmergencyPage } from './emergency';
 
 export const EMERGENCY_RU: EmergencyPage = {
@@ -15,7 +16,7 @@ export const EMERGENCY_RU: EmergencyPage = {
     "Visit Al-Ahsa — независимый туристический путеводитель. Электронная почта сайта, его WhatsApp и консультант Бюльбюль не предназначены для сообщений об экстренных ситуациях."
   ],
   "call": "Позвонить",
-  "coreH": "Основные номера экстренных служб",
+  "coreH": "Какие номера экстренных служб действуют в Аль-Ахсе?",
   "coreHead": [
     "Ситуация",
     "Номер",
@@ -72,7 +73,7 @@ export const EMERGENCY_RU: EmergencyPage = {
   "sections": [
     {
       "id": "what-to-say",
-      "h": "Что сказать, когда вы звоните",
+      "h": "Что сказать, когда вы звоните в экстренную службу?",
       "steps": [
         {
           "lead": "Сначала местоположение",

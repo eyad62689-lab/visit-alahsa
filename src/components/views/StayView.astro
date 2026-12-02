@@ -19,6 +19,8 @@ import { getCollection } from 'astro:content';
 import { stayHref } from '../../lib/routes';
 import { arPlaces } from '../../lib/seo-title';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
+import { ruCount } from '../../lib/ru-count';
+import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
 import { liveFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { localize, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -74,6 +76,9 @@ const KIND_AR = { chalet: AR_NOUNS.chalet, 'heritage-inn': AR_NOUNS.inn, hotel: 
 const KIND_EN = { chalet: ['chalet', 'chalets'], 'heritage-inn': ['heritage inn', 'heritage inns'], hotel: ['hotel', 'hotels'] } as const;
 const stayAnswerAr = `يضم هذا الدليل ${arPlaces(PLACES.length)} للإقامة في الأحساء: ${joinList(kindCounts.map((x) => arCount(x.n, KIND_AR[x.k])), 'ar')}، من نُزلٍ داخل المدينة القديمة إلى فندقٍ على ساحل العقير، لكلٍّ منها صورته وموقعه على خرائط قوقل. القائمة وصفية لا ترشيحية، وتنمو تباعاً.`;
 const stayAnswerEn = `This guide lists ${enCount(PLACES.length, 'place')} to stay in Al-Ahsa: ${joinList(kindCounts.map((x) => enCount(x.n, KIND_EN[x.k][0], KIND_EN[x.k][1])), 'en')}, from an inn inside the old city to a hotel on the Al-Uqair coast, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.`;
+
+const KIND_RU = { chalet: RU_NOUNS.chalet, 'heritage-inn': RU_NOUNS.heritageInn, hotel: RU_NOUNS.hotel } as const;
+const stayAnswerRu = `В этом путеводителе — ${ruCount(PLACES.length, RU_NOUNS.place)} для ночлега в Аль-Ахсе: ${joinRu(kindCounts.map((x) => ruCount(x.n, KIND_RU[x.k])))}, от старого города до побережья Эль-Укайр. У каждого — фото и точка на Google Картах. Список описательный, а не рекомендательный, и пополняется.`;
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
 // رابط الأسئلة الشائعة يقصد النظير الإنجليزي: صفحة شاطئ العقير بلا نسخة صينية بعد.
@@ -207,8 +212,8 @@ const C = localize(lang, {
     // الكتلة الروسية — خط ru-translation-pipeline (دفعة ru-stay-1 2026-09-17، الحاكم 94/100 · APPROVE من الدورة الأولى)
     heroEyebrow: 'Где остановиться в оазисе',
     title: 'Где остановиться',
-    heroSum: 'Места для ночлега в Аль-Ахсе — от исторического гостевого дома в старом городе до отеля на побережье Эль-Укайр, у каждого своё фото и точка на Google Картах. Список описательный, а не рекомендательный, и постоянно пополняется.',
-    listH: 'Места для ночлега в Аль-Ахсе',
+    heroSum: stayAnswerRu,
+    listH: 'Где можно остановиться в Аль-Ахсе?',
     kindLabels: {
       'heritage-inn': 'Исторический гостевой дом',
       hotel: 'Отель',
