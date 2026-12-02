@@ -74,8 +74,10 @@ function checkPage(lang, page, context) {
   // (ب) رسوم وعملات
   const money = text.match(/ريال|دولار|\bSAR\b|\bUSD\b|[$€£]|\d\s*(?:رسم|رسوم)|(?:رسم|رسوم|fee|fees)\s*(?:of|:)?\s*\d/i);
   if (money) problems.push(`[${lang}] رسم أو عملة في المتن: «${money[0]}»`);
-  // ru: Russian currency words and a fee word followed by a figure (no \b: it is ASCII-only in JS)
-  const moneyRu = lang === 'ru' && text.match(/рубл|риал|риял|(?:^|[^а-яё])сбор[а-яё]*\s*[:—–-]?\s*\d/i);
+  // ru: Russian currency words or sign, and a fee word (сбор/пошлина/плата, inflected) with a figure up to two words
+  // later, after an optional colon or dash. No \b (ASCII-only in JS); the inflection lists keep «Сборник», «сборе»,
+  // «платформе» and «Рублевка» out.
+  const moneyRu = lang === 'ru' && text.match(/рубл(?![её]в)|₽|ри[ая]л|(?:^|[^а-яё])(?:сбор(?:а|у|ом|ы|ов|ам|ами|ах)?|пошлин(?:а|ы|е|у|ой|ам|ами|ах)?|плат(?:а|ы|е|у|ой|н[а-яё]+|ить|ят|ит))(?![а-яё])(?:\s+[а-яё]+){0,2}\s*[:—–-]?\s*\d/i);
   if (moneyRu) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyRu[0].trim()}»`);
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 
