@@ -1637,7 +1637,10 @@ async function main() {
       // the ru page (if built) joins the reverse index of (c) only; its own sights panel is not part of (b)
       const ruDining = `/ru/restaurants-cafes/${slugEn}/`;
       const builtRu = existsSync(path.join(DIST, ruDining, 'index.html')) ? { ru: ruDining } : {};
-      diningRecs.push({ dist, near, built: { ...Object.fromEntries(pages.map(([l, p]) => [l, p])), ...builtRu } });
+      // the de page likewise (reverse index only)
+      const deDining = `/de/restaurants-cafes/${slugEn}/`;
+      const builtDe = existsSync(path.join(DIST, deDining, 'index.html')) ? { de: deDining } : {};
+      diningRecs.push({ dist, near, built: { ...Object.fromEntries(pages.map(([l, p]) => [l, p])), ...builtRu, ...builtDe } });
       for (const [l, p, fp] of pages) {
         diningChecked++;
         const html = await readText(fp);
@@ -1657,7 +1660,9 @@ async function main() {
     // ru joins ar/en here once ui.ru carries det.nearDining.h (the DetailView gate); until then a ru section fails
     const uiSrc = await readText(path.join(ROOT, 'src/i18n/ui.ts'));
     const ruBlock = uiSrc.slice(uiSrc.indexOf('\n  ru: {'), uiSrc.indexOf('\n  ur: {'));
-    const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : [])]);
+    // de the same, once ui.de carries det.nearDining.h (block: from «de: {» to «ru: {»)
+    const deBlock = uiSrc.slice(uiSrc.indexOf('\n  de: {'), uiSrc.indexOf('\n  ru: {'));
+    const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : []), ...(deBlock.includes("'det.nearDining.h'") ? ['de'] : [])]);
     let nearDiningPages = 0, nearDiningLinks = 0;
     for (const [id, meta] of attrMeta) {
       const pagesA = [['ar', `/${AR_ATTRACTIONS_DIR}/${meta.slugAr}/`], ['en', `/en/attractions/${meta.slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, `/${l}/attractions/${meta.slugEn}/`])]
