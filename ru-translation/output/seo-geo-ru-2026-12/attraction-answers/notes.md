@@ -203,3 +203,11 @@ Notes on the glosses:
 
 - None for the answers: every fact is on its page.
 - The RU child fare (ardh-alhadarat) and the RU museum hours (ahsa-museum) exist only in EN/AR card data. They are not translated here because they are outside this batch.
+
+## Revision 1 (after the judge, 86 → return; items 4–6)
+
+- asfar: the verbless sentence became «Здесь, посреди пустыни, останавливаются перелетные птицы.» The UNESCO clause is now its own sentence, so description_ru sentence 1 is a whole answer sentence. 43 tokens.
+- jabal-al-qarah: «В 12 пещерах температура держится около 20 °C…». «горы» was dropped to stay at 45 tokens. This matches the refreshed body_ru wording. 45 tokens.
+- uqair-beach: the amenities now sit beside the beach («Рядом — навесы и удобства»), per the body «По соседству устроены навесы» and the ar يجاور. Caravan places are «бронируют онлайн», per the card. «на этом побережье» became «на побережье» to stay at 45 tokens.
+- е-policy of the round was applied (водоемов, перелетные, колесах, неподалеку).
+- palm-village «2026 года» was not added: it would take the answer to 46 tokens without cutting a fact.
