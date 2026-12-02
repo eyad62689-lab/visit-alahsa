@@ -87,7 +87,7 @@ const leadParts = leadRaw.includes('{n}') ? leadRaw.split('{n}') : null;
 const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.length} ${leadRaw}`;
 // ar/en: the H1 names the place, and the lead (count first) says where Al-Ahsa is, in the home page's
 // wording, with a link to the transport page.
-const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : lang === 'ru' ? 'Карта достопримечательностей Аль-Ахсы' : t('map.title');
+const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
 // the map also plots souqs, parks and farms, so it counts places, not sights (the attractions index's noun)
 const arPlacesN = arPlaces(points.length);
 const loc = ar
@@ -95,7 +95,7 @@ const loc = ar
   : lang === 'en'
     ? { word: points.length === 1 ? 'place' : 'places', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
     : ru
-      ? { head: 'Аль-Ахса (или Эль-Хаса) — в Восточной провинции Саудовской Аравии. На карте — ', word: ruPlural(points.length, RU_NOUNS.place), phrase: '', pre: ': воспользуйтесь поиском или выберите категорию, затем нажмите на место. Смотрите также: ', link: 'как добраться до Аль-Ахсы', post: '.', href: TRANSPORT_ALL.ru }
+      ? { head: 'Аль-Ахса (или Эль-Хаса) — в Восточной провинции Саудовской Аравии. На карте — ', word: ruPlural(points.length, RU_NOUNS.place), phrase: '', pre: ': воспользуйтесь поиском или выберите категорию, затем нажмите на нужное место. Смотрите также: ', link: 'как добраться до Аль-Ахсы', post: '.', href: TRANSPORT_ALL.ru }
       : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
