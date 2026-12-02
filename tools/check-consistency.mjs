@@ -1982,6 +1982,14 @@ async function main() {
       pass('C72', `رأس ${stats.pages} صفحة ar/en مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة لحدّ النواة 60 أو الوصف 160 ولا مدرجة ازدادت سوءاً`);
       if (stats.tolerated) warn('C72', `${stats.tolerated} صفحة مدرجة في seo-head-baseline.json خارج الحدود (عنوان قصير ${stats.titleShort} · طويل ${stats.titleLong} · وصف قصير ${stats.descShort} · طويل ${stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
     }
+    // de: the same rules on the indexable /de/ pages, with their own ratchet file (tools/seo-head-baseline.de.json)
+    const deRows = auditSeoMeta(DIST, 'de');
+    const de = checkSeoMeta(deRows, loadSeoBaseline('de'));
+    if (de.problems.length) fail('C72', `رأس الصفحة (de): ${de.problems.length} مشكلة — ${de.problems.slice(0, 4).join(' · ')}`);
+    else {
+      pass('C72', `رأس ${de.stats.pages} صفحة de مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة ولا مدرجة ازدادت سوءاً`);
+      if (de.stats.tolerated) warn('C72', `${de.stats.tolerated} صفحة de مدرجة في seo-head-baseline.de.json خارج الحدود (عنوان قصير ${de.stats.titleShort} · طويل ${de.stats.titleLong} · وصف قصير ${de.stats.descShort} · طويل ${de.stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
+    }
   }
 
   // ── C73: انجراف الترجمة (تحذير لا إخفاق) ──────────────────────────────────────────────────
