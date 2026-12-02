@@ -47,6 +47,7 @@ seo:
   benefit: hours-fees
 description: "عند سفح جبل القارة في قرية القارة تقع دوغة الغراش، بيت فخار تراثي ما تزال الأواني تُشكَّل فيه من الطين بالطريقة اليدوية القديمة ثم تُحرق في أفرانه."
 description_en: "A heritage pottery house by Al-Qarah Mountain, handed down through the Al-Gharash family — one of the Kingdom's best-known homes of the craft."
+description_de: "Ein traditionelles Töpferhaus am Jabal al-Qarah. Die Familie Al-Gharash hat ihr Handwerk über Generationen weitergegeben."
 featured: false
 order: 60
 district: qarah

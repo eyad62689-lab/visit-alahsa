@@ -48,6 +48,7 @@ seo:
   benefit: hours-fees
 description: "في بلدة الجفر شرقي الواحة يقع متحف وليد الناجم، أحد أبرز المتاحف الخاصة في المنطقة، تتوزع مقتنياته على نحو 400 متر مربع في ستة وعشرين ركناً متخصصاً."
 description_en: "A private museum in Al-Jafr whose collection fills twenty-six themed corners recreating old Hasawi life. In the town of Al-Jafr, east of the oasis."
+description_de: "Im Ort Al-Jafr, östlich der Oase, liegt das Museum von Walid Al-Najim. Seine Sammlung füllt 26 thematische Ecken, die das alte Leben in Al-Ahsa nachbilden."
 featured: false
 order: 57
 practical:

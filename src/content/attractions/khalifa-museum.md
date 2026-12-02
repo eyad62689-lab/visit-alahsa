@@ -48,6 +48,7 @@ seo:
   benefit: hours
 description: "متحف خاص على هيئة سوق شعبي يحاكي القيصرية، بمعروضات تراثية تغطي مهن الأحساء وحياتها القديمة. شمال المبرز، بين بلدتي الشعبة والقرين."
 description_en: "A private museum built like a folk souq echoing the Qaisariyah. North of Al-Mubarraz, between the villages of Al-Shu'bah and Al-Qurain."
+description_de: "Nördlich von Al-Mubarraz, zwischen den Dörfern Al-Shu'bah und Al-Qurain, liegt das Al-Khalifa-Kulturerbe-Museum, eines der bekanntesten Privatmuseen Al-Ahsas."
 featured: false
 order: 53
 district: mubarraz

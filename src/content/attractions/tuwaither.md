@@ -48,6 +48,7 @@ seo:
   benefit: free
 description: "جبل بمغارات باردة وتشكيلات صخرية شمالي التويثير. في حي القوع شمالي قرية التويثير، وسط حزام القرى الشرقية وعلى نحو عشرين كيلومتراً شرق الهفوف."
 description_en: "A mountain of cool grottoes and rock formations north of Al-Tuwaither, amid the eastern villages. The mountain is famed for its narrow grottoes."
+description_de: "Im Viertel Al-Qou' nördlich des Dorfes Al-Tuwaither erhebt sich der Abu-Husais-Berg – mitten im Gürtel der östlichen Dörfer Al-Ahsas."
 featured: false
 order: 38
 openSite: true

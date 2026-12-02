@@ -48,6 +48,7 @@ seo:
   benefit: guide
 description: "مسجد من عهد الدولة العيونية في قرية البطالية. شُيّد من الحجر والطين وسُقف بجذوع النخيل وسعفه، ويتفرد بمحرابين في جدار قبلته وصفوف أعمدة تحمل عقوداً مدببة."
 description_en: "An Uyunid-era mosque in Al-Battaliyah village, also known as the Battaliyah Mosque. Built of stone and mud and roofed with palm trunks and fronds."
+description_de: "Im westlichen Teil des Dorfes Al-Battaliyah, rund zwölf Kilometer nordöstlich von Hofuf, steht die Al-Jalaniyah-Moschee, auch Al-Battaliyah-Moschee genannt."
 featured: false
 order: 21
 practical:

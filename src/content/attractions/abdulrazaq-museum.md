@@ -48,6 +48,7 @@ seo:
   benefit: hours
 description: "متحف خاص في الهفوف يشتهر بمجموعته النادرة من المناهج الدراسية السعودية القديمة. وإلى جانب ركن التعليم، يعرض المتحف قطعاً من الموروث الشعبي المحلي."
 description_en: "In Hofuf stands the museum of Abdulrazaq Al-Arab. Alongside the education collection, the museum displays pieces of the local folk heritage."
+description_de: "In Hofuf liegt das Museum von Abdulrazaq Al-Arab, ein Privatmuseum. Neben der Sammlung zum Bildungswesen zeigt das Museum Stücke der örtlichen Volkskultur."
 featured: false
 order: 54
 practical:

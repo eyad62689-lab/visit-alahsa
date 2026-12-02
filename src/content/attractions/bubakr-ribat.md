@@ -48,6 +48,7 @@ seo:
   benefit: guide
 description: "رباط آل أبي بكر الملا — وقف علمي أسس عام 1280هـ لإيواء طلبة العلم. ظل الرباط أجيالاً يؤمّن السكن المجاني والمأكل والمشرب لطلبة العلوم الشرعية."
 description_en: "In the Ruwaidah quarter of Hofuf's Al-Koot district stands the Bubakr Ribat — properly the Ribat of the Al Abi Bakr Al-Mulla family."
+description_de: "In Al-Ruwaidah, einem Teil des Al-Koot-Viertels von Hofuf, steht der Ribat der Familie Al Abi Bakr Al-Mulla, vor Ort Bubakr-Ribat genannt."
 featured: false
 order: 23
 district: alkoot

@@ -48,6 +48,7 @@ seo:
   benefit: guide
 description: "المسجد التاريخي ضمن مباني ميناء العقير. يُعدّ المسجد من مرافق الميناء التي أُنشئت وطُوّرت في عهد الملك عبدالعزيز إلى جانب الحصن والخان ومبنى الإمارة والجمارك."
 description_en: "The historic mosque within the Al-Uqair port complex, among the facilities developed under King Abdulaziz. On the Arabian Gulf coast of eastern Al-Ahsa."
+description_de: "An der Küste des Arabischen Golfs östlich von Al-Ahsa steht die historische Moschee im Gebäudekomplex des historischen Hafens Al-Uqair."
 featured: false
 order: 29
 practical:

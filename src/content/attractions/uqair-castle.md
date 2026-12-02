@@ -46,6 +46,7 @@ order: 17
 answer: "قلعة العقير شرقي الأحساء ضمن مباني ميناء العقير التاريخي، أول ميناء بحري شرق المملكة وبوابة نجد إلى البحر قديماً. تشمل المباني القائمة القلعة والخان ومبنى الإمارة والجمارك والمسجد، وعلى أرض الميناء وُقّع بروتوكول العقير عام 1341هـ/1922م. يشهد الموقع أعمال ترميم، وقد تكون بعض أجزائه مغلقة."
 answer_en: "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa, the first seaport on Saudi Arabia’s eastern coast and once Najd’s gateway to the sea. The castle, khan, emirate, customs house and mosque survive; the Uqair Protocol was signed here in 1922."
 answer_ru: "Крепость Эль-Укайр стоит в историческом порту Эль-Укайр на востоке Аль-Ахсы. Это первый морской порт на востоке Саудовской Аравии, некогда морские ворота Неджда. Сохранились крепость, караван-сарай, здание эмирата, таможня и мечеть, а в 1922 году здесь подписали Укайрский договор. Из-за реставрации часть построек, возможно, закрыта."
+answer_de: "Die Al-Uqair-Festung steht im Gebäudekomplex des historischen Hafens Al-Uqair östlich von Al-Ahsa, des ersten Seehafens an der Ostküste Saudi-Arabiens. Erhalten sind Festung, Khan, Gebäude des Emirats, Zollhaus und Moschee; 1922 wurde hier das Uqair-Protokoll unterzeichnet. Derzeit laufen Restaurierungsarbeiten, einige Bereiche können geschlossen sein."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -54,6 +55,7 @@ seo:
   benefit: guide
 description: "قلعة العقير شرقي الأحساء ضمن مباني ميناء العقير التاريخي. تشمل المباني القائمة القلعة والخان ومبنى الإمارة والجمارك والمسجد. يشهد الموقع أعمال ترميم."
 description_en: "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa. The castle, khan, emirate, customs house and mosque survive."
+description_de: "Die Al-Uqair-Festung steht im Gebäudekomplex des historischen Hafens Al-Uqair östlich von Al-Ahsa, des ersten Seehafens an der Ostküste Saudi-Arabiens."
 practical:
   - { label: "المواعيد", value: "متاح للزيارة الخارجية", label_en: "Hours", value_en: "Open for exterior visits", label_de: "Öffnungszeiten", value_de: "Von außen zu besichtigen", label_ur: "اوقات", value_ur: "باہر سے دیکھا جا سکتا ہے", label_tr: "Ziyaret saatleri", value_tr: "Dışarıdan ziyarete açık", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "لا دخول إلى الداخل", label_en: "Fees", value_en: "No entry inside", label_de: "Eintritt", value_de: "Kein Zutritt ins Innere", label_ur: "فیس", value_ur: "اندر داخلہ نہیں", label_tr: "Ücretler", value_tr: "İçeri girilemiyor", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }

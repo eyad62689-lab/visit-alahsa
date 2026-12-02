@@ -48,6 +48,7 @@ seo:
   benefit: hours-fees
 description: "بيت آل الملا التاريخي في حي الكوت. رمّمته وكالة الآثار والمتاحف بين عامي 2005 و2007م، ومنذ ذلك الحين يحتفل الأحسائيون فيه باليوم الوطني."
 description_en: "The historic Al-Mulla family house in the Al-Koot district. Restored by the Saudi Agency for Antiquities and Museums in 2005–2007."
+description_de: "Das historische Haus der Familie Al-Mulla im Al-Koot-Viertel: Der Richter von Al-Ahsa erbaute es im Jahr 1203 nach der Hidschra (1788 n. Chr.)."
 featured: false
 order: 15
 district: alkoot

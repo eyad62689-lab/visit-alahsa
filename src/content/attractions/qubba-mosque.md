@@ -49,6 +49,7 @@ seo:
   benefit: hours-fees
 description: "داخل أسوار قصر إبراهيم بحي الكوت في الهفوف يقوم مسجد القبة. تتوّجه قبة مركزية نصف كروية يبلغ قطرها نحو 13 متراً تحيط بها قباب صغيرة في الأركان."
 description_en: "The domed mosque inside Qasr Ibrahim. It is crowned by a central hemispherical dome about thirteen metres across, flanked by small corner domes."
+description_de: "In den Mauern von Qasr Ibrahim (dem Ibrahim-Palast) im Al-Koot-Viertel von Hofuf steht die Al-Qubba-Moschee, die Kuppelmoschee."
 featured: false
 order: 24
 practical:

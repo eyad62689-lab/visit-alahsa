@@ -47,6 +47,7 @@ seo:
   benefit: free
 description: "أربع هضاب مخروطية متجاورة جنوب شرق الهفوف، وجهة تخييم ورحلات برية شهيرة. تقع بلدة الطرف شماله على بعد نحو ستة كيلومترات."
 description_en: "Four adjoining conical hills south-east of Hofuf, a favourite camping and desert-trip destination. Some 22 kilometres south-east of Hofuf."
+description_de: "Rund 22 Kilometer südöstlich von Hofuf, an der Straße Richtung Salwa und Katar, erheben sich die Hügel des Al-Arba-Bergs (Jabal Al-Arba)."
 featured: false
 order: 35
 openSite: true

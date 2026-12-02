@@ -52,6 +52,7 @@ fee: { free: true }
 answer: "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف يجمع تحت سوره مسجداً بقبّة وثكنات وأبراج مراقبة وإسطبلات ومخازن، بُنيت جدرانه من الطين المخلوط بالقش وأسقفه من جذوع النخل، وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين."
 answer_en: "Qasr Ibrahim is a fortress in central Hofuf gathering a domed mosque, barracks, watchtowers, stables and stores, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
 answer_ru: "Каср-Ибрахим — крепость в центре Эль-Хуфуфа: за одной стеной собраны купольная мечеть, казармы, сторожевые башни, конюшни и склады. Стены сложены из глины с соломой, кровля — из пальмовых стволов. С 2018 года крепость — часть объекта ЮНЕСКО «Оазис Аль-Ахса». Вход свободный; осмотр займет один-два часа."
+answer_de: "Qasr Ibrahim im Zentrum von Hofuf in Al-Ahsa ist eine Festung mit Kuppelmoschee, Kasernen, Wachtürmen, Ställen und Lagerräumen. Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen. Die Festung gehört zur UNESCO-Welterbestätte Oase Al-Ahsa (2018). Geöffnet Sa.–Do. 8–16 Uhr, freitags geschlossen; Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة مكوّن اليونسكو (unesco 1563-004 أدناه، وتذكره الإجابة والوصف).
 # الوصف جمل حرفية من answer أعلاه (يفرضه المخطط، ويحرسه C24 على dist).
 seo:
@@ -61,6 +62,7 @@ seo:
 description: "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف. وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين."
 description_en: "Qasr Ibrahim is a fortress in central Hofuf. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
 description_ru: "Каср-Ибрахим — крепость в центре Эль-Хуфуфа: за одной стеной собраны купольная мечеть, казармы, сторожевые башни, конюшни и склады."
+description_de: "Qasr Ibrahim im Zentrum von Hofuf in Al-Ahsa ist eine Festung mit Kuppelmoschee, Kasernen, Wachtürmen, Ställen und Lagerräumen."
 district: downtown
 location: { lat: 25.378866, lng: 49.586894 }
 sameAs:

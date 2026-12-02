@@ -47,6 +47,7 @@ seo:
   benefit: hours
 description: "حديقة حيوانات عائلية في بلدة الطرف شرقي الهفوف. وهي من الجولات العائلية الهادئة في المنطقة، ويسهل جمعها مع زيارة أرياف الطرف وجنوب الواحة."
 description_en: "In the town of Al-Taraf, east of Hofuf among the oasis villages, lies Al-Taraf Zoo. It is one of the area's simple, unhurried family outings."
+description_de: "Im Ort Al-Taraf, östlich von Hofuf, inmitten der Dörfer der Oase, liegt der Al-Taraf-Zoo. Er zählt zu den ruhigen Familienausflügen der Gegend."
 featured: false
 heroImage: /img/taraf-zoo
 order: 65

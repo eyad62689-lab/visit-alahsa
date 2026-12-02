@@ -47,6 +47,7 @@ seo:
   benefit: hours-fees
 description: "من مساجد قرية التهيمية الأثرية الطينية. مساجد التهيمية بناءٌ تقليدي من الطين وجذوع النخيل، ومنها مسجدان مدرجان في السجل الرسمي للمساجد التاريخية بالأحساء."
 description_en: "One of Al-Tahimiyah village's old mud mosques. In the village of Al-Tahimiyah, among Al-Ahsa's eastern villages near Al-Qarah Mountain."
+description_de: "Eine der alten Lehmmoscheen im Dorf Al-Tahimiyah. Das Dorf Al-Tahimiyah gehört zu den östlichen Dörfern Al-Ahsas, in der Nähe des Jabal al-Qarah."
 featured: false
 order: 25
 practical:

@@ -48,6 +48,7 @@ seo:
   benefit: free
 description: "شاطئ هادئ عند بلدة سلوى في أقصى جنوب شرق الأحساء، قرب الحدود مع قطر. تتبع سلوى إدارياً محافظة الأحساء، وتوصف رمال شاطئها بأنها من أجمل رمال الخليج."
 description_en: "A quiet beach at Salwa town in Al-Ahsa's far south-east. It is a well-known sea-fishing spot and a quiet destination for family sittings and shoreline walks."
+description_de: "Ein ruhiger Strand beim Ort Salwa im äußersten Südosten Al-Ahsas, nahe der Grenze zu Katar. Der Strand ist ein bekannter Platz zum Meeresangeln."
 featured: false
 order: 41
 openSite: true

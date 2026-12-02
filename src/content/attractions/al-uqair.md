@@ -51,6 +51,7 @@ fee: { free: true }
 answer: "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. اليوم تلتقي فيه رمال بيضاء ناعمة بزرقة الخليج الصافية، وتحرسه بقايا المباني الطينية والحصن القديم. موقع عام مفتوح بلا رسوم دخول."
 answer_en: "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast, where vessels moored with dates and goods before the roads were paved. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort; the site is open and free."
 answer_ru: "Эль-Укайр — старый порт Аль-Ахсы на побережье Арабского залива: до того как проложили асфальтированные дороги, сюда приходили суда с финиками и товарами. Сегодня белый песок сходится с чистой синевой моря, а рядом сохранились остатки глинобитных построек и старая крепость. Территория общедоступная, вход свободный."
+answer_de: "Al-Uqair ist der alte Hafen Al-Ahsas am Arabischen Golf: Hier legten Schiffe mit Datteln und Waren an, bevor es asphaltierte Straßen gab. Heute trifft weißer Sand auf das klare Blau des Meeres; Reste der Lehmbauten und die alte Festung stehen noch. Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -60,6 +61,7 @@ seo:
 description: "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. موقع عام مفتوح بلا رسوم دخول."
 description_en: "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort."
 description_ru: "Эль-Укайр — старый порт Аль-Ахсы на побережье Арабского залива: до того как проложили асфальтированные дороги, сюда приходили суда с финиками и товарами."
+description_de: "Al-Uqair ist der alte Hafen Al-Ahsas am Arabischen Golf: Hier legten Schiffe mit Datteln und Waren an, bevor es asphaltierte Straßen gab."
 location: { lat: 25.643004, lng: 50.213101 }
 sameAs:
   - https://www.wikidata.org/wiki/Q3546517

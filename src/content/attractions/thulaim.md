@@ -47,6 +47,7 @@ seo:
   benefit: free
 description: "أول معالم الأحساء عند مدخلها الشمالي، غربي مدينة العيون. موقعه بجوار العيون وطريق الواحة الشمالي يجعله وجهة سهلة للرحلات البرية والمشي."
 description_en: "At Al-Ahsa's northern gateway. Its position beside Al-Oyoun and the northern oasis road makes it an easy destination for desert outings and walking."
+description_de: "Am nördlichen Zugang zu Al-Ahsa, rund einen Kilometer westlich der Stadt Al-Oyoun, erhebt sich der Al-Thulaim-Berg. Er ist eine freistehende Felsformation."
 featured: false
 order: 37
 openSite: true

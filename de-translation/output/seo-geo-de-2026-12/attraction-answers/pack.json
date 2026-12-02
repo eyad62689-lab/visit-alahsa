@@ -1,0 +1,462 @@
+{
+ "lang": "de",
+ "batch": "seo-geo-de-2026-12/attraction-answers",
+ "part": "A: answer_de on the 16 attractions with answer_en · B: description_de (meta description) on the 16 answer pages and on the 23 non-answer attractions whose current de description (= summary_de) is outside 120–158 code points",
+ "source": "src/content/attractions/*.md (en = source, ar = authority); published de/en pages in va-scratch/de-seo/dist-base",
+ "page_facts": "_page-facts.txt (de summary/body/card as published in dist-base, en/ar answer and description, en card)",
+ "count": 55,
+ "strings": {
+  "ahsa-museum.answer_de": {
+   "target": "src/content/attractions/ahsa-museum.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "The Al-Ahsa Museum in Hofuf is the oasis’s official government museum, opened in the early 1980s (1404 AH). Its archaeological and heritage pieces tell the region’s story in sequence, from Stone Age finds through Dilmun and Gerrha to the Islamic eras and the Saudi States.",
+   "ar": "متحف الأحساء للآثار والتراث الشعبي في الهفوف هو المتحف الحكومي الرسمي للواحة، افتُتح أوائل الثمانينيات الميلادية (1404هـ). يعرض قطعاً أثرية وتراثية في تسلسل زمني من العصور الحجرية وحضارات دلمون والجرهاء إلى العصور الإسلامية والدولتين السعوديتين، وهو نقطة انطلاق مثالية قبل جولتك على المعالم.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "ahsa-museum.description_de": {
+   "target": "src/content/attractions/ahsa-museum.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/ahsa-museum/; replaces the current fallback (summary_de, 99 cp).",
+   "en": "The Al-Ahsa Museum in Hofuf is the oasis’s official government museum. Its archaeological and heritage pieces tell the region’s story in sequence.",
+   "ar": "متحف الأحساء للآثار والتراث الشعبي في الهفوف هو المتحف الحكومي الرسمي للواحة، افتُتح أوائل الثمانينيات الميلادية (1404هـ).",
+   "current_de": "Das offizielle Regionalmuseum: Es zeigt Geschichte und Altertümer Al-Ahsas über die Epochen hinweg.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "al-uqair.answer_de": {
+   "target": "src/content/attractions/al-uqair.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast, where vessels moored with dates and goods before the roads were paved. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort; the site is open and free.",
+   "ar": "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. اليوم تلتقي فيه رمال بيضاء ناعمة بزرقة الخليج الصافية، وتحرسه بقايا المباني الطينية والحصن القديم. موقع عام مفتوح بلا رسوم دخول.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)».",
+   "drift_page": true
+  },
+  "al-uqair.description_de": {
+   "target": "src/content/attractions/al-uqair.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/al-uqair/; replaces the current fallback (summary_de, 110 cp).",
+   "en": "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort.",
+   "ar": "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. موقع عام مفتوح بلا رسوم دخول.",
+   "current_de": "Der erste Seehafen an der Ostküste Saudi-Arabiens, wo der Wüstensand auf das Blau des Arabischen Golfs trifft.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card.",
+   "drift_page": true
+  },
+  "ardh-alhadarat.answer_de": {
+   "target": "src/content/attractions/ardh-alhadarat.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Land of Civilisations is a heritage village and exhibition at the foot of Al-Qarah Mountain, tracing the region’s stages of civilisation, with trails and viewpoints linking it to the mountain’s caves. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50 include the caves.",
+   "ar": "أرض الحضارات قرية تراثية ومعرض عند سفح جبل القارة في مدينة العمران شرق الهفوف، تستعرض مراحل الحضارة في المنطقة وتتكامل معها تجربة زيارة الجبل وكهوفه بمسارات ومرافق ومطلّات. تفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين وتشمل تجربة كهوف جبل القارة.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "ardh-alhadarat.description_de": {
+   "target": "src/content/attractions/ardh-alhadarat.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/ardh-alhadarat/; replaces the current fallback (summary_de, 109 cp).",
+   "en": "Land of Civilisations is a heritage village and exhibition at the foot of Al-Qarah Mountain. Open daily 8:00 am to 11:00 pm.",
+   "ar": "أرض الحضارات قرية تراثية ومعرض عند سفح جبل القارة في مدينة العمران شرق الهفوف. تفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين.",
+   "current_de": "Ein Kulturerbe-Dorf und eine Ausstellung am Jabal al-Qarah: Hier werden die Kulturepochen der Region gezeigt.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "asfar.answer_de": {
+   "target": "src/content/attractions/asfar.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water and one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site: a desert lake and stopover for migratory birds. Finest at sunset; no fee.",
+   "ar": "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي، وأحد المكوّنات الاثني عشر المدرجة ضمن موقع الواحة على قائمة اليونسكو للتراث العالمي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة، وأجمل أوقاتها عند الغروب. موقع طبيعي عام بلا رسوم.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "asfar.description_de": {
+   "target": "src/content/attractions/asfar.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/asfar/; replaces the current fallback (summary_de, 96 cp).",
+   "en": "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water. Finest at sunset; no fee.",
+   "ar": "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة.",
+   "current_de": "Eines der größten Gewässer der Region am Arabischen Golf, das Zugvögel und Naturfreunde anzieht.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "craftsmen-souq.answer_de": {
+   "target": "src/content/attractions/craftsmen-souq.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts: more than 12,000 square metres with 112 artisan shops and an academy where craftspeople teach their trades, run by Al-Ahsa Municipality. Open daily until midnight, from 7:30 am except Sunday, Monday and Friday.",
+   "ar": "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية، ويمتد على أكثر من 12 ألف متر مربع بـ112 متجراً للحرفيين وفناء وأكاديمية لتعليم الحرف، بإشراف أمانة الأحساء. يفتح يومياً حتى 12 منتصف الليل، والافتتاح من 7:30 ص عدا الأحد والاثنين والجمعة.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "craftsmen-souq.description_de": {
+   "target": "src/content/attractions/craftsmen-souq.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/craftsmen-souq/; replaces the current fallback (summary_de, 173 cp).",
+   "en": "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts. Open daily until midnight, from 7:30 am except Sunday, Monday and Friday.",
+   "ar": "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية. يفتح يومياً حتى 12 منتصف الليل، والافتتاح من 7:30 ص عدا الأحد والاثنين والجمعة.",
+   "current_de": "Ein Souk im Herzen des historischen Hofuf: Er vereint Handwerker, ihre Geschäfte und eine Akademie für Kunsthandwerk – unter der Aufsicht der Kommunalverwaltung von Al-Ahsa.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "hamidiyah-souq.answer_de": {
+   "target": "src/content/attractions/hamidiyah-souq.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road, restored as part of the historic downtown development alongside Qaisariyah Souq and Craftsmen Souq. Today it is a landmark rather than a working souq: Sharq Restaurant occupies the building.",
+   "ar": "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز، رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي إلى جانب سوق القيصرية وسوق الحرفيين. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً، والنشاط القائم في مبناه مطعم شرق.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "hamidiyah-souq.description_de": {
+   "target": "src/content/attractions/hamidiyah-souq.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/hamidiyah-souq/; replaces the current fallback (summary_de, 247 cp).",
+   "en": "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road. Today it is a landmark rather than a working souq.",
+   "ar": "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً.",
+   "current_de": "Das Souk-Gebäude im Zentrum von Hofuf gehört zum kulturellen Erbe der Stadt und wurde im Rahmen der Entwicklung der historischen Innenstadt wiederaufgebaut. Als Souk ist es nicht mehr in Betrieb; heute ist darin das Sharq-Restaurant untergebracht.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "jabal-al-qarah.answer_de": {
+   "target": "src/content/attractions/jabal-al-qarah.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis, within the UNESCO World Heritage site. Its 12 caves stay close to 20°C even when it is over 40°C outside. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50.",
+   "ar": "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء، ضمن موقع التراث العالمي لليونسكو. في مغاراته الـ12 تبقى الحرارة قريبة من 20°م حين يتجاوز الخارج 40°م. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات».",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)».",
+   "drift_page": true
+  },
+  "jabal-al-qarah.description_de": {
+   "target": "src/content/attractions/jabal-al-qarah.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/jabal-al-qarah/; replaces the current fallback (summary_de, 82 cp).",
+   "en": "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50.",
+   "ar": "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات».",
+   "current_de": "Höhlen im Herzen der Oase, von der Zeit gemeißelt: im Sommer kühl, im Winter warm.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card.",
+   "drift_page": true
+  },
+  "jawatha-mosque.answer_de": {
+   "target": "src/content/attractions/jawatha-mosque.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam, said to be the first place Friday prayer was held after the Prophet's Mosque. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person.",
+   "ar": "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس. الدخول مجاني، والمنتزه المجاور من 8 ص إلى 12 منتصف الليل بـ10–15 ريالاً للفرد.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)».",
+   "drift_page": true
+  },
+  "jawatha-mosque.description_de": {
+   "target": "src/content/attractions/jawatha-mosque.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/jawatha-mosque/; replaces the current fallback (summary_de, 149 cp).",
+   "en": "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam. Entry is free; the park beside it opens 8 am to midnight.",
+   "ar": "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس.",
+   "current_de": "Eine der ältesten Moscheen des Islams und der Überlieferung nach der erste Ort nach der Moschee in Medina, an dem ein Freitagsgebet abgehalten wurde.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card.",
+   "drift_page": true
+  },
+  "jawatha-park.answer_de": {
+   "target": "src/content/attractions/jawatha-park.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Jawatha Park, a green park in Al-Kilabiyah, joins nature to history: beside it stand Jawatha Mosque, the first place Friday prayer was held after the Prophet's Mosque, and the Jawatha archaeological site. Open daily 8 am to midnight; entry SAR 10–15 per person, mosque free.",
+   "ar": "منتزه جواثا السياحي منتزه أخضر في قرية الكلابية، يجمع الطبيعة بالتاريخ: فبجواره مسجد جواثا الأثري، أول موضع أُقيمت فيه الجمعة بعد المسجد النبوي، وموقع جواثا الأثري. وجهة للنزهات العائلية تفتح يومياً من 8 ص إلى 12 منتصف الليل، والدخول 10–15 ريالاً للفرد والمسجد مجاناً.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "jawatha-park.description_de": {
+   "target": "src/content/attractions/jawatha-park.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/jawatha-park/; replaces the current fallback (summary_de, 87 cp).",
+   "en": "Jawatha Park, a green park in Al-Kilabiyah, joins nature to history. Open daily 8 am to midnight; entry SAR 10–15 per person, mosque free.",
+   "ar": "منتزه جواثا السياحي منتزه أخضر في قرية الكلابية، يجمع الطبيعة بالتاريخ. وجهة للنزهات العائلية تفتح يومياً من 8 ص إلى 12 منتصف الليل.",
+   "current_de": "Ein grüner Park neben der historischen Jawatha-Moschee – ein Ziel für Familienausflüge.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "palm-village.answer_de": {
+   "target": "src/content/attractions/palm-village.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa, organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10.",
+   "ar": "قرية النخيل وجهة موسمية في حي محيرس بالمبرز، تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وتجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "palm-village.description_de": {
+   "target": "src/content/attractions/palm-village.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/palm-village/; replaces the current fallback (summary_de, 239 cp).",
+   "en": "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10.",
+   "ar": "قرية النخيل وجهة موسمية في حي محيرس بالمبرز. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات.",
+   "current_de": "Ein saisonales Ausflugsziel inmitten der Palmenhaine der Al-Ahsa-Oase mit Dattelläden, Restaurants, Cafés, Handwerker-Pavillons und dem Palmenmuseum; Veranstalter sind die Al-Ahsa-Entwicklungsbehörde und die Kommunalverwaltung von Al-Ahsa.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "qaisariyah.answer_de": {
+   "target": "src/content/attractions/qaisariyah.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs, over two centuries old. Its close-packed shops sell the Hasawi bisht, palm-frond and pottery crafts, dates, coffee and spices. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry.",
+   "ar": "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها، يعود لأكثر من قرنين. متاجره المتراصّة تبيع البشت الحساوي والحِرف من الخوص والفخار والتمور والقهوة والبهارات. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "qaisariyah.description_de": {
+   "target": "src/content/attractions/qaisariyah.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/qaisariyah/; replaces the current fallback (summary_de, 170 cp).",
+   "en": "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry.",
+   "ar": "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني.",
+   "current_de": "Ein traditioneller Souk, dessen Geschichte mehr als zwei Jahrhunderte zurückreicht – einer der ältesten seiner Art und ein Ziel für Handwerk und einheimische Erzeugnisse.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "qasr-ibrahim.answer_de": {
+   "target": "src/content/attractions/qasr-ibrahim.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Qasr Ibrahim is a fortress in central Hofuf gathering a domed mosque, barracks, watchtowers, stables and stores, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours.",
+   "ar": "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف يجمع تحت سوره مسجداً بقبّة وثكنات وأبراج مراقبة وإسطبلات ومخازن، بُنيت جدرانه من الطين المخلوط بالقش وأسقفه من جذوع النخل، وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)».",
+   "drift_page": true
+  },
+  "qasr-ibrahim.description_de": {
+   "target": "src/content/attractions/qasr-ibrahim.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/qasr-ibrahim/; replaces the current fallback (summary_de, 92 cp).",
+   "en": "Qasr Ibrahim is a fortress in central Hofuf. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours.",
+   "ar": "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف. وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين.",
+   "current_de": "Eine Festung mit Lehmmauern und Dächern aus Palmstämmen vereint Moschee, Kasernen und Türme.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card.",
+   "drift_page": true
+  },
+  "sahood.answer_de": {
+   "target": "src/content/attractions/sahood.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Sahood Palace is a fortress at the heart of Al-Mubarraz, built in the late twelfth century AH, its six-metre walls guarded by seven watchtowers. Restored by the Heritage Commission, it is one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site (2018).",
+   "ar": "قصر صاهود قلعة حربية ضخمة تتوسط مدينة المبرز، بأسوار ترتفع ستة أمتار تحرسها سبعة أبراج مراقبة، ويعود بناؤها إلى أواخر القرن الثاني عشر الهجري. رمّمتها هيئة التراث، وهي أحد المكونات الاثني عشر لموقع واحة الأحساء المسجل في قائمة اليونسكو للتراث العالمي عام 2018.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "sahood.description_de": {
+   "target": "src/content/attractions/sahood.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/sahood/; replaces the current fallback (summary_de, 124 cp).",
+   "en": "Sahood Palace is a fortress at the heart of Al-Mubarraz, built in the late twelfth century AH, its six-metre walls guarded by seven watchtowers.",
+   "ar": "قصر صاهود قلعة حربية ضخمة تتوسط مدينة المبرز، بأسوار ترتفع ستة أمتار تحرسها سبعة أبراج مراقبة، ويعود بناؤها إلى أواخر القرن الثاني عشر الهجري.",
+   "current_de": "Eine mächtige Wehranlage mit sieben Türmen im Herzen von Al-Mubarraz und Bestandteil der UNESCO-Welterbestätte Oase Al-Ahsa.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "uqair-beach.answer_de": {
+   "target": "src/content/attractions/uqair-beach.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes, one of the oldest summer destinations on this coast, beside the historic Al-Uqair port. It suits families and photographers, with shades, facilities and a caravan site booked online.",
+   "ar": "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه، من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير التاريخي الذي كان بوّابة الأحساء البحرية. مناسب للعائلات وهواة التصوير، ويجاور مظلّات ومرافق للزوّار وموقعاً مخصّصاً لعربات الكرفان يُحجز إلكترونياً.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)».",
+   "drift_page": true
+  },
+  "uqair-beach.description_de": {
+   "target": "src/content/attractions/uqair-beach.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/uqair-beach/; replaces the current fallback (summary_de, 106 cp).",
+   "en": "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes. It suits families and photographers.",
+   "ar": "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه. مناسب للعائلات وهواة التصوير.",
+   "current_de": "Ein Strand mit klarem, flachem Wasser und weißem Sand – eines der ältesten Sommerziele am Arabischen Golf.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card.",
+   "drift_page": true
+  },
+  "uqair-castle.answer_de": {
+   "target": "src/content/attractions/uqair-castle.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa, the first seaport on Saudi Arabia’s eastern coast and once Najd’s gateway to the sea. The castle, khan, emirate, customs house and mosque survive; the Uqair Protocol was signed here in 1922.",
+   "ar": "قلعة العقير شرقي الأحساء ضمن مباني ميناء العقير التاريخي، أول ميناء بحري شرق المملكة وبوابة نجد إلى البحر قديماً. تشمل المباني القائمة القلعة والخان ومبنى الإمارة والجمارك والمسجد، وعلى أرض الميناء وُقّع بروتوكول العقير عام 1341هـ/1922م. يشهد الموقع أعمال ترميم، وقد تكون بعض أجزائه مغلقة.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "uqair-castle.description_de": {
+   "target": "src/content/attractions/uqair-castle.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/uqair-castle/; replaces the current fallback (summary_de, 97 cp).",
+   "en": "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa. The castle, khan, emirate, customs house and mosque survive.",
+   "ar": "قلعة العقير شرقي الأحساء ضمن مباني ميناء العقير التاريخي. تشمل المباني القائمة القلعة والخان ومبنى الإمارة والجمارك والمسجد. يشهد الموقع أعمال ترميم.",
+   "current_de": "Eine historische Festung, die den Hafen bewacht – Zeugin der einstigen Handelsblüte von Al-Uqair.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "women-souq.answer_de": {
+   "target": "src/content/attractions/women-souq.md — new frontmatter field answer_de (next to answer_ru)",
+   "renders": "p.answer: first paragraph of the de article body (above body_de). Not the meta description: the de page uses description_de when present, else summary_de (scaffold in content.config.ts / DetailView, ru precedent).",
+   "en": "The Women's Folk Souq is a traditional market in the South Al-Rifaa district of Hofuf, at the heart of the old Suwaiq market area and one of the city's living folk-trade scenes, selling clothes and everyday household goods. Open daily 8:00 am to 11:00 pm.",
+   "ar": "سوق النساء الشعبي سوق تراثي في حي الرفعة الجنوبية بالهفوف، وسط منطقة سوق السويق القديمة، وأحد مشاهد التجارة الشعبية الحيّة في المدينة، تُباع فيه الملابس وحاجات البيت اليومية، وقد نفّذت أمانة الأحساء أعمال تطوير له. يفتح يومياً من 8 ص إلى 11 م.",
+   "current_de": null,
+   "constraints": "ANSWER_WORDS_DE 35–45 whitespace tokens (aim 36–44); every number must occur in the de page body (body_de, answer excluded) or the de visit card (label_de/value_de); facts only from the page (en/ar fields, de body/card); plain text, no markdown; names from termbase; Sie; „…“; U+2013 dashes; first currency mention «N Saudi-Riyal (SAR)»."
+  },
+  "women-souq.description_de": {
+   "target": "src/content/attractions/women-souq.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/women-souq/; replaces the current fallback (summary_de, 220 cp).",
+   "en": "The Women's Folk Souq is a traditional market in the South Al-Rifaa district of Hofuf, at the heart of the old Suwaiq market area.",
+   "ar": "سوق النساء الشعبي سوق تراثي في حي الرفعة الجنوبية بالهفوف. تُباع فيه الملابس وحاجات البيت اليومية. يفتح يومياً من 8 ص إلى 11 م.",
+   "current_de": "Ein traditioneller Markt mit Ständen im Zentrum von Hofuf, im Al-Rifaa-Süd-Viertel: Hier verkaufen Frauen aus Al-Ahsa – daher der Name. Der Souk zählt zu den Orten, an denen der traditionelle Handel der Stadt weiterlebt.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of answer_de (descriptionSourceOkDe); numbers on the de page body/card."
+  },
+  "abdulrazaq-museum.description_de": {
+   "target": "src/content/attractions/abdulrazaq-museum.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/abdulrazaq-museum/; replaces the current fallback (summary_de, 94 cp).",
+   "en": "In Hofuf stands the museum of Abdulrazaq Al-Arab. Alongside the education collection, the museum displays pieces of the local folk heritage.",
+   "ar": "متحف خاص في الهفوف يشتهر بمجموعته النادرة من المناهج الدراسية السعودية القديمة. وإلى جانب ركن التعليم، يعرض المتحف قطعاً من الموروث الشعبي المحلي.",
+   "current_de": "Ein Privatmuseum in Hofuf, bekannt für seine seltene Sammlung alter saudischer Schullehrpläne.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "arbaa.description_de": {
+   "target": "src/content/attractions/arbaa.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/arbaa/; replaces the current fallback (summary_de, 116 cp).",
+   "en": "Four adjoining conical hills south-east of Hofuf, a favourite camping and desert-trip destination. Some 22 kilometres south-east of Hofuf.",
+   "ar": "أربع هضاب مخروطية متجاورة جنوب شرق الهفوف، وجهة تخييم ورحلات برية شهيرة. تقع بلدة الطرف شماله على بعد نحو ستة كيلومترات.",
+   "current_de": "Vier benachbarte kegelförmige Hügel südöstlich von Hofuf – ein bekanntes Ziel für Camping und Ausflüge in die Wüste.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "baiah.description_de": {
+   "target": "src/content/attractions/baiah.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/baiah/; replaces the current fallback (summary_de, 299 cp).",
+   "en": "The historic Al-Mulla family house in the Al-Koot district. Restored by the Saudi Agency for Antiquities and Museums in 2005–2007.",
+   "ar": "بيت آل الملا التاريخي في حي الكوت. رمّمته وكالة الآثار والمتاحف بين عامي 2005 و2007م، ومنذ ذلك الحين يحتفل الأحسائيون فيه باليوم الوطني.",
+   "current_de": "Das historische Haus der Familie Al-Mulla im Al-Koot-Viertel: Der Richter von Al-Ahsa erbaute es im Jahr 1203 nach der Hidschra (1788 n. Chr.). Hier leisteten die Bewohner von Al-Ahsa 1913 den Treueid auf König Abdulaziz – so wurde das Haus zum Symbol für den Beitritt Al-Ahsas zum saudischen Staat.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "bubakr-ribat.description_de": {
+   "target": "src/content/attractions/bubakr-ribat.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/bubakr-ribat/; replaces the current fallback (summary_de, 212 cp).",
+   "en": "In the Ruwaidah quarter of Hofuf's Al-Koot district stands the Bubakr Ribat — properly the Ribat of the Al Abi Bakr Al-Mulla family.",
+   "ar": "رباط آل أبي بكر الملا — وقف علمي أسس عام 1280هـ لإيواء طلبة العلم. ظل الرباط أجيالاً يؤمّن السكن المجاني والمأكل والمشرب لطلبة العلوم الشرعية.",
+   "current_de": "Der Ribat der Familie Al Abi Bakr Al-Mulla – eine bis heute aktive Stiftung für die Gelehrsamkeit, 1280 nach der Hidschra (um 1863 n. Chr.) gegründet, um Studierende der islamischen Wissenschaften zu beherbergen.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "dibs.description_de": {
+   "target": "src/content/attractions/dibs.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/dibs/; replaces the current fallback (summary_de, 175 cp).",
+   "en": "The historic Al-Fatih Mosque — one of the Al-Koot district's oldest, built in the Ottoman era in 962 AH / 1555 CE. Covering some 350 square metres.",
+   "ar": "مسجد الفاتح التاريخي — من أقدم مساجد حي الكوت، بُني في العهد العثماني عام 962هـ/1555م. أُزيلت مئذنته الشرقية عام 1391هـ/1971م عند فتح شارع الكوت.",
+   "current_de": "Die historische Al-Dibs-Moschee, offiziell Al-Fatih-Moschee – eine der ältesten im Al-Koot-Viertel, in osmanischer Zeit im Jahr 962 nach der Hidschra (1555 n. Chr.) errichtet.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "duqat-algharash.description_de": {
+   "target": "src/content/attractions/duqat-algharash.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/duqat-algharash/; replaces the current fallback (summary_de, 177 cp).",
+   "en": "A heritage pottery house by Al-Qarah Mountain, handed down through the Al-Gharash family — one of the Kingdom's best-known homes of the craft.",
+   "ar": "عند سفح جبل القارة في قرية القارة تقع دوغة الغراش، بيت فخار تراثي ما تزال الأواني تُشكَّل فيه من الطين بالطريقة اليدوية القديمة ثم تُحرق في أفرانه.",
+   "current_de": "Ein traditionelles Töpferhaus am Jabal al-Qarah, von der Familie Al-Gharash über Generationen weitergegeben – eine der bekanntesten Stätten des Töpferhandwerks in Saudi-Arabien.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "hubail-lake.description_de": {
+   "target": "src/content/attractions/hubail-lake.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/hubail-lake/; replaces the current fallback (summary_de, 108 cp).",
+   "en": "Al-Hubail Lake is a body of water in northern Al-Ahsa, formed over time by the gathering of agricultural drainage water from the oasis farms.",
+   "ar": "بحيرة في شمال الأحساء تكوّنت من مياه الصرف الزراعي لمزارع الواحة. بحيرة الحبيل مسطح مائي يقع في شمال الأحساء، تكوّن بمرور الوقت.",
+   "current_de": "Ein See nördlich von Al-Ahsa, entstanden aus dem landwirtschaftlichen Drainagewasser der Farmen in der Oase.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "hubaish.description_de": {
+   "target": "src/content/attractions/hubaish.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/hubaish/; replaces the current fallback (summary_de, 162 cp).",
+   "en": "In the South Al-Rifaa district in central Hofuf stands Al-Hubaish Mosque. It is also known as the Mosque of Sheikh Abdulaziz Al-Alji.",
+   "ar": "في حي الرفعة الجنوبية وسط الهفوف يقوم مسجد الحبيش، أحد أقدم مساجد الأحساء التاريخية، ويعود إنشاؤه إلى القرن الثالث عشر الهجري (نحو القرن التاسع عشر الميلادي).",
+   "current_de": "Eine Moschee aus dem 13. Jahrhundert nach der Hidschra (etwa dem 19. Jahrhundert n. Chr.) im Al-Rifaa-Süd-Viertel, in der Scheich Abdulaziz Al-Alji unterrichtete.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording.",
+   "drift_page": true
+  },
+  "jabri-mosque.description_de": {
+   "target": "src/content/attractions/jabri-mosque.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/jabri-mosque/; replaces the current fallback (summary_de, 104 cp).",
+   "en": "A Jabrid-era mosque in the Al-Koot district, alive with worshippers since the fifteenth century. Raised in mud and limestone.",
+   "ar": "جامع من عهد دولة الجبور في حي الكوت. بُني من الطين والأحجار الجيرية، ويتميز بتقاطع أقبيته وتعدد أروقته وقبابه، وله مئذنة أسطوانية.",
+   "current_de": "Eine Moschee aus der Zeit der Jabriden im Al-Koot-Viertel, in der seit dem 15. Jahrhundert gebetet wird.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "jalaniyah.description_de": {
+   "target": "src/content/attractions/jalaniyah.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/jalaniyah/; replaces the current fallback (summary_de, 97 cp).",
+   "en": "An Uyunid-era mosque in Al-Battaliyah village, also known as the Battaliyah Mosque. Built of stone and mud and roofed with palm trunks and fronds.",
+   "ar": "مسجد من عهد الدولة العيونية في قرية البطالية. شُيّد من الحجر والطين وسُقف بجذوع النخيل وسعفه، ويتفرد بمحرابين في جدار قبلته وصفوف أعمدة تحمل عقوداً مدببة.",
+   "current_de": "Eine Moschee aus der Zeit der Uyuniden im Dorf Al-Battaliyah, auch Al-Battaliyah-Moschee genannt.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "khalifa-museum.description_de": {
+   "target": "src/content/attractions/khalifa-museum.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/khalifa-museum/; replaces the current fallback (summary_de, 180 cp).",
+   "en": "A private museum built like a folk souq echoing the Qaisariyah. North of Al-Mubarraz, between the villages of Al-Shu'bah and Al-Qurain.",
+   "ar": "متحف خاص على هيئة سوق شعبي يحاكي القيصرية، بمعروضات تراثية تغطي مهن الأحساء وحياتها القديمة. شمال المبرز، بين بلدتي الشعبة والقرين.",
+   "current_de": "Ein Privatmuseum, gebaut wie ein traditioneller Souk nach dem Vorbild des Qaisariyah-Souks: Seine Exponate zum Kulturerbe zeigen die alten Berufe Al-Ahsas und den Alltag von einst.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "muhairis.description_de": {
+   "target": "src/content/attractions/muhairis.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/muhairis/; replaces the current fallback (summary_de, 117 cp).",
+   "en": "A small watch-and-guard fort from the First Saudi State era on the edge of Al-Mubarraz. North of Al-Mubarraz stands Qasr Muhairis.",
+   "ar": "حصن مراقبة صغير من عهد الدولة السعودية الأولى على أطراف المبرز. بُني من الطين واللبن والحجارة وسُقف بجذوع الأشجار وسعف النخيل.",
+   "current_de": "Eine kleine Festung zur Beobachtung und Bewachung aus der Zeit des ersten saudischen Staates am Rand von Al-Mubarraz.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "musa-park.description_de": {
+   "target": "src/content/attractions/musa-park.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/musa-park/; replaces the current fallback (summary_de, 187 cp).",
+   "en": "In the Faisal district of Al-Mubarraz lies Al-Moosa Park, opened in late November 2019 as the second park of the 'We Play Together' (Nalaab Ma'an) initiative.",
+   "ar": "في حي الفيصل بالمبرز تقع حديقة الموسى، التي افتُتحت أواخر نوفمبر 2019م ثانيةَ حدائق مبادرة «نلعب معاً». تضم أكثر من اثنتي عشرة لعبة متخصصة في الدمج.",
+   "current_de": "Ein Park für Familien im Al-Faisal-Viertel von Al-Mubarraz, Teil der Initiative „Wir spielen gemeinsam“: Seine Spielgeräte bringen Kinder mit Behinderung und ihre Altersgenossen zusammen.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "mushaqar.description_de": {
+   "target": "src/content/attractions/mushaqar.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/mushaqar/; replaces the current fallback (summary_de, 167 cp).",
+   "en": "A sprawling park near Al-Qarah village bearing the name of the pre-Islamic Mushaqar fort. At the park's heart stands the 'Mushaqar Palace'.",
+   "ar": "منتزه واسع قرب قرية القارة يحمل اسم حصن المشقر الجاهلي. وفي قلب المنتزه يقوم مبنى «قصر المشقر»، بناء حديث شُيّد استلهاماً لذلك الحصن.",
+   "current_de": "Ein weitläufiger Park nahe dem Dorf Al-Qarah: Er trägt den Namen der vorislamischen Festung Mushaqar, und in seinem Herzen steht ein Palast, der ihr nachempfunden ist.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "najim-museum.description_de": {
+   "target": "src/content/attractions/najim-museum.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/najim-museum/; replaces the current fallback (summary_de, 113 cp).",
+   "en": "A private museum in Al-Jafr whose collection fills twenty-six themed corners recreating old Hasawi life. In the town of Al-Jafr, east of the oasis.",
+   "ar": "في بلدة الجفر شرقي الواحة يقع متحف وليد الناجم، أحد أبرز المتاحف الخاصة في المنطقة، تتوزع مقتنياته على نحو 400 متر مربع في ستة وعشرين ركناً متخصصاً.",
+   "current_de": "Ein Privatmuseum in Al-Jafr: Seine Sammlung füllt 26 thematische Ecken, die das alte Leben in Al-Ahsa nachbilden.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "qubba-mosque.description_de": {
+   "target": "src/content/attractions/qubba-mosque.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/qubba-mosque/; replaces the current fallback (summary_de, 81 cp).",
+   "en": "The domed mosque inside Qasr Ibrahim. It is crowned by a central hemispherical dome about thirteen metres across, flanked by small corner domes.",
+   "ar": "داخل أسوار قصر إبراهيم بحي الكوت في الهفوف يقوم مسجد القبة. تتوّجه قبة مركزية نصف كروية يبلغ قطرها نحو 13 متراً تحيط بها قباب صغيرة في الأركان.",
+   "current_de": "Die Kuppelmoschee in Qasr Ibrahim – eines seiner markantesten baulichen Elemente.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "salwa-beach.description_de": {
+   "target": "src/content/attractions/salwa-beach.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/salwa-beach/; replaces the current fallback (summary_de, 91 cp).",
+   "en": "A quiet beach at Salwa town in Al-Ahsa's far south-east. It is a well-known sea-fishing spot and a quiet destination for family sittings and shoreline walks.",
+   "ar": "شاطئ هادئ عند بلدة سلوى في أقصى جنوب شرق الأحساء، قرب الحدود مع قطر. تتبع سلوى إدارياً محافظة الأحساء، وتوصف رمال شاطئها بأنها من أجمل رمال الخليج.",
+   "current_de": "Ein ruhiger Strand beim Ort Salwa im äußersten Südosten Al-Ahsas, nahe der Grenze zu Katar.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording.",
+   "drift_page": true
+  },
+  "tahimiyah-e.description_de": {
+   "target": "src/content/attractions/tahimiyah-e.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/tahimiyah-e/; replaces the current fallback (summary_de, 103 cp).",
+   "en": "An old mud-built mosque in Al-Tahimiyah. Its history goes back centuries; the village itself was once famed as 'the village of forty mosques'.",
+   "ar": "مسجد طيني أثري في قرية التهيمية التي اشتهرت قديماً بقرية الأربعين مسجداً. أُدرج عام 2017م ضمن قائمة المساجد التاريخية المسجلة رسمياً في الأحساء.",
+   "current_de": "Eine alte Moschee aus Lehm in Al-Tahimiyah, dem Dorf, das einst für seine vierzig Moscheen berühmt war.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "tahimiyah-w.description_de": {
+   "target": "src/content/attractions/tahimiyah-s.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/tahimiyah-w/; replaces the current fallback (summary_de, 49 cp).",
+   "en": "One of Al-Tahimiyah village's old mud mosques. In the village of Al-Tahimiyah, among Al-Ahsa's eastern villages near Al-Qarah Mountain.",
+   "ar": "من مساجد قرية التهيمية الأثرية الطينية. مساجد التهيمية بناءٌ تقليدي من الطين وجذوع النخيل، ومنها مسجدان مدرجان في السجل الرسمي للمساجد التاريخية بالأحساء.",
+   "current_de": "Eine der alten Lehmmoscheen im Dorf Al-Tahimiyah.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "taraf-zoo.description_de": {
+   "target": "src/content/attractions/taraf-zoo.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/taraf-zoo/; replaces the current fallback (summary_de, 51 cp).",
+   "en": "In the town of Al-Taraf, east of Hofuf among the oasis villages, lies Al-Taraf Zoo. It is one of the area's simple, unhurried family outings.",
+   "ar": "حديقة حيوانات عائلية في بلدة الطرف شرقي الهفوف. وهي من الجولات العائلية الهادئة في المنطقة، ويسهل جمعها مع زيارة أرياف الطرف وجنوب الواحة.",
+   "current_de": "Ein Familienzoo im Ort Al-Taraf, östlich von Hofuf.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "thulaim.description_de": {
+   "target": "src/content/attractions/thulaim.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/thulaim/; replaces the current fallback (summary_de, 97 cp).",
+   "en": "At Al-Ahsa's northern gateway. Its position beside Al-Oyoun and the northern oasis road makes it an easy destination for desert outings and walking.",
+   "ar": "أول معالم الأحساء عند مدخلها الشمالي، غربي مدينة العيون. موقعه بجوار العيون وطريق الواحة الشمالي يجعله وجهة سهلة للرحلات البرية والمشي.",
+   "current_de": "Das erste Wahrzeichen Al-Ahsas am nördlichen Zugang zur Oase, gleich westlich der Stadt Al-Oyoun.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "tuwaither.description_de": {
+   "target": "src/content/attractions/tuwaither.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/tuwaither/; replaces the current fallback (summary_de, 113 cp).",
+   "en": "A mountain of cool grottoes and rock formations north of Al-Tuwaither, amid the eastern villages. The mountain is famed for its narrow grottoes.",
+   "ar": "جبل بمغارات باردة وتشكيلات صخرية شمالي التويثير. في حي القوع شمالي قرية التويثير، وسط حزام القرى الشرقية وعلى نحو عشرين كيلومتراً شرق الهفوف.",
+   "current_de": "Ein Berg mit kühlen Grotten und Felsformationen nördlich von Al-Tuwaither, mitten im Gürtel der östlichen Dörfer.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  },
+  "uqair-mosque.description_de": {
+   "target": "src/content/attractions/uqair-mosque.md — new frontmatter field description_de (next to description_ru / description_en)",
+   "renders": "meta name=\"description\" (+ og:description) of /de/attractions/uqair-mosque/; replaces the current fallback (summary_de, 116 cp).",
+   "en": "The historic mosque within the Al-Uqair port complex, among the facilities developed under King Abdulaziz. On the Arabian Gulf coast of eastern Al-Ahsa.",
+   "ar": "المسجد التاريخي ضمن مباني ميناء العقير. يُعدّ المسجد من مرافق الميناء التي أُنشئت وطُوّرت في عهد الملك عبدالعزيز إلى جانب الحصن والخان ومبنى الإمارة والجمارك.",
+   "current_de": "Die historische Moschee im Hafenkomplex von Al-Uqair – eine der Anlagen, die unter König Abdulaziz ausgebaut wurden.",
+   "constraints": "120–158 code points; every sentence (split on . ? !) a literal part of summary_de or body_de (descriptionSourceOkDe) and of the published .ah-sum + .prose (C24); numbers on the de page body/card. Selection only — no new German wording."
+  }
+ }
+}

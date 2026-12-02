@@ -46,6 +46,7 @@ fee: { free: true }
 answer: "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس. الدخول مجاني، والمنتزه المجاور من 8 ص إلى 12 منتصف الليل بـ10–15 ريالاً للفرد."
 answer_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam, said to be the first place Friday prayer was held after the Prophet's Mosque. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person."
 answer_ru: "Мечеть Джавата в Эль-Килабии, к северо-востоку от Эль-Хуфуфа, — одна из старейших мечетей ислама: по преданию, это первое место после мечети Пророка, где совершили пятничную молитву. Вход бесплатный; приходите в скромной одежде. Соседний парк открыт 8:00–24:00, вход — 10–15 саудовских риялов (SAR)."
+answer_de: "Die Jawatha-Moschee in Al-Kilabiyah nordöstlich von Hofuf zählt zu den ältesten Moscheen des Islams. Hier soll nach der Prophetenmoschee in Medina das erste Freitagsgebet stattgefunden haben. Der Eintritt ist frei. Tragen Sie bitte bedeckende Kleidung. Der Park nebenan (8–24 Uhr) kostet 10–15 Saudi-Riyal (SAR)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 # <title> يدوي (ar/en) يسبق المركَّب: «من أقدم مساجد الإسلام» في الإجابة — الصيغة نفسها باللغتين، وبلا «الدخول مجاني»
@@ -58,6 +59,7 @@ seo:
   benefit: free
 description: "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس."
 description_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam. Entry is free; the park beside it opens 8 am to midnight."
+description_de: "Die Jawatha-Moschee in Al-Kilabiyah nordöstlich von Hofuf zählt zu den ältesten Moscheen des Islams. Der Eintritt ist frei."
 location: { lat: 25.469801, lng: 49.678502 }
 sameAs:
   - https://www.wikidata.org/wiki/Q4022355

@@ -49,6 +49,7 @@ seo:
   benefit: hours
 description: "في حي الفيصل بالمبرز تقع حديقة الموسى، التي افتُتحت أواخر نوفمبر 2019م ثانيةَ حدائق مبادرة «نلعب معاً». تضم أكثر من اثنتي عشرة لعبة متخصصة في الدمج."
 description_en: "In the Faisal district of Al-Mubarraz lies Al-Moosa Park, opened in late November 2019 as the second park of the 'We Play Together' (Nalaab Ma'an) initiative."
+description_de: "Im Al-Faisal-Viertel von Al-Mubarraz liegt der Al-Moosa-Park. Seine Spielgeräte bringen Kinder mit Behinderung und ihre Altersgenossen zusammen."
 district: mubarraz
 openSite: true
 practical:

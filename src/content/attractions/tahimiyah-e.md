@@ -48,6 +48,7 @@ seo:
   benefit: hours-fees
 description: "مسجد طيني أثري في قرية التهيمية التي اشتهرت قديماً بقرية الأربعين مسجداً. أُدرج عام 2017م ضمن قائمة المساجد التاريخية المسجلة رسمياً في الأحساء."
 description_en: "An old mud-built mosque in Al-Tahimiyah. Its history goes back centuries; the village itself was once famed as 'the village of forty mosques'."
+description_de: "Im Dorf Al-Tahimiyah, das zu den östlichen Dörfern Al-Ahsas gehört und rund zwölf Kilometer von Hofuf entfernt liegt, steht die Al-Tahimiyah-Ost-Moschee."
 featured: false
 order: 26
 practical:

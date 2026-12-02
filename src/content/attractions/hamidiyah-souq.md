@@ -48,6 +48,7 @@ practical:
 answer: "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز، رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي إلى جانب سوق القيصرية وسوق الحرفيين. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً، والنشاط القائم في مبناه مطعم شرق."
 answer_en: "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road, restored as part of the historic downtown development alongside Qaisariyah Souq and Craftsmen Souq. Today it is a landmark rather than a working souq: Sharq Restaurant occupies the building."
 answer_ru: "Рынок Эль-Хамидия — историческое здание в центре Эль-Хуфуфа, в районе Эр-Рифаа аш-Шамалия, у дороги короля Абдул-Азиза. Его отреставрировали в рамках развития исторического центра города — наряду с рынком Эль-Кайсария и Рынком ремесленников. Сегодня это достопримечательность, а не действующий рынок: в здании работает ресторан «Шарк»."
+answer_de: "Der Al-Hamidiyah-Souk im Al-Rifaa-Nord-Viertel von Hofuf, an der König-Abdulaziz-Straße, ist ein Gebäude, das zum kulturellen Erbe der Stadt gehört. Restauriert wurde es bei der Entwicklung der historischen Innenstadt. Heute ist es kein Souk mehr: Darin ist das Sharq-Restaurant untergebracht."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -56,6 +57,7 @@ seo:
   benefit: guide
 description: "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً."
 description_en: "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road. Today it is a landmark rather than a working souq."
+description_de: "Der Al-Hamidiyah-Souk im Al-Rifaa-Nord-Viertel von Hofuf, an der König-Abdulaziz-Straße, ist ein Gebäude, das zum kulturellen Erbe der Stadt gehört."
 district: rafah-north
 location: { lat: 25.375159, lng: 49.5890072 }
 mapUrl: "https://maps.app.goo.gl/4KEvxVRALRYuCDYA9"

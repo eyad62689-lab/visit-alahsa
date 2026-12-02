@@ -47,6 +47,7 @@ seo:
   benefit: hours-fees
 description: "منتزه واسع قرب قرية القارة يحمل اسم حصن المشقر الجاهلي. وفي قلب المنتزه يقوم مبنى «قصر المشقر»، بناء حديث شُيّد استلهاماً لذلك الحصن."
 description_en: "A sprawling park near Al-Qarah village bearing the name of the pre-Islamic Mushaqar fort. At the park's heart stands the 'Mushaqar Palace'."
+description_de: "Ein weitläufiger Park nahe dem Dorf Al-Qarah: Er trägt den Namen der vorislamischen Festung Mushaqar. Im Herzen des Parks steht der „Mushaqar-Palast“."
 featured: false
 order: 46
 district: qarah

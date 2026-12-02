@@ -50,6 +50,7 @@ seo:
   benefit: hours-fees
 description: "حصن مراقبة صغير من عهد الدولة السعودية الأولى على أطراف المبرز. بُني من الطين واللبن والحجارة وسُقف بجذوع الأشجار وسعف النخيل."
 description_en: "A small watch-and-guard fort from the First Saudi State era on the edge of Al-Mubarraz. North of Al-Mubarraz stands Qasr Muhairis."
+description_de: "Nördlich von Al-Mubarraz steht der Muhairis-Palast (Qasr Muhairis), eine kleine Festung zur Beobachtung und Bewachung. Heute grenzt ein grüner Park an sie."
 featured: false
 order: 13
 district: mubarraz
