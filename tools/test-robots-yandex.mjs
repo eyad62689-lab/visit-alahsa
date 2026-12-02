@@ -10,7 +10,7 @@ const ok = (cond, label, extra = '') => {
   else { failures.push(label); console.log(`  ✗ ${label}${extra ? ' — ' + extra : ''}`); }
 };
 
-const file = process.argv[2] ?? 'public/robots.txt';
+const file = 'public/robots.txt';
 const real = readFileSync(file, 'utf8');
 const base = checkRobotsYandex(real);
 ok(base.problems.length === 0, `${file} passes`, base.problems.join(' · '));
