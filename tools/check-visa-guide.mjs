@@ -6,7 +6,8 @@
 //   (أ) لا عبارة شك أو تعليم («لم يُتحقَّق» وأخواتها) في متن الصفحة.
 //   (ب) لا رسوم ولا عملات: لا «ريال» ولا «دولار» ولا SAR/USD ولا رمز عملة، ولا رقم ملاصق لكلمة رسم.
 //   (ج) كل رابط خارجي في المتن من الروابط الرسمية (VISA_OFFICIAL_LINKS) حرفياً، وكل الروابط
-//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener.
+//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener. ولصفحة لغةٍ روابطها الرسمية الخاصة
+//       (VISA_EXTRA_OFFICIAL_LINKS، الروسية: صفحة القنصلية الروسية) مسموحة ومُلزمة فيها وحدها.
 //   (د) الأسئلة الشائعة بين 5 و7، وكتلة FAQPage في JSON-LD تطابقها سؤالاً وجواباً وترتيباً.
 //   (هـ) 5 روابط داخلية مميزة على الأقل، كلها بشرطة ختامية قبل أي مرساة.
 //   (و) سطر «تاريخ آخر تحديث» وسطر الرسوم العام حاضران حرفياً.
@@ -15,7 +16,7 @@
 //   (ط) العنوان (قبل اسم الموقع) ≤ 60 حرفاً، والوصف 140–160 حرفاً، ولا رقم عربي-هندي.
 import {
   VISA_GUIDE_ALT, VISA_GUIDE_PATH, VISA_LANGS, VISA_UPDATED_LINE, VISA_FEES_LINE, VISA_PREVIEW_NOTE,
-  VISA_OFFICIAL_LINKS, VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits,
+  VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits, visaOfficialLinks,
 } from '../src/lib/visa-guide.mjs';
 import { cutBlocks } from './check-visit-card.mjs';
 
@@ -73,10 +74,17 @@ function checkPage(lang, page, context) {
   // (ب) رسوم وعملات
   const money = text.match(/ريال|دولار|\bSAR\b|\bUSD\b|[$€£]|\d\s*(?:رسم|رسوم)|(?:رسم|رسوم|fee|fees)\s*(?:of|:)?\s*\d/i);
   if (money) problems.push(`[${lang}] رسم أو عملة في المتن: «${money[0]}»`);
+  // ru: Russian currency words or sign, and a fee word (сбор/пошлина/плата, inflected) with a figure up to two words
+  // later, after an optional colon or dash. No \b (ASCII-only in JS); the inflection lists keep «Сборник», «сборе»,
+  // «платформе» and «Рублевка» out.
+  const moneyRu = lang === 'ru' && text.match(/рубл(?![её]в)|₽|ри[ая]л|(?:^|[^а-яё])(?:сбор(?:а|у|ом|ы|ов|ам|ами|ах)?|пошлин(?:а|ы|е|у|ой|ам|ами|ах)?|плат(?:а|ы|е|у|ой|н[а-яё]+|ить|ят|ит))(?![а-яё])(?:\s+[а-яё]+){0,2}\s*[:—–-]?\s*\d/i);
+  if (moneyRu) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyRu[0].trim()}»`);
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 
   // (ج) الروابط الخارجية
-  const official = new Set(Object.values(VISA_OFFICIAL_LINKS));
+  // shared links on every page, plus the page language's own (VISA_EXTRA_OFFICIAL_LINKS): each set is both
+  // the only external links allowed and links that must all be present
+  const official = new Set(visaOfficialLinks(lang));
   const links = anchors(main);
   const ext = links.filter((a) => /^https?:\/\//.test(a.href));
   const strangers = ext.filter((a) => !official.has(a.href));
@@ -149,6 +157,16 @@ function checkPage(lang, page, context) {
  * @param {{ pages: Record<string, string>, sitemap: string, context?: string }} input
  * @returns {{ problems: string[], stats: Record<string, object> }}
  */
+/** /ru/emergency/ (batch seo-geo-ru-2026-12/russian-traveller): the embassy section with the Russian consular
+ *  offices page. The section has no generator in tools/, so a hand regeneration of emergency.ru.ts that drops it fails here. */
+export const RU_EMBASSY = { id: 'russia-embassy', href: 'https://www.kdmid.ru/docs/saudi-arabia/russian-consular-offices/' };
+export function checkRuEmbassy(html) {
+  if (!html) return ['/ru/emergency/: الصفحة مفقودة'];
+  const sec = html.match(new RegExp(`<section\\b[^>]*\\bid="${RU_EMBASSY.id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+  if (!sec) return [`/ru/emergency/: قسم ${RU_EMBASSY.id} غائب`];
+  return sec.includes(`href="${RU_EMBASSY.href}"`) ? [] : [`/ru/emergency/: قسم ${RU_EMBASSY.id} بلا رابط ${RU_EMBASSY.href}`];
+}
+
 export function checkVisaGuide({ pages, sitemap, context }) {
   const problems = [];
   const stats = {};

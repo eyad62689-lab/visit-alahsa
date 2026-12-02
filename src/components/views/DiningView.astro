@@ -16,6 +16,8 @@ import { diningHref } from '../../lib/routes';
 import { DISTRICT_NAMES } from '../../data/districts';
 import { diningIndexTitle, arPlaces } from '../../lib/seo-title';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
+import { ruCount } from '../../lib/ru-count';
+import { RU_NOUNS } from '../../data/ru-nouns';
 import { loadLive, liveFor, hoursData, hoursFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { SOCIAL_ICON } from '../../lib/social-icons';
@@ -328,13 +330,16 @@ const DE = {
   bakeries: BAKERIES,
 };
 
+// ru opening answer: the same counts as ar/en
+const townsRu = `${['Эль-Хуфуфе', ...(mubarrazEntries.length ? ['Эль-Мубарразе'] : []), ...(hasQarah ? ['Эль-Каре'] : [])].join(', ')} и в округе`;
+const diningAnswerRu = `В этом путеводителе — ${ruCount(nPlaces, RU_NOUNS.place)} в Аль-Ахсе, где можно поесть и выпить кофе: ${ruCount(RESTAURANTS.length, RU_NOUNS.restaurant)}, ${ruCount(CAFES.length, RU_NOUNS.cafe)} и ${ruCount(BAKERIES.length, RU_NOUNS.bakery)}. Заведения находятся в ${townsRu}; у каждого — фото и точка на Google Картах. Список постоянно пополняется.`;
 // الكتلة الروسية — خط ru-translation-pipeline (دفعتا ru-dining-1 وru-dining-2، الحاكمان 91 و92)
 // النائبان ${fetchedLabel} و${diningEntries.length} يُبنيان كما في الكتلة العربية، وروابط الأسئلة
 // تقصد صفحة المطبخ الروسية /ru/food/. بطاقات المنشآت تتراجع للإنجليزية حتى ب5.
 const RU = {
   heroEyebrow: 'От столов Аль-Ахсы',
   title: 'Рестораны и кафе',
-  heroSum: 'Ваш путеводитель по кухне Аль-Ахсы: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и в округе — от исторической обстановки и народных блюд до современных заведений и спешелти-кофе. У каждого места — своё фото и точка на Google Картах, куда можно перейти одним нажатием. Список постоянно пополняется.',
+  heroSum: diningAnswerRu,
   listH: 'Рестораны',
   cafesEyebrow: 'Для любителей кофе',
   cafesH: 'Кафе',
@@ -691,11 +696,13 @@ const anyHours = ALL_PLACES.some((p) => hoursData(liveFor(p.img)));
 // ar/en: الكلمات المفتاحية ثم اسم العلامة كبقية القوالب (كانت العلامة غائبة عن هذا العنوان).
 const pageTitle = ar
   ? `${diningIndexTitle(ALL_PLACES.length, 'ar')} ${titleSep(lang)} ${t('site.brand')}`
-  : zh || de || ru || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : ru ? `Где поесть в Аль-Ахсе: рестораны, кафе и пекарни ${titleSep(lang)} ${t('site.brand')}`
+  : zh || de || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `${diningIndexTitle(ALL_PLACES.length, 'en')} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
-  : zh || de || ru || ur || tr ? C.heroSum
+  : ru ? 'Где поесть в Аль-Ахсе: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и окрестностях — у каждого фото и точка в Google Картах.'
+  : zh || de || ur || tr ? C.heroSum
   : `Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.`;
 
 const siteUrl = SITE;

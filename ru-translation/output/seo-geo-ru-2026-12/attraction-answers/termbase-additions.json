@@ -1,0 +1,60 @@
+{
+  "batch": "seo-geo-ru-2026-12/attraction-answers",
+  "date": "2026-12-02",
+  "terms": [
+    {
+      "en": "Palm Village (قرية النخيل)",
+      "ru": "«Пальмовая деревня»",
+      "rod": "ж (по «деревня»)",
+      "sklonenie": "склоняется внутри «ёлочек»: «Пальмовой деревни», в «Пальмовой деревне»; в заголовке страницы без кавычек",
+      "source": "published RU page palm-village (title_ru «Пальмовая деревня», body_ru «„Пальмовая деревня“ — сезонная площадка…»); titel_regel: title_en translates the generic word",
+      "status": "proposed",
+      "note": "Used in answer_ru.palm-village; no entry existed. · batch seo-geo-ru-2026-12/attraction-answers"
+    },
+    {
+      "en": "Qaisariyah (second-name gloss)",
+      "ru": "Кайсария",
+      "rod": "ж",
+      "sklonenie": "только в глоссе в именительном: «рынок Эль-Кайсария (или Кайсария)»; вне глоссы не употребляется (B9-5 и запись «Эль-Кайсария» остаются в силе)",
+      "source": "Arabic القيصرية; gloss form «(или …)» per B8-5 and the entry «Аль-Ахса (или Эль-Хаса)»",
+      "status": "proposed (gloss-only variant)",
+      "note": "Round manager’s gloss on qaisariyah body_ru; C20 safe. · batch seo-geo-ru-2026-12/attraction-answers"
+    },
+    {
+      "en": "Al-Ahsa Oasis UNESCO site (short form for length-bound contexts)",
+      "ru": "объект ЮНЕСКО «Оазис Аль-Ахса»",
+      "rod": "м",
+      "sklonenie": "склоняется «объект»: объекта ЮНЕСКО «Оазис Аль-Ахса», в объекте ЮНЕСКО «Оазис Аль-Ахса»; имя в «ёлочках» не изменяется",
+      "source": "src/data/unesco-components-i18n.ts ru seoTitle/seoDesc «Двенадцать компонентов объекта ЮНЕСКО «Оазис Аль-Ахса»»; full form per entry «объект Всемирного наследия ЮНЕСКО»",
+      "status": "proposed",
+      "note": "Only where a hard length limit binds (<title>, 45-token answers) and only with the property name attached; running text keeps «объект Всемирного наследия ЮНЕСКО». Rulings R-a, R-c. · batch seo-geo-ru-2026-12/attraction-answers"
+    },
+    {
+      "en": "Qasr Ibrahim — variant gloss",
+      "ru": "дворец Ибрагима (только как вариант в глоссе)",
+      "rod": "м",
+      "sklonenie": "склоняется «дворец»; «Ибрагима» — родительный",
+      "source": "round-manager decision for gloss.qasr-ibrahim (seo-geo-ru-2026-12); conflicts with entry «Каср-Ибрахим» which rejects «Ибрагим»",
+      "status": "needs owner/integrator decision",
+      "note": "Ruling R-e. Either an explicit gloss-only exception on the «Каср-Ибрахим» entry, or the variant is removed. · batch seo-geo-ru-2026-12/attraction-answers"
+    },
+    {
+      "en": "Al-Asfar (translation gloss)",
+      "ru": "Жёлтое озеро",
+      "rod": "с",
+      "sklonenie": "только в глоссе: «озеро Эль-Асфар (в переводе — Жёлтое озеро)»",
+      "source": "Arabic الأصفر = «жёлтый»; gloss form «(в переводе — …)» per the precedent on these pages (Джабаль-эль-Кара (в переводе — гора Эль-Кара))",
+      "status": "proposed (note on the entry «озеро Эль-Асфар»)",
+      "note": "Not a name; recorded so later pages reuse the same gloss. · batch seo-geo-ru-2026-12/attraction-answers"
+    },
+    {
+      "en": "Jabal Al-Qarah — rejected variant «гора Аль-Кара» (research 1b: the only typed form)",
+      "ru": "гора Эль-Кара",
+      "rod": "ж",
+      "sklonenie": "склоняется «гора»: на горе Эль-Кара; имя несклоняемое",
+      "source": "existing entry «Джабаль-эль-Кара» (gloss «гора Эль-Кара»); tools/check-consistency.mjs C20 (/Аль-(?!Ахс)/ fails any ru page)",
+      "status": "ruling (no new form)",
+      "note": "The manager’s «гора Аль-Кара» cannot be published without weakening C20; the page keeps its existing gloss «Джабаль-эль-Кара (в переводе — гора Эль-Кара)». An owner decision would be needed to add a C20 exception."
+    }
+  ]
+}

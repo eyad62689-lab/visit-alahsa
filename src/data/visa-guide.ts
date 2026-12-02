@@ -39,6 +39,9 @@ export type VisaGuideContent = {
   feesLine: string;
   verifyLine: string;
   updatedLine: string;
+  /** Optional citizenship card shown first in the article body (ru: visa-free entry for citizens of Russia).
+   *  Its source line may link only to that language's own official links (VISA_EXTRA_OFFICIAL_LINKS, C28). */
+  russia?: { h: string; parts: string[]; src: Rich };
   intro: { h: string; parts: Rich };
   table: { h: string; caption: string; head: [string, string, string, string]; rows: [string, string, string, string][] };
   routes: VisaRoute[];

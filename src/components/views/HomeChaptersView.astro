@@ -80,8 +80,8 @@ const jsonLd = [
     // ar: the English name stated in the visible hero definition (gate.lead)
     ...(lang === 'ar' ? { alternateName: 'Al-Ahsa' } : {}),
     url: absUrl(altHref(alt, lang), siteUrl), image: siteUrl + ogDefault(lang),
-    // ar/en describe the destination with the visible hero definition; other languages keep their approved lead
-    description: isHybrid(lang) ? H.gate.lead : t('home.hero.lead'),
+    // ar/en/ru describe the destination with the visible hero definition; other languages keep their approved lead
+    description: isHybrid(lang) || lang === 'ru' ? H.gate.lead : t('home.hero.lead'),
     geo: { '@type': 'GeoCoordinates', latitude: 25.4, longitude: 49.62 },
     containedInPlace: { '@type': 'Country', name: H.seo.country },
     sameAs: OASIS_SAMEAS,

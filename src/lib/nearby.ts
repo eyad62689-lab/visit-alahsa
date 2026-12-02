@@ -66,10 +66,14 @@ export async function nearbyAttractions(entry: CollectionEntry<'attractions'>, l
 // فهرس المطاعم لكل لغة (ar/en فقط): معرّف ملف المعلم ← المطاعم القريبة مرتّبةً.
 // الترتيب: المسمّاة صراحةً في near أولاً ثم مطاعم الحيّ، وفي كل مجموعة أبجدياً بالاسم المعروض.
 // لا يدخل الفهرس إلا مطعم له صفحة مبنية بتلك اللغة (hasDiningPage — البوابة نفسها لمساري الصفحة).
-const diningIndex = new Map<'ar' | 'en', Promise<Map<string, NearbyDining[]>>>();
+// ru (scaffold): the section shows on ru pages once ui.ru carries det.nearDining.* (DetailView gate), and
+// lists only places with a Russian page (the gate of src/pages/ru/restaurants-cafes/[slug].astro: English
+// page built + body_ru), with their Russian area/alt (alt falls back to English, as on the ru index).
+type NearLang = 'ar' | 'en' | 'ru';
+const diningIndex = new Map<NearLang, Promise<Map<string, NearbyDining[]>>>();
 
-const buildDiningIndex = async (lang: 'ar' | 'en'): Promise<Map<string, NearbyDining[]>> => {
-  const places = (await getCollection('dining')).filter((e) => hasDiningPage(e, lang));
+const buildDiningIndex = async (lang: NearLang): Promise<Map<string, NearbyDining[]>> => {
+  const places = (await getCollection('dining')).filter((e) => (lang === 'ru' ? hasDiningPage(e, 'en') && Boolean(e.data.body_ru?.trim()) : hasDiningPage(e, lang)));
   const out = new Map<string, NearbyDining[]>();
   for (const a of await allAttractions()) {
     const hits: NearbyDining[] = [];
@@ -81,10 +85,10 @@ const buildDiningIndex = async (lang: 'ar' | 'en'): Promise<Map<string, NearbyDi
         href: diningHref(d, lang),
         name: lang === 'ar' ? d.name : d.name_en,
         kind: d.kind,
-        area: lang === 'ar' ? d.area : d.area_en,
+        area: lang === 'ar' ? d.area : lang === 'ru' ? d.area_ru : d.area_en,
         id: d.slug_en,
         img: d.img,
-        alt: lang === 'ar' ? d.alt : d.alt_en,
+        alt: lang === 'ar' ? d.alt : lang === 'ru' ? (d.alt_ru ?? d.alt_en) : d.alt_en,
         explicit,
       });
     }
@@ -96,7 +100,7 @@ const buildDiningIndex = async (lang: 'ar' | 'en'): Promise<Map<string, NearbyDi
 
 /** مطاعم ومقاهٍ قرب هذا المعلم (الفهرس العكسي لصفحة المطعم) — [] في غير ar/en أو حين لا نتيجة. */
 export async function diningNear(entry: CollectionEntry<'attractions'>, lang: Lang): Promise<NearbyDining[]> {
-  if (lang !== 'ar' && lang !== 'en') return [];
+  if (lang !== 'ar' && lang !== 'en' && lang !== 'ru') return [];
   let idx = diningIndex.get(lang);
   if (!idx) diningIndex.set(lang, (idx = buildDiningIndex(lang)));
   return (await idx).get(entry.id) ?? [];

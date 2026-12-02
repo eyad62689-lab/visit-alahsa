@@ -77,7 +77,7 @@ export const STOPOVER = {
   en: /stopover\s+for\s+migratory\s+birds/i,
   zh: /候鸟迁徙途中的歇脚地/,
   de: /Rastplatz\s+für\s+Zugvögel/,
-  ru: /местом,\s+где\s+останавлива[а-яё]+\s+перелётн[а-яё]+\s+птиц/i,
+  ru: /местом,\s+где\s+останавлива[а-яё]+\s+перел[её]тн[а-яё]+\s+птиц/i,
   ur: /مہاجر\s+پرندوں\s+کا\s+پڑاؤ/,
 };
 
@@ -86,7 +86,7 @@ export const OLD_HAVEN = {
   en: /haven\s+for\s+migratory\s+birds|sheltering\s+migratory\s+birds/i,
   zh: /候鸟的栖息地/,
   de: /Rückzugsort\s+für\s+Zugvögel/,
-  ru: /приютом\s+для\s+перелётных\s+птиц/i,
+  ru: /приютом\s+для\s+перел[её]тных\s+птиц/i,
   ur: /پرندوں\s+(?:کی\s+پناہ\s+گاہ|کا\s+مسکن)/,
 };
 

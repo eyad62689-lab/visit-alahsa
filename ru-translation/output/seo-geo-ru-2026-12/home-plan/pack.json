@@ -1,0 +1,140 @@
+{
+  "lang": "ru",
+  "batch": "seo-geo-ru-2026-12/home-plan",
+  "date": "2026-12-02",
+  "part": "A: home gate (H1 + definition lead). B: plan-your-trip (answer lead, 2 question H2s, 3 new FAQ, itinerary block). C: UNESCO page gloss.",
+  "source": "en = current en string in the file (main, worktree feat/ru-seo-geo-2026-12); ar = authority for facts. ru_current = what /ru/ shows today.",
+  "global_constraints": [
+    "Termbase binding: Аль-Ахса (Аль-Ахсы, Аль-Ахсе, Аль-Ахсу); Эль-Хуфуф (м, склоняется); Эль-Мубарраз (м, склоняется); Восточная провинция; Саудовская Аравия; Эр-Рияд; Даммам; Международный аэропорт Аль-Ахсы; Книга рекордов Гиннесса (рекорд Гиннесса); объект всемирного наследия ЮНЕСКО / Список всемирного наследия ЮНЕСКО; мухафаза Аль-Ахса — glossed once per page at first mention «мухафаза (административный округ)».",
+    "Second-name gloss form (termbase entry «Аль-Ахса (или Эль-Хаса)», ruling B8-5, P2): «(или …)» in running text, never a bare bracket; for Аль-Ахса only in the nominative; once per page at the first body mention, never in a heading. Where the relation is stated by an explicit verb (e.g. «Встречается и написание …») the function is fulfilled without brackets (Восточная мечеть ruling).",
+    "Manager decision (common brief §4): mention «Эль-Хаса» once on home, unesco, plan-your-trip; «Хофуф» once on plan-your-trip. Gloss form for Hofuf: «Эль-Хуфуф (или Хофуф)» in a nominative/accusative slot (inanimate masc., identical forms).",
+    "No invented facts: nothing that is not in the en/ar string of THIS item. Known source defect (owner informed): Riyadh–Al-Ahsa «326 km / 3 h 20 min» has no source — add no distance or time anywhere.",
+    "вы lowercase; «ёлочки»; em dash U+2014 with spaces; Latin digits; no Title Case; no anglicisms; no «ахсайский»; «Арабский залив» if the Gulf is named.",
+    "Strings render as raw text (no markdown)."
+  ],
+  "strings": {
+    "A1.home.gate.title": {
+      "file": "src/data/home-copy.ts", "anchor": "HOME_COPY.ru.gate.title",
+      "renders": "H1 of /ru/ (hero, font --t-display, text-wrap: balance)",
+      "en": "Al-Ahsa: The world’s largest oasis, unfolding chapter by chapter",
+      "ar": "الأحساء: أكبر واحةٍ في العالم تتكشّف لك، فصلاً بعد فصل",
+      "ru_current": "Крупнейший оазис в мире раскрывается перед вами глава за главой",
+      "constraints": "Must start with «Аль-Ахса:» like en. Max 63 characters (current ru H1 = 63) — hero height. No gloss in a heading. Lowercase after colon."
+    },
+    "A2.home.gate.lead": {
+      "file": "src/data/home-copy.ts", "anchor": "HOME_COPY.ru.gate.lead",
+      "renders": "hero lead under the H1 of /ru/ (1.1875rem, max-inline-size 56ch). For ar/en the TouristDestination JSON-LD description = this string verbatim (HomeChaptersView.astro:84, isHybrid gate); for ru the JSON-LD currently uses ui.ts home.hero.lead.",
+      "en": "Al-Ahsa, a governorate in Saudi Arabia’s Eastern Province, includes the cities of Hofuf and Al-Mubarraz. Its oasis, the world’s largest per Guinness World Records, has been a UNESCO World Heritage Site since 2018.",
+      "ar": "الأحساء (بالإنجليزية: Al-Ahsa) محافظة بالمنطقة الشرقية من المملكة العربية السعودية تضم الهفوف والمبرز، وواحتها أكبر واحة في العالم بحسب غينيس وتراث عالمي لليونسكو منذ 2018.",
+      "ru_current": "Восточная провинция Саудовской Аравии: вода под песком, гора, полная пещер, и рынки, где торгуют из поколения в поколение. Прокрутите страницу — и история начнётся.",
+      "constraints": "HARD: length <= 164 characters (current ru lead = 164; previous round measured hero height at 375/1280 px and rejected longer text). Definition, self-contained, quotable. First body mention of Аль-Ахса on the page => carries «Аль-Ахса (или Эль-Хаса)» (nominative). Facts allowed: governorate; Eastern Province; Saudi Arabia; Hofuf and Al-Mubarraz; oasis largest in the world per Guinness; UNESCO World Heritage since 2018. If all cannot fit, report which fact was compressed and why. The same page shows, one screen below, the source line «Книга рекордов Гиннесса, запись «Крупнейший оазис» … Список всемирного наследия ЮНЕСКО (2018 г.)». Published precedent for the short UNESCO reference: HOME_COPY.ru.seo.description «оазису из списка ЮНЕСКО». «мухафаза» needs its gloss «(административный округ)» on first use; site precedent glosses it as «административный округ»."
+    },
+    "B1.plan.lead": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "C (localize) → ru.lead",
+      "renders": "hero lead of /ru/plan-your-trip/ (PageHero, leadWidth 56); first body text on the page",
+      "en": "One day covers Al-Ahsa’s highlights; two days add heritage Hofuf and the oasis.",
+      "ar": "يكفي يومٌ لأبرز معالم الأحساء، ويومان للهفوف التراثية ثم الواحة وساحلها.",
+      "ru_current": "Краткая практическая информация, которая сделает вашу поездку комфортной от приезда до отъезда.",
+      "constraints": "Direct answer to «how many days?». Length <= ~106 characters (current 96 + 10%). First body mention of Эль-Хуфуф on the page => carries «(или Хофуф)» if the slot is nominative/accusative. Arabic is the arbiter of the structure: two days = Hofuf, then the oasis (not 'Hofuf in addition to the one-day highlights')."
+    },
+    "B2.plan.getThereH": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ru.getThereH",
+      "renders": "H2 (#getting-there)", "en": "How do you get to Al-Ahsa?", "ar": "كيف تصل إلى الأحساء؟", "ru_current": "Как добраться",
+      "constraints": "Question form like en; names Аль-Ахса."
+    },
+    "B3.plan.practicalH": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ru.practicalH",
+      "renders": "H2 (#practical)", "en": "What should you know before visiting Al-Ahsa?", "ar": "ماذا تحتاج أن تعرف قبل زيارة الأحساء؟", "ru_current": "Практическая информация",
+      "constraints": "Question form; names Аль-Ахса."
+    },
+    "B4.plan.faq.where.q": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ru.faq — insert as item index 1 (after «Какие туристические достопримечательности есть в Аль-Ахсе?»), field more: ['transport', 'srcRu']",
+      "renders": "FAQ summary + FAQPage Question.name", "en": "Where is Al-Ahsa?", "ar": "أين تقع الأحساء؟", "ru_current": null, "constraints": "question"
+    },
+    "B4.plan.faq.where.a": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "same item, a",
+      "renders": "FAQ answer + FAQPage acceptedAnswer.text (raw text)",
+      "en": "Al-Ahsa is a governorate in Saudi Arabia’s Eastern Province; its main cities include Hofuf and Al-Mubarraz. It sits on the Riyadh–Dammam railway, is linked by highway to both cities, and has its own Al-Ahsa International Airport. The name is also written Al-Hasa.",
+      "ar": "الأحساء محافظة في المنطقة الشرقية من المملكة العربية السعودية، ومن مدنها الرئيسية الهفوف والمبرز. يمرّ بها قطار الرياض–الدمام، وتصلها الطرق السريعة من الرياض والدمام، وفيها مطار الأحساء الدولي.",
+      "ru_current": null,
+      "constraints": "No distances or times. First use of «мухафаза» on this page => «мухафаза (административный округ)». The en sentence «The name is also written Al-Hasa» carries the page's one «Эль-Хаса» mention (Russian reference form, ru.wikipedia article title «Эль-Хаса»); state it with a verb, no bracket. Existing page usage: «линии Эр-Рияд — Даммам»."
+    },
+    "B4.plan.faq.where.srcRu": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "MORE.srcRu (new; code change by integrator)",
+      "renders": "link label under the answer (external, ↗)",
+      "en": "Saudipedia: Al-Ahsa Governorate ↗",
+      "ar": "سعوديبيديا: محافظة الأحساء ↗",
+      "href": "https://saudipedia.com/ru/muhafaza-al%27-ahsa (checked 2026-12-02: title «Мухафаза Аль-Ахса»; «одна из мухафаз провинции Эш-Шаркия в Саудовской Аравии»; «Эль-Хуфуф, Эль-Мубарраз»)",
+      "ru_current": null,
+      "constraints": "Label; brand «Saudipedia» stays Latin (tm precedent: «принадлежит Saudipedia»)."
+    },
+    "B5.plan.faq.days.q": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ru.faq — insert as item index 2, more: ['day1', 'day2']",
+      "renders": "FAQ summary", "en": "How many days do you need in Al-Ahsa?", "ar": "كم يوماً يكفي لزيارة الأحساء؟", "ru_current": null,
+      "constraints": "Neighbour precedent (24-hours-ru.md faq): «Хватит ли одного дня, чтобы посмотреть Аль-Ахсу?»"
+    },
+    "B5.plan.faq.days.a": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "same item, a",
+      "renders": "FAQ answer + FAQPage",
+      "en": "One day is enough for a brisk tour of the highlights; two days give you heritage Hofuf on one day and the oasis and its coast on the next. With three days, the trip planner at the top of this page builds a route for one to three days around what interests you.",
+      "ar": "يومٌ واحد يكفي لجولة مكثفة على أبرز المعالم، ويومان يتيحان لك زيارة الهفوف التراثية في يوم والواحة وساحلها في اليوم التالي. وإن كان معك ثلاثة أيام، فمخطّط الرحلة في أعلى هذه الصفحة يرتّب لك مساراً من يوم إلى ثلاثة أيام بحسب ما يشدّك.",
+      "ru_current": null,
+      "constraints": "The planner on the ru page is the chapter titled «План поездки за три вопроса» (questions: «Что вас привлекает?», «Сколько у вас дней?», «С кем вы путешествуете?»)."
+    },
+    "B6.plan.faq.official.q": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ru.faq — insert before the 'dining' item (last), more: ['about'] → for ru the integrator maps 'about' to /ru/legal/#sec-1 (no /ru/about/ exists; aboutHref(ru) returns /en/about/)",
+      "renders": "FAQ summary", "en": "Is Visit Al-Ahsa an official website?", "ar": "هل «زوروا الأحساء» موقع رسمي؟", "ru_current": null,
+      "constraints": "Brand stays «Visit Al-Ahsa» (Latin) as in the ru footer."
+    },
+    "B6.plan.faq.official.a": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "same item, a",
+      "renders": "FAQ answer + FAQPage",
+      "en": "No. Visit Al-Ahsa is an independent initiative, not affiliated with or speaking for any government body; it names and links official sources wherever it relies on them.",
+      "ar": "لا. «زوروا الأحساء» مبادرة مستقلة لا تتبع أي جهة حكومية ولا تنطق باسمها، وتذكر المصادر الرسمية وتربطها حيث تعتمد عليها.",
+      "ru_current": null,
+      "constraints": "Same page footer (tm, approved): «Visit Al-Ahsa — независимый сайт-путеводитель. Он не является государственным органом и не выступает от имени какой-либо официальной инстанции.» Keep consistent wording. The link under the answer goes to /ru/legal/ section 2 «Условия использования» → «1. Характер и назначение сайта» («…независимый информационный сайт… не является государственным органом…»); its label is the existing key foot.l.privacy «Правила и условия использования» — no new label string."
+    },
+    "B7.plan.itin.h": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN (add ru branch) .h",
+      "renders": "H2 (#itineraries)", "en": "Which Al-Ahsa itinerary fits your days?", "ar": "ما الجدول السياحي المناسب لأيامك في الأحساء؟", "ru_current": null, "constraints": "Question form."
+    },
+    "B8.plan.itin.lead": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.lead",
+      "renders": "paragraph under the H2", "en": "Three ways to arrange your days: a one-day plan, a two-day plan, and a planner that builds a route for one to three days.", "ar": "ثلاث طرق لترتيب أيامك: جدول ليوم واحد، وجدول ليومين، ومخطّط يبني لك مساراً من يوم إلى ثلاثة أيام.", "ru_current": null, "constraints": ""
+    },
+    "B9.plan.itin.day1.h": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[0].h (also the more-link label day1 under the days FAQ)",
+      "renders": "H3 card link → /ru/blog/one-day-in-al-ahsa/ (post title «Один день в Аль-Ахсе: маршрут на 24 часа для тех, кто проездом»)",
+      "en": "One day in Al-Ahsa", "ar": "يوم واحد في الأحساء", "ru_current": null, "constraints": "Match the post title."
+    },
+    "B10.plan.itin.day1.d": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[0].d", "renders": "card text",
+      "en": "A 24-hour itinerary for the passing visitor.", "ar": "جدول 24 ساعة لزائر عابر.", "ru_current": null, "constraints": "tm: post title second half «маршрут на 24 часа для тех, кто проездом»."
+    },
+    "B11.plan.itin.day2.h": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[1].h (also more-link label day2)",
+      "renders": "H3 card link → /ru/blog/48-hours-in-al-ahsa/ (post title «48 часов в Аль-Ахсе: маршрут на два дня в ритме оазиса»)",
+      "en": "48 hours in Al-Ahsa", "ar": "48 ساعة في الأحساء", "ru_current": null, "constraints": "Match the post title."
+    },
+    "B12.plan.itin.day2.d": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[1].d", "renders": "card text",
+      "en": "A two-day plan: heritage Hofuf, then the oasis and its coast.", "ar": "جدول يومين: الهفوف التراثية ثم الواحة وساحلها.", "ru_current": null, "constraints": "Post precedent: «первый день — историческое сердце в Эль-Хуфуфе, второй — вода, зелень и побережье»."
+    },
+    "B13.plan.itin.planner.h": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[2].h (href #ch-plan)", "renders": "H3 card link to the planner chapter on the same page",
+      "en": "Trip planner", "ar": "مخطّط الرحلة", "ru_current": null, "constraints": "Short; the chapter itself is titled «План поездки за три вопроса»."
+    },
+    "B14.plan.itin.planner.d": {
+      "file": "src/components/views/PlanTripView.astro", "anchor": "ITIN.items[2].d", "renders": "card text",
+      "en": "Answer three questions and get a route for one to three days.", "ar": "أجب عن ثلاثة أسئلة، فيظهر مسارك من يوم إلى ثلاثة أيام.", "ru_current": null, "constraints": ""
+    },
+    "C1.unesco.page.lead": {
+      "file": "src/data/unesco-components-i18n.ts", "anchor": "ru.page.lead",
+      "renders": "hero lead of /ru/unesco/ (PageHero, leadWidth 64); first body mention of the name",
+      "en": "Al-Ahsa Oasis was inscribed on the UNESCO World Heritage List in 2018 (site 1563) as twelve components that bring together the oasis’s palm groves, forts, market, archaeological sites and lake, covering {total} hectares in all. This page introduces the components as they were inscribed; it is not a visiting guide, as some are wide farmland and some are fenced archaeological land.",
+      "ar": "سُجّلت واحة الأحساء على قائمة اليونسكو للتراث العالمي عام 2018 (الموقع رقم 1563) باثني عشر مكوّناً تجمع بساتين الواحة وحصونها وسوقها ومواقعها الأثرية وبحيرتها، بمساحة إجمالية {total} هكتاراً. هذه الصفحة تعريف بالمكوّنات كما سُجّلت، لا دليل زيارة: فبعضها رقعة زراعية واسعة، وبعضها أرض أثرية مسيّجة.",
+      "ru_current": "Оазис Аль-Ахса включён в Список всемирного наследия ЮНЕСКО в 2018 году (объект 1563) двенадцатью компонентами: в их числе пальмовые рощи оазиса, его крепости, рынок, археологические памятники и озеро. Общая площадь — {total} га. Страница представляет компоненты так, как они внесены в Список; это не путеводитель, поскольку одни из них — обширные сельскохозяйственные угодья, другие — огороженные археологические участки.",
+      "constraints": "ONLY add the gloss «(или Эль-Хаса)» after the first nominative «Аль-Ахса»; change nothing else (approved text). Placeholder {total} unchanged. Current page has no «Эль-Хаса» (checked dist-base)."
+    }
+  }
+}
