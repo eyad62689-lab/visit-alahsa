@@ -51,6 +51,7 @@ bestTime: "الصباح الباكر أو العصر وما بعده، بعيد�
 bestTime_en: "Early morning, or late afternoon onwards, away from the peak heat."
 answer: "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه، من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير التاريخي الذي كان بوّابة الأحساء البحرية. مناسب للعائلات وهواة التصوير، ويجاور مظلّات ومرافق للزوّار وموقعاً مخصّصاً لعربات الكرفان يُحجز إلكترونياً."
 answer_en: "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes, one of the oldest summer destinations on this coast, beside the historic Al-Uqair port. It suits families and photographers, with shades, facilities and a caravan site booked online."
+answer_ru: "Пляж Эль-Укайр тянется вдоль побережья Арабского залива: спокойное мелководье, белый песок и дюны. Это одно из старейших мест летнего отдыха на этом побережье; рядом — исторический порт Эль-Укайр. Пляж подходит семьям и любителям фотографии: есть навесы, удобства и площадка для домов на колёсах (бронирование онлайн)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -59,6 +60,7 @@ seo:
   benefit: guide
 description: "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه. مناسب للعائلات وهواة التصوير."
 description_en: "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes. It suits families and photographers."
+description_ru: "Пляж подходит семьям и любителям фотографии: есть навесы, удобства и площадка для домов на колёсах (бронирование онлайн)."
 location: { lat: 25.746988, lng: 50.194863 }
 mapUrl: "https://maps.app.goo.gl/nwATsMpiUuzqxwXw7"
 gallery:

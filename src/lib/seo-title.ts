@@ -7,11 +7,14 @@
 import { SEO_BENEFITS, type SeoBenefitKey, type BenefitSource } from '../data/seo-benefits';
 import { titleLen, descLen, SEO_LIMITS } from './seo-len.mjs';
 
-// ru (scaffold): the attraction title is composed only from approved Russian fields when they exist:
-// seoTitle_ru, seo.place_ru (the whole locative phrase with its preposition, declined per the termbase)
-// and the benefit's optional `ru` string. With none of them the ru title is the page title, as before.
+// ru: the attraction title is composed from approved Russian strings only: seoTitle_ru, the locative place
+// phrase (seo.place_ru, else PLACE_RU by seo.place_en, declined per the termbase) and the benefit's `ru`
+// string, with the evidence fallback below.
 // The other helpers below stay ar/en.
 export type SeoLang = 'ar' | 'en' | 'ru';
+
+// ru locative phrase for each seo.place_en (termbase declension); seo.place_ru, when written, wins
+const PLACE_RU: Record<string, string> = { 'Al-Ahsa': 'в Аль-Ахсе', Hofuf: 'в Эль-Хуфуфе', 'Al-Mubarraz': 'в Эль-Мубарразе' };
 
 interface TitleSource {
   data: BenefitSource & {
@@ -36,13 +39,18 @@ export function attractionTitle(entry: TitleSource, lang: SeoLang, opts: { editi
   if (override) return override;
   const seo = a.seo;
   if (!seo) return title;
-  const place = lang === 'ar' ? seo.place : lang === 'ru' ? seo.place_ru : seo.place_en;
+  const place = lang === 'ar' ? seo.place : lang === 'ru' ? (seo.place_ru ?? (seo.place_en ? PLACE_RU[seo.place_en] : undefined)) : seo.place_en;
   const entryBenefit = seo.benefit ? SEO_BENEFITS[seo.benefit] : undefined;
-  // ar/en evidence is enforced by the content schema; the ru string is optional, so its evidence (the rows
-  // the ru page actually shows) is checked here and a missing one leaves the plain title.
-  const benefit = !entryBenefit ? undefined
-    : lang === 'ru' ? (entryBenefit.ru && entryBenefit.requires(a, 'ru') ? entryBenefit.ru : undefined)
-    : entryBenefit[lang];
+  // ar/en evidence is enforced by the content schema; for ru it is checked here on the rows the ru page shows
+  // (label_ru and value_ru). A ru page without that evidence falls back: hours-fees to hours when the hours
+  // row is shown, otherwise the guide benefit, which promises nothing the card must show.
+  const ruBenefit = (): string | undefined => {
+    if (!seo.benefit || !entryBenefit) return undefined;
+    if (entryBenefit.requires(a, 'ru')) return entryBenefit.ru;
+    if (seo.benefit === 'hours-fees' && SEO_BENEFITS.hours.requires(a, 'ru')) return SEO_BENEFITS.hours.ru;
+    return SEO_BENEFITS.guide.ru;
+  };
+  const benefit = !entryBenefit ? undefined : lang === 'ru' ? ruBenefit() : entryBenefit[lang];
   if (!benefit) return title;
   // فائدة اليونسكو تسمّي الأحساء بنفسها، فلا يُكرَّر «في الأحساء» قبلها (قصر خزام: ضمن واحة الأحساء في اليونسكو)
   const redundant = seo.benefit === 'unesco' && (place === 'الأحساء' || place === 'Al-Ahsa' || (lang === 'ru' && seo.place_en === 'Al-Ahsa'));

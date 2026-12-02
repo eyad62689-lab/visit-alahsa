@@ -57,6 +57,7 @@ hoursSpec:
 fee: { amount: 50, currency: SAR }
 answer: "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء، ضمن موقع التراث العالمي لليونسكو. في مغاراته الـ12 تبقى الحرارة قريبة من 20°م حين يتجاوز الخارج 40°م. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات»."
 answer_en: "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis, within the UNESCO World Heritage site. Its 12 caves stay close to 20°C even when it is over 40°C outside. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50."
+answer_ru: "Джабаль-эль-Кара — холм с плоской вершиной к востоку от Эль-Хуфуфа, в оазисе Аль-Ахса, в границах объекта Всемирного наследия ЮНЕСКО. В 12 пещерах горы держится около 20 °C, даже когда снаружи выше 40 °C. Гора открыта ежедневно 8:00–23:00; билет для взрослых стоит 50 саудовских риялов (SAR)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة لها بندا practical موثّقان (المواعيد والرسوم) بترجمتيهما.
 # الوصف جمل حرفية من answer أعلاه (يفرضه المخطط، ويحرسه C24 على dist).
 seo:
@@ -65,6 +66,7 @@ seo:
   benefit: hours-fees
 description: "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات»."
 description_en: "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50."
+description_ru: "Джабаль-эль-Кара — холм с плоской вершиной к востоку от Эль-Хуфуфа, в оазисе Аль-Ахса, в границах объекта Всемирного наследия ЮНЕСКО."
 district: qarah
 location: { lat: 25.411483, lng: 49.692814 }
 sameAs:

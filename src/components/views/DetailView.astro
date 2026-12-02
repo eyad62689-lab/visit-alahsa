@@ -68,7 +68,8 @@ const cta = a.cta && ctaLabel ? {
 const customDescription = offSeason
   ? (ar ? a.offSeasonDescription : lang === 'en' ? a.offSeasonDescription_en : undefined)
   : (ar ? a.description : lang === 'en' ? a.description_en : ru ? a.description_ru : undefined);
-const description = customDescription ?? answer ?? summary;
+// ru without description_ru: the summary (answer_ru is far above the description limit, and is not cut)
+const description = customDescription ?? (ru ? summary : answer ?? summary);
 // عنوان <title> المبنيّ بنية (الاسم في المكان: الفائدة) لـar/en، وللروسية من حقولها الروسية متى وُجدت
 // (بدونها = title كما كان)؛ بقية اللغات كما هي. H1 والفتات لا يتغيران.
 const seoTitle = ar || lang === 'en' || ru ? attractionTitle(entry, lang, { editionOver: offSeason }) : title;

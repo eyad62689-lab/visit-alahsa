@@ -1486,7 +1486,10 @@ async function main() {
         const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : [35, 45];
         if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
-        if (!dWant && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
+        // ru without description_ru: the meta description is the published summary (DetailView), never the answer
+        const ahSumD = unesc(stripTags(html.match(/<p class="ah-sum"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', ' ')).trim();
+        if (!dWant && l !== 'ru' && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
+        if (!dWant && l === 'ru' && (!ahSumD || desc !== ahSumD)) problems.push(`${p}: وصف الصفحة ليس الملخص المنشور (لا description_ru)`);
         const prose = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
         const aside = html.match(/<aside\b[^>]*\bclass="att-aside"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
         if (!prose || !aside) { problems.push(`${p}: تعذّر عزل المتن أو بطاقة الزيارة لفحص أرقام الإجابة`); continue; }
