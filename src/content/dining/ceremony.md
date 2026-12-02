@@ -1,6 +1,7 @@
 ---
 name: "سيرموني"
 name_en: "Ceremony"
+name_ur: "سیرمونی"
 slug_ar: "سيرموني"
 slug_en: "ceremony"
 kind: restaurant

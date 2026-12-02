@@ -1,0 +1,49 @@
+{
+  "lang": "ur",
+  "batch": "dining-mubarraz-answer",
+  "strings": {
+    "mubarraz.a": "فہرست کے اوپر “{menu}” والے مینو میں “{option}” چنیں تو آپ {count} دیکھیں گے: {names}۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔",
+    "where.a": "یہ جگہیں ہفوف، المبرز اور القارہ میں ہیں۔ ہفوف میں یہ تاریخی محلہ الکوت، ہفوف کے تاریخی مرکز، شمالی الرفعہ، الخالدیہ، الروضہ، المزروع، العلیا، العویمریہ اور محلہ الخدود میں ہیں۔ المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں، اور القارہ الاحساء کے نخلستان کے مشرق میں ہے۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے ٹھیک مقام کا لنک ہے۔"
+  },
+  "count_forms": {
+    "one": "{n} جگہ",
+    "other": "{n} جگہیں"
+  },
+  "list": {
+    "sep": "، ",
+    "last": " اور ",
+    "pair": " اور "
+  },
+  "names_ur": {
+    "8oz": "ایٹ اوز کافی",
+    "baking-up": "بیکنگ اپ",
+    "ceremony": "سیرمونی",
+    "dot-bakery": "مخبز و مقہی ڈاٹ"
+  },
+  "rendered_today": "فہرست کے اوپر “علاقہ” والے مینو میں “المبرز” چنیں تو آپ 4 جگہیں دیکھیں گے: سیرمونی، ایٹ اوز کافی، بیکنگ اپ اور مخبز و مقہی ڈاٹ۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔",
+  "decisions": [
+    "Counted noun «جگہ / جگہیں» (feminine): the published page's noun for the entries of this list (heroSum, countPrefix, faqs.1.a, faqs.5.a; N680 (4)). The verb agrees with «آپ», not with the count («… چنیں تو آپ {count} دیکھیں گے»), and {count} is a direct object in the direct case, so every CLDR form (one, other) is grammatical and nothing outside the placeholders depends on the number. Re-checked with Urdu-letter names: unchanged.",
+    "'Above the cards' is «فہرست کے اوپر»: the published /ur/ page never uses the loan «کارڈ» and calls the card set «فہرست». {menu} and {option} stand inside “ ” like the page's other interface labels (emptyMsg «“تمام علاقے” چنیں») with «والے» / «چنیں» after the closing mark, so the inserted labels take no suffix.",
+    "The Google Maps sentence is the approved tm pair for the same English (ix.faqs.1.a), reused verbatim.",
+    "where.a: one clause changed, the rest byte-identical to the published answer: «المبرز میں یہ عین النجم سڑک پر ہیں» → «المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں» (a road takes «پر», a district «میں»; «محلہ … میں» uninflected as the published «محلہ الخدود میں»).",
+    "Coordinator ruling applied: N660 (1) holds, {names} is filled from name_ur. Sources of names_ur: «بیکنگ اپ» and «مخبز و مقہی ڈاٹ» byte for byte from N685 / N700 (5) (published faqs.4.a has exactly «بیکنگ اپ اور مخبز و مقہی ڈاٹ»). «ایٹ اوز کافی» = the published alt_ur of 8oz.md, checked against N660 (2)/(3) and N700 (2): three elements of the card title '8oz Coffee', each an English word written as Urdu writes it — «ایٹ» 'eight' (ur.wikipedia, e.g. Islamabad sectors «جی ایٹ ٹو», 4031 hits, 2026-12-02), «اوز» 'oz' (the card's own spoken element, AR «إيت أوز»; see unverified), «کافی» the drink (N681) — no class word added; kept. «سیرمونی» = the published alt_ur of ceremony.md, byte for byte, kept by the coordinator's ruling (approved in its own batch and live; this batch does not reopen other files).",
+    "List with Urdu-letter names: joining unchanged («، » between names, « اور » before the last of three or more and between two, no comma before «اور»). The « و » inside «مخبز و مقہی ڈاٹ» does not clash: the list joiner is «اور» and the separator «،», never «و», and the published faqs.4.a already reads «بیکنگ اپ اور مخبز و مقہی ڈاٹ». With all names in Urdu letters the list is a single RTL run and needs no isolate; a Latin fallback name is isolated by the template (N196), not by the string or the joiners."
+  ],
+  "termbase_additions": [
+    {
+      "ar": "إيت أوز كوفي",
+      "en": "8oz Coffee",
+      "ur": "ایٹ اوز کافی",
+      "gender": "مذکر",
+      "plural": null,
+      "kind": "brand",
+      "status": "pending",
+      "source": "Published alt_ur of 8oz.md. N660 (2)/(3): «ایٹ» 'eight' as Urdu writes it (ur.wikipedia «جی ایٹ ٹو» etc., 4031 hits, 2026-12-02); «کافی» the drink (N681); «اوز» the title's spoken 'oz' (AR «أوز»): no Urdu attestation of «اوز» as 'oz' found (ur.wikipedia «اوز» hits are the Iranian town; the unit word is «اونس», 116 hits, but the name says 'oz', not 'ounce': N660 (3), element for element). Gender not exercised."
+    }
+  ],
+  "unverified": [
+    "OPEN QUESTION for the judge and the owner (not settled here): «سیرمونی» (Ceremony) is the Arabic «سيرموني» carried letter for letter, the method N660 (2) bars for an English word (N685 withdrew «بیکینق آب» and «دوت» on that ground). The form N660 (2) would point to is the English word as Urdu writes it; candidate «سیریمنی». Evidence, ur.wikipedia exact-phrase search 2026-12-02: «سیریمنی» 1 page, used in Urdu prose («ماسٹر آف سیریمنی», article کیری پیکر); «سیریمونی» 1 (inside a transliterated English book title); «سرمنی» 1 (inside an award name); «سیرمونی» 0. Weak: one page each, no rekhta or udb check. Kept «سیرمونی» by the coordinator's ruling; any change must move the card alt_ur and this name together (one name, one form, P1 / N700).",
+    "«اوز» as Urdu for the English 'oz' in «ایٹ اوز کافی»: no Urdu attestation found; kept as published because it renders the title's spoken element. «کافی» directly before «،» can momentarily read as 'enough' (N681's homograph); not tested with a reader.",
+    "No browser render of rendered_today; no blind reader run on the amended rendering."
+  ]
+}

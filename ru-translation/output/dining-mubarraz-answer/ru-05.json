@@ -1,0 +1,27 @@
+{
+  "stage": 5,
+  "strings": {
+    "mubarraz.a": "Если в меню «{menu}» над карточками выбрать «{option}», вы увидите {count}: {names}. У каждой карточки — ссылка на её точку на Google Картах.",
+    "where.a": "Все они находятся в Эль-Хуфуфе, Эль-Мубарразе и Эль-Каре. В Эль-Хуфуфе это исторический район Эль-Кут, исторический центр Эль-Хуфуфа, район Эр-Рифаа аш-Шамалия, Эль-Халидия, Эр-Рауда, Эль-Мазру, Эль-Улья, район Эль-Увеймирия и район Эль-Худуд; в Эль-Мубарразе — на дороге на Айн-Наджм и в районе Эс-Салям; в Эль-Каре — к востоку от оазиса. У каждой карточки — ссылка на точное место на Google Картах."
+  },
+  "count_forms": { "one": "{n} место", "few": "{n} места", "many": "{n} мест" },
+  "list": { "sep": ", ", "last": " и ", "pair": " и " },
+  "checklist": {
+    "1_orfografiya": "PASS — «её» kept with ё: the closing sentence is the published wording of the same page verbatim, and the selective-ё rule does not require rewording it. No other ё/е decision.",
+    "2_defis_v_toponimah": "PASS — «Эль-Мубарраз» (via {option}), «Айн-Наджм», «Эс-Салям»: hyphenated, no spaces, initial article capitalized; no pleonasm («дорога на Айн-Наджм», not «источник Айн-Наджм»).",
+    "3_grammatika": "PASS — {count} as accusative object of «увидите»: «1 место», «2/3/4 места», «5–20 мест», «21 место», «22 места», «11–14 мест» all correct for CLDR one/few/many. «в районе Эс-Салям»: generic word declines, name fixed. «в меню «…»» and «выбрать «…»»: quoted labels in nominative, no suffix attached.",
+    "4_obrashchenie": "PASS — «вы» lowercase; zero «Вы», zero «ты».",
+    "5_zagolovki": "PASS — no headings in this batch; questions untouched.",
+    "6_termbase": "PASS — 100 %: Эль-Мубарраз, Google Карты (на Google Картах), дорога на Айн-Наджм; район Эс-Салям as on the published card (proposed addition).",
+    "7_punktuatsiya": "PASS — «ёлочки» around the inserted labels; comma closing the conditional clause before «вы увидите»; em dash U+2014 with spaces in «У каждой карточки — ссылка…»; no serial comma in list.last; no U+00A0.",
+    "8_chisla": "PASS — digit only inside {count} via {n}, Latin digits; no number written outside placeholders.",
+    "9_anglicizmy_kancelyarit": "PASS — no banned anglicisms («локация» etc.), no «является», no verbal-noun chain.",
+    "10_glossirovanie": "PASS — no new foreign term introduced; where.a published text kept as is.",
+    "11_struktura": "PASS — each placeholder {option}, {menu}, {count}, {names} appears exactly once in mubarraz.a; count_forms each contain {n} once; plain text, no markdown, no links."
+  },
+  "notes": [
+    "Rendered check, today's values: «Если в меню «Расположение» над карточками выбрать «Эль-Мубарраз», вы увидите 4 места: 8oz Coffee, Baking Up, Ceremony и Dot Bakery & Café. У каждой карточки — ссылка на её точку на Google Картах.»",
+    "Edge renders checked: n=1 «вы увидите 1 место: 8oz Coffee.»; n=2 «вы увидите 2 места: Baking Up и Dot Bakery & Café.»; n=5 «вы увидите 5 мест: …».",
+    "where.a diff against the published string: exactly one insertion « и в районе Эс-Салям» after «на дороге на Айн-Наджм»; every other byte identical."
+  ]
+}

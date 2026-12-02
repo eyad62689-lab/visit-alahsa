@@ -1,0 +1,49 @@
+{
+  "batch": "dining-mubarraz-answer",
+  "lang": "tr",
+  "stage": "judge",
+  "round": 1,
+  "score": 97,
+  "breakdown": {
+    "accuracy": 30,
+    "nativeness": 28,
+    "termbase_orthography_style": 20,
+    "fit_for_traveller": 9,
+    "structural_integrity": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_rulings": [
+    { "n": 1, "ruling": "out of scope", "reason": "Kasr İbrahim answer is published and approved text, not part of this batch." },
+    { "n": 2, "ruling": "out of scope", "reason": "Al-Koot / El-Kut: venues' own Latin brand names versus the transliterated district; published text outside this batch." },
+    { "n": 3, "ruling": "out of scope", "reason": "Old Hofuf question and cafés answer are published text outside this batch." },
+    { "n": 4, "ruling": "out of scope", "reason": "The bakery section exists on the page; the reader's cut did not include it (artefact of the cut)." },
+    { "n": 5, "ruling": "rejected", "reason": "Confirms mubarraz.a reads cleanly and matches the menu count and the four cards; nothing to change." },
+    { "n": 6, "ruling": "source", "reason": "Arab Gulf Road place is not named in where.a because the Arabic and English sources do not name it either; nothing added. The «tarihî El-Kut» wording and the long list sit in the published, non-Al-Mubarraz part of where.a and are not touched." },
+    { "n": 7, "ruling": "out of scope", "reason": "Hours/prices answer is published text outside this batch." },
+    { "n": 8, "ruling": "out of scope", "reason": "Traditional dishes answer is published text outside this batch." }
+  ],
+  "ruling_counts": { "applied": 0, "rejected": 1, "source": 1, "out_of_scope": 6 },
+  "source_defects": [
+    "where.a (ar/en source): the location list does not cover the place filed under the «Arab Gulf Road» menu option (Arap Körfezi Yolu (1)); a reader cannot tell which town it belongs to."
+  ],
+  "out_of_scope_notes": [
+    "Hours/prices answer: «resmî kaynaklardan doğrulandıktan sonra» then «Google Haritalar» for the latest info reads as two directions, and «her restoranın» omits cafés.",
+    "Kasr İbrahim answer: «Kasr İbrahim parkı» and «kale» for the same landmark made the reader reread."
+  ],
+  "termbase_additions": [],
+  "notes": [
+    "Grammar checked for every count_forms form: n=1 «… seçeneği 1 yer gösterir: Ceremony.», n=2 «… 2 yer gösterir: A ve B.», n=4 and n=21 «… 21 yer gösterir: A, B, … ve U.»; Turkish noun stays singular after a numeral, so one = other is correct, and {count} is the bare indefinite object of «gösterir» in every case.",
+    "{menu} and {option} carry no suffix: the case endings sit on the following generic nouns (menüsünde, seçeneği); names in {names} follow a colon and take no suffix.",
+    "rendered_today re-derived from the built page: the names are filled in collection order, which puts Ceremony first (as the cards and the built answer show), not in the order the brief listed; the draft's rendered_today had the brief's order. The template itself is unchanged.",
+    "where.a: only the Al-Mubarraz segment differs from the published answer («Müberrez'de (Ayn en-Necm Yolu ve Es-Selam mahallesi)»), both names as the cards write them; the rest is byte-identical in substance and order.",
+    "Nativeness -2: «seçeneği N yer gösterir» is correct but slightly interface-literal; acceptable and consistent with the page's own filter wording. Fit -1: the same."
+  ],
+  "strings_changed": [],
+  "final_strings": {
+    "mubarraz.a": "Kartların üstündeki “{menu}” menüsünde “{option}” seçeneği {count} gösterir: {names}. Her kart mekânın Google Haritalar'daki konumuna bağlantı verir.",
+    "where.a": "Mekânlar Hüfuf'ta, Müberrez'de (Ayn en-Necm Yolu ve Es-Selam mahallesi) ve vahanın doğusundaki El-Kare'de bulunur. Hüfuf'ta şu bölgelerde yer alırlar: tarihî El-Kut mahallesi, Hüfuf tarihî merkezi, Kuzey er-Rifa mahallesi, El-Halidiye mahallesi, Er-Ravda mahallesi, El-Mezru mahallesi, El-Ulya mahallesi, El-Uveymiriye mahallesi ve El-Hudud mahallesi. Her kart mekânın tam konumuna Google Haritalar'da bağlantı verir."
+  },
+  "count_forms": { "one": "{n} yer", "other": "{n} yer" },
+  "list": { "sep": ", ", "last": " ve ", "pair": " ve " },
+  "rendered_today": "Kartların üstündeki “Bölge” menüsünde “Müberrez” seçeneği 4 yer gösterir: Ceremony, 8oz Coffee, Baking Up ve Dot Bakery & Café. Her kart mekânın Google Haritalar'daki konumuna bağlantı verir."
+}

@@ -1,6 +1,7 @@
 ---
 name: "بيكينق آب"
 name_en: "Baking Up"
+name_ur: "بیکنگ اپ"
 slug_ar: "بيكينق-آب"
 slug_en: "baking-up"
 kind: cafe
