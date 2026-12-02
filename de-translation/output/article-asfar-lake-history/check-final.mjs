@@ -31,7 +31,7 @@ function run(de) {
   const h2d = (D.body.match(/^## /gm) || []).length, h2e = (E.body.match(/^## /gm) || []).length;
   t('12 ## headings', h2d === 12 && h2e === 12, `${h2d}/${h2e}`);
   const xd = extLinks(de), xe = extLinks(en);
-  t('44 external links', xd.length === 44 && xe.length === 44, `${xd.length}/${xe.length}`);
+  t('46 external links', xd.length === 46 && xe.length === 46, `${xd.length}/${xe.length}`);
   t('external links identical in order', xd.length === xe.length && xd.every((u, i) => u === xe[i]));
   const il = intLinks(D.body);
   t('5 internal links', il.length === 5, il.length);
@@ -39,7 +39,7 @@ function run(de) {
   const want = ['/de/attractions/asfar/', '/de/unesco/', '/de/blog/tarafa-ibn-al-abd-and-al-ahsa/', '/de/attractions/asfar/', '/de/blog/jabal-al-qarah-guide/'];
   t('internal link targets', JSON.stringify(il) === JSON.stringify(want), il.join(' '));
   const sd = sourceLines(D.body), se = sourceLines(E.body);
-  t('22 source lines', sd.length === 22 && se.length === 22, `${sd.length}/${se.length}`);
+  t('23 source lines', sd.length === 23 && se.length === 23, `${sd.length}/${se.length}`);
   t('no source line identical to EN', sd.every((l) => !se.includes(l)));
   for (const k of ['key', 'slug', 'pubDate', 'heroImage']) t(`frontmatter ${k} copied`, fmVal(D.fm, k) !== null && fmVal(D.fm, k) === fmVal(E.fm, k), fmVal(D.fm, k));
   t('lang: de', fmVal(D.fm, 'lang') === 'de');
@@ -57,7 +57,8 @@ function run(de) {
   const lo = (deTxt.match(/„/g) || []).length, lc = (deTxt.match(/“/g) || []).length;
   t('German quotes balanced', lo === lc, `${lo}/${lc}`);
   t('no Persischer Golf / Golfregion', !/Persisch|Golfregion|Golfküste/.test(de));
-  t('no Gelber See / gelb', !/Gelber See|\bgelb/i.test(de));
+  t('no Gelber See', !/Gelbe[rn]? See/i.test(de));
+  t('colour Gelb named exactly once (round-4 sentence)', (de.match(/\bgelb/gi) || []).length === 1);
   t('no künstlich / natürlicher See / größte natürliche', !/künstlich|natürliche[rn]? See|größte natürliche/i.test(de));
   t('no osman/ottoman', !/osman|ottoman/i.test(de));
   t('no du/dein', !/\b(du|dein|deine|dich|dir)\b/.test(de));
@@ -95,6 +96,8 @@ if (process.argv.includes('--break')) {
     ['UNESCO- prefix back', (s) => s.replace('nahm das Welterbekomitee', 'nahm das UNESCO-Welterbekomitee')],
     ['du', (s) => s.replace('Kommen Sie zum', 'Komm du zum')],
     ['straight quote', (s) => s.replace('„Birkat-al-Asfar“ sei', '"Birkat-al-Asfar" sei')],
+    ['Gelber See added', (s) => s.replace('[Al-Asfar-See](/de/attractions/asfar/) östlich', '[Al-Asfar-See](/de/attractions/asfar/) (Gelber See) östlich')],
+    ['drop source 23', (s) => s.replace(/\n23\. .*$/m, '')],
     ['second gloss', (s) => s.replace('der alten Region al-Bahrain zu erklären', 'der alten Region al-Bahrain (der historischen Ostküstenlande) zu erklären')],
   ];
   let caught = 0;
