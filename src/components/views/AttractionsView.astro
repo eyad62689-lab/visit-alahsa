@@ -10,6 +10,7 @@ import { catLabel } from '../../lib/categories';
 import { attractionHref, marketsHref } from '../../lib/routes';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { arPlaces } from '../../lib/seo-title';
+import { fillCount } from '../../lib/ru-count';
 import { joinList } from '../../lib/ar-count';
 import { ui, type Lang } from '../../i18n/ui';
 
@@ -64,14 +65,16 @@ const groups = DISPLAY_ORDER
 // رأس الصفحة وتمهيدها: {n} = عدد المعالم المعروضة في الصفحة نفسها (لا رقم مكتوب يدوياً).
 // تمهيد الإجابة المباشرة (العدد ثم المعالم المميّزة بروابطها) لصفحة المعالم بالعربية والإنجليزية فقط؛
 // سائر اللغات وصفحة الأسواق والمنتزهات تبقى على list.lead وتلميح البحث كما هما.
-const withCount = (s: string) => s.replace('{n}', String(items.length));
+// fillCount: `{n}` as before; a Russian template may carry `{n|one|few|many}` (src/lib/ru-count.ts)
+const withCount = (s: string) => fillCount(s, items.length);
 const headTitle = hasMeta ? t(`${META}.title` as any) : t(`${K}.title` as any);
 const headDesc = hasMeta ? withCount(t(`${META}.desc` as any)) : t(`${K}.lead` as any);
 const answerLead = !leisure && Object.hasOwn(ui[lang], 'list.countLead');
 const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
 const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
 // فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
-const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (n > 2 ? ', and ' : ' and ') : ', ');
+// ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma
+const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : n > 2 ? ', and ' : ' and ') : ', ');
 // Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
 const leisureEn = leisure && lang === 'en';

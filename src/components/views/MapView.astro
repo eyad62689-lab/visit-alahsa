@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import { catLabel, CATEGORY_ORDER } from '../../lib/categories';
 import { attractionHref, staticHref, TRANSPORT_ALL } from '../../lib/routes';
 import { arPlaces } from '../../lib/seo-title';
+import { fillCount } from '../../lib/ru-count';
 import { srcsetFor } from '../../lib/images';
 import { DIST_LABELS } from '../../lib/distance';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -97,7 +98,7 @@ const loc = ar
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.map.title');
 const headTitle = hasMeta ? t('meta.map.title') : t('map.title');
-const headDesc = hasMeta ? t('meta.map.desc').replace('{n}', String(points.length)) : leadText;
+const headDesc = hasMeta ? fillCount(t('meta.map.desc'), points.length) : leadText;
 
 const siteUrl = 'https://visit-alahsa.com';
 const jsonLd = [

@@ -9,6 +9,7 @@ import Footer from '../Footer.astro';
 import NextStep from '../NextStep.astro';
 import PageHero from '../PageHero.astro';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
+import { fillCount } from '../../lib/ru-count';
 import { TRAILS, trailAttribution, trailText, trailUnescoNote, trailsSeoDesc } from '../../data/trails';
 import { ui } from '../../i18n/ui';
 import { trailHref, type TrailLang } from '../../lib/trails';
@@ -49,7 +50,7 @@ const heroLead = ar
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المسارات المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.trails.title');
 const headTitle = hasMeta ? t('meta.trails.title') : title;
-const seoDesc = hasMeta ? t('meta.trails.desc').replace('{n}', String(TRAILS.length)) : trailsSeoDesc(lang);
+const seoDesc = hasMeta ? fillCount(t('meta.trails.desc'), TRAILS.length) : trailsSeoDesc(lang);
 
 const jsonLd = [
   {
