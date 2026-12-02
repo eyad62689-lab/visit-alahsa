@@ -10,6 +10,9 @@ blurb: "منتجع في منطقة عين الخدود، مبناه بواجها
 blurb_en: "A resort in the Ain Al-Khudud area, its glass-fronted building set among palms, with a pool that has water play features."
 alt: "مبنى منتجع واحة العز بواجهاته الزجاجية بين النخيل ليلاً"
 alt_en: "The glass-fronted building of Wahat Al-Ezz Resort among palms at night"
+blurb_ru: "Курортный комплекс в местности Айн-эль-Худуд: здание с застеклёнными фасадами среди пальм и бассейн с водными аттракционами."
+area_ru: "Айн-эль-Худуд, Эль-Хуфуф"
+alt_ru: "Здание Wahat Al-Ezz Resort с застеклёнными фасадами среди пальм ночью"
 img: /img/stay/chalets/wahat-alezz-resort
 maps: "https://maps.google.com/?cid=75185895485119801"
 phone: "+966546849142"

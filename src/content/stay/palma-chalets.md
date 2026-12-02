@@ -10,6 +10,9 @@ blurb: "فيه جاكوزي وتراس يطلّ على الفناء الداخل
 blurb_en: "With a jacuzzi, a terrace overlooking the inner courtyard, a small garden and a pool lined with loungers."
 alt: "مسبح شاليهات بالما وكراسي الاسترخاء بجانبه"
 alt_en: "The pool at Palma Chalets with loungers beside it"
+blurb_ru: "Джакузи, терраса с видом на внутренний двор, небольшой сад и бассейн с шезлонгами."
+area_ru: "Эль-Хуфуф"
+alt_ru: "Бассейн Palma Chalets и шезлонги рядом с ним"
 img: /img/stay/chalets/palma-chalets
 maps: "https://maps.google.com/?cid=3392945462071784038"
 phone: "+966538729016"
