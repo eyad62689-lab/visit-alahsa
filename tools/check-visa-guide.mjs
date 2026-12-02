@@ -74,6 +74,9 @@ function checkPage(lang, page, context) {
   // (ب) رسوم وعملات
   const money = text.match(/ريال|دولار|\bSAR\b|\bUSD\b|[$€£]|\d\s*(?:رسم|رسوم)|(?:رسم|رسوم|fee|fees)\s*(?:of|:)?\s*\d/i);
   if (money) problems.push(`[${lang}] رسم أو عملة في المتن: «${money[0]}»`);
+  // ru: Russian currency words and a fee word followed by a figure (no \b: it is ASCII-only in JS)
+  const moneyRu = lang === 'ru' && text.match(/рубл|риал|риял|(?:^|[^а-яё])сбор[а-яё]*\s*:?\s*\d/i);
+  if (moneyRu) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyRu[0].trim()}»`);
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 
   // (ج) الروابط الخارجية
@@ -152,6 +155,16 @@ function checkPage(lang, page, context) {
  * @param {{ pages: Record<string, string>, sitemap: string, context?: string }} input
  * @returns {{ problems: string[], stats: Record<string, object> }}
  */
+/** /ru/emergency/ (batch seo-geo-ru-2026-12/russian-traveller): the embassy section with the Russian consular
+ *  offices page. The section has no generator in tools/, so a hand regeneration of emergency.ru.ts that drops it fails here. */
+export const RU_EMBASSY = { id: 'russia-embassy', href: 'https://www.kdmid.ru/docs/saudi-arabia/russian-consular-offices/' };
+export function checkRuEmbassy(html) {
+  if (!html) return ['/ru/emergency/: الصفحة مفقودة'];
+  const sec = html.match(new RegExp(`<section\\b[^>]*\\bid="${RU_EMBASSY.id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+  if (!sec) return [`/ru/emergency/: قسم ${RU_EMBASSY.id} غائب`];
+  return sec.includes(`href="${RU_EMBASSY.href}"`) ? [] : [`/ru/emergency/: قسم ${RU_EMBASSY.id} بلا رابط ${RU_EMBASSY.href}`];
+}
+
 export function checkVisaGuide({ pages, sitemap, context }) {
   const problems = [];
   const stats = {};
