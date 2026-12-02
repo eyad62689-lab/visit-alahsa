@@ -95,6 +95,9 @@ const jsonLd = [
             <p class="vg-src">{c.src.map((p) => typeof p === 'string' ? p : <a href={p.href} target="_blank" rel="noopener">{p.t}</a>)}</p>
           </section>
         ))}
+        {C.homeAdvice && (
+          <p class="vg-src vg-advice">{C.homeAdvice.map((p) => typeof p === 'string' ? p : <a href={p.href} target="_blank" rel="noopener">{p.t}</a>)}</p>
+        )}
         <section class="card vg-sec" aria-labelledby="vg-intro">
           <h2 id="vg-intro">{C.intro.h}</h2>
           <p>{C.intro.parts.map((p) => typeof p === 'string' ? p : <a href={p.href}>{p.t}</a>)}</p>

@@ -1,5 +1,6 @@
 // مولَّد بـtools/translation/apply-visa-guide.mjs من de-translation/output/visa-guide/judge.json (2026-10-17، الدرجة 93) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط de-translation-pipeline ثم يُعاد التطبيق.
+// Traveller-country cards, advice line and first FAQ item: de-translation/output/seo-geo-de-2026-12/dach-traveller/de-final.json.
 import type { VisaGuideContent } from './visa-guide';
 
 export const VISA_DE: VisaGuideContent = {
@@ -12,6 +13,74 @@ export const VISA_DE: VisaGuideContent = {
   "feesLine": "Die Gebühren sehen Sie bei der Antragstellung auf der offiziellen Plattform.",
   "verifyLine": "Prüfen Sie vor der Antragstellung die offizielle Quelle, denn die Bedingungen können sich ändern.",
   "updatedLine": "Stand: 17. Oktober 2026",
+  "homeCountries": [
+    {
+      "id": "germany",
+      "h": "Mit deutschem Reisepass: Visum und Einreise",
+      "parts": [
+        "Ja, Sie brauchen ein Visum. Das gilt nach Angaben des Auswärtigen Amts für deutsche Staatsangehörige bei der Einreise nach Saudi-Arabien. Ein Touristenvisum können Sie vor Reiseantritt elektronisch beantragen. Deutschland steht auf der offiziellen Plattform visa.visitsaudi.com in der Liste der berechtigten Länder (mehr dazu im Abschnitt zum elektronischen Touristenvisum weiter unten).",
+        "Grundsätzlich ist laut Auswärtigem Amt auch ein „Visa on Arrival“ (Visum bei der Ankunft) zu touristischen Zwecken möglich. Das Amt rät jedoch, das Visum rechtzeitig vor Reiseantritt einzuholen. Für die Einreise zugelassen sind der Reisepass und der Kinderreisepass, nicht aber der Personalausweis. Das Reisedokument muss bei der Einreise oder bei der Beantragung des Visums noch mindestens sechs Monate gültig sein."
+      ],
+      "src": [
+        "Nach Angaben des Auswärtigen Amts und der offiziellen Visumplattform, Stand: 2. Dezember 2026. Die Regeln können sich ändern; prüfen Sie daher vor der Reise die ",
+        {
+          "t": "Einreisebestimmungen des Auswärtigen Amts für Saudi-Arabien",
+          "href": "https://www.auswaertiges-amt.de/de/service/laender/saudiarabien-node/saudiarabiensicherheit-202298"
+        },
+        "."
+      ]
+    },
+    {
+      "id": "austria",
+      "h": "Mit österreichischem Reisepass: Visum und Einreise",
+      "parts": [
+        "Ja, Sie brauchen ein Visum. Nach Angaben des österreichischen Außenministeriums (BMEIA) besteht für österreichische Staatsangehörige Visumpflicht. Touristenvisa beantragen Sie elektronisch – für mehrfache Einreisen und eine Dauer von 90 Tagen pro Jahr. Österreich steht auf der offiziellen Plattform visa.visitsaudi.com in der Liste der berechtigten Länder.",
+        "Laut BMEIA ist ein „Visa on Arrival“ möglich; dafür brauchen Sie eine Kreditkarte. Der Reisepass muss bei der Einreise noch mindestens sechs Monate gültig sein."
+      ],
+      "src": [
+        "Nach Angaben des BMEIA und der offiziellen Visumplattform, Stand: 2. Dezember 2026. Die Regeln können sich ändern; prüfen Sie daher vor der Reise die ",
+        {
+          "t": "Reiseinformationen des BMEIA zu Saudi-Arabien",
+          "href": "https://www.bmeia.gv.at/reise-services/reiseinformation/land/saudi-arabien"
+        },
+        "."
+      ]
+    },
+    {
+      "id": "switzerland",
+      "h": "Mit Schweizer Reisepass: Visum und Einreise",
+      "parts": [
+        "Mit einem Schweizer Reisepass können Sie das elektronische Touristenvisum (eVisa) auf der offiziellen Plattform visa.visitsaudi.com beantragen: Die Schweiz steht dort in der Liste der berechtigten Länder. Das Eidgenössische Departement für auswärtige Angelegenheiten (EDA) verlinkt diese Plattform ebenfalls in seinen Reisehinweisen.",
+        "Auskunft über die Einreisevorschriften – zugelassene Ausweise, Visum usw. – erteilen laut EDA die zuständigen saudischen Botschaften und Konsulate. Während Ihres Aufenthalts müssen Sie sich jederzeit ausweisen können – mit Ihrem Reisepass oder mit einer Fotokopie des Passes, auf der auch das Visum zu sehen ist."
+      ],
+      "src": [
+        "Nach Angaben des EDA und der offiziellen Visumplattform, Stand: 2. Dezember 2026. Die Regeln können sich ändern; prüfen Sie daher vor der Reise die ",
+        {
+          "t": "Reisehinweise des EDA für Saudi-Arabien",
+          "href": "https://www.eda.admin.ch/de/reisehinweise-fuer-saudi-arabien"
+        },
+        "."
+      ]
+    }
+  ],
+  "homeAdvice": [
+    "Lesen Sie vor der Buchung und noch einmal vor der Abreise die aktuellen Reise- und Sicherheitshinweise Ihres Heimatlandes: ",
+    {
+      "t": "Auswärtiges Amt (Deutschland)",
+      "href": "https://www.auswaertiges-amt.de/de/service/laender/saudiarabien-node/saudiarabiensicherheit-202298"
+    },
+    " · ",
+    {
+      "t": "BMEIA (Österreich)",
+      "href": "https://www.bmeia.gv.at/reise-services/reiseinformation/land/saudi-arabien"
+    },
+    " · ",
+    {
+      "t": "EDA (Schweiz)",
+      "href": "https://www.eda.admin.ch/de/reisehinweise-fuer-saudi-arabien"
+    },
+    "."
+  ],
   "intro": {
     "h": "Was erwartet Sie in Al-Ahsa?",
     "parts": [
@@ -306,6 +375,10 @@ export const VISA_DE: VisaGuideContent = {
     "h": "Häufige Fragen zum Besuchsvisum für Saudi-Arabien",
     "items": [
       {
+        "q": "Brauchen Deutsche, Österreicher und Schweizer ein Visum für Saudi-Arabien?",
+        "a": "Deutsche und Österreicher brauchen ein Visum, so das Auswärtige Amt und das österreichische Außenministerium (BMEIA). Alle drei Länder – Deutschland, Österreich und die Schweiz – stehen auf der offiziellen Plattform visa.visitsaudi.com in der Liste der berechtigten Länder für das elektronische Touristenvisum (eVisa). Für Schweizer Staatsangehörige verweist das Eidgenössische Departement für auswärtige Angelegenheiten (EDA) bei den Einreisevorschriften an die saudischen Botschaften und Konsulate. Deutsche und Österreicher brauchen einen Reisepass, der noch mindestens sechs Monate gültig ist. Nach Angaben des Auswärtigen Amts, des BMEIA, des EDA und der offiziellen Visumplattform, Stand: 2. Dezember 2026."
+      },
+      {
         "q": "Wie lange ist das elektronische Touristenvisum für Saudi-Arabien gültig?",
         "a": "Ein Jahr ab Ausstellungsdatum mit mehrfacher Einreise; alle Aufenthalte zusammen dürfen innerhalb der Gültigkeitsdauer höchstens 3 Monate dauern."
       },
@@ -320,10 +393,6 @@ export const VISA_DE: VisaGuideContent = {
       {
         "q": "Darf ich mit einem Touristenvisum die Umra verrichten?",
         "a": "Ja. Die Umra gehört zu den Aktivitäten, die das elektronische Touristenvisum erlaubt; der Hadsch ist ausgenommen."
-      },
-      {
-        "q": "Darf ich mit einem Touristenvisum arbeiten?",
-        "a": "Nein. Das Touristenvisum ist für Tourismus, den Besuch von Veranstaltungen, die Umra und Verwandtenbesuche bestimmt; Arbeit und Studium erlaubt es nicht."
       },
       {
         "q": "Wie lade ich einen Verwandten zu einem Besuch in Al-Ahsa ein?",

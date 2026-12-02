@@ -48,8 +48,8 @@ export const VISA_OFFICIAL_LINKS = {
  *  strangers on every other language page. ru: the Russian consular page that sources the visa-free card. */
 export const VISA_EXTRA_OFFICIAL_LINKS = {
   ru: { kdmidCountry: 'https://www.kdmid.ru/docs/saudi-arabia/information-about-the-country/' },
-  // de: added together with the three country cards (Auswärtiges Amt, BMEIA, EDA pages that source them);
-  // an entry here without its card fails C28 (c) on /de/visa-guide/.
+  // de: the Auswärtiges Amt, BMEIA and EDA pages that source the three country cards (batch seo-geo-de-2026-12/dach-traveller)
+  de: { aaSaudi: 'https://www.auswaertiges-amt.de/de/service/laender/saudiarabien-node/saudiarabiensicherheit-202298', bmeiaSaudi: 'https://www.bmeia.gv.at/reise-services/reiseinformation/land/saudi-arabien', edaSaudi: 'https://www.eda.admin.ch/de/reisehinweise-fuer-saudi-arabien' },
 };
 
 /** Traveller-country cards (homeCountries) a language page carries: all of these ids or none (C28). */

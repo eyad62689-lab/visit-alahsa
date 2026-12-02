@@ -48,6 +48,9 @@ export type VisaGuideContent = {
   /** Optional traveller-country cards after it, same shape and source rule, one per country, in render order.
    *  de: exactly the ids of VISA_HOME_CARD_IDS.de (germany, austria, switzerland) or none (C28). */
   homeCountries?: HomeCountryCard[];
+  /** Optional pointer after the traveller-country cards (de: the travel-advice pages of the three ministries), one
+   *  paragraph; its links must be that language's own official links (VISA_EXTRA_OFFICIAL_LINKS, C28). */
+  homeAdvice?: Rich;
   intro: { h: string; parts: Rich };
   table: { h: string; caption: string; head: [string, string, string, string]; rows: [string, string, string, string][] };
   routes: VisaRoute[];

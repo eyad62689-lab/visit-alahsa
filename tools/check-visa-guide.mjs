@@ -179,7 +179,14 @@ export const RU_EMBASSY = { id: 'russia-embassy', href: 'https://www.kdmid.ru/do
 /** Embassy sections each /<lang>/emergency/ must carry, with the official page that sources each one.
  *  de: empty until the traveller batch delivers the sections (ids germany-embassy, austria-embassy,
  *  switzerland-embassy and their Auswärtiges Amt / BMEIA / EDA hrefs are registered here with the data). */
-export const EMBASSIES = { ru: [RU_EMBASSY], de: [] };
+export const EMBASSIES = {
+  ru: [RU_EMBASSY],
+  de: [
+    { id: 'germany-embassy', href: 'https://saudiarabien.diplo.de/ksa-de/ueber-uns/botschaft' },
+    { id: 'austria-embassy', href: 'https://www.bmeia.gv.at/oeb-riyadh' },
+    { id: 'switzerland-embassy', href: 'https://www.schweiz-saudiarabien.eda.admin.ch/de/kontakte-schweizer-vertretungen' },
+  ],
+};
 /** The registered embassy sections of one language page are present with their source link, and the page
  *  carries no other «…-embassy» section (an unregistered one would publish contacts no check holds). */
 export function checkEmbassies(lang, html) {

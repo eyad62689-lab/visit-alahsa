@@ -145,7 +145,7 @@ const tsOut = `// مولَّد بـtools/translation/apply-visa-guide.mjs من $
 const dataPath = path.join(ROOT, `src/data/visa-guide.${lang}.ts`);
 try { if (read(dataPath).includes('"russia": {') && !tsOut.includes('"russia": {')) { console.error(`${lang}: the current file carries the Russia card and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 // the same for the traveller-country cards (de: homeCountries, merged by hand until a de round step exists here)
-try { if (read(dataPath).includes('"homeCountries": [') && !tsOut.includes('"homeCountries": [')) { console.error(`${lang}: the current file carries homeCountries cards and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
+try { if ((read(dataPath).includes('"homeCountries": [') && !tsOut.includes('"homeCountries": [')) || (read(dataPath).includes('"homeAdvice": [') && !tsOut.includes('"homeAdvice": ['))) { console.error(`${lang}: the current file carries homeCountries cards and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 writeFileSync(dataPath, tsOut);
 
 // ── التسجيل في visa-guide.ts ──
