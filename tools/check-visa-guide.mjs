@@ -6,7 +6,8 @@
 //   (أ) لا عبارة شك أو تعليم («لم يُتحقَّق» وأخواتها) في متن الصفحة.
 //   (ب) لا رسوم ولا عملات: لا «ريال» ولا «دولار» ولا SAR/USD ولا رمز عملة، ولا رقم ملاصق لكلمة رسم.
 //   (ج) كل رابط خارجي في المتن من الروابط الرسمية (VISA_OFFICIAL_LINKS) حرفياً، وكل الروابط
-//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener.
+//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener. ولصفحة لغةٍ روابطها الرسمية الخاصة
+//       (VISA_EXTRA_OFFICIAL_LINKS، الروسية: صفحة القنصلية الروسية) مسموحة ومُلزمة فيها وحدها.
 //   (د) الأسئلة الشائعة بين 5 و7، وكتلة FAQPage في JSON-LD تطابقها سؤالاً وجواباً وترتيباً.
 //   (هـ) 5 روابط داخلية مميزة على الأقل، كلها بشرطة ختامية قبل أي مرساة.
 //   (و) سطر «تاريخ آخر تحديث» وسطر الرسوم العام حاضران حرفياً.
@@ -15,7 +16,7 @@
 //   (ط) العنوان (قبل اسم الموقع) ≤ 60 حرفاً، والوصف 140–160 حرفاً، ولا رقم عربي-هندي.
 import {
   VISA_GUIDE_ALT, VISA_GUIDE_PATH, VISA_LANGS, VISA_UPDATED_LINE, VISA_FEES_LINE, VISA_PREVIEW_NOTE,
-  VISA_OFFICIAL_LINKS, VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits,
+  VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits, visaOfficialLinks,
 } from '../src/lib/visa-guide.mjs';
 import { cutBlocks } from './check-visit-card.mjs';
 
@@ -76,7 +77,9 @@ function checkPage(lang, page, context) {
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 
   // (ج) الروابط الخارجية
-  const official = new Set(Object.values(VISA_OFFICIAL_LINKS));
+  // shared links on every page, plus the page language's own (VISA_EXTRA_OFFICIAL_LINKS): each set is both
+  // the only external links allowed and links that must all be present
+  const official = new Set(visaOfficialLinks(lang));
   const links = anchors(main);
   const ext = links.filter((a) => /^https?:\/\//.test(a.href));
   const strangers = ext.filter((a) => !official.has(a.href));

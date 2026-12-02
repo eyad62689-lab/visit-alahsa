@@ -85,6 +85,13 @@ const jsonLd = [
         <p class="vg-preview-note" role="note" lang="ar" dir="rtl" data-vg-preview-note data-pagefind-ignore>{VISA_PREVIEW_NOTE}</p>
       )}
       <article class="vg-body" data-vg-body>
+        {C.russia && (
+          <section class="card vg-sec" aria-labelledby="vg-russia">
+            <h2 id="vg-russia">{C.russia.h}</h2>
+            {C.russia.parts.map((p) => <p>{p}</p>)}
+            <p class="vg-src">{C.russia.src.map((p) => typeof p === 'string' ? p : <a href={p.href} target="_blank" rel="noopener">{p.t}</a>)}</p>
+          </section>
+        )}
         <section class="card vg-sec" aria-labelledby="vg-intro">
           <h2 id="vg-intro">{C.intro.h}</h2>
           <p>{C.intro.parts.map((p) => typeof p === 'string' ? p : <a href={p.href}>{p.t}</a>)}</p>
