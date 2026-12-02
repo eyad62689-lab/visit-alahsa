@@ -12,6 +12,8 @@ blurb_en: "A mud-plastered house with a wooden door in one of Hofuf’s old lane
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "مقهى بيذانه في الهفوف القديمة، ويعرّف موقعه بنفسه بأنه «جانب قصر إبراهيم». وهو مقهى ومطعم فطور في آنٍ واحد، ويقوم في بيت أحسائي قديم."
 description_en: "The café places itself, in its own words, beside Qasr Ibrahim. It operates as both a café and a breakfast restaurant, housed in an old Al-Ahsa house."
+seoTitle_de: "Baithana: Frühstückscafé im alten Hofuf"
+description_de: "Baithana ist ein Café in einem lehmverputzten Haus im alten Hofuf, nach eigenen Angaben neben Qasr Ibrahim, und stellt sich vor allem mit seinem Frühstück vor."
 alt: "مدخل مقهى بيذانه بجدرانه الطينية وبابه الخشبي في حارة تراثية"
 alt_en: "Baithana’s mud-plastered entrance and wooden door in a heritage lane"
 blurb_zh: "泥墙木门的房子，位于胡富夫老城的一条小巷里。"

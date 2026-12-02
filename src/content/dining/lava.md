@@ -12,6 +12,8 @@ blurb_en: "Dishes arriving hot in iron skillets on marble tables."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "لافا مطعم ومقهى على طريق الخليج في حي العليا بالهفوف، ويجمع الطعام والقهوة والحلويات في مكان واحد. وللعلامة أكثر من موقع في الأحساء."
 description_en: "Lava is a restaurant and café on Al-Khaleej Road in the Al-Olaya district of Hofuf, bringing food, coffee and desserts together in one place."
+seoTitle_de: "Lava: Restaurant und Café in Hofuf"
+description_de: "Lava ist ein Restaurant und Café an der Al-Khaleej-Straße im Stadtteil Al-Olaya von Hofuf und vereint Essen, Kaffee und Süßspeisen an einem Ort."
 alt: "أطباق متنوعة على طاولة رخامية في مطعم لافا"
 alt_en: "Assorted dishes on a marble table at Lava"
 blurb_zh: "菜肴盛在铁煎锅里热腾腾地端上大理石桌。"

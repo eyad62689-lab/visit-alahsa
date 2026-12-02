@@ -11,6 +11,8 @@ blurb: "جلسة تراثية بسقف خشبي تحفظ ملامح المقاه
 blurb_en: "A heritage interior with a wooden ceiling that keeps the feel of the old coffeehouses."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.
 description: "داخل سوق القيصرية التاريخي بالهفوف يقع مقهى السيد، وصاحبه السيد حسن الحسين. ويجمع بين الديوانيات والمجالس الشعبية وعرض القطع الأثرية الأحسائية."
+seoTitle_de: "Al-Sayed Café im Qaisariyah-Souk, Hofuf"
+description_de: "Das Al-Sayed Café im historischen Qaisariyah-Souk von Hofuf wurde im alten Stil errichtet und serviert Volksgerichte, Tee und arabischen Kaffee."
 alt: "الجلسة التراثية بسقفها الخشبي داخل مقهى السيد"
 alt_en: "The heritage interior of Al-Sayed Café with its wooden ceiling"
 blurb_zh: "木质顶棚下的老式座位区，保留着传统咖啡馆的模样。"

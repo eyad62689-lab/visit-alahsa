@@ -447,6 +447,11 @@ const dining = defineCollection({
     blurb_de: z.string().optional(),
     area_de: z.string().optional(),
     alt_de: z.string().optional(),
+    // de <title> core and meta description (de-translation-pipeline), written per venue: the core within the C72
+    // bounds (30–60), the description within 120–160 (C72 ceiling). Without them the de page keeps the composed
+    // title and the card blurb as its description.
+    seoTitle_de: z.string().refine((s) => titleLen(s) >= SEO_LIMITS.titleMin && titleLen(s) <= SEO_LIMITS.titleMax, { message: 'seoTitle_de between 30 and 60 code points (C72 bounds)' }).optional(),
+    description_de: z.string().refine((s) => cp(s) >= DESC_MIN && cp(s) <= SEO_LIMITS.descMax, { message: `description_de between ${DESC_MIN} and ${SEO_LIMITS.descMax} code points` }).optional(),
     // الأوردو: الحقول نفسها بوابةً لدفعتها من خط ur-translation-pipeline حصراً.
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),
@@ -518,6 +523,8 @@ const stay = defineCollection({
     blurb_de: z.string().optional(),
     area_de: z.string().optional(),
     alt_de: z.string().optional(),
+    // de <title> core of the detail page (de-translation-pipeline), within the C72 bounds; without it as before
+    seoTitle_de: z.string().refine((s) => titleLen(s) >= SEO_LIMITS.titleMin && titleLen(s) <= SEO_LIMITS.titleMax, { message: 'seoTitle_de between 30 and 60 code points (C72 bounds)' }).optional(),
     // الأوردو من خط ur-translation-pipeline حصراً — الفرع نفسه بحرفه
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),

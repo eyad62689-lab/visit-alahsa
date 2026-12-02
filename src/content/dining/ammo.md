@@ -12,6 +12,8 @@ blurb_en: "A modern glass façade crowned by its glowing sign."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "آمو مطعم على طريق الملك عبدالله في حي المزروع بالهفوف، افتُتح عام 2024. ويعرّف نفسه بمطبخ عالمي متنوع. ويقدّم البرانش والغداء والعشاء."
 description_en: "Ammo is a restaurant on King Abdullah Road in the Al-Mazrou' district of Hofuf. It opened in 2024. It presents itself around an international kitchen."
+seoTitle_de: "Ammo: Restaurant in Al-Mazrou', Hofuf"
+description_de: "Ammo ist ein Restaurant an der König-Abdullah-Straße im Stadtteil Al-Mazrou' von Hofuf. Es wurde 2024 eröffnet und setzt auf internationale Küche."
 alt: "واجهة مطعم آمو الزجاجية بشعاره المضيء ليلاً"
 alt_en: "Ammo’s glass façade with its illuminated sign at night"
 blurb_zh: "现代风格的玻璃门面，顶端是发光招牌。"

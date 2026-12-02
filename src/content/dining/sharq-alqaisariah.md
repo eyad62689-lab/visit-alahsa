@@ -12,6 +12,8 @@ blurb_en: "An ornate arched gateway opening onto heritage-styled seating."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "في حي الرفعة الشمالية بالهفوف يشغل مطعم شرق مبنى سوق الحميدية التاريخي. واسمه الرسمي «مطعم شرق»، و«القيصرية» تسمية فرعه لا جزء من اسمه."
 description_en: "In North Al-Rifaa in Hofuf, Sharq Restaurant occupies the building of the historic Hamidiyah Souq. Its Al-Ahsa branch was the brand's first."
+seoTitle_de: "Sharq Restaurant im Al-Hamidiyah-Souk, Hofuf"
+description_de: "Im Gebäude des historischen Al-Hamidiyah-Souks in Hofuf bietet Sharq Restaurant die Küche Al-Ahsas in zeitgenössischem Stil – von Hasawi-Reis bis Dattelkuchen."
 alt: "مدخل مطعم شرق القيصرية بقوسه المزخرف وجلساته الخارجية"
 alt_en: "The ornate arched entrance and outdoor seating of Sharq Al-Qaisariyah"
 blurb_zh: "饰有花纹的拱门，通向传统风格的座位区。"

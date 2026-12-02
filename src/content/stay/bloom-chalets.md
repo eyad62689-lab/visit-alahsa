@@ -11,8 +11,11 @@ blurb_en: "A modern-style chalet with a private outdoor pool and a small garden 
 alt: "مسبح شاليهات بلوم ليلاً وجلسة خارجية أمام الواجهة الزجاجية"
 alt_en: "The pool at Bloom Chalets at night, with outdoor seating in front of the glass façade"
 blurb_ru: "Шале в современном стиле с собственным открытым бассейном и небольшим садом, где есть зона отдыха на открытом воздухе."
+blurb_de: "Ein modern gestaltetes Chalet mit eigenem Außenpool und einem kleinen Garten mit Sitzplätzen."
 area_ru: "Бани-Маан, Эль-Хуфуф"
+area_de: "Bani Ma'an, Hofuf"
 alt_ru: "Бассейн Bloom Chalets ночью и зона отдыха на открытом воздухе перед стеклянным фасадом"
+alt_de: "Der Pool von Bloom Chalets bei Nacht, mit Sitzplätzen im Freien vor der Glasfassade"
 img: /img/stay/chalets/bloom-chalets
 maps: "https://maps.google.com/?cid=728309923578450432"
 phone: "+966533969483"

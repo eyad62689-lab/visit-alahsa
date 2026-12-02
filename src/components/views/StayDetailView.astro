@@ -149,7 +149,10 @@ const closed = lv?.status === 'CLOSED_PERMANENTLY' ? C.closedPerm
 // العنوان والوصف لـSEO (ar/en فقط؛ بقية اللغات كما هي): الفهرس يسقط من العنوان إن جاوزت النواة 60،
 // والوصف description المخصّص أو تركيب حتمي «النبذة الموقع · النوع» من بيانات الصفحة المنشورة نفسها.
 const seoLang = ar || lang === 'en';
-const seoTitleCore = seoLang ? facilityTitleCore(name, C.indexName, titleSep(lang)) : `${name} ${titleSep(lang)} ${C.indexName}`;
+// de: the hand-written seoTitle_de when present (de-translation-pipeline); otherwise as before
+const seoTitleCore = seoLang ? facilityTitleCore(name, C.indexName, titleSep(lang))
+  : de && d.seoTitle_de ? d.seoTitle_de
+  : `${name} ${titleSep(lang)} ${C.indexName}`;
 const seoDescription = (ar ? d.description : lang === 'en' ? d.description_en : undefined)
   ?? (seoLang ? composeFacilityDescription(blurb, area, C.kindLabel) : blurb);
 

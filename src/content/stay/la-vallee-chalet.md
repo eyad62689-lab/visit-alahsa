@@ -11,8 +11,11 @@ blurb_en: "Close to central Hofuf, with a pool, a majlis, two bedrooms and indoo
 alt: "مسبح شاليه لافالي عند الغروب"
 alt_en: "The pool at La Vallée Chalet at sunset"
 blurb_ru: "Недалеко от центра Эль-Хуфуфа: бассейн, меджлис (приемный зал), две спальни и парковка на территории."
+blurb_de: "Nahe dem Zentrum von Hofuf: Pool, Madschlis (Empfangsraum), zwei Schlafzimmer und Parkplätze auf dem Gelände."
 area_ru: "Дорога принца Султана, Эль-Хуфуф"
+area_de: "Prinz-Sultan-Straße, Hofuf"
 alt_ru: "Бассейн La Vallée Chalet на закате"
+alt_de: "Der Pool von La Vallée Chalet bei Sonnenuntergang"
 img: /img/stay/chalets/la-vallee-chalet
 maps: "https://maps.google.com/?cid=10354506309384170517"
 phone: "+966568042940"
