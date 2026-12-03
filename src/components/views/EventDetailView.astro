@@ -18,7 +18,8 @@ import Photo from '../Photo.astro';
 import EventEdition from '../EventEdition.astro';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { ui, type Lang } from '../../i18n/ui';
-import { eventsFor, evStatus, evView, type Ev } from '../../data/events';
+import { eventsFor, evStatus, evView, EVENTS_EN, EVENTS_RU, type Ev } from '../../data/events';
+import { titleLen, SEO_LIMITS } from '../../lib/seo-len.mjs';
 import { attractionHref } from '../../lib/routes';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { ogDefault } from '../../lib/og';
@@ -312,6 +313,12 @@ const ru = lang === 'ru';
 const ur = lang === 'ur';
 const de = lang === 'de';
 const tr = lang === 'tr';
+// ru title: the en pattern «X in Al-Ahsa: Season & Location» with the approved ru suffix (palm-village after.seoTitle)
+const RU_SEASON_SUFFIX = ' в Аль-Ахсе: сезон и место проведения';
+if (ru && !EVENTS_RU.find((x) => x.id === 'palm-village')?.after?.seoTitle?.endsWith(RU_SEASON_SUFFIX)) throw new Error('RU_SEASON_SUFFIX is no longer the approved palm-village after-title suffix');
+const enSeo = ru ? EVENTS_EN.find((x) => x.id === ev.id)?.seoTitle : undefined;
+const ruSeason = ru && !ev.seoTitle && enSeo?.endsWith(' in Al-Ahsa: Season & Location') && !/Аль-Ахс|в Эль-|^Сезон/.test(ev.name)
+  && titleLen(`${ev.name}${RU_SEASON_SUFFIX}`) <= SEO_LIMITS.titleMax ? `${ev.name}${RU_SEASON_SUFFIX}` : undefined;
 const listHref = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
 const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/';
 const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
@@ -394,7 +401,7 @@ if (ev.faq?.length) {
     mainEntity: ev.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 }
 ---
-<Base title={`${ev.seoTitle ?? ev.name} ${titleSep(lang)} ${t('site.brand')}`} description={desc} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={(!ev.poster && ev.img) || undefined}>
+<Base title={`${ruSeason ?? ev.seoTitle ?? ev.name} ${titleSep(lang)} ${t('site.brand')}`} description={desc} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={(!ev.poster && ev.img) || undefined}>
   <Header lang={lang} alt={alt} />
   <div class="rbar" aria-hidden="true"></div>
   <main id="main"

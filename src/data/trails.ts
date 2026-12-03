@@ -105,6 +105,8 @@ const L10nSchema = z.strictObject({
   trails: z.record(z.string(), z.strictObject({
     title: z.string().min(1), tagline: z.string().min(1), intro: z.string().min(1),
     hook: z.string().min(1).optional(), tip: z.string().min(1).optional(),
+    // optional per-trail meta description (a final text, used where the language has no composed one)
+    seoDesc: z.string().min(1).optional(),
     stops: z.record(z.string(), StopText),
   })),
 }).superRefine((d, ctx) => {
@@ -132,6 +134,9 @@ export const trailText = (t: Trail, lang: TrailLang): z.infer<typeof TrailText> 
   const { title, tagline, intro, hook, tip } = L10N[lang].trails[t.slug];
   return { title, tagline, intro, hook, tip };
 };
+/** Hand-written meta description of a trail page in a translated language, when its file carries one. */
+export const trailL10nSeoDesc = (t: Trail, lang: TrailLang): string | undefined =>
+  isBase(lang) ? undefined : L10N[lang].trails[t.slug].seoDesc;
 /** اسم المحطة ونصها بلغة الصفحة */
 export const stopText = (t: Trail, s: TrailStop, lang: TrailLang): z.infer<typeof StopText> =>
   isBase(lang) ? s[lang] : L10N[lang].trails[t.slug].stops[s.key];

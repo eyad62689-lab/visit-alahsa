@@ -84,6 +84,15 @@ const t = useTranslations(lang);
 // Google Analytics 4 (GA4). معرّف القياس ثابت للموقع كله.
 const GA_ID = 'G-QB084SK5XJ';
 
+// Yandex Webmaster ownership (meta-tag method): Yandex reads the tag only in the <head> of the site's
+// home page, which is the Arabic root "/". The code is issued per Webmaster account, so it comes from the
+// build environment (Netlify: YANDEX_VERIFICATION), never from the repository. Unset or empty → no tag on
+// any page. A set value must be 8–32 lowercase hex characters, else the build stops (a mistyped code
+// would fail verification silently). Static attributes only, so the CSP (scripts) is not affected.
+const yandexCode = (process.env.YANDEX_VERIFICATION ?? '').trim();
+if (yandexCode && !/^[0-9a-f]{8,32}$/.test(yandexCode)) throw new Error('YANDEX_VERIFICATION must be 8-32 lowercase hex characters');
+const yandexVerification = yandexCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? yandexCode : undefined;
+
 // بصمة الملكية (حماية المحتوى — طبقة ٢): ميتا + JSON-LD + تعليق HTML بمعرّف
 // الصفحة. المعرّف مشتق من المسار بنفس اشتقاق scripts/fingerprint.mjs فيطابق
 // content-fingerprints.json — يُستعمل دليلَ أسبقية عند التقدم ببلاغ سرقة.
@@ -138,6 +147,7 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#006E61" />
+    {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -153,10 +163,10 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
 
     {/* preload لخطّ المتن الحرج المستضاف ذاتياً حسب اللغة (يحمي LCP).
         الصينية بلا preload: خطوطها خطوط نظام (tokens.css) فلا ملف يُحمَّل.
-        والروسية بلا preload كذلك، بقياسٍ لا بإهمال: الملف المحمَّل مسبقاً هنا
-        هو plex-lat-400 ومداه U+0000-00FF (لاتيني) فلا يحمل سيريلياً أصلاً،
-        ومتن /ru/ يُصيَّر من Lora cyrillic — أصلٌ ببصمة يولّدها fontsource وقت
-        البناء، فلا يُحمَّل مسبقاً بلا قياس LCP على /ru/ يبرّره.
+        والروسية تحمّل مسبقاً Lora cyrillic 400 (‏/fonts/lora-cyrillic-400-normal.woff2، الملف
+        العام نفسه في src/styles/fonts.css بلا بصمة): بدونه يلتفّ مسار التنقّل (dh-crumbs) سطرين
+        ما دام اللاتيني وحده محمَّلاً ثم يعود سطراً حين يصل السيريلي — CLS 0.434 على
+        /ru/attractions/jabal-al-qarah/ في الجوال المخنوق، و0.0001 معه (ثلاثة تشغيلات).
         والأوردو بلا preload كذلك (الشرط هنا على العربية تحديداً لا على اتجاه RTL)، بقياس:
         وجه النستعليق المشذَّب 118 كيلوبايت، وتحميله مسبقاً يُدخله مخطط محاكاة LCP مع صورة
         الهيرو في كل تشغيل (LCP المحاكى على الرئيسية الأوردية 4660–4740 مللي ثانية في خمسة
@@ -165,6 +175,8 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
       <link rel="preload" href="/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />
     ) : lang === 'en' ? (
       <link rel="preload" href="/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin />
+    ) : lang === 'ru' ? (
+      <link rel="preload" href="/fonts/lora-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     ) : null}
 
     {preconnect?.map((href) => <link rel="preconnect" href={href} crossorigin />)}

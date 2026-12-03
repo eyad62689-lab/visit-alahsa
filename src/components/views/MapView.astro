@@ -8,6 +8,8 @@ import { getCollection } from 'astro:content';
 import { catLabel, CATEGORY_ORDER } from '../../lib/categories';
 import { attractionHref, staticHref, TRANSPORT_ALL } from '../../lib/routes';
 import { arPlaces } from '../../lib/seo-title';
+import { fillCount, ruPlural } from '../../lib/ru-count';
+import { RU_NOUNS } from '../../data/ru-nouns';
 import { srcsetFor } from '../../lib/images';
 import { DIST_LABELS } from '../../lib/distance';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -92,12 +94,14 @@ const loc = ar
   ? { word: /^\d/.test(arPlacesN) ? arPlacesN.replace(/^\d+ /, '') : null, phrase: arPlacesN, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
   : lang === 'en'
     ? { word: points.length === 1 ? 'place' : 'places', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
-    : null;
+    : ru
+      ? { head: 'Аль-Ахса (или Эль-Хаса) — в Восточной провинции Саудовской Аравии. На карте — ', word: ruPlural(points.length, RU_NOUNS.place), phrase: '', pre: ': воспользуйтесь поиском или выберите категорию, затем нажмите на нужное место. Смотрите также: ', link: 'как добраться до Аль-Ахсы', post: '.', href: TRANSPORT_ALL.ru }
+      : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.map.title');
 const headTitle = hasMeta ? t('meta.map.title') : t('map.title');
-const headDesc = hasMeta ? t('meta.map.desc').replace('{n}', String(points.length)) : leadText;
+const headDesc = hasMeta ? fillCount(t('meta.map.desc'), points.length) : leadText;
 
 const siteUrl = 'https://visit-alahsa.com';
 const jsonLd = [
@@ -116,7 +120,7 @@ const jsonLd = [
       <span class="eyebrow">{t('map.eyebrow')}</span>
       <h1 class="map-title">{mapH1}</h1>
       <p class="map-sum">{loc
-        ? <>{loc.word != null ? <><bdi>{num(points.length)}</bdi> {loc.word}</> : loc.phrase}{loc.pre}<a href={loc.href}>{loc.link}</a>{loc.post}</>
+        ? <>{'head' in loc ? loc.head : null}{loc.word != null ? <><bdi>{num(points.length)}</bdi> {loc.word}</> : loc.phrase}{loc.pre}<a href={loc.href}>{loc.link}</a>{loc.post}</>
         : leadParts
           ? <>{leadParts[0]}<bdi>{num(points.length)}</bdi>{leadParts.slice(1).join(num(points.length))}</>
           : <><bdi>{num(points.length)}</bdi> {leadRaw}</>}</p>

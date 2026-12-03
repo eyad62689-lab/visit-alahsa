@@ -20,7 +20,8 @@
 // - All languages: category, unesco, heroImage, gallery, location, mapUrl, openSite, operatorUrl (when the
 //   hours/fees notice shows), practical[].verified and the Arabic practical label (they gate which rows and
 //   the notice show), slug_ar, slug_en. district counts for ar/en only (nearby restaurants section).
-// - None: head-only fields (seo.place/place_en/benefit, seoTitle/seoTitle_en and description/description_en:
+// - None: head-only fields (seo.place/place_en/benefit, seoTitle/seoTitle_en, description/description_en and
+//   offSeasonDescription/offSeasonDescription_en:
 //   <title> and meta description; sameAs, hoursSpec, fee and the JSON-LD address: JSON-LD only); fields not
 //   rendered on the detail page (practical[].source*, sourceUrl, verifiedAt, nextReview; kicker*, featured,
 //   order, tags: index cards and ordering only); YAML comments.

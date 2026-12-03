@@ -1,0 +1,64 @@
+{
+ "round": 1,
+ "date": "2026-12-01",
+ "batch": "article-qaisariyah-souq-rev1",
+ "on": "qaisariyah-souq.stage5.md",
+ "score": 92,
+ "breakdown": {
+  "accuracy": 29,
+  "nativeness": 26,
+  "termbase_style": 18,
+  "cultural_fit": 9,
+  "structure": 10
+ },
+ "decision": "RETURN",
+ "return_to_stage": 2,
+ "must_fix": [
+  {
+   "where": "Line 28 (D3), body section 凯撒利亚集市在哪里？: 该社称，集市有[14 座入口大门](https://www.spa.gov.sa/N2238945)，[店铺约 422 家](https://www.spa.gov.sa/1880556)。",
+   "problem": "Splitting the link put 有 outside it, so the rendered text reads 有14 座 with no half-width space between the CJK character and the digit, against the site's digit-CJK spacing (有 14 座 everywhere else in the article, including the FAQ and the summary). The blind reader stopped on it (note 6). The stage-5 checks did not catch a digit opening link text after a CJK character.",
+   "fix": "该社称，集市[有 14 座入口大门](https://www.spa.gov.sa/N2238945)，[店铺约 422 家](https://www.spa.gov.sa/1880556)。 (有 back inside the first link text, as in the published line; targets and order unchanged; 36 external links stay.) Stage 5: add a check that no link text beginning with a digit follows a CJK character without a space, and re-run the checklist."
+  },
+  {
+   "where": "Line 114 (D13), closing line after 归根结底: 这座集市大半毁于大火，后来又回来了，至今仍在做买卖。",
+   "problem": "The source says 'mostly consumed by fire' (Arabic أتى الحريق على معظمه). 大半 is read by many Chinese readers as 'a little over half'; the blind reader took it as weaker than the 80% of the newspaper report (note 22). The article states the same fact with 大部分 two lines above (D11, line 110) and in the intro (line 24, 烧掉大部分店铺); one fact should carry one quantifier.",
+   "fix": "这座集市大部分毁于大火，后来又回来了，至今仍在做买卖。 (only 大半 → 大部分; 回来了 stays as the source's motif)"
+  }
+ ],
+ "optional": [
+  {
+   "where": "Line 66 (D8): 据国际古迹遗址理事会的评估，[凯撒利亚集市就是其中之一](…/168727)。",
+   "problem": "就是 adds an emphasis the English 'And … is one of these component parts' does not carry, and the next paragraph opens with 这份决定里就有集市的名字, so 就 sounds twice across the paragraph break.",
+   "fix": "据国际古迹遗址理事会的评估，[凯撒利亚集市是其中之一](https://whc.unesco.org/document/168727)。"
+  }
+ ],
+ "blind_reader_rulings": [
+  {"note": 1, "ruling": "rejected", "text": "Out of scope (line 22 unchanged in the source). 哈萨县县长 is bound; round-2 note 7 of the earlier judge.json."},
+  {"note": 2, "ruling": "rejected", "text": "Out of scope (unchanged lines). 哈萨 / 胡富夫 bound; the source writes 'Hofuf, Al-Ahsa' without stating the relation (earlier judge.json, round-2 notes 6 and 7)."},
+  {"note": 3, "ruling": "rejected", "text": "回来了 / 归来 is the source's motif ('returned', عاد); ruled in the earlier judge.json (round-1 notes 12, 27; round-2 note 3, already with the owner). In the changed lines (D13) 后来又回来了 renders the source's 'that returned' and stays."},
+  {"note": 4, "ruling": "rejected", "text": "Out of scope (line 24 unchanged); earlier judge.json round-1 note 9."},
+  {"note": 5, "ruling": "rejected", "text": "Out of scope (line 28's first sentence did not change). 位于里法阿区西侧 was applied deliberately by the earlier judge (round-2 note 11, E20) for 'on the western side of the district'."},
+  {"note": 6, "ruling": "applied", "text": "Spacing part: 集市[有 14 座入口大门](https://www.spa.gov.sa/N2238945)，[店铺约 422 家](https://www.spa.gov.sa/1880556) — must_fix 1. Second part rejected: the English and Arabic put both counts under one 'The agency states' with two links to two SPA reports; the Chinese follows them, and sources 2 and 3 now name which report carries which count."},
+  {"note": 7, "ruling": "rejected", "text": "Out of scope (FAQ 1 and the hedge paragraph unchanged); earlier judge.json round-1 note 10, round-2 note 5."},
+  {"note": 8, "ruling": "source_defect", "text": "The door that cannot be pictured is already with the owner (earlier judge.json round-1 note 5, round-2 note 1). In this batch the source removed the invitation to look for the kabank (D4, D9), which answers half of that defect; the description of the three pieces is unchanged in the source. 放在这两块门板上 rejected: 上 would be a new fact (ZH-W10)."},
+  {"note": 9, "ruling": "rejected", "text": "沙特 is now in the text (D5, D17) because the source names the paper as Saudi, as the earlier judge's owner observation provided; the reader reports that 沙特 and 报 largely prevent the confusion. A disclaimer about Qatar's 半岛电视台 is not in the source (fact fence). The date of the fire is not computed for the reader (earlier judge.json round-2 note 9)."},
+  {"note": 10, "ruling": "rejected", "text": "Out of scope (line 54's second sentence unchanged); clock times as digits, 清晨 would add to the source (earlier judge.json round-2 note 9)."},
+  {"note": 11, "ruling": "source_defect", "text": "Translation part rejected: 我们没有找到哪一份来源把后两种描述联系起来 renders 'We have not found a source that connects the last two' exactly; the reader's rewording (同一处建筑) would decide what the source leaves open and would break the binding Cheesman hedge (Cheesman does not call the colonnade the Qaisariyah). For the owner: (1) the new paragraph sits in the fire section, after the 2001 report, in the Arabic and the English alike; (2) it classifies Palgrave, Cheesman and the newspaper but not Zwemer (1900), whose description the article also gives; (3) 'connects' does not say what connection is meant (same building? continuity?)."},
+  {"note": 12, "ruling": "rejected", "text": "Out of scope (line 60 unchanged); rebuilt vs restored is the source's ambiguity, already with the owner (earlier judge.json round-2 note 3)."},
+  {"note": 13, "ruling": "rejected", "text": "Out of scope (award line unchanged); earlier judge.json round-2 note 27."},
+  {"note": 14, "ruling": "rejected", "text": "Out of scope; earlier judge.json round-1 notes 14, 17 and round-2 notes 14, 26."},
+  {"note": 15, "ruling": "rejected", "text": "Out of scope; 《哈萨活着的手艺》 is the published title of the linked article (earlier judge.json round-1 note 3, round-2 note 19)."},
+  {"note": 16, "ruling": "rejected", "text": "Out of scope; bookshop as transliterated store name (round-1 note 25, round-2 note 24); 伊斯兰历 then 伊历 is the binding calendar rule (round-1 note 21)."},
+  {"note": 17, "ruling": "rejected", "text": "Out of scope; 凯撒利亚集市 is the bound name (earlier judge.json round-1 note 23)."},
+  {"note": 18, "ruling": "rejected", "text": "Out of scope (name section unchanged); the sentence is the source's (round-1 note 26, round-2 note 15)."},
+  {"note": 19, "ruling": "rejected", "text": "Out of scope: the goods paragraph did not change in the source; recorded only, no earlier ruling on this phrase."},
+  {"note": 20, "ruling": "rejected", "text": "Out of scope; the owner flag '归根结底 vs 小结' for the three history articles is open (earlier judge.json optional 1 and round-2 note 18). A third reader now names it independently; it stays in the owner list."},
+  {"note": 21, "ruling": "rejected", "text": "Out of scope: the summary bullet follows the source ('in the Al-Rifaa district in the centre of Hofuf'); the body says 'western side of the district' (round-2 note 11). Only the counts in that bullet changed (D10)."},
+  {"note": 22, "ruling": "applied", "text": "这座集市大部分毁于大火，后来又回来了，至今仍在做买卖。 — must_fix 2. 大部分 is the article's own quantifier for the same fact (lines 24 and 110) and renders 'mostly' / معظمه; 八成以上 is rejected because the closing line of the source says 'mostly', not 80%."}
+ ],
+ "source_defects_for_owner": [
+  "New paragraph on descriptions of different times (EN/AR, after the mud paragraph): it names Palgrave, Cheesman and the newspaper but not Zwemer (1900), whose description stands in the article; it sits in the fire section, after the 2001 report; and 'connects' / يصل بين does not say what connection is meant. The blind reader read it as 'no source shows that Cheesman's stone colonnade and the mud souq of 2001 are the same building' — a reading the article may or may not intend. All languages.",
+  "Kabank (carried): the invitation to look for the door is gone from the source (good), but the description of the three pieces is unchanged and still cannot be pictured (earlier judge.json, round-1 note 5, round-2 note 1)."
+ ],
+ "notes": "Revision batch on the published article (APPROVE 92, batch article-qaisariyah-souq). Byte check: candidate (LF) compared with the published file stripped of CR: the only hunks are the 16 published lines tied to D1-D17 (D6 and D7 adjacent), plus the new D7 paragraph and its blank line; no other line differs; same EOF (single LF), no BOM; 135 LF-terminated lines = English 136 minus seoDescription. Facts against the source diff, Arabic as arbiter: about 422 → 约 422 家 in FAQ 2, body, summary and source 2 (no 超过 left; 约 + digits per the numeral rule's boundary); FAQ 3 now says the souq is one of the twelve component parts (其中之一 right after 十二处组成部分, bound term in characters) and keeps that the decision names it; body D3 splits the link in the English order (gates → N2238945, shops → 1880556); D4 drops the invitation and says the detail is of the shops; D5 沙特《半岛报》（Al-Jazirah） at first mention, as the earlier judge's owner observation allowed once the source named the paper as Saudi, no 日报; D6 该报 for 'the newspaper'; D7 new standalone paragraph, no causal connector, Palgrave before the renewal, Cheesman's 'new bazaar' colonnade after it (not called the Qaisariyah), the newspaper's 2001 souq, and the 'last two' sentence — exact; D8 the ICOMOS sentence with its link to whc.unesco.org/document/168727, attributed to 国际古迹遗址理事会 without gloss after its first mention; D9 tip removed, list of three; D11 2001 年大部分毁于一场大火 ('a fire consumed most of it'); D12 十二处组成部分之一, and 列入的是绿洲，而不是单独一座集市 kept; D13 see must_fix 2; D14-D16 sources 2/3/6 redistribute the counts and add the component-part claim; D17 link text 沙特《半岛报》. The inscribed property remains the oasis in every sentence. Accuracy 29/30: one point for 大半 against 'mostly' (D13). Nativeness 26/30: the changed spots read naturally (stage-2 rewordings sound); 店铺 repeated across the D4 colon and 就 in D8 are minor; the rest is the prior level. Termbase/style 18/20: all bound forms respected; one point for the digit-CJK spacing break at the D3 link boundary, one carried from the earlier batch (quffa, 归根结底 under open flag). Cultural fit 9/10: 沙特 removes most of the 半岛电视台 collision two readers had hit, and the kabank invitation that could not be followed is gone. Structure 10/10: 36 external links identical in order to the English, 13 internal, 13 headings, 18 sources, 4 FAQ pairs, brackets balanced (stage5-checklist 20/20, confirmed by the hunk count above). Score 92 >= 90, but two wordings must change and the judge does not edit: RETURN. Responsible stage: 2 (大半 was the stage-2 rewording of 大部分; the D3 link boundary came from stage 1 and passed stage 2) — apply exactly the two must_fix strings, pass 3-4 unchanged, stage 5 re-runs the checklist with the new link-boundary check. A fresh blind reader is not required for two literal replacements; the next judge round verifies them byte for byte. For the orchestrator on approval (not done here, no other file modified): the termbase entry 'Al-Jazirah newspaper' (zh 《半岛报》（Al-Jazirah）, note 'No «Saudi» is added…') is outdated now that the source says Saudi; record 沙特《半岛报》（Al-Jazirah） at first mention, 该报 afterwards, link text 沙特《半岛报》, with this batch as the ruling; and add the changed pairs to tm.json."
+}

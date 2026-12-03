@@ -1,0 +1,54 @@
+{
+  "batch": "dining-mubarraz-answer",
+  "lang": "de",
+  "stage": "judge",
+  "round": 1,
+  "score": 96,
+  "breakdown": {
+    "accuracy": 30,
+    "nativeness": 27,
+    "termbase_orthography_style": 20,
+    "fit_for_traveller": 9,
+    "structural_integrity": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_rulings": [
+    { "n": 1, "ruling": "out of scope", "reason": "Qasr Ibrahim answer and the Hofuf cafés answer are published and approved; not part of this batch." },
+    { "n": 2, "ruling": "out of scope", "reason": "Concerns the published answer about cafés in the old town of Hofuf." },
+    { "n": 3, "ruling": "out of scope", "reason": "Concerns the published answer about cafés in the old town of Hofuf." },
+    { "n": 4, "ruling": "rejected", "reason": "For mubarraz.a the second sentence is the translation-memory sentence verbatim and identical to the published Qasr Ibrahim answer on the same page; rewording it here alone would depart from how the page already says the same thing. „Karte“ is the page's established word for the cards, and „ihrem Standort“ (the card's spot) mirrors both sources („each card links to its spot“, «ولكل بطاقة موقعها»). A page-wide change would be a termbase decision, noted under out_of_scope_notes." },
+    { "n": 5, "ruling": "out of scope", "reason": "Concerns the published Qasr Ibrahim answer; the missing genitive -s is a real defect, noted under out_of_scope_notes." },
+    { "n": 6, "ruling": "out of scope", "reason": "Concerns the published red-bread answer; the bakery section was not in the reader's cut." },
+    { "n": 7, "ruling": "out of scope", "reason": "Concerns published answers (traditional dishes, red bread)." },
+    { "n": 8, "ruling": "source", "reason": "Al-Khaleej-Straße is missing from the Hofuf list of where.a, but that list is outside the Al-Mubarraz part and the corrected English and Arabic sources omit it too; nothing is added. The menu sum 26 vs 31 reflects the reader's cut (bakeries and other cards not shown) and is out of scope." },
+    { "n": 9, "ruling": "out of scope", "reason": "„verteilen sich zwischen“ and „das historische Al-Koot-Viertel“ belong to the published part of where.a, which the brief fences; „zwischen“ vs „auf“ is a real idiom point, noted under out_of_scope_notes. The Al-Mubarraz parenthesis itself is not criticised." },
+    { "n": 10, "ruling": "rejected", "reason": "Confirmation only (reads cleanly, count 4 matches the menu and the cards); nothing to apply." },
+    { "n": 11, "ruling": "out of scope", "reason": "Concerns the published hours-and-prices answer." },
+    { "n": 12, "ruling": "out of scope", "reason": "Concerns the published menu labels." }
+  ],
+  "ruling_counts": { "applied": 0, "rejected": 2, "source": 1, "out_of_scope": 9 },
+  "source_defects": [
+    "where.a (en/ar and all languages): the Hofuf list omits Al-Khaleej Road although the Area menu offers it as an option with one place."
+  ],
+  "out_of_scope_notes": [
+    "Qasr Ibrahim answer says „zwei auf dieser Liste“ while the old-town answer places 7st „neben Qasr Ibrahim“; the reader counts three. Check the source wording.",
+    "Qasr Ibrahim answer: „des Al-Koot Heritage Hotel“ lacks the genitive -s („Hotels“).",
+    "where.a published part: „verteilen sich zwischen“ is less idiomatic than „verteilen sich auf“.",
+    "Page-wide: „Jede Karte verlinkt … in Google Maps“ lets „Karte“ be read as „map“; any rewording (e.g. „Eintrag“) must be a termbase/TM decision for the whole page, not this batch."
+  ],
+  "termbase_additions": [],
+  "notes": [
+    "Grammar checked for every count form: „… zeigt 1 Ort: Ceremony.“ (one), „… zeigt 2 Orte: Baking Up und Dot Bakery & Café.“ and „… zeigt 21 Orte: …“ (other). „Ort“ is masculine, bare accusative equals nominative; {option}/{menu} are quoted appositions needing no ending. Each placeholder occurs exactly once.",
+    "„Ort/Orte“ matches the page's own word for the entries („Details zum Ort“, „des jeweiligen Ortes“).",
+    "where.a: only the Al-Mubarraz part differs from the published answer; „an der Ain-Najm-Straße“ kept word for word, „im Al-Salam-Viertel“ as the Ceremony card writes the district; the parentheses keep the inner „und“ apart from „und Al-Qarah“.",
+    "rendered_today re-derived from the build: the names are filled in collection order, which puts Ceremony first (as the blind input shows); the draft's order (8oz Coffee, Baking Up, Ceremony, …) followed the brief's example and was not what the page renders. No string changed."
+  ],
+  "strings_changed": [],
+  "final_strings": {
+    "mubarraz.a": "Die Option „{option}“ im Menü „{menu}“ über den Karten zeigt {count}: {names}. Jede Karte verlinkt zu ihrem Standort in Google Maps.",
+    "where.a": "Sie verteilen sich zwischen Hofuf (das historische Al-Koot-Viertel, das historische Zentrum von Hofuf, das Al-Rifaa-Nord-Viertel, Al-Khalidiyah, Al-Rawdah, Al-Mazrou', Al-Olaya, das Al-Uwaimriyah-Viertel und das Al-Khudud-Viertel), Al-Mubarraz (an der Ain-Najm-Straße und im Al-Salam-Viertel) und Al-Qarah östlich der Oase; jede Karte verlinkt zur genauen Stelle in Google Maps."
+  },
+  "count_forms": { "one": "{n} Ort", "other": "{n} Orte" },
+  "list": { "sep": ", ", "last": " und ", "pair": " und " },
+  "rendered_today": "Die Option „Al-Mubarraz“ im Menü „Gebiet“ über den Karten zeigt 4 Orte: Ceremony, 8oz Coffee, Baking Up und Dot Bakery & Café. Jede Karte verlinkt zu ihrem Standort in Google Maps."
+}

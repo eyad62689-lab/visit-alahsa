@@ -10,6 +10,9 @@ blurb: "مسبح في حديقة مزروعة بالنخيل والنباتات 
 blurb_en: "A pool in a garden planted with palms and climbing plants, with outdoor seating overlooking it."
 alt: "مسبح شاليهات مولان والحديقة نهاراً"
 alt_en: "The pool and garden at Mulan Chalets by day"
+blurb_ru: "Бассейн в саду, засаженном пальмами и вьющимися растениями, и зона отдыха на открытом воздухе с видом на бассейн."
+area_ru: "Эш-Шира аль-Джануби, Эль-Хуфуф"
+alt_ru: "Бассейн и сад Mulan Chalets днем"
 img: /img/stay/chalets/mulan-chalets
 maps: "https://maps.google.com/?cid=12302862499344257143"
 phone: "+966557338643"

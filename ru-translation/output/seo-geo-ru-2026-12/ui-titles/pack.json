@@ -1,0 +1,328 @@
+{
+  "lang": "ru",
+  "batch": "seo-geo-ru-2026-12/ui-titles",
+  "part": "Search-intent titles, meta descriptions, place-named H1s and short UI strings that ar/en received in e608d17 (and earlier SEO work) and ru lacks.",
+  "source": "en = translation source, ar = authority for facts. Sources: src/i18n/ui.ts (ar/en blocks, ru block for neighbours), src/components/views/*.astro, src/data/events.ts, src/data/trails*.json, src/data/stores-directory.*.json. Current ru values read from dist-base (dist-base\\ru\\...).",
+  "date": "2026-12-02",
+  "global_rules": {
+    "title_render": "Every <title> is built by code as `<core> — Visit Al-Ahsa` (titleSep(ru) = U+2014 with spaces, brand suffix 16 chars). The strings below are the CORE only. Core <= 60 characters (all en cores here are <= 60).",
+    "desc_render": "meta description is the string as given. 120-160 characters after {n} substitution.",
+    "h1_render": "Visible H1 on the page hero. No length limit but must stay a heading (first word + proper nouns capitalised, no Title Case, no full stop).",
+    "counts": "{n} is substituted by code with a number computed at build time (it can change when places are added). Either phrase the string so the number does not govern a noun (e.g. «их {n}», «…: {n}») or deliver {one, few, many, other} forms (ru plural categories of Intl.PluralRules; other = fractional, give the few form).",
+    "search_intent": "Titles and descriptions are NOT literal translations: write them for what Russians type (research keywords-names.md Part 1: «что посмотреть», «достопримечательности», «на карте», «оазис», «эль хаса на карте», «аль ахса саудовская аравия»), stating only what the page actually contains (listed per string under `page_has`).",
+    "names": "Termbase forms (binding): Аль-Ахса (ж, склоняется: Аль-Ахсы, в Аль-Ахсе, в Аль-Ахсу); оазис Аль-Ахса (Аль-Ахса не склоняется после «оазис»); Эль-Хуфуф (в Эль-Хуфуфе); Эль-Мубарраз (в Эль-Мубарразе); район Мухайрис (в районе Мухайрис); район Эль-Кут (в районе Эль-Кут); Эль-Укайр (в Эль-Укайре); пляж Эль-Укайр; Исторический порт Эль-Укайр (trail stop name); Джабаль-эль-Кара (несклоняемое; or «гора Эль-Кара» with «гора» declined); Каср-Ибрахим (несклоняемое; «крепость Каср-Ибрахим»); мечеть Джавата (в мечети Джавата); рынок Эль-Кайсария (на рынке Эль-Кайсария); озеро Эль-Асфар; Национальный парк Аль-Ахсы; Восточная провинция; Саудовская Аравия; Арабский залив (owner ruling O-GULF; never bare «Залив», never «Персидский залив»); Google Карты (в Google Картах); Пальмовая деревня; Управление по развитию Аль-Ахсы; муниципалитет Аль-Ахсы; финиковый хлеб / «красный хлеб»; рис Аль-Ахсы; ЮНЕСКО.",
+    "gloss": "«Эль-Хаса» variant: research says both forms are typed («эль хаса на карте», «оазис эль хаса»). It may appear once in a meta description where natural (map page) — never in a <title>/H1. Do not add it elsewhere in this batch.",
+    "style": "вы lowercase; «ёлочки»; — U+2014 with spaces; ranges – U+2013 without spaces (16:00–24:00, ноября–февраля); dates `11 ноября 2026 года`; months lowercase; Latin digits; no U+00A0; no anglicisms (локация, гайд, спот, топ-, хайлайт, дестинация); no invented adjective (ахсайский) — use «Аль-Ахсы»/«в Аль-Ахсе»; no Title Case; no exclamation marks.",
+    "fence": "No fact not in the page's en/ar source or not visible on the page. No hours, fees, distances, dates except those quoted in the string's source."
+  },
+  "strings": {
+    "ui.meta.attractions.title": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.attractions.title'",
+      "render": "<title> core of /ru/attractions/ (AttractionsView: headTitle when Object.hasOwn(ui.ru,'meta.attractions.title'))",
+      "en": "Places to Visit in Al-Ahsa: Tourist Sights & Things to Do",
+      "ar": "أماكن سياحية في الأحساء: معالم تاريخية وطبيعة ومتاحف",
+      "ru_current": "Достопримечательности Аль-Ахсы (core; full title 46 chars)",
+      "page_has": "41 attractions in 5 groups: historic sites, museums, nature, religious sites, experiences & crafts; search; link to the map.",
+      "constraints": "core <= 60; must contain Аль-Ахса; search intent «что посмотреть в Аль-Ахсе», «достопримечательности Аль-Ахсы»."
+    },
+    "ui.meta.attractions.desc": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.attractions.desc'",
+      "render": "meta description of /ru/attractions/ ; code does `.replace('{n}', String(items.length))` (currently 41).",
+      "en": "Places to visit in Al-Ahsa: {n} tourist attractions, from Jabal Al-Qarah’s caves and Qasr Ibrahim to Jawatha Mosque and Al-Uqair, plus museums and a map.",
+      "ar": "أماكن سياحية في الأحساء: {n} معلماً بين مواقع تاريخية ومتاحف ومساجد وطبيعة وتجارب، من كهوف جبل القارة وقصر إبراهيم إلى مسجد جواثا والعُقير، مع خريطة تفاعلية.",
+      "ru_current": "От горы, изрытой пещерами, до порта на берегу Арабского залива — выберите категорию и начните знакомство с оазисом. (115)",
+      "page_has": "the four featured sights are Jabal Al-Qarah, Qasr Ibrahim, Al-Uqair, Jawatha Mosque; museums group; map button.",
+      "constraints": "120-160 chars with n=41 (also valid for any n); keep {n} exactly once; number must not govern a noun unless forms are given."
+    },
+    "ui.meta.leisure.title": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.leisure.title'",
+      "render": "<title> core of /ru/souqs-parks-farms/",
+      "en": "Souqs, Parks & Farms in Al-Ahsa: Shopping & Outings Guide",
+      "ar": "الأسواق والمنتزهات والمزارع في الأحساء: دليل التسوق والتنزه",
+      "ru_current": "Рынки, парки и фермы (core). H1 «Рынки, парки и фермы» stays (C43: H1 = header label).",
+      "page_has": "18 places: souqs (4), parks (11), farms (3).",
+      "constraints": "core <= 60; contains Аль-Ахса; no «гайд»."
+    },
+    "ui.meta.leisure.desc": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.leisure.desc'",
+      "render": "meta description of /ru/souqs-parks-farms/ (no {n})",
+      "en": "Guide to Al-Ahsa’s souqs, parks and farms: from the storied Qaisariyah to the oasis gardens and farms — shop, stroll and taste the bounty of Al-Ahsa.",
+      "ar": "دليل الأسواق والمنتزهات والمزارع في الأحساء: من القيصرية العريقة إلى حدائق الواحة ومزارعها — تسوّق وتنزّه وذُق خيرات الأحساء.",
+      "ru_current": "От старинного рынка Эль-Кайсария до садов и ферм оазиса — ходите за покупками, гуляйте и пробуйте то, чем щедра Аль-Ахса. (121) [= list2.lead, TM]",
+      "constraints": "120-160; may reuse the approved list2.lead wording (TM) and add the place/intent."
+    },
+    "ui.meta.blog.title": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.blog.title'",
+      "render": "<title> core of /ru/blog/ (BlogIndexView)",
+      "en": "Al-Ahsa Blog: Visit Guides, Trails & Oasis History",
+      "ar": "مدونة الأحساء: جدول يوم أو يومين ودليل التسوق والهدايا",
+      "ru_current": "Блог Аль-Ахсы (core)",
+      "page_has": "10 ru posts: «Один день в Аль-Ахсе: маршрут на 24 часа…», «48 часов в Аль-Ахсе: маршрут на два дня…», «Что купить в Аль-Ахсе…» (souvenirs), «Стоит ли ехать в Аль-Ахсу?», «Живые ремёсла Аль-Ахсы…», «Джабаль-эль-Кара: путеводитель…», two lime posts (history, lomi), «Рынок Эль-Кайсария в Аль-Ахсе: история…», «Тарафа ибн аль-Абд и Аль-Ахса…».",
+      "constraints": "core <= 60; contains Аль-Ахса."
+    },
+    "ui.meta.blog.desc": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.blog.desc'",
+      "render": "meta description of /ru/blog/",
+      "en": "Practical guides and stories from the Al-Ahsa oasis — trip plans, experiences, crafts and history, and everything that makes for a fuller visit.",
+      "ar": "أدلة عملية من واحة الأحساء: 24 ساعة في الأحساء و48 ساعة في الأحساء وماذا تشتري من الأحساء وهل تستحق الأحساء الزيارة — اقرأ قبل أن تسافر.",
+      "ru_current": "Практические путеводители и истории из оазиса — планы поездок, впечатления и всё, что сделает вашу поездку насыщеннее. (118, under 120, no place name) [= blog.lead, TM]",
+      "constraints": "120-160; only topics the ru posts listed under meta.blog.title really cover."
+    },
+    "ui.meta.map.title": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.map.title'",
+      "render": "<title> core of /ru/map/",
+      "en": "Al-Ahsa Attractions Map: All Sights on One Interactive Map",
+      "ar": "خريطة الأحساء السياحية التفاعلية: المعالم والمتاحف والمزارع",
+      "ru_current": "Карта достопримечательностей (core)",
+      "page_has": "interactive map with 59 places (attractions + souqs, parks, farms), category filter, search, list, link to 3D terrain map.",
+      "constraints": "core <= 60; search intent «аль-ахса на карте»; no «Эль-Хаса» in the title."
+    },
+    "ui.meta.map.desc": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.map.desc'",
+      "render": "meta description of /ru/map/ ; code `.replace('{n}', String(points.length))` (currently 59 — places incl. souqs/parks/farms).",
+      "en": "Where Al-Ahsa is: an oasis in Saudi Arabia’s Eastern Province, with {n} sights on one interactive map. Search by name or pick a category to open any card.",
+      "ar": "موقع الأحساء على الخريطة: واحة في المنطقة الشرقية من السعودية، و{n} معلماً على خريطتها التفاعلية — ابحث بالاسم أو اختر فئة لتفتح بطاقة أي معلم.",
+      "ru_current": "Ищите достопримечательности на карте оазиса — здесь их 59: выбирайте категорию или пользуйтесь поиском, а затем нажимайте на любой объект в списке или на карте, чтобы открыть его карточку. (188, over 170) [= map.lead.a with {n}]",
+      "constraints": "120-160 with n=59; {n} once, must not govern a noun (neighbour map.lead.a uses «здесь их {n}»); «(Эль-Хаса)» allowed once here (research: «эль хаса на карте»)."
+    },
+    "ui.meta.trails.title": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.trails.title'",
+      "render": "<title> core of /ru/trails/",
+      "en": "Suggested Trails in Al-Ahsa: Routes with Ordered Stops",
+      "ar": "مسارات سياحية في الأحساء: رحلات بمحطات مرتّبة",
+      "ru_current": "Рекомендуемые маршруты (core)",
+      "page_has": "5 suggested trails (3 half-day, 2 full-day); each with ordered stops and sources per stop.",
+      "constraints": "core <= 60; contains Аль-Ахса; «маршрут(ы)» is the site term (nav.trails «Маршруты»), stops = «точки маршрута» (trails.stopsH)."
+    },
+    "ui.meta.trails.desc": {
+      "target": "src/i18n/ui.ts — ru block, new key 'meta.trails.desc'",
+      "render": "meta description of /ru/trails/ ; code `.replace('{n}', String(TRAILS.length))` (currently 5).",
+      "en": "{n} suggested trails linking Al-Ahsa’s landmarks into themed trips, with ordered stops and sources for every stop — pick one that fits your time.",
+      "ar": "{n} مسارات مقترحة تجمع معالم الأحساء في رحلات بموضوع واحد، بمحطات مرتّبة ومصادر لكل محطة — اختر ما يناسب وقتك وابدأ التخطيط.",
+      "ru_current": "Рекомендуемые маршруты по достопримечательностям Аль-Ахсы (5): Маршрут по историческому Эль-Хуфуфу, … (254, over 170) [from trails.ru.json seoDesc]",
+      "constraints": "120-160 with n=5; {n} once; number must not govern a noun (or give forms)."
+    },
+    "ui.list.countLead": {
+      "target": "src/i18n/ui.ts — ru block, new key 'list.countLead'",
+      "render": "Hero lead (direct answer) of /ru/attractions/, replaces list.lead when the key exists; code `.replace('{n}', String(items.length))` (41).",
+      "en": "This guide lists {n} places to visit in Al-Ahsa, from a cave-riddled mountain to a port on the Arabian Gulf — pick a category and start exploring.",
+      "ar": "يضم هذا الدليل {n} معلماً في الأحساء، من الأماكن التراثية والمتاحف إلى جبلٍ مأهولٍ بالكهوف وميناءٍ على الخليج العربي — اختر فئةً وابدأ الاكتشاف.",
+      "ru_current": "От горы, изрытой пещерами, до порта на берегу Арабского залива — выберите категорию и начните знакомство с оазисом. (115) [list.lead, TM]",
+      "constraints": "Hero height: new <= ~127 chars (current 115 + 10%) with n=41. Deliver {one, few, many, other} full-string forms (the noun after {n} agrees with the number), plus note the code helper. Reuse list.lead wording."
+    },
+    "ui.list.top": {
+      "target": "src/i18n/ui.ts — ru block, new key 'list.top'",
+      "render": "Label before the featured-sight links in the hint line: `{list.top} Джабаль-эль-Кара, Каср-Ибрахим, Эль-Укайр и мечеть Джавата. Ищите по названию или просматривайте группы ниже.`",
+      "en": "Top sights:",
+      "ar": "أبرزها:",
+      "constraints": "short label ending with a colon; no «топ-». NOTE for code: topSep() joins with English ', and ' for every non-ar language — ru needs ', ' and ' и ' before the last, no serial comma."
+    },
+    "ui.det.nearDining.h": {
+      "target": "src/i18n/ui.ts — ru block, new key 'det.nearDining.h' (enables the block on ru attraction pages: DetailView.astro:216)",
+      "render": "H2 of the nearby-dining block on attraction pages",
+      "en": "Restaurants and cafés near this site",
+      "ar": "مطاعم ومقاهٍ قرب هذا المعلم",
+      "neighbours": "det.nearby.h «Дополните свой день»; det.nearby.d «Достопримечательности рядом — ими можно продолжить маршрут.»; dining detail sightsH «Достопримечательности поблизости: {district}»; index title «Рестораны и кафе».",
+      "constraints": "heading; block may list cafés/bakeries only, so keep a general wording consistent with «Рестораны и кафе»."
+    },
+    "ui.det.nearDining.note": {
+      "target": "src/i18n/ui.ts — ru block, new key 'det.nearDining.note'",
+      "render": "small note under the cards",
+      "en": "In the same district or listed nearby.",
+      "ar": "في الحيّ نفسه أو مدرجة قربه.",
+      "ctx": "Selection rule in code (lib/nearby.ts): a dining place is shown if it is in the same district as the attraction OR its source explicitly names the attraction as nearby. No distance. Neighbour det.nearby.note «Расстояния приблизительные, по прямой.»",
+      "constraints": "one short sentence, no distance claim."
+    },
+    "ui.det.nearDining.k.restaurant": { "target": "ui.ts ru 'det.nearDining.k.restaurant'", "render": "caption label on a card", "en": "Restaurant", "ar": "مطعم", "neighbours": "DiningDetailView ru kindLabel «Ресторан»" },
+    "ui.det.nearDining.k.cafe": { "target": "ui.ts ru 'det.nearDining.k.cafe'", "render": "caption label on a card", "en": "Café", "ar": "مقهى", "neighbours": "kindLabel «Кафе»" },
+    "ui.det.nearDining.k.bakery": { "target": "ui.ts ru 'det.nearDining.k.bakery'", "render": "caption label on a card", "en": "Bakery", "ar": "مخبز", "neighbours": "kindLabel «Пекарня»" },
+
+    "events.h1": {
+      "target": "src/components/views/EventsView.astro:416 — PageHero title: `lang === 'en' ? 'Al-Ahsa Events' : C.title` → add a ru branch (do NOT change RU.title, which also feeds the breadcrumb/ItemList name)",
+      "render": "H1 of /ru/events/",
+      "en": "Al-Ahsa Events",
+      "ar": "فعاليات الأحساء ومهرجاناتها",
+      "ru_current": "Фестивали и мероприятия",
+      "constraints": "add the place, keep the approved RU.title wording; not tied to a nav label by C43."
+    },
+    "events.seoTitle": {
+      "target": "src/components/views/EventsView.astro — RU block `seoTitle`",
+      "render": "<title> core of /ru/events/",
+      "en": "Al-Ahsa festivals & events: seasons of the oasis year-round",
+      "ar": "فعاليات الأحساء ومهرجاناتها: مواسم الواحة على مدار العام",
+      "ru_current": "Фестивали и мероприятия — сезоны оазиса круглый год (51; no place name)",
+      "constraints": "core <= 60; add Аль-Ахса; description (159, has the place) stays unchanged."
+    },
+    "trails.h1": {
+      "target": "src/components/views/TrailsIndexView.astro:43 — heroTitle: add a ru branch",
+      "render": "H1 of /ru/trails/",
+      "en": "Al-Ahsa Trails",
+      "ar": "مسارات الأحساء",
+      "ru_current": "Рекомендуемые маршруты (= trails.title, also ItemList/breadcrumb name — keep that key unchanged)",
+      "constraints": "short heading with the place."
+    },
+    "map.h1": {
+      "target": "src/components/views/MapView.astro:88 — mapH1: add a ru branch (keep map.title for breadcrumb)",
+      "render": "H1 of /ru/map/",
+      "en": "Al-Ahsa Attractions Map",
+      "ar": "خريطة معالم الأحساء",
+      "ru_current": "Карта достопримечательностей",
+      "constraints": "heading with the place."
+    },
+    "tmap.seoCore": {
+      "target": "src/components/views/TerrainMapView.astro:90 — seoCore: add a ru branch",
+      "render": "<title> core of /ru/terrain-map/",
+      "en": "Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes",
+      "ar": "الخريطة التضاريسية للأحساء: جبل القارة والنخيل والرمال",
+      "ru_current": "Карта рельефа (13; no place)",
+      "page_has": "tmap.lead (ru, approved): «Рельеф оазиса: Джабаль-эль-Кара (гора Эль-Кара), пальмовые рощи и дюны на востоке — и каждая достопримечательность на своём месте.»",
+      "constraints": "core <= 60; description (= tmap.lead, 130) stays."
+    },
+    "tmap.h1": {
+      "target": "src/components/views/TerrainMapView.astro:103 — h1: add a ru branch",
+      "render": "H1 of /ru/terrain-map/",
+      "en": "Al-Ahsa Terrain Map",
+      "ar": "خريطة تضاريس الأحساء",
+      "ru_current": "Карта рельефа",
+      "constraints": "heading with the place."
+    },
+    "stay.title": {
+      "target": "src/components/views/StayView.astro:304 — pageTitle: give ru its own core instead of C.title",
+      "render": "<title> core of /ru/stay/",
+      "en": "Where to Stay in Al-Ahsa: Hotels in Hofuf and Al-Uqair",
+      "ar": "إقامتك في الأحساء: فنادق ونُزل وشاليهات بمسابح خاصة",
+      "ru_current": "Где остановиться (core; H1 «Где остановиться» stays — C43 ties it to nav.stay)",
+      "page_has": "ru page shows 2 places only: Al-Koot Heritage Hotel (heritage inn, Al-Kut district, old Hofuf) and a hotel on the Al-Uqair coast. The 11 chalets are not shown in ru (no blurb_ru).",
+      "constraints": "core <= 60; contains Аль-Ахса; must not promise chalets."
+    },
+    "stay.desc": {
+      "target": "src/components/views/StayView.astro:308 — description: give ru its own string instead of C.heroSum",
+      "render": "meta description of /ru/stay/",
+      "en": "Hotels and chalets in Al-Ahsa: a heritage inn in Hofuf’s Al-Koot district, a hotel on the Al-Uqair coast and eleven chalets, with photos and map locations.",
+      "ar": "فنادق الأحساء وشاليهاتها: نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وأحد عشر شاليهاً في الهفوف، بالصور ومواقع خرائط قوقل وأزرار التواصل.",
+      "ru_current": "Места для ночлега в Аль-Ахсе — от исторического гостевого дома в старом городе до отеля на побережье Эль-Укайр, у каждого своё фото и точка на Google Картах. Список описательный, а не рекомендательный, и постоянно пополняется. (226)",
+      "constraints": "120-160; describe only the 2 places the ru page shows. Also deliver variant B (for when the chalet batch makes ru show 13 places) mirroring en with «11 шале»."
+    },
+    "dining.title": {
+      "target": "src/components/views/DiningView.astro:621 — pageTitle: give ru its own core instead of C.title",
+      "render": "<title> core of /ru/restaurants-cafes/",
+      "en": "Al Ahsa Restaurants & Cafés: 31 Places in and around Hofuf",
+      "ar": "مطاعم ومقاهي الأحساء: 31 مكاناً في الهفوف وما حولها",
+      "ru_current": "Рестораны и кафе (core; H1 stays — C43)",
+      "page_has": "31 places (11 restaurants, 17 cafés, 3 red-bread bakeries — counts derived from data and may change) in Hofuf, Al-Mubarraz, Al-Qarah and beyond; photo + Google Maps pin for each.",
+      "constraints": "core <= 60; contains Аль-Ахса; prefer no hard-coded count (count is data-derived) — if a number is used, give it as {n} with forms."
+    },
+    "dining.desc": {
+      "target": "src/components/views/DiningView.astro:625 — description: ru string instead of C.heroSum",
+      "render": "meta description of /ru/restaurants-cafes/",
+      "en": "Where to eat in Al Ahsa: 11 restaurants, 17 cafés and 3 red-bread bakeries across Hofuf, Al-Mubarraz, Al-Qarah and beyond, with photos and Google Maps pins.",
+      "ar": "مطاعم ومقاهي الأحساء في دليل واحد: 11 مطعماً و17 مقهى و3 مخابز للخبز الأحمر في الهفوف والمبرز والقارة وما حولها، بالصور ومواقعها على خرائط قوقل.",
+      "ru_current": "Ваш путеводитель по кухне Аль-Ахсы: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и в округе — … (323)",
+      "constraints": "120-160; no hard-coded counts (they are data-derived; a stale number would be a false fact); reuse approved heroSum wording."
+    },
+    "plan.seoTitle": {
+      "target": "src/components/views/PlanTripView.astro — RU block `seoTitle` (line 314)",
+      "render": "<title> core of /ru/plan-your-trip/",
+      "en": "Plan your trip to Al-Ahsa: getting there, best time and tips",
+      "ar": "خطّط لرحلتك إلى الأحساء: الوصول وأفضل وقت وجدول سياحي",
+      "ru_current": "План поездки: как добраться, лучшее время и советы (50; no place)",
+      "constraints": "core <= 60; add Аль-Ахса (в Аль-Ахсу); description (158, has place) stays."
+    },
+    "stores.seo.meta_description": {
+      "target": "src/data/stores-directory.ru.json — seo.meta_description",
+      "render": "meta description of /ru/online-stores/",
+      "en": "Discover online stores selling authentic Al-Ahsa products, from dates and handicrafts to coffee and Hasawi rice, in one directory that takes you to each store.",
+      "ar": "اكتشف المتاجر الإلكترونية لبيع منتجات الأحساء الأصلية من التمور والحرف اليدوية والقهوة والأرز الحساوي، في دليل واحد يوصلك إلى كل متجر مباشرة.",
+      "ru_current": "Найдите интернет-магазины с подлинными товарами Аль-Ахсы — от фиников и ремесленных изделий до риса Аль-Ахсы и кофе — в одном каталоге, где каждая ссылка сразу ведёт в нужный магазин. (183, over 170)",
+      "constraints": "120-160; shorten the approved text, keep its terms; title stays."
+    },
+
+    "ev.palm-village.seoTitle": {
+      "target": "src/data/events.ts — TEXT_RU['palm-village'].seoTitle (new field)",
+      "render": "<title> core of /ru/events/palm-village/ while the edition runs (until endISO 2027-02-28)",
+      "en": "Palm Village 2026–2027 Season: 11 November – 28 February",
+      "ar": "فعالية قرية النخيل 2026–2027: من 11 نوفمبر إلى 28 فبراير",
+      "ru_current": "Пальмовая деревня (duplicate of /ru/attractions/palm-village/ title)",
+      "facts": "TEXT_RU time: «11 ноября 2026 года – 28 февраля 2027 года»; EVENT_META startISO 2026-11-11, endISO 2027-02-28.",
+      "constraints": "core <= 60; distinct from the attraction page title «Пальмовая деревня»."
+    },
+    "ev.palm-village.seoDesc": {
+      "target": "src/data/events.ts — TEXT_RU['palm-village'].seoDesc (new field)",
+      "render": "meta description of /ru/events/palm-village/ while the edition runs",
+      "en": "The new Palm Village season in Muhairis, Al-Mubarraz: 11 November 2026 – 28 February 2027, daily 4 pm – 12 midnight. Book your ticket on this page.",
+      "ar": "موسم قرية النخيل الجديد في حي محيرس بالمبرز من 11 نوفمبر 2026م إلى 28 فبراير 2027م، يومياً 4 م – 12 منتصف الليل، واحجز تذكرتك من رابط الحجز في الصفحة.",
+      "ru_current": "Пальмовая деревня. Район Мухайрис, Эль-Мубарраз. Зима. 11 ноября 2026 года – 28 февраля 2027 года. Финиковые лавки. Местные рестораны и кафе. (141, generated)",
+      "facts": "TEXT_RU hours «Ежедневно 16:00–24:00»; place «Район Мухайрис, Эль-Мубарраз»; the page has the booking button (ticketK).",
+      "constraints": "120-160; dates/hours only as in the source; no price (en desc has none)."
+    },
+    "ev.palm-village.after.seoTitle": {
+      "target": "src/data/events.ts — TEXT_RU['palm-village'].after.seoTitle (new field)",
+      "render": "<title> core after 2027-02-28 (evView swaps in after.*). REQUIRED: without it evView keeps the dated seoTitle after the edition ends (`ev.after.seoTitle ?? ev.seoTitle`).",
+      "en": "Palm Village Event in Al-Ahsa: Season & Location",
+      "ar": "فعالية قرية النخيل بالأحساء: الموسم والموقع",
+      "constraints": "core <= 60; no dates; distinct from the attraction title."
+    },
+    "ev.palm-village.after.seoDesc": {
+      "target": "src/data/events.ts — TEXT_RU['palm-village'].after.seoDesc (new field)",
+      "render": "meta description after 2027-02-28. REQUIRED for the same reason (`ev.after.seoDesc ?? ev.seoDesc`).",
+      "en": "Palm Village — Muhairis district, Al-Mubarraz. Winter. Date shops, Local restaurants & cafés, Artisan pavilions (palm-frond crafts).",
+      "ar": "قرية النخيل — حي محيرس، المبرز. الشتاء. متاجر التمور، مطاعم ومقاهٍ محلية، أجنحة الحرفيين (الخوصيات)، تسويق المنتجات الريفية.",
+      "facts": "TEXT_RU after.time «Примерно в ноябре–феврале»; acts «Финиковые лавки», «Местные рестораны и кафе», «Павильоны ремесленников (изделия из пальмовых листьев)», «Продажа сельской продукции»; org «Управление по развитию Аль-Ахсы, муниципалитет Аль-Ахсы».",
+      "constraints": "120-160; no dates, no hours, no booking."
+    },
+
+    "trail.historic-hofuf.seoDesc": {
+      "target": "Trail page /ru/trails/historic-hofuf/ meta description. Code today: TrailView uses trailSeo() (ar/en only) else tx.tagline. Integrator: either extend trailSeo to ru or add a ru seoDesc per trail.",
+      "en": "Urban heritage at the heart of the old city. This trail threads through old Hofuf, between Al-Kut quarter and Souq Al-Qaisariya. Suggested duration: half day.",
+      "ar": "التراث العمراني في قلب المدينة القديمة. يجول هذا المسار في وسط الهفوف القديم بين حي الكوت وسوق القيصرية. المدة المقترحة: نصف يوم. التنقّل: سيراً على الأقدام.",
+      "ru_current": "Архитектурное наследие в сердце старого города (46)",
+      "ru_own_text": "tagline «Архитектурное наследие в сердце старого города»; intro begins «Маршрут проходит по старому центру Эль-Хуфуфа, между районом Эль-Кут и рынком Эль-Кайсария: …»; labels trails.duration «Сколько времени отвести», half-day «Полдня», trails.mode «Как передвигаться», walking «Пешком». The en/ar desc uses the seoClause (intro clause) instead of stop names because a stop is temporarily closed — do the same.",
+      "constraints": "120-160; built only from tagline, intro clause, duration, mode."
+    },
+    "trail.oasis-and-springs.seoDesc": {
+      "target": "/ru/trails/oasis-and-springs/ meta description (see historic-hofuf note)",
+      "en": "Rural life among palms and irrigation channels. 2 stops: Oasis Groves & Rural Farms and Natural Springs. Suggested duration: half day. Getting around: by car.",
+      "ar": "الحياة الريفية بين النخيل وقنوات الري. محطتان: بساتين الواحة والمزارع الريفية ثم العيون الطبيعية. المدة المقترحة: نصف يوم. التنقّل: بالسيارة.",
+      "ru_current": "Сельская жизнь среди пальм и оросительных каналов (49)",
+      "ru_own_text": "tagline as current; stops «Рощи оазиса и деревенские хозяйства», «Природные источники»; half-day «Полдня»; driving «На автомобиле».",
+      "constraints": "120-160."
+    },
+    "trail.al-asfar-and-national-park.seoDesc": {
+      "target": "/ru/trails/al-asfar-and-national-park/ meta description",
+      "en": "A forest that held back the sands, and a lake among the dunes. 2 stops: Al-Ahsa National Park and Al-Asfar Lake. Suggested duration: full day.",
+      "ar": "غابة صدّت الرمال وبحيرة وسط الكثبان. محطتان: متنزه الأحساء الوطني ثم بحيرة الأصفر. المدة المقترحة: يوم كامل. التنقّل: سيارة دفع رباعي.",
+      "ru_current": "Лес, остановивший пески, и озеро среди дюн (42)",
+      "ru_own_text": "stops «Национальный парк Аль-Ахсы», «Озеро Эль-Асфар»; full-day «Целый день»; 4x4 «На полноприводном автомобиле».",
+      "constraints": "120-160. Do not add the «Жёлтое озеро» gloss here (it belongs to the Asfar page body)."
+    },
+    "trail.al-uqair-coast.seoDesc": {
+      "target": "/ru/trails/al-uqair-coast/ meta description",
+      "en": "Where sea trade met the history of the state. 2 stops: Al-Uqair Historic Port and Al-Uqair Beach. Suggested duration: full day. Getting around: by car.",
+      "ar": "حيث التقت تجارة البحر بتاريخ الدولة. محطتان: ميناء العقير التاريخي ثم شاطئ العقير. المدة المقترحة: يوم كامل. التنقّل: بالسيارة.",
+      "ru_current": "Где морская торговля встретилась с историей государства (55)",
+      "ru_own_text": "stops «Исторический порт Эль-Укайр», «Пляж Эль-Укайр»; full-day «Целый день»; driving «На автомобиле».",
+      "constraints": "120-160."
+    },
+    "trail.qarah-and-jawatha.seoDesc": {
+      "target": "/ru/trails/qarah-and-jawatha/ meta description — OPTIONAL (72 chars today: not in the audit's <70 list but under 120; included so a ru trailSeo covers all five)",
+      "en": "Caves, pottery and early Islamic heritage in the eastern villages. 3 stops: Jabal Al-Qarah, Dougha Al-Gharash Pottery and Jawatha Mosque & Archaeological Site.",
+      "ar": "كهوف وفخار وأثر إسلامي مبكر في القرى الشرقية. 3 محطات: جبل القارة، دوغة الغراش للفخار ثم مسجد جواثا وموقعه الأثري. المدة المقترحة: نصف يوم. التنقّل: بالسيارة.",
+      "ru_current": "Пещеры, гончарное ремесло и раннеисламский памятник в восточных деревнях (72)",
+      "ru_own_text": "stops «Джабаль-эль-Кара», «Гончарная мастерская Дуга-эль-Гараш», «Мечеть Джавата и археологический памятник»; half-day «Полдня»; driving «На автомобиле».",
+      "constraints": "120-160."
+    }
+  },
+  "unchanged_by_audit": {
+    "note": "Hubs in the brief's list where the audit (findings 1 and 11) shows no defect: recorded, no new text proposed.",
+    "food": "title «Кухня Аль-Ахсы» (has place) · desc 150 · H1 «Кухня Аль-Ахсы» (= en «Al-Ahsa Cuisine»)",
+    "fruits": "title «Сезонные плоды Аль-Ахсы» · desc 154 · H1 same",
+    "getting-around": "title core «Транспорт в Аль-Ахсе: самолёт, поезд и автобус» (46) · desc 160 · H1 «Транспорт и передвижение в Аль-Ахсе»",
+    "emergency": "title core «Экстренная помощь в Аль-Ахсе: скорая и службы безопасности» (58 ≤ 60; full 74 is the audit's nice-to-have >70) · desc 129 · H1 has place",
+    "unesco": "title core 54 · desc 153 · H1 has place",
+    "visa-guide": "title core 60 (full 76, nice-to-have) · desc 159 · H1 has place",
+    "online-stores": "title «Покупайте товары Аль-Ахсы онлайн» kept; only the description (183) is in this batch",
+    "events": "desc 159 kept",
+    "plan-your-trip": "desc 158 kept; H1 «Всё необходимое перед поездкой» (en H1 «Everything you need before you go» has no place either) kept",
+    "terrain-map": "desc = tmap.lead 130 kept"
+  }
+}

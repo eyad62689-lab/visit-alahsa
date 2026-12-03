@@ -10,6 +10,9 @@ blurb: "شاليه فيه مسبح وحديقة، وجلسات خارجية ود
 blurb_en: "A chalet with a pool, a garden, and indoor and outdoor seating."
 alt: "مسبح شاليه بونسيانا والحديقة المحيطة به"
 alt_en: "The pool and surrounding garden at Poinciana Chalet"
+blurb_ru: "Шале с бассейном, садом и зонами отдыха на улице и в помещении."
+area_ru: "Эль-Хуфуф, рядом с дорогой на Катар"
+alt_ru: "Бассейн Poinciana Chalet и сад вокруг него"
 img: /img/stay/chalets/poinciana-chalet
 maps: "https://maps.google.com/?cid=3513852517088321100"
 phone: "+966533833390"
