@@ -11,11 +11,6 @@ const field = (f, k) => {
   const line = rd(f).split(/\r?\n/).find((l) => l.startsWith(`${k}: "`));
   return line ? JSON.parse(line.slice(k.length + 2)) : null;
 };
-const faqField = (f, k, i) => {
-  const ls = rd(f).split(/\r?\n/).filter((l) => l.trimStart().startsWith(`${k}: "`));
-  const l = ls[i]?.trimStart();
-  return l ? JSON.parse(l.slice(k.length + 2)) : null;
-};
 
 const A = 'src/content/attractions/';
 const items = [

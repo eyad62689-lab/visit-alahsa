@@ -31,7 +31,6 @@ const pick = (line, key) => {
 
 const dar = read('dar-alturath');
 const uqb = read('uqair-beach');
-const hub = read('hubaish');
 const sal = read('salwa-beach');
 
 // ---------- existing German (kept) ----------
@@ -44,8 +43,6 @@ const uqbBodyEn = fm(uqb, 'body_en');
 const darHours = practicalLine(dar, 'المواعيد');
 const darFees = practicalLine(dar, 'الرسوم');
 const salHours = practicalLine(sal, 'المواعيد');
-const salFees = practicalLine(sal, 'الرسوم');
-const hubFees = practicalLine(hub, 'الرسوم');
 
 // ---------- stage texts ----------
 const H2 = '## Weitere Kulturerbe-Museen in Al-Ahsa';
