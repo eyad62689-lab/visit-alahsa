@@ -19,7 +19,7 @@ export function joinDe(items: string[]): string {
 // Hub answers (batch seo-geo-de-2026-12/hub-answers, de-final.json nouns / groupLabels): [one, other] for deNum.
 export const DE_HUB_NOUNS = {
   place: ['Ort', 'Orte'],
-  annualEvent: ['jährliche Veranstaltung', 'jährliche Veranstaltungen'],
+  annualEvent: ['alljährliche Veranstaltung', 'alljährliche Veranstaltungen'],
   restaurant: ['Restaurant', 'Restaurants'],
   cafe: ['Café', 'Cafés'],
   bakery: ['Bäckerei für rotes Brot', 'Bäckereien für rotes Brot'],

@@ -1,0 +1,95 @@
+{
+  "batch": "seo-geo-de-2026-12/polish-r2",
+  "base": "23257b8",
+  "items": [
+    {
+      "id": "A-P2-1.sahood.answer_de",
+      "target": "src/content/attractions/sahood.md",
+      "source": "language-review-A-r2 P2-1",
+      "old": "Die Kommission für Kulturerbe hat sie restauriert. Heute",
+      "new": "Die Kommission für Kulturerbe hat die Festung restauriert. Heute",
+      "applied": true
+    },
+    {
+      "id": "A-P2-2.hamidiyah.body_de+faq.a_de",
+      "target": "src/content/attractions/hamidiyah-souq.md",
+      "source": "language-review-A-r2 P2-2",
+      "count": 2,
+      "old": "restauriert, während der Qaisariyah-Souk wiederaufgebaut wurde; dabei entstand auch der Handwerker-Souk.",
+      "new": "restauriert; zugleich wurde der Qaisariyah-Souk wiederaufgebaut, und der Handwerker-Souk entstand.",
+      "applied": true
+    },
+    {
+      "id": "A-P2-3.lemon-farm.practical.hours.value_de",
+      "target": "src/content/attractions/lemon-farm.md",
+      "source": "language-review-A-r2 P2-3",
+      "old": "In den Anbausaisons täglich 16:00–21:30 Uhr",
+      "new": "In der Anbausaison täglich 16:00–21:30 Uhr",
+      "applied": true
+    },
+    {
+      "id": "A-P2-4.jawatha-mosque.answer_de",
+      "target": "src/content/attractions/jawatha-mosque.md",
+      "source": "language-review-A-r2 P2-4",
+      "old": "Der Eintritt ist frei. Park nebenan: 8–24 Uhr",
+      "new": "Der Eintritt ist frei. Jawatha-Park nebenan: 8–24 Uhr",
+      "applied": true
+    },
+    {
+      "id": "B-P1a.events.annualEvent",
+      "target": "src/data/de-nouns.ts",
+      "source": "language-review-B-r2 P1 (minimal option)",
+      "old": "annualEvent: ['jährliche Veranstaltung', 'jährliche Veranstaltungen'],",
+      "new": "annualEvent: ['alljährliche Veranstaltung', 'alljährliche Veranstaltungen'],",
+      "applied": true
+    },
+    {
+      "id": "B-P1b.events.answerDe.exClause",
+      "target": "src/components/views/EventsView.astro",
+      "source": "language-review-B-r2 P1 (minimal option: drops the doubled «die Veranstaltungen»)",
+      "old": ", darunter ${exDe.length === 1 ? 'die Veranstaltung' : 'die Veranstaltungen'} ${joinDe(exDe.map((n) => `„${n}“`))}",
+      "new": ", darunter ${joinDe(exDe.map((n) => `„${n}“`))}",
+      "applied": true
+    },
+    {
+      "id": "B-P2.plan.C.de.lead",
+      "target": "src/components/views/PlanTripView.astro",
+      "source": "language-review-B-r2 P2",
+      "old": "Höhepunkte; in zwei Tagen sehen Sie",
+      "new": "Höhepunkte; an zwei Tagen sehen Sie",
+      "applied": true
+    },
+    {
+      "id": "B-P3.dining.koud.seoTitle_de",
+      "target": "src/content/dining/koud.md",
+      "source": "language-review-B-r2 P3",
+      "old": "seoTitle_de: \"Restaurant und Café Code in Hofuf\"",
+      "new": "seoTitle_de: \"Restaurant und Café „Code“ in Hofuf\"",
+      "applied": true
+    },
+    {
+      "id": "B-P4.unesco.de.page.lead",
+      "target": "src/data/unesco-components-i18n.ts",
+      "source": "language-review-B-r2 P4",
+      "old": "so vor, wie sie aufgenommen wurden.",
+      "new": "so vor, wie sie eingetragen sind.",
+      "applied": true
+    },
+    {
+      "id": "B-P5a.visa.home.switzerland.p2",
+      "target": "src/data/visa-guide.de.ts",
+      "source": "language-review-B-r2 P5",
+      "old": "erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Während Ihres Aufenthalts",
+      "new": "erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Klären Sie Visumpflicht und Passgültigkeit daher vor der Reise mit der saudischen Vertretung. Während Ihres Aufenthalts",
+      "applied": true
+    },
+    {
+      "id": "B-P5b.visa.faq.dach1.a",
+      "target": "src/data/visa-guide.de.ts",
+      "source": "language-review-B-r2 P5",
+      "old": "erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Nach Angaben des Auswärtigen Amts",
+      "new": "erteilen laut EDA die zuständigen Botschaften und Konsulate Saudi-Arabiens. Klären Sie Visumpflicht und Passgültigkeit daher vor der Reise mit der saudischen Vertretung. Nach Angaben des Auswärtigen Amts",
+      "applied": true
+    }
+  ]
+}

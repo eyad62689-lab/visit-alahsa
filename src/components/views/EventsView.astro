@@ -47,7 +47,7 @@ const exRu = firstTwo(EVENTS_RU);
 const answerRu = `На этой странице — ${ruCount(EVENTS_RU.filter((e) => !e.oneOff).length, RU_NOUNS.annualEvent)} в Аль-Ахсе${exRu.length ? `, в том числе ${joinRu(exRu.map((n) => `«${n}»`))}` : ''}${EVENTS_RU.some((e) => e.oneOff) ? ', а также временные мероприятия, как только о них объявят' : ''}; у каждого указаны сезон, место проведения и организаторы.`;
 // de: the same rule over the German event list
 const exDe = firstTwo(EVENTS_DE);
-const answerDe = `Diese Seite stellt ${deNum(EVENTS_DE.filter((e) => !e.oneOff).length, DE_HUB_NOUNS.annualEvent)} in Al-Ahsa vor${exDe.length ? `, darunter ${exDe.length === 1 ? 'die Veranstaltung' : 'die Veranstaltungen'} ${joinDe(exDe.map((n) => `„${n}“`))}` : ''}${EVENTS_DE.some((e) => e.oneOff) ? ', dazu befristete Veranstaltungen, sobald sie angekündigt sind' : ''}; zu jeder nennt sie Saison, Ort und Veranstalter.`;
+const answerDe = `Diese Seite stellt ${deNum(EVENTS_DE.filter((e) => !e.oneOff).length, DE_HUB_NOUNS.annualEvent)} in Al-Ahsa vor${exDe.length ? `, darunter ${joinDe(exDe.map((n) => `„${n}“`))}` : ''}${EVENTS_DE.some((e) => e.oneOff) ? ', dazu befristete Veranstaltungen, sobald sie angekündigt sind' : ''}; zu jeder nennt sie Saison, Ort und Veranstalter.`;
 
 const C = localize(lang, {
   ar: {
