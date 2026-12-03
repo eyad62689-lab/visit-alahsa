@@ -31,7 +31,7 @@ function run(de) {
   const h2d = (D.body.match(/^## /gm) || []).length, h2e = (E.body.match(/^## /gm) || []).length;
   t('12 ## headings', h2d === 12 && h2e === 12, `${h2d}/${h2e}`);
   const xd = extLinks(de), xe = extLinks(en);
-  t('47 external links', xd.length === 47 && xe.length === 47, `${xd.length}/${xe.length}`);
+  t('48 external links', xd.length === 48 && xe.length === 48, `${xd.length}/${xe.length}`);
   t('external links identical in order', xd.length === xe.length && xd.every((u, i) => u === xe[i]));
   const il = intLinks(D.body);
   t('5 internal links', il.length === 5, il.length);
@@ -77,6 +77,10 @@ function run(de) {
   t('Dual gloss once', (de.match(/grammatischen Zweizahl/g) || []).length === 1);
   t('judge rev5: knapp südlich, not nahe südlich', !/nahe südlich/.test(de) && (de.match(/knapp südlich am Qarah-Berg/g) || []).length === 1);
   t('judge rev5: Tracy date sentence stands alone', de.includes('sagt Tracy nicht. Ihm zufolge') && !/sagt Tracy nicht;/.test(de));
+  t('rev6: no Sulaisil-Fluss left', !/Sulaisil-Fluss/.test(de));
+  t('rev6: branch named in 4 places', (de.match(/eines Arms des Sulaisil|eines seiner Arme/g) || []).length === 4);
+  t('rev6: Yaqut qasaba sentence, al-Bahrain named, no Hauptstadt/Hauptort', de.includes('Manche sagen, al-Bahrain sei die Qasaba von Hajar, und manche sagen, Hajar sei die Qasaba von al-Bahrain') && !/Hauptstadt|Hauptort/.test(de));
+  t('rev6: Qasaba glossed once', (de.match(/Qasaba bezeichnet die wichtigste Stadt/g) || []).length === 1);
   return res;
 }
 
@@ -112,6 +116,10 @@ if (process.argv.includes('--break')) {
     ['removed gloss back', (s) => s.replace('der alten Region al-Bahrain, [', 'der alten Region al-Bahrain (der historischen Ostküstenlande), [')],
     ['nahe südlich back', (s) => s.replace('knapp südlich am Qarah-Berg', 'nahe südlich am Qarah-Berg')],
     ['Tracy semicolon back', (s) => s.replace('sagt Tracy nicht. Ihm zufolge', 'sagt Tracy nicht; ihm zufolge')],
+    ['Sulaisil-Fluss back', (s) => s.replace('eines Arms des Sulaisil –', 'des Sulaisil-Flusses –')],
+    ['qasaba pronoun instead of name', (s) => s.replace('Manche sagen, al-Bahrain sei', 'Manche sagen, es sei')],
+    ['qasaba as Hauptstadt', (s) => s.replace('Qasaba bezeichnet die wichtigste Stadt', 'Qasaba bezeichnet die Hauptstadt')],
+    ['drop third Yaqut link', (s) => s.replace('[„Manche sagen', '„Manche sagen').replace('al-Bahrain“](https://shamela.ws/book/23735/342); Qasaba', 'al-Bahrain“; Qasaba')],
     ['second gloss', (s) => s.replace('der alten Region al-Bahrain zu erklären', 'der alten Region al-Bahrain (der historischen Ostküstenlande) zu erklären')],
   ];
   let caught = 0;
