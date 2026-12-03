@@ -92,6 +92,13 @@ const GA_ID = 'G-QB084SK5XJ';
 const yandexCode = (process.env.YANDEX_VERIFICATION ?? '').trim();
 if (yandexCode && !/^[0-9a-f]{8,32}$/.test(yandexCode)) throw new Error('YANDEX_VERIFICATION must be 8-32 lowercase hex characters');
 const yandexVerification = yandexCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? yandexCode : undefined;
+// Bing Webmaster Tools ownership (meta-tag method, the same mechanism): <meta name="msvalidate.01"> in the
+// <head> of the default page "/", its content the 32-character code Bing issues per account (Netlify:
+// BING_VERIFICATION). Unset or empty → no tag. A set value must be exactly 32 uppercase hex characters, else
+// the build stops.
+const bingCode = (process.env.BING_VERIFICATION ?? '').trim();
+if (bingCode && !/^[0-9A-F]{32}$/.test(bingCode)) throw new Error('BING_VERIFICATION must be 32 uppercase hex characters');
+const bingVerification = bingCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? bingCode : undefined;
 
 // بصمة الملكية (حماية المحتوى — طبقة ٢): ميتا + JSON-LD + تعليق HTML بمعرّف
 // الصفحة. المعرّف مشتق من المسار بنفس اشتقاق scripts/fingerprint.mjs فيطابق
@@ -147,7 +154,7 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#006E61" />
-    {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
+    {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}{bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

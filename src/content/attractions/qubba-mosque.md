@@ -49,13 +49,14 @@ seo:
   benefit: hours-fees
 description: "داخل أسوار قصر إبراهيم بحي الكوت في الهفوف يقوم مسجد القبة. تتوّجه قبة مركزية نصف كروية يبلغ قطرها نحو 13 متراً تحيط بها قباب صغيرة في الأركان."
 description_en: "The domed mosque inside Qasr Ibrahim. It is crowned by a central hemispherical dome about thirteen metres across, flanked by small corner domes."
+description_de: "In den Mauern von Qasr Ibrahim (dem Ibrahim-Palast) im Al-Koot-Viertel von Hofuf steht die Al-Qubba-Moschee, die Kuppelmoschee."
 featured: false
 order: 24
 practical:
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
   - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "المواعيد", value: "مفتوح مع أوقات فتح قصر إبراهيم التاريخي", label_en: "Hours", value_en: "Open with Qasr Ibrahim’s own hours", label_ur: "اوقات", value_ur: "قصر ابراہیم کے اوقات میں کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح مع أوقات فتح قصر إبراهيم التاريخي", label_en: "Hours", value_en: "Open with Qasr Ibrahim’s own hours", label_de: "Öffnungszeiten", value_de: "Zu denselben Zeiten geöffnet wie Qasr Ibrahim", label_ur: "اوقات", value_ur: "قصر ابراہیم کے اوقات میں کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 district: alkoot
 location: { lat: 25.378485, lng: 49.586481 }
 mapUrl: "https://maps.app.goo.gl/utuJ951niRq3T3fbA"

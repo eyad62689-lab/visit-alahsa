@@ -8,7 +8,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-import { EVENTS_AR, EVENTS_RU } from '../data/events';
+import { EVENTS_AR, EVENTS_RU, EVENTS_DE } from '../data/events';
 import { sitemapPairs } from '../lib/page-dates';
 import { ruCount as ruNounCount, type RuForms } from '../lib/ru-count';
 import { SIGHT_CATEGORIES } from '../data/attraction-scopes';
@@ -59,6 +59,12 @@ const RU_HUB_SKIP = new Set(['/ru/', '/ru/attractions/', '/ru/legal/']);
 // as a bare number in brackets, which needs no Russian wording.
 const RU_COUNT_FORMS: Partial<Record<string, RuForms>> = {};
 
+// ── German main sections ─────────────────────────────────────────────────────
+// The same derivation as the Russian block, with labels from the de dictionary (the same keys: every one is
+// an existing approved German string). Counts are bare numbers in brackets, so no German wording is added.
+const DE_HUB_LABEL: Record<string, string> = { ...RU_HUB_LABEL };
+const DE_HUB_SKIP = new Set(['/de/', '/de/attractions/', '/de/legal/']);
+
 export const GET: APIRoute = async () => {
   const attractions = await getCollection('attractions');
   const posts = await getCollection('blog');
@@ -75,7 +81,6 @@ export const GET: APIRoute = async () => {
   const urListed = attractions.filter((e) => e.data.title_ur && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, 'ur')));
   const urCount = urListed.length;
   const urIndexes = ['/ur/', '/ur/attractions/'].filter((p) => !isUnlisted(p));
-  const deIndexes = ['/de/', '/de/attractions/'].filter((p) => !isUnlisted(p));
   const trIndexes = ['/tr/', '/tr/attractions/'].filter((p) => !isUnlisted(p));
   const idx = (paths: string[]) => paths.map((p) => `[${SITE}${p}](${SITE}${p})`).join(' · ');
   const diningCount = (await getCollection('dining')).length;
@@ -120,6 +125,31 @@ export const GET: APIRoute = async () => {
     return `- [${ruLabel(key)}${ruNum(seg)}](${SITE}${p})`;
   });
   const ruMain = [`- [${ruLabel('crumb.home')}](${SITE}/ru/) · [${ruLabel('nav.attractions')}${ruNum('attractions')}](${SITE}/ru/attractions/)`, ...ruHubs].join('\n');
+
+  // German main sections: as the Russian block, from the de sitemap paths and de dictionary labels; the
+  // description line is the independence line every de page shows in its footer (foot.independence).
+  const dePaths = (await sitemapPairs()).map((p) => p.de).filter((p): p is string => Boolean(p) && !isUnlisted(p!));
+  const deLabel = (key: string): string => {
+    const v = (ui.de as Record<string, string>)[key];
+    if (!v) throw new Error(`llms.txt: ui.de has no "${key}"`);
+    return v;
+  };
+  const deCountOf: Record<string, number> = {
+    attractions: ruCountOf.attractions,
+    events: EVENTS_DE.length,
+    'restaurants-cafes': diningCount,
+    stay: (await getCollection('stay')).filter((e) => e.data.blurb_de).length,
+    trails: dePaths.filter((p) => /^\/de\/trails\/[^/]+\/$/.test(p)).length,
+    blog: posts.filter((p) => p.data.lang === 'de' && !p.data.draft).length,
+  };
+  const deNum = (key: string): string => (deCountOf[key] === undefined ? '' : ` (${deCountOf[key]})`);
+  const deHubs = dePaths.filter((p) => /^\/de\/[^/]+\/$/.test(p) && !DE_HUB_SKIP.has(p)).map((p) => {
+    const seg = p.slice(4, -1);
+    const key = DE_HUB_LABEL[seg];
+    if (!key) throw new Error(`llms.txt: no German label mapped for ${p} (add it to DE_HUB_LABEL)`);
+    return `- [${deLabel(key)}${deNum(seg)}](${SITE}${p})`;
+  });
+  const deMain = [deLabel('foot.independence'), '', `- [${deLabel('crumb.home')}](${SITE}/de/) · [${deLabel('nav.attractions')}${deNum('attractions')}](${SITE}/de/attractions/)`, ...deHubs].join('\n');
   // قوائم النسخ الجزئية (الخطوة 8): الصفحات المعلَنة فقط — بعنوان معتمد من خط الترجمة
   // ودون عتبة الصفحة الرقيقة (المحجوبة noindex في C23) — مرتبةً كترتيب الفهرس.
   const listed = attractions.filter((e) => !isThinAttraction(e)).sort((a, b) => a.data.order - b.data.order);
@@ -193,9 +223,12 @@ ${langList('en')}
 - [${SITE}/zh/](${SITE}/zh/) · [${SITE}/zh/attractions/](${SITE}/zh/attractions/)
 ${langList('zh')}
 
+## ${LANG_META.de.native}
+
+${deMain}
+
 ## ${LANG_META.de.native} — ${ui.de['nav.attractions']}
 
-- ${idx(deIndexes)}
 ${langList('de')}
 
 ## ${LANG_META.ru.native}

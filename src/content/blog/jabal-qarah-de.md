@@ -1,6 +1,7 @@
 ---
 title: "Jabal al-Qarah: Reiseführer zu den kühlen Höhlen der Oase"
 description: "Alles für einen Besuch am Jabal al-Qarah in Al-Ahsa: wie seine von Natur aus kühlen Höhlen entstanden, was rund um den Berg zu sehen ist und wann Sie am besten aufsteigen."
+seoDescription: "Ihr Besuch am Jabal al-Qarah in Al-Ahsa: wie seine von Natur aus kühlen Höhlen entstanden, was rund um den Berg zu sehen ist und wann Sie am besten aufsteigen."
 lang: de
 key: jabal-qarah-guide
 slug: "jabal-al-qarah-guide"

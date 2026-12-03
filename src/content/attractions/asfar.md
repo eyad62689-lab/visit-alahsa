@@ -57,6 +57,7 @@ fee: { free: true }
 answer: "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي، وأحد المكوّنات الاثني عشر المدرجة ضمن موقع الواحة على قائمة اليونسكو للتراث العالمي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة، وأجمل أوقاتها عند الغروب. موقع طبيعي عام بلا رسوم."
 answer_en: "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water and one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site: a desert lake and stopover for migratory birds. Finest at sunset; no fee."
 answer_ru: "Озеро Эль-Асфар к северо-востоку от пальмовых рощ оазиса — один из крупнейших водоемов региона Арабского залива. Оно входит в число двенадцати компонентов объекта ЮНЕСКО «Оазис Аль-Ахса». Здесь, посреди пустыни, останавливаются перелетные птицы. Лучше всего на закате; вход свободный, подъезд только на полноприводных автомобилях."
+answer_de: "Der Al-Asfar-See nordöstlich der Palmenhaine der Al-Ahsa-Oase zählt zu den größten Gewässern der Region am Arabischen Golf. Der Wüstensee gehört zu den zwölf Bestandteilen der UNESCO-Welterbestätte Oase Al-Ahsa und ist ein Rastplatz für Zugvögel. Am schönsten bei Sonnenuntergang; Zufahrt nur mit Allradfahrzeug, Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة مكوّن اليونسكو (unesco 1563-012 أدناه، وتذكره الإجابة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -66,6 +67,7 @@ seo:
 description: "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة."
 description_en: "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water. Finest at sunset; no fee."
 description_ru: "Озеро Эль-Асфар к северо-востоку от пальмовых рощ оазиса — один из крупнейших водоемов региона Арабского залива. Лучше всего на закате; вход свободный."
+description_de: "Der Al-Asfar-See nordöstlich der Palmenhaine der Al-Ahsa-Oase zählt zu den größten Gewässern der Region am Arabischen Golf."
 location: { lat: 25.525252, lng: 49.808672 }
 sameAs:
   - https://www.wikidata.org/wiki/Q12196225

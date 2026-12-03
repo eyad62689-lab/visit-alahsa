@@ -48,12 +48,13 @@ seo:
   benefit: guide
 description: "المسجد التاريخي ضمن مباني ميناء العقير. يُعدّ المسجد من مرافق الميناء التي أُنشئت وطُوّرت في عهد الملك عبدالعزيز إلى جانب الحصن والخان ومبنى الإمارة والجمارك."
 description_en: "The historic mosque within the Al-Uqair port complex, among the facilities developed under King Abdulaziz. On the Arabian Gulf coast of eastern Al-Ahsa."
+description_de: "An der Küste des Arabischen Golfs östlich von Al-Ahsa steht die historische Moschee im Gebäudekomplex des historischen Hafens Al-Uqair."
 featured: false
 order: 29
 practical:
   # بند الزيارة: صيغة الترميم (حكم إياد 2026-10-02) لا صيغة المساجد الموحّدة — يحرسها C29 (د).
   - { label: "حالة الموقع", value: "يشهد مجمّع الميناء أعمال ترميم، وقد تكون بعض أجزائه مغلقة", label_en: "Site status", value_en: "The port complex is undergoing restoration work, and some parts may be closed", label_ru: "Текущий статус", value_ru: "В портовом комплексе идут реставрационные работы, и некоторые его участки могут быть закрыты", label_zh: "现场状况", value_zh: "港口建筑群正在整修，部分区域可能暂不开放", label_de: "Situation vor Ort", value_de: "Im Hafenkomplex von Al-Uqair laufen derzeit Restaurierungsarbeiten, und einige Bereiche können geschlossen sein", label_ur: "مقام کی حالت", value_ur: "بندرگاہ کے احاطے میں مرمت کا کام جاری ہے، اور ممکن ہے کہ اس کے کچھ حصے بند ہوں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.643763, lng: 50.214373 }
 mapUrl: "https://maps.app.goo.gl/wAMAUNZGFsYo4JaJ7"
 ---

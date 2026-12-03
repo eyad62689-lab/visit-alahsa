@@ -48,13 +48,14 @@ seo:
   benefit: hours-fees
 description: "مسجد طيني أثري في قرية التهيمية التي اشتهرت قديماً بقرية الأربعين مسجداً. أُدرج عام 2017م ضمن قائمة المساجد التاريخية المسجلة رسمياً في الأحساء."
 description_en: "An old mud-built mosque in Al-Tahimiyah. Its history goes back centuries; the village itself was once famed as 'the village of forty mosques'."
+description_de: "Im Dorf Al-Tahimiyah, das zu den östlichen Dörfern Al-Ahsas gehört und rund zwölf Kilometer von Hofuf entfernt liegt, steht die Al-Tahimiyah-Ost-Moschee."
 featured: false
 order: 26
 practical:
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
   - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "المواعيد", value: "متاح للزيارة طوال ساعات النهار", label_en: "Hours", value_en: "Open to visitors during daylight hours", label_ur: "اوقات", value_ur: "دن بھر زائرین کے لیے کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "متاح للزيارة طوال ساعات النهار", label_en: "Hours", value_en: "Open to visitors during daylight hours", label_de: "Öffnungszeiten", value_de: "Tagsüber für Besucher zugänglich", label_ur: "اوقات", value_ur: "دن بھر زائرین کے لیے کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.40406, lng: 49.693078 }
 mapUrl: "https://maps.app.goo.gl/UpMBdVNt8BqFeR4R8"
 ---

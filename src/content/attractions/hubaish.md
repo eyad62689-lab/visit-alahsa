@@ -48,6 +48,7 @@ seo:
   benefit: free
 description: "في حي الرفعة الجنوبية وسط الهفوف يقوم مسجد الحبيش، أحد أقدم مساجد الأحساء التاريخية، ويعود إنشاؤه إلى القرن الثالث عشر الهجري (نحو القرن التاسع عشر الميلادي)."
 description_en: "In the South Al-Rifaa district in central Hofuf stands Al-Hubaish Mosque. It is also known as the Mosque of Sheikh Abdulaziz Al-Alji."
+description_de: "Im Al-Rifaa-Süd-Viertel im Zentrum von Hofuf steht die Al-Hubaish-Moschee, eine der ältesten historischen Moscheen Al-Ahsas."
 featured: false
 order: 27
 practical:

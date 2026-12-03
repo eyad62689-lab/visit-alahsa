@@ -12,6 +12,8 @@ blurb: "مخبز ومقهى معاً: واجهة عرض للمخبوزات ور�
 blurb_en: "Bakery and café in one: a fresh-pastry display with a blue-accented order counter."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.
 description: "بدأ «دوت» عام 2012 حساباً على إنستغرام يبيع مخبوزات تُصنع في مطبخ منزلي بالأحساء. ولديه اليوم ثلاثة فروع معلنة في الخبر والمبرز والهفوف."
+seoTitle_de: "Dot Bakery & Café in Al-Mubarraz"
+description_de: "Dot Bakery & Café an der Ain-Najm-Straße in Al-Mubarraz setzt auf handwerkliches Backen: Sauerteig, Brioche und Croissants, dazu Kuchen für besondere Anlässe."
 alt: "ركن الطلب وواجهة عرض المخبوزات في مخبز ومقهى دوت"
 alt_en: "The order counter and pastry display at Dot Bakery & Café"
 blurb_zh: "烘焙坊与咖啡馆合一：烘焙点心的展示柜，以及带一抹蓝色的点餐台。"

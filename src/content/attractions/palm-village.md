@@ -87,6 +87,7 @@ practical:
 answer: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز، تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وتجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
 answer_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa, organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
 answer_ru: "«Пальмовая деревня» в Эль-Мубарразе — сезонная площадка с финиковыми лавками, ресторанами и кафе, павильонами ремесел и Музеем пальмы; ее организуют Управление по развитию Аль-Ахсы и муниципалитет Аль-Ахсы. Сезон: с 11 ноября по 28 февраля 2027 года; билеты от 10 саудовских риялов (SAR) бронируют заранее."
+answer_de: "Das Palmendorf in Al-Mubarraz (Al-Ahsa) ist ein saisonales Ausflugsziel mit Dattelläden, Restaurants, Cafés, Handwerker-Pavillons und dem Palmenmuseum. Die neue Ausgabe läuft vom 11. November 2026 bis zum 28. Februar 2027; geöffnet ist täglich 16:00–24:00 Uhr. Buchen Sie Tickets ab 10 Saudi-Riyal (SAR) im Voraus."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 # <title> يدوي (ar/en): أبرز الاستعلامات العضوية «قرية النخيل الأحساء» و«قرية النخيل المبرز» و«حجز/تذاكر قرية النخيل» ومواعيدها،
@@ -99,6 +100,7 @@ seo:
   benefit: guide
 description: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
 description_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
+description_de: "Das Palmendorf in Al-Mubarraz (Al-Ahsa) ist ein saisonales Ausflugsziel mit Dattelläden, Restaurants, Cafés, Handwerker-Pavillons und dem Palmenmuseum."
 # After the palm-village event edition ends (events.ts endISO), answer/description/seoTitle above are
 # withdrawn: the description becomes the pair below (summary, and the first sentence of body_en) and the
 # title the composed one from seo.

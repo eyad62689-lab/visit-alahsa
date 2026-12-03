@@ -87,7 +87,7 @@ const cfg = {
 
 const siteUrl = 'https://visit-alahsa.com';
 // عنوان التبويب العربي والإنجليزي يضيف معالم الخريطة المذكورة في وصفها (جبل القارة والنخيل والرمال)؛ اللغات الأخرى: tmap.title
-const seoCore = lang === 'ar' ? 'الخريطة التضاريسية للأحساء: جبل القارة والنخيل والرمال' : lang === 'en' ? 'Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы: Джабаль-эль-Кара, пальмы и дюны' : t('tmap.title');
+const seoCore = lang === 'ar' ? 'الخريطة التضاريسية للأحساء: جبل القارة والنخيل والرمال' : lang === 'en' ? 'Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы: Джабаль-эль-Кара, пальмы и дюны' : lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : t('tmap.title');
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : `/${lang}/`, siteUrl).href },
@@ -100,7 +100,7 @@ const jsonLd = [
   <main class="tmap-page" id="main">
     <div class="container tmap-head">
       <span class="eyebrow">{t('map.eyebrow')}</span>
-      <h1 class="tmap-title">{lang === 'ar' ? 'خريطة تضاريس الأحساء' : lang === 'en' ? 'Al-Ahsa Terrain Map' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы' : t('tmap.title')}</h1>
+      <h1 class="tmap-title">{lang === 'ar' ? 'خريطة تضاريس الأحساء' : lang === 'en' ? 'Al-Ahsa Terrain Map' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы' : lang === 'de' ? 'Geländekarte von Al-Ahsa' : t('tmap.title')}</h1>
       <p class="tmap-lead">{t('tmap.lead')}</p>
       <p class="tmap-lead">{t('tmap.howto')}</p>
       <p class="tmap-alt"><a href={classicHref}>{t('tmap.classic')} <span aria-hidden="true">{rtl ? '←' : '→'}</span></a></p>

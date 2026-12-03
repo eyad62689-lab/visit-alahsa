@@ -47,14 +47,15 @@ seo:
   benefit: hours-fees
 description: "من مساجد قرية التهيمية الأثرية الطينية. مساجد التهيمية بناءٌ تقليدي من الطين وجذوع النخيل، ومنها مسجدان مدرجان في السجل الرسمي للمساجد التاريخية بالأحساء."
 description_en: "One of Al-Tahimiyah village's old mud mosques. In the village of Al-Tahimiyah, among Al-Ahsa's eastern villages near Al-Qarah Mountain."
+description_de: "Eine der alten Lehmmoscheen im Dorf Al-Tahimiyah. Das Dorf Al-Tahimiyah gehört zu den östlichen Dörfern Al-Ahsas, in der Nähe des Jabal al-Qarah."
 featured: false
 order: 25
 practical:
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
   # الحقول الألمانية لا تُعرض حتى تُترجم الصفحة (لا title_de).
   - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "المواعيد", value: "متاح للزيارة طوال ساعات النهار", label_en: "Hours", value_en: "Open to visitors during daylight hours", label_ur: "اوقات", value_ur: "دن بھر زائرین کے لیے کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "متاح للزيارة طوال ساعات النهار", label_en: "Hours", value_en: "Open to visitors during daylight hours", label_de: "Öffnungszeiten", value_de: "Tagsüber für Besucher zugänglich", label_ur: "اوقات", value_ur: "دن بھر زائرین کے لیے کھلی رہتی ہے", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.402082, lng: 49.690285 }
 mapUrl: "https://maps.app.goo.gl/4Ubt8aZJsY6AtGLj7"
 heroImage: /img/tahimiyah

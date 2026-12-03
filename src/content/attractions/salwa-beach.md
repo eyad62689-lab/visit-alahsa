@@ -11,7 +11,7 @@ area_zh: 萨尔瓦镇——哈萨最东南端
 title_de: "Salwa-Strand"
 kicker_de: "Naturlandschaft"
 summary_de: "Ein ruhiger Strand beim Ort Salwa im äußersten Südosten Al-Ahsas, nahe der Grenze zu Katar."
-body_de: "Im äußersten Südosten Al-Ahsas liegt der Ort Salwa, am Landübergang des Königreichs nach Katar. Dort erstreckt sich der Salwa-Strand am Arabischen Golf entlang, rund 150 Kilometer von Hofuf entfernt. Salwa gehört zum Gouvernorat al-Ahsa, dem übergeordneten Verwaltungsbezirk. Der Sand des Strandes gilt als einer der schönsten am Arabischen Golf. Im Westen grenzen die Dünen der Jafurah-Wüste an den Strand, und die Gegend ist reich an Vögeln. Der Strand ist ein bekannter Platz zum Meeresangeln und ein ruhiges Ziel, um mit der Familie zusammenzusitzen und am Ufer spazieren zu gehen. Die Kommunalverwaltung hat ihn samt Park ausgebaut – mit Schattendächern, Spielplätzen, einem Spazierweg und Fitnessgeräten im Freien."
+body_de: "Im äußersten Südosten Al-Ahsas liegt der Ort Salwa, am Landübergang des Königreichs nach Katar. Dort erstreckt sich der Salwa-Strand am Arabischen Golf entlang, rund 150 Kilometer von Hofuf entfernt. Salwa gehört zum Gouvernorat Al-Ahsa, dem übergeordneten Verwaltungsbezirk. Der Sand des Strandes gilt als einer der schönsten am Arabischen Golf. Im Westen grenzen die Dünen der Jafurah-Wüste an den Strand, und die Gegend ist reich an Vögeln. Der Strand ist ein bekannter Platz zum Meeresangeln und ein ruhiges Ziel, um mit der Familie zusammenzusitzen und am Ufer spazieren zu gehen. Die Kommunalverwaltung hat ihn samt Park ausgebaut – mit Schattendächern, Spielplätzen, einem Spazierweg und Fitnessgeräten im Freien."
 area_de: "Salwa – der äußerste Südosten Al-Ahsas"
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 6 بدرجة 90/100 (2026-09-07، السجل في ru-translation/memory/scores.csv)
 title_ru: "Пляж Сальва"
@@ -48,12 +48,13 @@ seo:
   benefit: free
 description: "شاطئ هادئ عند بلدة سلوى في أقصى جنوب شرق الأحساء، قرب الحدود مع قطر. تتبع سلوى إدارياً محافظة الأحساء، وتوصف رمال شاطئها بأنها من أجمل رمال الخليج."
 description_en: "A quiet beach at Salwa town in Al-Ahsa's far south-east. It is a well-known sea-fishing spot and a quiet destination for family sittings and shoreline walks."
+description_de: "Ein ruhiger Strand beim Ort Salwa im äußersten Südosten Al-Ahsas, nahe der Grenze zu Katar. Der Strand ist ein bekannter Platz zum Meeresangeln."
 featured: false
 order: 41
 openSite: true
 practical:
   - { label: "المواعيد والدخول", value: "موقع عام مفتوح — بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
-  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من بلدية سلوى", source_en: "Verified directly with Salwa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من بلدية سلوى", source_en: "Verified directly with Salwa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من بلدية سلوى", source_en: "Verified directly with Salwa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 fee: { free: true }
 location: { lat: 24.765501, lng: 50.751494 }

@@ -52,7 +52,7 @@ featured: false
 order: 14
 district: mazrou
 practical:
-  - { label: "الوضع الحالي", value: "مغلق حالياً لأعمال الترميم والتطوير التراثي", label_en: "Current status", value_en: "Currently closed for restoration and heritage development", label_ur: "موجودہ حالت", value_ur: "فی الحال بند ہے، مرمت اور ورثے کی ترقی کے کاموں کی وجہ سے", label_tr: "Güncel durum", value_tr: "Şu anda kapalı (restorasyon ve kültürel miras geliştirme çalışmaları nedeniyle)", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الوضع الحالي", value: "مغلق حالياً لأعمال الترميم والتطوير التراثي", label_en: "Current status", value_en: "Currently closed for restoration and heritage development", label_de: "Aktueller Status", value_de: "Derzeit wegen Restaurierungs- und Entwicklungsarbeiten an der Kulturerbestätte geschlossen", label_ur: "موجودہ حالت", value_ur: "فی الحال بند ہے، مرمت اور ورثے کی ترقی کے کاموں کی وجہ سے", label_tr: "Güncel durum", value_tr: "Şu anda kapalı (restorasyon ve kültürel miras geliştirme çalışmaları nedeniyle)", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.368042, lng: 49.576862 }
 sameAs:
   - https://www.wikidata.org/wiki/Q12233036

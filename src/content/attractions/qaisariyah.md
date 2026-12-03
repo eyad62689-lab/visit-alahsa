@@ -59,6 +59,7 @@ fee: { free: true }
 answer: "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها، يعود لأكثر من قرنين. متاجره المتراصّة تبيع البشت الحساوي والحِرف من الخوص والفخار والتمور والقهوة والبهارات. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني."
 answer_en: "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs, over two centuries old. Its close-packed shops sell the Hasawi bisht, palm-frond and pottery crafts, dates, coffee and spices. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry."
 answer_ru: "Рынок Эль-Кайсария в Эль-Хуфуфе (район Эр-Рифаа) — один из старейших рынков региона Арабского залива: ему более двух веков. В тесно стоящих лавках продают бишт Аль-Ахсы, изделия из пальмовых листьев и керамику, финики, кофе и специи. Открыт сб–чт 8:00–11:30 и 16:00–23:00, пт только 16:00–23:00; вход свободный."
+answer_de: "Der über zwei Jahrhunderte alte Qaisariyah-Souk im Al-Rifaa-Viertel von Hofuf zählt zu den ältesten Souks der Region am Arabischen Golf. Hier finden Sie den Hasawi-Bischt, Palmblatt- und Keramikhandwerk, Datteln, Kaffee und Gewürze. Geöffnet Sa.–Do. 8:00–11:30 und 16:00–23:00 Uhr, freitags nur 16:00–23:00 Uhr; Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء» (أكثر الاستعلامات «سوق القيصرية الأحساء»، والهفوف وحيّ الرفعة في الوصف)،
 # والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -69,6 +70,7 @@ seo:
 description: "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني."
 description_en: "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry."
 description_ru: "Рынок Эль-Кайсария в Эль-Хуфуфе (район Эр-Рифаа) — один из старейших рынков региона Арабского залива: ему более двух веков."
+description_de: "Der über zwei Jahrhunderte alte Qaisariyah-Souk im Al-Rifaa-Viertel von Hofuf zählt zu den ältesten Souks der Region am Arabischen Golf."
 location: { lat: 25.37558, lng: 49.589 }
 sameAs:
   - https://www.wikidata.org/wiki/Q16121126
