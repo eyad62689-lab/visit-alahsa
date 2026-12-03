@@ -1,6 +1,6 @@
 {
   "round": 3,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "batch_score": 95,
   "decision": "APPROVE",
   "return_to_stage": null,
@@ -9,7 +9,7 @@
   "correction_loops_used": 2,
   "judged_file": "asfar-lake-history.loop2.md",
   "final_file": "asfar-lake-history.final.md",
-  "final_is": "Runde 6: final.pre-rev6.md (= freigegebene Fassung Runde 5, 95, mit R5-J1/R5-J2) + Übertragung der Quellenrevision Runde 6 (6 Segmente, rev6-changes.md) + Richterkorrekturen R6-J1 und R6-J2",
+  "final_is": "Runde 7: final.pre-rev7.md (= freigegebene Fassung Runde 6, 95, mit R6-J1/R6-J2) + Übertragung der Quellenrevision Runde 7 (3 Segmente, rev7-changes.md) + Richterkorrektur R7-J1",
   "pages": [
     {
       "key": "asfar-lake-history",
@@ -628,33 +628,36 @@
       "id": "SD18",
       "reader": [
         "R4-4",
-        "R4-5",
         "R4-7",
         "R4-12",
-        "R4-Q3"
+        "R6-8"
       ],
-      "where": "Welterbe-Abschnitt (Manama), Abschnitt 1908 (Lorimer, Kalkutta, Hofuf), Wakuti-Absatz („das Königreich“)",
-      "defect": "Begriffe ohne Einordnung: Manama, wer Lorimer war und warum Kalkutta, Hofuf, „the Kingdom“/«المملكة» ohne vorherige Nennung Saudi-Arabiens. Alles wie in EN/AR; eine Erklärung in DE allein wäre ein Zusatz. (Der Sulaisil-Teil ist mit Runde 6 erledigt.)",
+      "where": "Welterbe-Abschnitt (Manama), Abschnitt 1908 (Hofuf), Wakuti-Absatz („das Königreich“)",
+      "defect": "Begriffe ohne Einordnung: Manama, Hofuf, „the Kingdom“/«المملكة» ohne vorherige Nennung Saudi-Arabiens. Wie in EN/AR; eine Erklärung in DE allein wäre ein Zusatz.",
       "action": "Inhaber, ggf. kurze Einordnung in allen Fassungen."
     },
     {
-      "id": "SD19",
+      "id": "SD18-L",
       "reader": [
-        "R4-11"
+        "R4-5",
+        "R4-Q3"
       ],
-      "where": "Abschnitt Salzebene, letzter Absatz",
-      "defect": "„Both descriptions“ (Tracy 1965 und Al-Jabr 1984) wird im neuen Folgesatz der Runde 5 von drei Quellen gefolgt (Al-Ansari, Tracy, Al-Jabr); der Leser stockt bei „Beide“. Übersetzung folgt der Quelle.",
-      "action": "Inhaber, z. B. „The two descriptions of 1965 and 1984 …“ in allen Fassungen."
+      "where": "Abschnitt 1908",
+      "defect": "Wer Lorimer war und warum sein Werk in Kalkutta erschien, sagt der Artikel nicht.",
+      "action": "Erledigt: bleibt ohne Einordnung (Entscheid des Inhabers, 2026-12-04).",
+      "status": "closed"
     },
     {
       "id": "SD20",
       "reader": [
         "R5-8",
-        "R5-b"
+        "R5-b",
+        "R6-1",
+        "R6-b"
       ],
       "where": "Abschnitt Benennung al-Bahrain, Absatz 1",
-      "defect": "Al-Bahrain heißt erst Region, zu deren Städten Hajar gehörte; dann nennt Yaqut zwei Ansichten, welches die Qasaba des anderen sei; dann sagt al-Qalqashandi, Hajar sei al-Bahrain genannt worden. Der Leser kann das Verhältnis der beiden Namen nicht auflösen (schwer). Wortlaut der Quellen, in EN und AR gleich; DE fügt keine Ausgleichsformel hinzu.",
-      "action": "Inhaber, ggf. ein belegter Satz zum wechselnden Gebrauch beider Namen in allen Fassungen."
+      "defect": "Rest nach Runde 7: Die erste Qasaba-Ansicht („al-Bahrain sei die Qasaba von Hajar“) ist gestrichen; es bleibt al-Qalqashandis Wiedergabe „Hajar sei al-Bahrain genannt worden“ neben Hajar als einer Stadt der Region. Der Leser kann nicht sicher sagen, ob Hajar Stadt, Region oder beides ist. Wortlaut der Quelle in EN und AR; DE fügt keine Deutung hinzu.",
+      "action": "Inhaber; al-Qalqashandis Wortlaut bleibt bis zu einer Entscheidung."
     }
   ],
   "owner_flags": [
@@ -1232,6 +1235,150 @@
     "notes": [
       "Nicht in diesem Ordner ausgeführt: Schreiben nach src/, Anfügen an memory/tm.json und memory/scores.csv, Termbase-Merge, npm run build, C22 auf dist, check-links.",
       "Termbase-Eintrag „Sulaisil river“ (der Sulaisil-Fluss) in termbase.json bleibt bestehen; der Artikel nutzt ihn nach Runde 6 nicht mehr. Kein Eingriff in termbase.json in dieser Runde."
+    ]
+  },
+  "rev7": {
+    "date": "2026-12-04",
+    "judged_file": "asfar-lake-history.final.md",
+    "basis": "Quellenrevision Runde 7 (brief.rev7.md, Entscheide des Inhabers vom 2026-12-04); final.pre-rev7.md ist die freigegebene Fassung der Runde 6 (95).",
+    "judged": "Die 3 geänderten Segmente aus rev7-changes.md (Absatz Lage der Salzebene, Absatz Benennung al-Bahrain, Quelle 10) gegen en-round-7.diff und AR; die Aktualisierung von check-final.mjs; danach die ganze Seite neu bewertet mit blind-reader.round6.md (15 Stellen, 2 gezielte Fragen, Verständlichkeit 8/10, Natürlichkeit 8/10). Übrige Zeilen zeichengleich zu final.pre-rev7.md.",
+    "segment_verdict": "Alle 3 Segmente sinngetreu, kein Zusatz, kein Vorbehalt gestrichen. (1) „Die Beschreibungen von Tracy und Al-Jabr nennen beide …“: beide Verfasser in den bestehenden Namensformen, Folgesatz mit den drei Lageangaben unverändert (Entscheid 2); der Leser beantwortet die gezielte Frage (a) richtig. (2) Qasaba: nur noch eine Ansicht, als von Yaqut überliefert und keinem Sprecher zugeschrieben (AR «وينقل ياقوت قولاً بأن»), nicht als Yaquts eigene Meinung; „Qasaba“ und Glosse „die wichtigste Stadt“ bestehend; Link unverändert; „den Vorzug vor den anderen Erklärungen“ im späteren Satz bleibt, weil dessen Quelle unverändert ist und er sich auf die Erklärungen des Namens bezieht. (3) Quelle 10: „die Ansicht, Hajar sei die Qasaba von al-Bahrain“ entspricht EN „the view that …“. check-final.mjs: die Prüfungen der Runde 6 zum Doppelsatz sind sauber durch vier Prüfungen der Runde 7 ersetzt, mit Mutationen, die die alten Fassungen zurückschreiben; korrekt.",
+    "changes": [
+      {
+        "id": "R7-J1",
+        "where": "Segment 2 (Benennung al-Bahrain)",
+        "reader": [
+          12
+        ],
+        "before": "Yaqut überliefert eine Ansicht, wonach [„Hajar die Qasaba von al-Bahrain sei“]",
+        "after": "Yaqut überliefert eine Ansicht: [„Hajar ist die Qasaba von al-Bahrain“]",
+        "reason": "Konjunktiv und Nebensatzstellung mitten im wörtlichen Zitat wirken holprig (Leser). EN zitiert direkt („Hajar is the qasaba of al-Bahrayn“), AR «هجر قصبة البحرين»; im Zitat steht der Indikativ. „überliefert eine Ansicht“ hält die Zuschreibung an einen ungenannten Sprecher (Entscheid 1). Link und Glosse unverändert; TM-Paar, rev7-changes.md und check-final.mjs (Prüfung, zwei Mutationen angepasst, eine Prüfung und eine Mutation ergänzt) nachgezogen."
+      }
+    ],
+    "files_updated": "asfar-lake-history.final.md (1 Stelle), tm-additions.json (Paar von Segment 2; remove unverändert), rev7-changes.md (Spalte DE neu, Abschnitt „Richter Runde 7“), check-final.mjs: 52/52, --break 32/32.",
+    "score": 95,
+    "breakdown": {
+      "accuracy": 29,
+      "nativeness": 27,
+      "termbase_style": 20,
+      "cultural_fit": 9,
+      "structure": 10
+    },
+    "reasons": {
+      "accuracy": "29: die drei Änderungen genau wie in der Quelle, insbesondere die Qasaba-Aussage als überlieferte, nicht als eigene Ansicht Yaquts. -1 unverändert („Lagunen von Al-Ahsa“ AR-gedeckt, knappe Satzteilung 1960).",
+      "nativeness": "27: Leser Natürlichkeit 8/10; die einzige übersetzungsbedingte Stelle der Revision (Konjunktiv im Zitat) mit R7-J1 behoben. -3 wie bisher: gebundene Formen (langer Projektname, „Bestandteil“, „Kajal des Sommers …“).",
+      "termbase_style": "20: Termbase eingehalten (Qasaba/die wichtigste Stadt, Salzebene, Gazetteer (Ortslexikon), Arabischer Golf/C76).",
+      "cultural_fit": "9: Leser Verständlichkeit 8/10. -1: Hajar als Stadt und al-Qalqashandis „Hajar sei al-Bahrain genannt worden“ stehen weiter nebeneinander (Wortlaut der Quelle, SD20); Namen vor ihrer Erklärung (Hajar, Hofuf).",
+      "structure": "10: check-final.mjs 52/52, --break 32/32; 12 ##, 23 Quellen 1–23, 48 externe Links in EN-Reihenfolge, 5 interne Links unter /de/, kein U+00A0, keine arabisch-indischen Ziffern, jedes Golf mit Arabisch."
+    },
+    "decision": "APPROVE",
+    "threshold": 90,
+    "correction_loops_used": 0,
+    "blind_reader_round6": {
+      "file": "blind-reader.round6.md",
+      "read_file": "asfar-lake-history.final.md (vor R7-J1)",
+      "readability": {
+        "comprehension": "8/10",
+        "naturalness": "8/10"
+      },
+      "rulings": [
+        {
+          "n": 1,
+          "ruling": "source_defect",
+          "reason": "Al-Qalqashandis Wiedergabe „Hajar sei al-Bahrain genannt worden“ steht so in EN/AR; ein Halbsatz wie „hier offenbar als Name für die ganze Gegend“ wäre eine Deutung, die die Quelle nicht gibt (SD20, Rest)."
+        },
+        {
+          "n": 2,
+          "ruling": "rejected",
+          "reason": "Reihenfolge der Quelle; Hajar wird im nächsten Abschnitt eingeordnet und verlinkt (wie Runden 4–6)."
+        },
+        {
+          "n": 3,
+          "ruling": "rejected",
+          "reason": "Gedankengang der Quelle: al-Azharis eigene Begründung nennt nur den See, das zweite Meer nennt erst al-Qalqashandis Wiedergabe; der Leser löst es selbst auf."
+        },
+        {
+          "n": 4,
+          "ruling": "rejected",
+          "reason": "„am Tor von Al-Ahsa“ ist al-Azharis Wortlaut im Zitat («على باب الأحساء»); eine Deutung wäre ein Zusatz."
+        },
+        {
+          "n": 5,
+          "ruling": "rejected",
+          "reason": "Die Quelle zieht den Schluss „übernommen“ bewusst nicht (wie Runden 4–6)."
+        },
+        {
+          "n": 6,
+          "ruling": "rejected",
+          "reason": "Zwei Schreibungen wie in EN; „Nahr Salaisil“ lateinisch nach Entscheid 4 der Runde 5."
+        },
+        {
+          "n": 7,
+          "ruling": "rejected",
+          "reason": "„Birkat-al-Asfar“ ist Lorimers Schreibung, „Birkat al-Asfar“ die Tracys und des Fließtexts; so in EN."
+        },
+        {
+          "n": 8,
+          "ruling": "source_defect",
+          "reason": "Hofuf ohne Einordnung (SD18)."
+        },
+        {
+          "n": 9,
+          "ruling": "rejected",
+          "reason": "„farms“ ist Tracys Wort; die Lageangaben sind seit Runde 5 als unterschiedlich benannt."
+        },
+        {
+          "n": 10,
+          "ruling": "rejected",
+          "reason": "„Bestandteil“ ist Termbase; schon in Runde 3 als optional notiert."
+        },
+        {
+          "n": 11,
+          "ruling": "rejected",
+          "reason": "Termbase-Form und veröffentlichte Fassung; der Leser nennt den Beinamen selbst „in Ordnung“."
+        },
+        {
+          "n": 12,
+          "ruling": "applied",
+          "reason": "R7-J1."
+        },
+        {
+          "n": 13,
+          "ruling": "rejected",
+          "reason": "Termbase-Form; „das Projekt“ steht, wo die Quelle „the project“ sagt."
+        },
+        {
+          "n": 14,
+          "ruling": "rejected",
+          "reason": "Satzanfang mit „Und“ wie in EN/AR."
+        },
+        {
+          "n": 15,
+          "ruling": "rejected",
+          "reason": "Vorspann folgt der EN-description."
+        },
+        {
+          "n": "a",
+          "ruling": "confirmed",
+          "reason": "Tracy und Al-Jabr richtig benannt, Al-Ansari richtig abgegrenzt, Lagekonflikt erkannt: Entscheid 2 wirkt."
+        },
+        {
+          "n": "b",
+          "ruling": "source_defect",
+          "reason": "Yaquts überlieferte Ansicht richtig als „überliefert“ gelesen; die Unklarheit Stadt/Region rührt aus al-Qalqashandis Wortlaut (SD20, Rest)."
+        }
+      ],
+      "summary": {
+        "observations": 15,
+        "applied": 1,
+        "rejected": 12,
+        "source_defect": 2,
+        "questions": "a bestätigt, b = SD20 (Rest)"
+      }
+    },
+    "resolved_source_defects": "Durch Runde 7 erledigt: SD19 („Beide Beschreibungen“: Verfasser benannt) und SD20 zum Teil (erste der zwei Qasaba-Ansichten gestrichen). Lorimer ohne Einordnung: vom Inhaber entschieden, bleibt ohne Erklärung.",
+    "notes": [
+      "Nicht in diesem Ordner ausgeführt: Schreiben nach src/, Anfügen an memory/tm.json und memory/scores.csv, Termbase-Merge, npm run build, C22 auf dist, check-links."
     ]
   }
 }

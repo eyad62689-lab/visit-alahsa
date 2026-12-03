@@ -79,7 +79,11 @@ function run(de) {
   t('judge rev5: Tracy date sentence stands alone', de.includes('sagt Tracy nicht. Ihm zufolge') && !/sagt Tracy nicht;/.test(de));
   t('rev6: no Sulaisil-Fluss left', !/Sulaisil-Fluss/.test(de));
   t('rev6: branch named in 4 places', (de.match(/eines Arms des Sulaisil|eines seiner Arme/g) || []).length === 4);
-  t('rev6: Yaqut qasaba sentence, al-Bahrain named, no Hauptstadt/Hauptort', de.includes('Manche sagen, al-Bahrain sei die Qasaba von Hajar, und manche sagen, Hajar sei die Qasaba von al-Bahrain') && !/Hauptstadt|Hauptort/.test(de));
+  t('rev7: Yaqut relates one view, Hajar qasaba of al-Bahrain, no Hauptstadt/Hauptort', de.includes('Yaqut überliefert eine Ansicht: [„Hajar ist die Qasaba von al-Bahrain“](https://shamela.ws/book/23735/342); Qasaba') && !/Hauptstadt|Hauptort/.test(de));
+  t('rev7: first qasaba view and two-views wording gone', !/Manche sagen|zwei Ansichten|beiden Ansichten|Qasaba von Hajar/.test(de));
+  t('rev7: both descriptions named (Tracy, Al-Jabr)', (de.match(/Die Beschreibungen von Tracy und Al-Jabr nennen beide eine Salzebene/g) || []).length === 1 && !/Beide Beschreibungen/.test(de));
+  t('rev7: source 10 single view', /^10. Yaquts Definition von al-Bahrain, die Ansicht, Hajar sei die Qasaba von al-Bahrain, und sein Vorzug/m.test(de));
+  t('judge rev7: no subjunctive inside the Yaqut quote', !/„Hajar die Qasaba von al-Bahrain sei“/.test(de));
   t('rev6: Qasaba glossed once', (de.match(/Qasaba bezeichnet die wichtigste Stadt/g) || []).length === 1);
   return res;
 }
@@ -117,9 +121,12 @@ if (process.argv.includes('--break')) {
     ['nahe südlich back', (s) => s.replace('knapp südlich am Qarah-Berg', 'nahe südlich am Qarah-Berg')],
     ['Tracy semicolon back', (s) => s.replace('sagt Tracy nicht. Ihm zufolge', 'sagt Tracy nicht; ihm zufolge')],
     ['Sulaisil-Fluss back', (s) => s.replace('eines Arms des Sulaisil –', 'des Sulaisil-Flusses –')],
-    ['qasaba pronoun instead of name', (s) => s.replace('Manche sagen, al-Bahrain sei', 'Manche sagen, es sei')],
+    ['first qasaba view back', (s) => s.replace('eine Ansicht: [„Hajar', 'zwei Ansichten: [„Hajar')],
+    ['source 10 two views back', (s) => s.replace('die Ansicht, Hajar sei die Qasaba von al-Bahrain, und', 'die beiden Ansichten zur Qasaba von al-Bahrain und Hajar und')],
+    ['Beide Beschreibungen back', (s) => s.replace('Die Beschreibungen von Tracy und Al-Jabr nennen beide', 'Beide Beschreibungen nennen')],
     ['qasaba as Hauptstadt', (s) => s.replace('Qasaba bezeichnet die wichtigste Stadt', 'Qasaba bezeichnet die Hauptstadt')],
-    ['drop third Yaqut link', (s) => s.replace('[„Manche sagen', '„Manche sagen').replace('al-Bahrain“](https://shamela.ws/book/23735/342); Qasaba', 'al-Bahrain“; Qasaba')],
+    ['drop third Yaqut link', (s) => s.replace('[„Hajar ist die Qasaba', '„Hajar ist die Qasaba').replace('al-Bahrain“](https://shamela.ws/book/23735/342); Qasaba', 'al-Bahrain“; Qasaba')],
+    ['subjunctive quote back', (s) => s.replace('eine Ansicht: [„Hajar ist die Qasaba von al-Bahrain“]', 'eine Ansicht, wonach [„Hajar die Qasaba von al-Bahrain sei“]')],
     ['second gloss', (s) => s.replace('der alten Region al-Bahrain zu erklären', 'der alten Region al-Bahrain (der historischen Ostküstenlande) zu erklären')],
   ];
   let caught = 0;
