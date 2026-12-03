@@ -31,7 +31,7 @@ function run(de) {
   const h2d = (D.body.match(/^## /gm) || []).length, h2e = (E.body.match(/^## /gm) || []).length;
   t('12 ## headings', h2d === 12 && h2e === 12, `${h2d}/${h2e}`);
   const xd = extLinks(de), xe = extLinks(en);
-  t('46 external links', xd.length === 46 && xe.length === 46, `${xd.length}/${xe.length}`);
+  t('47 external links', xd.length === 47 && xe.length === 47, `${xd.length}/${xe.length}`);
   t('external links identical in order', xd.length === xe.length && xd.every((u, i) => u === xe[i]));
   const il = intLinks(D.body);
   t('5 internal links', il.length === 5, il.length);
@@ -67,9 +67,16 @@ function run(de) {
   t('Al-Asfar-See without space form', !/Al-Asfar See|Al Asfar/.test(de));
   t('stage-4 fence: no "Planen Sie die Anfahrt"', !de.includes('Planen Sie die Anfahrt'));
   t('stage-4 fence: no causal weil in epithet', !/dunkler, weil/.test(de));
-  t('gloss Ostküstenlande once', (de.match(/historischen Ostküstenlande/g) || []).length === 1);
+  t('removed gloss Ostküstenlande absent (rev5)', !/Ostküstenland/.test(de));
+  t('old descriptive Lorimer title absent (rev5)', !/Ortslexikon des/.test(de));
+  t('Gazetteer (Ortslexikon) exactly 3 times (rev5)', (de.match(/Gazetteer \(Ortslexikon\)/g) || []).length === 3);
+  t('every Golf carries Arabisch (C76)', !/(?<!Arabischen |Arabische |Arabischem )Golf/.test(de));
+  t('Kingdom of Bahrain sentence once (rev5)', (de.match(/heutige Königreich Bahrain/g) || []).length === 1);
+  t('Yaqut quote literal, not modernised (rev5)', (de.match(/Küste des Indischen Meeres zwischen Basra und Oman/g) || []).length === 1 && !/Indische[nr]? Ozean/.test(de));
   t('gloss asch-Scharqiyya once', (de.match(/asch-Scharqiyya/g) || []).length === 1);
   t('Dual gloss once', (de.match(/grammatischen Zweizahl/g) || []).length === 1);
+  t('judge rev5: knapp südlich, not nahe südlich', !/nahe südlich/.test(de) && (de.match(/knapp südlich am Qarah-Berg/g) || []).length === 1);
+  t('judge rev5: Tracy date sentence stands alone', de.includes('sagt Tracy nicht. Ihm zufolge') && !/sagt Tracy nicht;/.test(de));
   return res;
 }
 
@@ -92,12 +99,19 @@ if (process.argv.includes('--break')) {
     ['NBSP inserted', (s) => s.replace('2.170 Hektar', '2.170\u00A0Hektar')],
     ['Arabic-Indic digit', (s) => s.replace('2.170 Hektar', '٢.170 Hektar')],
     ['merge two paragraphs', (s) => s.replace('Beschluss.\n\n## Der älteste', 'Beschluss.\n## Der älteste')],
-    ['Persischer Golf', (s) => s.replace('Ortslexikon des Arabischen Golfs', 'Ortslexikon des Persischen Golfs')],
+    ['Persischer Golf', (s) => s.replace('Gazetteer (Ortslexikon) erschien', 'Gazetteer (Ortslexikon des Persischen Golfs) erschien')],
+    ['old Lorimer title back', (s) => s.replace('Lorimers Gazetteer (Ortslexikon), erschienen', 'Lorimers „Ortslexikon des Arabischen Golfs“ (Gazetteer), erschienen')],
+    ['bare Golf in Yaqut quote', (s) => s.replace('Küste des Indischen Meeres', 'Küste des Golfs')],
+    ['Indischer Ozean', (s) => s.replace('Küste des Indischen Meeres', 'Küste des Indischen Ozeans')],
+    ['drop Kingdom of Bahrain sentence', (s) => s.replace('Al-Bahrain ist hier nicht das heutige Königreich Bahrain: ', '')],
     ['UNESCO- prefix back', (s) => s.replace('nahm das Welterbekomitee', 'nahm das UNESCO-Welterbekomitee')],
     ['du', (s) => s.replace('Kommen Sie zum', 'Komm du zum')],
     ['straight quote', (s) => s.replace('„Birkat-al-Asfar“ sei', '"Birkat-al-Asfar" sei')],
     ['Gelber See added', (s) => s.replace('[Al-Asfar-See](/de/attractions/asfar/) östlich', '[Al-Asfar-See](/de/attractions/asfar/) (Gelber See) östlich')],
     ['drop source 23', (s) => s.replace(/\n23\. .*$/m, '')],
+    ['removed gloss back', (s) => s.replace('der alten Region al-Bahrain, [', 'der alten Region al-Bahrain (der historischen Ostküstenlande), [')],
+    ['nahe südlich back', (s) => s.replace('knapp südlich am Qarah-Berg', 'nahe südlich am Qarah-Berg')],
+    ['Tracy semicolon back', (s) => s.replace('sagt Tracy nicht. Ihm zufolge', 'sagt Tracy nicht; ihm zufolge')],
     ['second gloss', (s) => s.replace('der alten Region al-Bahrain zu erklären', 'der alten Region al-Bahrain (der historischen Ostküstenlande) zu erklären')],
   ];
   let caught = 0;
