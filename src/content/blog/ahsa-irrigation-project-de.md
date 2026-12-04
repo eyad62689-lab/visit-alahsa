@@ -1,6 +1,8 @@
 ---
 title: "Das Bewässerungs- und Entwässerungsprojekt von Al-Ahsa: 55 Jahre, seit das Wasser zu fließen begann"
+seoTitle: "55 Jahre Bewässerungs- und Entwässerungsprojekt von Al-Ahsa"
 description: "Wie das am 1. Dezember 1971 eröffnete Bewässerungs- und Entwässerungsprojekt von Al-Ahsa das Wasser ableitete, das die Oase überflutete und versalzte, und wo Sie seine Spuren sehen können – bis hin zum Al-Asfar-See."
+seoDescription: "Das am 1. Dezember 1971 eröffnete Projekt leitete das Wasser ab, das die Al-Ahsa-Oase überflutete und versalzte. Seine Spuren führen Sie bis zum Al-Asfar-See."
 lang: de
 key: ahsa-irrigation-project
 slug: "al-ahsa-irrigation-and-drainage-project"
