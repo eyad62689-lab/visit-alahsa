@@ -1,0 +1,594 @@
+{
+  "lang": "de",
+  "batch": "seo-geo-de-2026-12/hub-answers",
+  "date": "2026-12-02",
+  "audit_gaps": [
+    "#7 hub meta keys + count leads (hub part)",
+    "#8 hub H1/lead/title/desc",
+    "#9 home",
+    "#10 plan-your-trip",
+    "#11 transport/emergency/food question H2s",
+    "#21 Al-Hasa gloss"
+  ],
+  "placeholder_convention": "{name} = computed at build time. deCount(n,[one,other]) = `${n} ${n===1?one:other}`; joinDe(items) = items.slice(0,-1).join(\", \") + \" und \" + last (no serial comma). Values today: {\"date\":\"2026-12-02\",\"nPlaces\":31,\"nRest\":11,\"nCafe\":17,\"nBak\":3,\"towns\":[\"Hofuf\",\"Al-Mubarraz\",\"Al-Qarah\"],\"nEvents\":10,\"evEx\":[\"Festival der verarbeiteten Datteln\",\"Qaisariyah-Nächte\"],\"nAttr\":41,\"nLeisure\":18,\"leisureGroups\":[[\"market\",4],[\"parks\",11],[\"farm\",3]],\"nFruits\":15,\"palmsMillion\":\"2,5\",\"nTrails\":5,\"durations\":[[\"half-day\",3],[\"full-day\",2]],\"nMap\":59}",
+  "helpers": {
+    "nouns": {
+      "place": [
+        "Ort",
+        "Orte"
+      ],
+      "annualEvent": [
+        "jährliche Veranstaltung",
+        "jährliche Veranstaltungen"
+      ],
+      "restaurant": [
+        "Restaurant",
+        "Restaurants"
+      ],
+      "cafe": [
+        "Café",
+        "Cafés"
+      ],
+      "bakery": [
+        "Bäckerei für rotes Brot",
+        "Bäckereien für rotes Brot"
+      ],
+      "fruit": [
+        "Frucht der Oase",
+        "Früchte der Oase"
+      ],
+      "suggestedTrail": [
+        "empfohlene Route",
+        "empfohlene Routen"
+      ]
+    },
+    "groupLabels": {
+      "market": "traditionelle Souks",
+      "parks": "Parks und Gärten",
+      "farm": "Farmen"
+    },
+    "durations": {
+      "half-day": "{n} halbtägige",
+      "full-day": "{n} ganztägige"
+    }
+  },
+  "strings": {
+    "home.gate.title": {
+      "file": "src/data/home-copy.ts",
+      "anchor": "HOME_COPY.de.gate.title",
+      "renders": "H1 of /de/",
+      "kind": "H1",
+      "en": "Al-Ahsa: The world’s largest oasis, unfolding chapter by chapter",
+      "ar": "الأحساء: أكبر واحةٍ في العالم تتكشّف لك، فصلاً بعد فصل",
+      "old_de": "Die größte Oase der Welt öffnet sich Ihnen Kapitel für Kapitel",
+      "constraints": "H1; no gloss; segments ≤ 22"
+    },
+    "home.gate.lead": {
+      "file": "src/data/home-copy.ts",
+      "anchor": "HOME_COPY.de.gate.lead",
+      "renders": "hero lead of /de/ (first body mention of Al-Ahsa; carries the Al-Hasa gloss); proposed also as TouristDestination.description (HomeChaptersView.astro:84)",
+      "kind": "hero",
+      "en": "Al-Ahsa, a governorate in Saudi Arabia’s Eastern Province, includes the cities of Hofuf and Al-Mubarraz. Its oasis, the world’s largest per Guinness World Records, has been a UNESCO World Heritage Site since 2018.",
+      "old_de": "In der Ostprovinz Saudi-Arabiens: Wasser unter dem Sand, ein höhlenreicher Berg und Souks, in denen seit Generationen gehandelt wird. Scrollen Sie, und die Geschichte beginnt.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "plan.lead": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.lead",
+      "renders": "hero lead of /de/plan-your-trip/",
+      "kind": "hero",
+      "en": "One day covers Al-Ahsa’s highlights; two days add heritage Hofuf and the oasis.",
+      "ar": "يكفي يومٌ لأبرز معالم الأحساء، ويومان للهفوف التراثية ثم الواحة وساحلها.",
+      "old_de": "Knappe, praktische Informationen für eine reibungslose Reise – von der Ankunft bis zum Abschied.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "plan.getThereH": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.getThereH",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "How do you get to Al-Ahsa?",
+      "old_de": "Anreise",
+      "constraints": "question form mirroring en"
+    },
+    "plan.practicalH": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.practicalH",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "What should you know before visiting Al-Ahsa?",
+      "old_de": "Praktische Informationen",
+      "constraints": "question form mirroring en"
+    },
+    "plan.faq.where.q": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.faq — NEW entry at index 1 (after „Was gibt es in Al-Ahsa zu sehen?“), more: ['transport', 'srcEn']",
+      "renders": "FAQ question + FAQPage",
+      "kind": "FAQ",
+      "en": "Where is Al-Ahsa?",
+      "ar": "أين تقع الأحساء؟",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.faq.where.a": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "same entry, a",
+      "renders": "FAQ answer + FAQPage (carries the page’s one Al-Hasa mention, as en does)",
+      "kind": "FAQ",
+      "en": "Al-Ahsa is a governorate in Saudi Arabia’s Eastern Province; its main cities include Hofuf and Al-Mubarraz. It sits on the Riyadh–Dammam railway, is linked by highway to both cities, and has its own Al-Ahsa International Airport. The name is also written Al-Hasa.",
+      "ar": "الأحساء محافظة في المنطقة الشرقية من المملكة العربية السعودية، ومن مدنها الرئيسية الهفوف والمبرز. يمرّ بها قطار الرياض–الدمام، وتصلها الطرق السريعة من الرياض والدمام، وفيها مطار الأحساء الدولي.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.faq.days.q": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.faq — NEW entry at index 2, more: ['day1', 'day2']",
+      "renders": "FAQ question + FAQPage",
+      "kind": "FAQ",
+      "en": "How many days do you need in Al-Ahsa?",
+      "ar": "كم يوماً يكفي لزيارة الأحساء؟",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.faq.days.a": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "same entry, a",
+      "renders": "FAQ answer + FAQPage",
+      "kind": "FAQ",
+      "en": "One day is enough for a brisk tour of the highlights; two days give you heritage Hofuf on one day and the oasis and its coast on the next. With three days, the trip planner at the top of this page builds a route for one to three days around what interests you.",
+      "ar": "يومٌ واحد يكفي لجولة مكثفة على أبرز المعالم، ويومان يتيحان لك زيارة الهفوف التراثية في يوم والواحة وساحلها في اليوم التالي. وإن كان معك ثلاثة أيام، فمخطّط الرحلة في أعلى هذه الصفحة يرتّب لك مساراً من يوم إلى ثلاثة أيام بحسب ما يشدّك.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.faq.official.q": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.faq — NEW entry before the „dining“ entry (last), more: ['about']",
+      "renders": "FAQ question + FAQPage",
+      "kind": "FAQ",
+      "en": "Is Visit Al-Ahsa an official website?",
+      "ar": "هل «زوروا الأحساء» موقع رسمي؟",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.faq.official.a": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "same entry, a",
+      "renders": "FAQ answer + FAQPage",
+      "kind": "FAQ",
+      "en": "No. Visit Al-Ahsa is an independent initiative, not affiliated with or speaking for any government body; it names and links official sources wherever it relies on them.",
+      "ar": "لا. «زوروا الأحساء» مبادرة مستقلة لا تتبع أي جهة حكومية ولا تنطق باسمها، وتذكر المصادر الرسمية وتربطها حيث تعتمد عليها.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.h": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN — new `lang === 'de'` branch, h",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "Which Al-Ahsa itinerary fits your days?",
+      "ar": "ما الجدول السياحي المناسب لأيامك في الأحساء؟",
+      "old_de": null,
+      "constraints": "question form mirroring en"
+    },
+    "plan.itin.lead": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.lead",
+      "renders": "section lead",
+      "kind": "body",
+      "en": "Three ways to arrange your days: a one-day plan, a two-day plan, and a planner that builds a route for one to three days.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.day1.h": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[0].h (href postHref('24-hours-itinerary'); also MORE.day1 label)",
+      "renders": "card H3 + FAQ link label",
+      "kind": "H3",
+      "en": "One day in Al-Ahsa",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.day1.d": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[0].d",
+      "renders": "card text",
+      "kind": "body",
+      "en": "A 24-hour itinerary for the passing visitor.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.day2.h": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[1].h (href postHref('48-hours-itinerary'); also MORE.day2 label)",
+      "renders": "card H3 + FAQ link label",
+      "kind": "H3",
+      "en": "48 hours in Al-Ahsa",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.day2.d": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[1].d",
+      "renders": "card text",
+      "kind": "body",
+      "en": "A two-day plan: heritage Hofuf, then the oasis and its coast.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.planner.h": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[2].h (href #ch-plan)",
+      "renders": "card H3",
+      "kind": "H3",
+      "en": "Trip planner",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.itin.planner.d": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "ITIN.de.items[2].d",
+      "renders": "card text",
+      "kind": "body",
+      "en": "Answer three questions and get a route for one to three days.",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.more.srcEn": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "MORE.srcEn label for de (href SAUDIPEDIA_EN unchanged; no German Saudipedia article found)",
+      "renders": "external source link under the „Wo liegt“ answer",
+      "kind": "link",
+      "en": "Saudipedia: Al-Ahsa Governorate ↗",
+      "old_de": null,
+      "constraints": ""
+    },
+    "plan.seoDesc": {
+      "file": "src/components/views/PlanTripView.astro",
+      "anchor": "C.de.seoDesc",
+      "renders": "meta description (was 162)",
+      "kind": "desc",
+      "en": "Everything you need to visit Al-Ahsa: getting there by air, road and train, the best time to visit, practical information, tips and FAQs. Plan with confidence.",
+      "old_de": "Alles für Ihre Al-Ahsa-Reise: Anreise per Flugzeug, Auto oder Zug, beste Reisezeit, praktische Informationen, Tipps und häufige Fragen. Planen Sie mit Zuversicht.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "unesco.page.lead": {
+      "file": "src/data/unesco-components-i18n.ts",
+      "anchor": "UNESCO_I18N.de.page.lead (only the gloss is inserted; rest byte-identical; {total} stays)",
+      "renders": "hero lead of /de/unesco/",
+      "kind": "hero",
+      "en": "Al-Ahsa Oasis was inscribed on the UNESCO World Heritage List in 2018 (site 1563) as twelve components …",
+      "old_de": "Die Oase Al-Ahsa wurde 2018 mit zwölf Bestandteilen in die UNESCO-Welterbeliste aufgenommen (Stätte Nr. 1563). Die Bestandteile vereinen die Palmenhaine, Festungen, den Markt, die archäologischen Stätten und den See der Oase und erstrecken sich zusammen über {total} Hektar. Diese Seite stellt die Bestandteile so vor, wie sie aufgenommen wurden. Ein Reiseführer ist sie nicht: Manche Bestandteile sind weite Agrarflächen, andere umzäunte archäologische Areale.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "transport.lead": {
+      "file": "src/data/transport.de.ts",
+      "anchor": "TRANSPORT_DE.lead",
+      "renders": "hero lead of /de/getting-around/",
+      "kind": "hero",
+      "en": "You can reach Al-Ahsa by air, train, intercity bus or car, and get around it by city bus, taxi, ride-hailing app or rental car. Each option links to its official source; check it before booking, as times and fares change.",
+      "ar": "تصل إلى الأحساء بالطائرة أو القطار أو الحافلة أو السيارة، وتتنقّل فيها بالحافلات وسيارات الأجرة وتطبيقات النقل والسيارات المستأجرة؛ ولكل وسيلة هنا رابط مصدرها الرسمي، فراجعه قبل الحجز.",
+      "old_de": "Wählen Sie zuerst, wie Sie nach Al-Ahsa anreisen, und planen Sie dann Ihre Wege zwischen den Sehenswürdigkeiten. Diese Seite bündelt, was offizielle Stellen und Betreiber veröffentlichen, und verlinkt jede Quelle. Öffnen Sie die Quelle vor der Buchung, denn Zeiten und Preise ändern sich.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "transport.groups0.h": {
+      "file": "src/data/transport.de.ts",
+      "anchor": "TRANSPORT_DE.groups[0].h",
+      "renders": "H2 (+ TOC)",
+      "kind": "H2",
+      "en": "How do you get to Al-Ahsa?",
+      "old_de": "Anreise nach Al-Ahsa",
+      "constraints": "question form mirroring en"
+    },
+    "transport.groups1.h": {
+      "file": "src/data/transport.de.ts",
+      "anchor": "TRANSPORT_DE.groups[1].h",
+      "renders": "H2 (+ TOC)",
+      "kind": "H2",
+      "en": "How do you get around Al-Ahsa?",
+      "old_de": "Unterwegs in Al-Ahsa",
+      "constraints": "question form mirroring en"
+    },
+    "transport.dammam.p1": {
+      "file": "src/data/transport.de.ts",
+      "anchor": "TRANSPORT_DE.groups[0].sections[id=dammam].paras[0] (only the airport name changes; rest byte-identical)",
+      "renders": "body (first body mention of the King Fahd airport; one-time gloss)",
+      "kind": "body",
+      "en": "If you arrive at King Fahd International Airport in Dammam, the airport’s transport page lists taxis, ride-sharing, car rental and shuttle buses. …",
+      "old_de": "Für Ankünfte am König-Fahd-Flughafen in Dammam nennt die Verkehrsseite des Flughafens Taxis, Fahrdienst-Apps, Mietwagen und Shuttlebusse. Die Züge der Ostlinie halten sowohl am Bahnhof Dammam als auch in Hofuf. Nach der Landung brauchen Sie also einen Transfer vom Flughafen zum Bahnhof; buchen Sie ihn getrennt von der Bahnfahrt.",
+      "constraints": ""
+    },
+    "emergency.coreH": {
+      "file": "src/data/emergency.de.ts",
+      "anchor": "EMERGENCY_DE.coreH",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "What are the emergency numbers in Al-Ahsa?",
+      "ar": "ما أرقام الطوارئ في الأحساء؟",
+      "old_de": "Die wichtigsten Notrufnummern",
+      "constraints": "question form mirroring en"
+    },
+    "emergency.whatToSay.h": {
+      "file": "src/data/emergency.de.ts",
+      "anchor": "EMERGENCY_DE.sections[id=what-to-say].h",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "What should you say when you call?",
+      "ar": "ماذا تقول عند الاتصال بالطوارئ؟",
+      "old_de": "Was Sie beim Anruf sagen",
+      "constraints": "question form mirroring en"
+    },
+    "attractions.list.countLead": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key list.countLead ({n} = items.length)",
+      "renders": "hero lead of /de/attractions/ (gate: Object.hasOwn(ui.de, 'list.countLead'))",
+      "kind": "hero",
+      "en": "This guide lists {n} places to visit in Al-Ahsa, from a cave-riddled mountain to a port on the Arabian Gulf — pick a category and start exploring.",
+      "old_de": "Von einem Berg voller Höhlen bis zu einem Hafen am Arabischen Golf – wählen Sie eine Kategorie und gehen Sie auf Entdeckungsreise.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "attractions.list.top": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key list.top",
+      "renders": "label before the featured-sight links (list-hint)",
+      "kind": "body",
+      "en": "Top sights:",
+      "old_de": null,
+      "constraints": ""
+    },
+    "attractions.meta.title": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.attractions.title",
+      "renders": "<title> core",
+      "kind": "title",
+      "en": "Places to Visit in Al-Ahsa: Tourist Sights & Things to Do",
+      "old_de": "Sehenswürdigkeiten in Al-Ahsa",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "attractions.meta.desc": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.attractions.desc ({n})",
+      "renders": "meta description",
+      "kind": "desc",
+      "en": "Places to visit in Al-Ahsa: {n} tourist attractions, from Jabal Al-Qarah’s caves and Qasr Ibrahim to Jawatha Mosque and Al-Uqair, plus museums and a map.",
+      "old_de": "Von einem Berg voller Höhlen bis zu einem Hafen am Arabischen Golf – wählen Sie eine Kategorie und gehen Sie auf Entdeckungsreise.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "souqs.lead": {
+      "file": "src/components/views/AttractionsView.astro",
+      "anchor": "heroLead — add branch `leisure && de`",
+      "renders": "hero lead of /de/souqs-parks-farms/",
+      "kind": "hero",
+      "en": "This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${groups}.",
+      "old_de": "Vom geschichtsträchtigen Qaisariyah-Souk bis zu den Gärten und Farmen der Oase – kaufen Sie ein, bummeln Sie und kosten Sie, was Al-Ahsa hervorbringt.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "souqs.meta.title": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.leisure.title",
+      "renders": "<title> core (H1 stays „Souks, Parks und Farmen“, C43)",
+      "kind": "title",
+      "en": "Souqs, Parks & Farms in Al-Ahsa: Shopping & Outings Guide",
+      "old_de": "Souks, Parks und Farmen",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "souqs.meta.desc": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.leisure.desc",
+      "renders": "meta description",
+      "kind": "desc",
+      "en": "Guide to Al-Ahsa’s souqs, parks and farms: from the storied Qaisariyah to the oasis gardens and farms — shop, stroll and taste the bounty of Al-Ahsa.",
+      "old_de": "Vom geschichtsträchtigen Qaisariyah-Souk bis zu den Gärten und Farmen der Oase – kaufen Sie ein, bummeln Sie und kosten Sie, was Al-Ahsa hervorbringt.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "events.lead": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "C.de.lead → computed answerDe over EVENTS_DE (like answerRu)",
+      "renders": "hero lead of /de/events/",
+      "kind": "hero",
+      "en": "This page covers ${enCount(nRecurring,'annual event')} in Al-Ahsa${ex}${oneOff}; each lists its season, location and organisers.",
+      "ar": "في هذه الصفحة … في الأحساء تعود كل عام في مواسمها، منها …؛ ولكلٍّ منها موسمها وموقعها والجهات المنظّمة لها.",
+      "old_de": "Vom Qaisariyah-Souk bis zu den Dattelpalmenfarmen ist Al-Ahsa von Saisons geprägt, die sein Erbe das ganze Jahr über beleben. Feste und Festivals kehren jedes Jahr in ihrer Saison wieder.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "events.lead.exClause": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "answerDe part",
+      "renders": "inside hero lead",
+      "kind": "part",
+      "en": ", among them {examples}",
+      "old_de": null,
+      "constraints": ""
+    },
+    "events.lead.oneOffClause": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "answerDe part (only if EVENTS_DE.some(e => e.oneOff); empty today)",
+      "renders": "inside hero lead",
+      "kind": "part",
+      "en": ", alongside limited-time events as they are announced",
+      "old_de": null,
+      "constraints": ""
+    },
+    "events.h1": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "PageHero title — add `lang === 'de'` branch",
+      "renders": "H1",
+      "kind": "H1",
+      "en": "Al-Ahsa Events",
+      "old_de": "Festivals und Veranstaltungen",
+      "constraints": "H1; no gloss; segments ≤ 22"
+    },
+    "events.seoTitle": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "C.de.seoTitle",
+      "renders": "<title> core (was 68)",
+      "kind": "title",
+      "en": "Al-Ahsa festivals & events: seasons of the oasis year-round",
+      "old_de": "Al-Ahsa: Festivals und Veranstaltungen – Saisons der Oase ganzjährig",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "dining.heroSum": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "DE.heroSum → template diningAnswerDe",
+      "renders": "hero lead of /de/restaurants-cafes/ (no longer the meta description, see dining.description)",
+      "kind": "hero",
+      "en": "This guide lists ${nPlaces} places to eat and drink in Al Ahsa: ${countsEn} (red bread is date bread), across ${townsEn}, each with its photo and its place on Google Maps. The list keeps growing.",
+      "ar": "في هذا الدليل … للأكل والقهوة في الأحساء: … (خبز التمر)، في …، لكلٍّ منها صورته وموقعه على خرائط قوقل. والقائمة تنمو تباعاً.",
+      "old_de": "Ihr Wegweiser zum Essen in Al-Ahsa: Restaurants, Cafés und Bäckereien für „rotes Brot“ in Hofuf, Al-Mubarraz und Umgebung – vom Kulturerbe-Ambiente bis zu modernen Lokalen, von traditioneller Hausmannskost bis zum Spezialitätenkaffee – jeweils mit Foto und einem Klick oder Fingertipp zum Standort in Google Maps. Die Liste wächst stetig weiter.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "dining.towns": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "townsDe",
+      "renders": "inside hero/desc",
+      "kind": "part",
+      "en": "Hofuf, Al-Mubarraz, Al-Qarah and beyond",
+      "old_de": null,
+      "constraints": ""
+    },
+    "dining.title": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "pageTitle — de branch (core before titleSep)",
+      "renders": "<title> core (H1 stays „Restaurants und Cafés“, C43)",
+      "kind": "title",
+      "en": "Al Ahsa Restaurants & Cafés: 31 Places in and around Hofuf",
+      "old_de": "Restaurants und Cafés",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "dining.description": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "description — de branch (was C.heroSum, 345)",
+      "renders": "meta description",
+      "kind": "desc",
+      "en": "Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.",
+      "old_de": "Ihr Wegweiser zum Essen in Al-Ahsa: Restaurants, Cafés und Bäckereien für „rotes Brot“ in Hofuf, Al-Mubarraz und Umgebung – vom Kulturerbe-Ambiente bis zu modernen Lokalen, von traditioneller Hausmannskost bis zum Spezialitätenkaffee – jeweils mit Foto und einem Klick oder Fingertipp zum Standort in Google Maps. Die Liste wächst stetig weiter.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "fruits.heroSum": {
+      "file": "src/components/views/FruitsView.astro",
+      "anchor": "DE.heroSum → template",
+      "renders": "hero lead of /de/fruits/",
+      "kind": "hero",
+      "en": "Al-Ahsa Oasis has more than 2.5 million palm trees. This page covers 15 of its fruits season by season, from golden summer rutab to winter kanar and the oasis’s famous lime.",
+      "ar": "في واحة الأحساء أكثر من 2.5 مليون نخلة، وتعرض هذه الصفحة … بمواسمها: من رطب الصيف إلى كنار الشتاء ولومي الواحة.",
+      "old_de": "In der größten Oase der Welt lösen sich die Jahreszeiten in den Hainen ab und schenken den Besuchern in jeder Jahreszeit eine neue Frucht und einen neuen Geschmack. Das reicht von der goldenen, halbreifen, weichen Sommerdattel namens Rutab bis zur winterlichen Sidr-Frucht namens Kanar (Indische Jujube) – dazu die berühmte Hasawi-Limette (Lomi) der Oase.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "food.listH": {
+      "file": "src/components/views/FoodView.astro",
+      "anchor": "@de-food block, listH",
+      "renders": "H2",
+      "kind": "H2",
+      "en": "Which traditional dishes is Al-Ahsa known for?",
+      "old_de": "Acht Gerichte aus dem Herzen der Oase",
+      "constraints": "question form mirroring en"
+    },
+    "trails.h1": {
+      "file": "src/components/views/TrailsIndexView.astro",
+      "anchor": "heroTitle — add `lang === 'de'` branch",
+      "renders": "H1",
+      "kind": "H1",
+      "en": "Al-Ahsa Trails",
+      "old_de": "Empfohlene Routen",
+      "constraints": "H1; no gloss; segments ≤ 22"
+    },
+    "trails.heroLead": {
+      "file": "src/components/views/TrailsIndexView.astro",
+      "anchor": "heroLead — add `lang === 'de'` branch",
+      "renders": "hero lead of /de/trails/",
+      "kind": "hero",
+      "en": "Pick from ${TRAILS.length} suggested trails: ${durations}, each with ordered stops and a source for every stop.",
+      "old_de": "Jede Route verbindet Sehenswürdigkeiten Al-Ahsas zu einem Themenausflug – mit Stationen in fester Reihenfolge und Quellenangaben zu jeder Station.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "trails.meta.title": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.trails.title",
+      "renders": "<title> core",
+      "kind": "title",
+      "en": "Suggested Trails in Al-Ahsa: Routes with Ordered Stops",
+      "old_de": "Empfohlene Routen",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "trails.meta.desc": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.trails.desc ({n})",
+      "renders": "meta description (was trailsSeoDesc(de), 260)",
+      "kind": "desc",
+      "en": "{n} suggested trails linking Al-Ahsa’s landmarks into themed trips, with ordered stops and sources for every stop — pick one that fits your time.",
+      "old_de": "5 empfohlene Routen zu den Sehenswürdigkeiten Al-Ahsas: Route durch das historische Hofuf, Route zum Jabal al-Qarah und nach Jawatha, Route durch die Oase und zu den Quellen, Route zum Al-Asfar-See und zum Al-Ahsa-Nationalpark, Route an die Küste von Al-Uqair.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "map.loc": {
+      "file": "src/components/views/MapView.astro",
+      "anchor": "loc — add `de` branch with head/word/pre/link/post (as ru)",
+      "renders": "lead (p.map-sum) of /de/map/; the head carries the page’s one Al-Hasa gloss",
+      "kind": "hero",
+      "en": "{n} places in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See how to get there.",
+      "old_de": "{n} Sehenswürdigkeiten auf der Karte der Oase – suchen Sie nach einer Sehenswürdigkeit oder wählen Sie eine Kategorie. Klicken oder tippen Sie dann auf eine beliebige Sehenswürdigkeit in der Liste oder auf der Karte, um ihre Kurzinfo zu öffnen.",
+      "constraints": "opening answer; ≤ old German hero +~10%; only facts shown on the page"
+    },
+    "map.loc.link": {
+      "file": "src/components/views/MapView.astro",
+      "anchor": "loc.link (href TRANSPORT_ALL.de) — the target page’s H1",
+      "renders": "link text",
+      "kind": "link",
+      "en": "how to get there",
+      "old_de": null,
+      "constraints": ""
+    },
+    "map.meta.title": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.map.title",
+      "renders": "<title> core (H1 unchanged: map H1 changed for en only)",
+      "kind": "title",
+      "en": "Al-Ahsa Attractions Map: All Sights on One Interactive Map",
+      "old_de": "Karte der Sehenswürdigkeiten",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "map.meta.desc": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.map.desc ({n})",
+      "renders": "meta description (was 243)",
+      "kind": "desc",
+      "en": "Where Al-Ahsa is: an oasis in Saudi Arabia’s Eastern Province, with {n} sights on one interactive map. Search by name or pick a category to open any card.",
+      "old_de": "59 Sehenswürdigkeiten auf der Karte der Oase – suchen Sie nach einer Sehenswürdigkeit oder wählen Sie eine Kategorie. Klicken oder tippen Sie dann auf eine beliebige Sehenswürdigkeit in der Liste oder auf der Karte, um ihre Kurzinfo zu öffnen.",
+      "constraints": "meta description 120–160 chars"
+    },
+    "terrain.h1": {
+      "file": "src/components/views/TerrainMapView.astro",
+      "anchor": "h1.tmap-title — add `lang === 'de'` branch",
+      "renders": "H1",
+      "kind": "H1",
+      "en": "Al-Ahsa Terrain Map",
+      "old_de": "Geländekarte",
+      "constraints": "H1; no gloss; segments ≤ 22"
+    },
+    "terrain.seoCore": {
+      "file": "src/components/views/TerrainMapView.astro",
+      "anchor": "seoCore — add `lang === 'de'` branch",
+      "renders": "<title> core",
+      "kind": "title",
+      "en": "Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes",
+      "old_de": "Geländekarte",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "blog.meta.title": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.blog.title",
+      "renders": "<title> core",
+      "kind": "title",
+      "en": "Al-Ahsa Blog: Visit Guides, Trails & Oasis History",
+      "old_de": "Al-Ahsa-Blog",
+      "constraints": "<title> core; Base adds \" – Visit Al-Ahsa\" (16); total ≤ 60 where feasible; no gloss"
+    },
+    "blog.meta.desc": {
+      "file": "src/i18n/ui.ts",
+      "anchor": "ui.de — NEW key meta.blog.desc",
+      "renders": "meta description (was 111)",
+      "kind": "desc",
+      "en": "Practical guides and stories from the Al-Ahsa oasis — trip plans, experiences, crafts and history, and everything that makes for a fuller visit.",
+      "old_de": "Praktisches Wissen und Geschichten aus der Oase – Reiserouten, Erlebnisse und alles, was Ihren Besuch abrundet.",
+      "constraints": "meta description 120–160 chars"
+    }
+  }
+}

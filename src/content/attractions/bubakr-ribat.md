@@ -9,6 +9,7 @@ body_zh: "胡富夫库特区的鲁维达街区里，有一处当地人叫作“�
 area_zh: 鲁维达街区，库特区——胡富夫
 # الحقول الألمانية: معتمدة من خط de-translation-pipeline — batch-de-4 بدرجة 92/100 (2026-09-12، الدورة 2 من 3)
 title_de: "Ribat der Familie Al Abi Bakr Al-Mulla"
+seoTitle_de: "Ribat der Familie Al Abi Bakr Al-Mulla in Hofuf"
 kicker_de: "Religiöse Stätte"
 summary_de: "Der Ribat der Familie Al Abi Bakr Al-Mulla – eine bis heute aktive Stiftung für die Gelehrsamkeit, 1280 nach der Hidschra (um 1863 n. Chr.) gegründet, um Studierende der islamischen Wissenschaften zu beherbergen."
 body_de: "In Al-Ruwaidah, einem Teil des Al-Koot-Viertels von Hofuf, steht der Ribat der Familie Al Abi Bakr Al-Mulla, vor Ort Bubakr-Ribat genannt. Er ist eine Stiftung für die Gelehrsamkeit und Herberge für Studierende, gegründet von Scheich Abdullah bin Abi Bakr Al-Mulla im Jahr 1280 nach der Hidschra (n. H.; um 1863 n. Chr.). Studierende der islamischen Wissenschaften aus Al-Ahsa und von weit her finden seit Generationen im Ribat kostenlos Unterkunft und Verpflegung, Reisende ebenso. Aus ihm gingen Generationen von Gelehrten und Richtern hervor. Erbaut aus Gips, Kies, Holz und Palmstämmen, erhebt er sich in zwei Geschossen mit Kammern rund um einen offenen, von Arkaden gesäumten Innenhof; im Ostflügel liegen ein Brunnen und Küchen. Im Jahr 1430 n. H. (um 2009 n. Chr.) wurde er umfassend restauriert und behielt dabei seinen alten Charakter. Bis heute ist er aktiv, betreut von der Familie Al-Mulla – ein Zeugnis für die Tiefe der Gelehrsamkeit in der Oase."
@@ -48,14 +49,15 @@ seo:
   benefit: guide
 description: "رباط آل أبي بكر الملا — وقف علمي أسس عام 1280هـ لإيواء طلبة العلم. ظل الرباط أجيالاً يؤمّن السكن المجاني والمأكل والمشرب لطلبة العلوم الشرعية."
 description_en: "In the Ruwaidah quarter of Hofuf's Al-Koot district stands the Bubakr Ribat — properly the Ribat of the Al Abi Bakr Al-Mulla family."
+description_de: "In Al-Ruwaidah, einem Teil des Al-Koot-Viertels von Hofuf, steht der Ribat der Familie Al Abi Bakr Al-Mulla, vor Ort Bubakr-Ribat genannt."
 featured: false
 order: 23
 district: alkoot
 practical:
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
   - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "الزيارات الثقافية", value: "بالتنسيق المسبق مع القائمين", label_en: "Cultural visits", value_en: "By prior arrangement with those who run it", label_ur: "ثقافتی دورے", value_ur: "منتظمین سے پیشگی طے کرنے پر", source: "تحقق مباشر من نظارة وقف أسرة الملا", source_en: "Verified directly with the Al-Mulla family waqf administration", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من نظارة وقف أسرة الملا", source_en: "Verified directly with the Al-Mulla family waqf administration", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الزيارات الثقافية", value: "بالتنسيق المسبق مع القائمين", label_en: "Cultural visits", value_en: "By prior arrangement with those who run it", label_de: "Kulturelle Besuche", value_de: "Nach vorheriger Absprache mit den Verantwortlichen", label_ur: "ثقافتی دورے", value_ur: "منتظمین سے پیشگی طے کرنے پر", source: "تحقق مباشر من نظارة وقف أسرة الملا", source_en: "Verified directly with the Al-Mulla family waqf administration", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من نظارة وقف أسرة الملا", source_en: "Verified directly with the Al-Mulla family waqf administration", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.376461, lng: 49.583846 }
 mapUrl: "https://maps.app.goo.gl/SXAr6bn8aUoLvQzw6"
 ---

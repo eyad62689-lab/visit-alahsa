@@ -1,5 +1,7 @@
 // مولَّد من de-translation/output/emergency/judge-amend.json (92، APPROVE) — لا يُحرَّر يدوياً؛
 // أي تعديل يمرّ بخط de-translation-pipeline ثم يُعاد التطبيق.
+// coreH and the what-to-say heading: de-translation/output/seo-geo-de-2026-12/hub-answers/de-final.json.
+// Embassy sections (Germany, Austria, Switzerland): de-translation/output/seo-geo-de-2026-12/dach-traveller/de-final.json.
 import type { EmergencyPage } from './emergency';
 
 export const EMERGENCY_DE: EmergencyPage = {
@@ -15,7 +17,7 @@ export const EMERGENCY_DE: EmergencyPage = {
     "Visit Al-Ahsa ist ein unabhängiger Online-Reiseführer. Die E-Mail-Adresse der Website, ihr WhatsApp-Kontakt und der Berater Bulbul sind keine Kanäle für Notfallmeldungen."
   ],
   "call": "Anrufen",
-  "coreH": "Die wichtigsten Notrufnummern",
+  "coreH": "Welche Notrufnummern gelten in Al-Ahsa?",
   "coreHead": [
     "Situation",
     "Nummer",
@@ -72,7 +74,7 @@ export const EMERGENCY_DE: EmergencyPage = {
   "sections": [
     {
       "id": "what-to-say",
-      "h": "Was Sie beim Anruf sagen",
+      "h": "Was sagen Sie beim Notruf?",
       "steps": [
         {
           "lead": "Zuerst der Standort",
@@ -270,6 +272,119 @@ export const EMERGENCY_DE: EmergencyPage = {
         {
           "lead": "Verlorene Sachen, wenn keine Gefahr besteht:",
           "text": "Wenden Sie sich zuerst an die Hotelrezeption, den Sicherheitsdienst vor Ort oder das Verkehrsunternehmen, und geben Sie eine klare Beschreibung, den Zeitpunkt des Verlusts und eine Kontaktmöglichkeit an."
+        }
+      ]
+    },
+    {
+      "id": "germany-embassy",
+      "h": "Deutsche Staatsangehörige: die Botschaft in Riad",
+      "paras": [
+        {
+          "lead": "Botschaft der Bundesrepublik Deutschland Riad",
+          "text": "Zu ihrem konsularischen Zuständigkeitsbereich gehört die Ostprovinz, in der Al-Ahsa liegt. Adresse: 8051 Abdullah Ibn Huthafa Al Sahmi Street, 3094 Assafarat District (Diplomatic Quarter), 12513 Riad."
+        },
+        {
+          "lead": "Telefon:",
+          "text": "+966 112 77 69 00; Konsular- und Visastelle: +966 112 77 69 64, Sonntag bis Donnerstag, 14:00–16:00 Uhr. Öffnungszeiten der Botschaft: Sonntag bis Donnerstag, 08:00–15:30 Uhr; Besuchszeiten für konsularische Angelegenheiten: sonntags, dienstags und mittwochs, 08:30–11:30 Uhr."
+        },
+        {
+          "lead": "Bereitschaftsdienst für Notfälle außerhalb der Öffnungszeiten:",
+          "text": "+966 050 5239 913. Fragen zu Visaangelegenheiten oder allgemeine Anfragen kann der Bereitschaftsdienst nicht beantworten."
+        },
+        {
+          "lead": "Krisenvorsorgeliste ELEFAND:",
+          "text": "Das Auswärtige Amt empfiehlt deutschen Staatsangehörigen, sich in seine Krisenvorsorgeliste ELEFAND einzutragen – unabhängig vom Reiseland und von der Dauer des Aufenthalts. Das geht online oder per App."
+        },
+        {
+          "text": "Nach Angaben der deutschen Botschaft in Riad und des Auswärtigen Amts, Stand: 2. Dezember 2026. Kontaktdaten können sich ändern; prüfen Sie daher die offizielle Seite, bevor Sie Kontakt aufnehmen."
+        }
+      ],
+      "src": [
+        {
+          "label": "Botschaft in Riad: Adresse, Öffnungszeiten und Kontakt",
+          "href": "https://saudiarabien.diplo.de/ksa-de/ueber-uns/botschaft"
+        },
+        {
+          "label": "Hilfe für Deutsche und Bereitschaftsdienst",
+          "href": "https://saudiarabien.diplo.de/ksa-de/service/hilfe-fuer-deutsche-und-krisenvorsorgeliste-1201448"
+        },
+        {
+          "label": "Krisenvorsorgeliste ELEFAND",
+          "href": "https://krisenvorsorgeliste.diplo.de/"
+        }
+      ]
+    },
+    {
+      "id": "austria-embassy",
+      "h": "Österreichische Staatsangehörige: die Botschaft in Riad",
+      "paras": [
+        {
+          "lead": "Österreichische Botschaft Riyadh",
+          "text": "Der Amtsbereich der Botschaft umfasst das gesamte Königreich Saudi-Arabien und damit auch Al-Ahsa. Adresse: Diplomatic Quarter Riyadh, P.O. Box 94373, Riyadh 11693."
+        },
+        {
+          "lead": "Telefon:",
+          "text": "(+966) 11 480 12 17. Öffnungszeiten für den Publikumsverkehr: Sonntag bis Donnerstag, 09:00–12:00 Uhr; für alle konsularischen Dienste brauchen Sie einen Termin."
+        },
+        {
+          "lead": "Bereitschaftsdienst für dringende konsularische Notfälle außerhalb der Amtsstunden:",
+          "text": "+966 557 102 122."
+        },
+        {
+          "lead": "Reiseregistrierung:",
+          "text": "Das österreichische Außenministerium (BMEIA) bietet die kostenlose Reiseregistrierung und die Auslandsservice-App an, damit es Sie im Ernstfall erreichen kann."
+        },
+        {
+          "text": "Nach Angaben der österreichischen Botschaft in Riad und des BMEIA, Stand: 2. Dezember 2026. Kontaktdaten können sich ändern; prüfen Sie daher die offizielle Seite, bevor Sie Kontakt aufnehmen."
+        }
+      ],
+      "src": [
+        {
+          "label": "Österreichische Botschaft Riyadh",
+          "href": "https://www.bmeia.gv.at/oeb-riyadh"
+        },
+        {
+          "label": "Anfahrt und Öffnungszeiten",
+          "href": "https://www.bmeia.gv.at/oeb-riyadh/ueber-uns/anfahrt-und-oeffnungszeiten"
+        },
+        {
+          "label": "Reiseregistrierung des BMEIA",
+          "href": "https://auslandsregistrierung.bmeia.gv.at/"
+        }
+      ]
+    },
+    {
+      "id": "switzerland-embassy",
+      "h": "Schweizer Staatsangehörige: die Botschaft in Riad",
+      "paras": [
+        {
+          "lead": "Schweizerische Botschaft in Saudi-Arabien",
+          "text": "Die Botschaft hat ihren Sitz in Riad; unter derselben Adresse befindet sich das Regional Consular Center Riad. Adresse: Diplomatic Quarter, Riyadh 11693; Postadresse: P.O. Box 94311. Konsularische Dienstleistungen nur nach Terminvereinbarung."
+        },
+        {
+          "lead": "Telefon und E-Mail:",
+          "text": "+966 11 488 12 91, riyadh@eda.admin.ch."
+        },
+        {
+          "lead": "Helpline EDA, 365 Tage im Jahr, rund um die Uhr:",
+          "text": "+41 800 24-7-365 oder +41 58 465 33 33, helpline@eda.admin.ch. Wenn Sie im Ausland in eine Notlage geraten, können Sie sich an die nächste Schweizer Vertretung oder an die Helpline EDA wenden. EDA steht für das Eidgenössische Departement für auswärtige Angelegenheiten."
+        },
+        {
+          "lead": "Travel Admin:",
+          "text": "Registrieren Sie Ihre Auslandsreisen in Travel Admin, der Reise-App des EDA, und verwalten Sie sie dort."
+        },
+        {
+          "text": "Nach Angaben des EDA, Stand: 2. Dezember 2026. Kontaktdaten können sich ändern; prüfen Sie daher die offizielle Seite, bevor Sie Kontakt aufnehmen."
+        }
+      ],
+      "src": [
+        {
+          "label": "Schweizer Vertretungen in Saudi-Arabien",
+          "href": "https://www.schweiz-saudiarabien.eda.admin.ch/de/kontakte-schweizer-vertretungen"
+        },
+        {
+          "label": "Travel-Admin-App",
+          "href": "https://www.eda.admin.ch/de/travel-admin-app"
         }
       ]
     }

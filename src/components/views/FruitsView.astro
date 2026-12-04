@@ -20,6 +20,8 @@ import { OASIS_FACTS } from '../../data/oasis-facts';
 import { arCount, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS } from '../../data/ru-nouns';
+import { deNum } from '../../lib/de-count';
+import { DE_HUB_NOUNS } from '../../data/de-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -116,7 +118,7 @@ const RU = {
 const DE = {
   heroEyebrow: 'Von den Gaben der Oase',
   title: 'Saisonale Früchte Al-Ahsas',
-  heroSum: 'In der größten Oase der Welt lösen sich die Jahreszeiten in den Hainen ab und schenken den Besuchern in jeder Jahreszeit eine neue Frucht und einen neuen Geschmack. Das reicht von der goldenen, halbreifen, weichen Sommerdattel namens Rutab bis zur winterlichen Sidr-Frucht namens Kanar (Indische Jujube) – dazu die berühmte Hasawi-Limette (Lomi) der Oase.',
+  heroSum: `In der Al-Ahsa-Oase wachsen mehr als ${(OASIS_FACTS.palms.value / 1e6).toLocaleString('de-DE')} Millionen Dattelpalmen. Diese Seite stellt ${deNum(FRUIT_GROUPS_DE.flatMap((g) => g.fruits).length, DE_HUB_NOUNS.fruit)} Saison für Saison vor – von der goldenen, halbreifen, weichen Sommerdattel namens Rutab bis zur winterlichen Sidr-Frucht namens Kanar (Indische Jujube), dazu die berühmte Limette der Oase.`,
   stats: [
     { n: OASIS_FACTS.palms.short.de, l: 'Dattelpalmen in der Oase' },
     { n: OASIS_FACTS.fruitTrees.short.de, l: 'Obstbäume neben den Palmen' },

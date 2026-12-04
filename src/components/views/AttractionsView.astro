@@ -15,6 +15,8 @@ import { fillCount } from '../../lib/ru-count';
 import { joinList } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
+import { deNum } from '../../lib/de-count';
+import { DE_HUB_NOUNS, DE_GROUP_LABELS, joinDe } from '../../data/de-nouns';
 import { ui, type Lang } from '../../i18n/ui';
 
 // النطاق: 'sights' صفحة المعالم (تاريخ/طبيعة/دين)، و'leisure' صفحة الأسواق
@@ -76,8 +78,10 @@ const answerLead = !leisure && Object.hasOwn(ui[lang], 'list.countLead');
 const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
 const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
 // فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
-// ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma
-const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : n > 2 ? ', and ' : ' and ') : ', ');
+// ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma; de the same with « und »
+// de: a common-noun name keeps its article in the run («… Al-Uqair und die Jawatha-Moschee.»); proper names take none
+const DE_TOP_ARTICLE: Record<string, string> = { 'jawatha-mosque': 'die ' };
+const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : de ? ' und ' : n > 2 ? ', and ' : ' and ') : ', ');
 // Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
 const leisureEn = leisure && lang === 'en';
@@ -87,7 +91,9 @@ const heroLead = leisure && ar
     ? `This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map((g) => `${catLabel(g.cat, 'en').toLowerCase()} (${g.list.length})`), 'en')}.`
     : leisure && ru
       ? `На этой странице — ${ruCount(items.length, RU_NOUNS.place)} для покупок и прогулок в Аль-Ахсе: ${joinRu(groups.map((g) => `${catLabel(g.cat, 'ru').toLocaleLowerCase('ru')} (${g.list.length})`))}.`
-      : lead;
+      : leisure && de
+        ? `Diese Seite stellt ${deNum(items.length, DE_HUB_NOUNS.place)} zum Einkaufen und Bummeln in Al-Ahsa vor: ${joinDe(groups.map((g) => `${DE_GROUP_LABELS[g.cat as keyof typeof DE_GROUP_LABELS] ?? catLabel(g.cat, 'de')} (${g.list.length})`))}.`
+        : lead;
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
 const heroImg = leisure ? '/img/qaisariyah' : '/img/hero-attractions';
@@ -149,7 +155,7 @@ const jsonLd = [
       <div class="list-tools">
         <p class="list-hint">{topSights.length > 0 && (
           <>{t('list.top' as any)}{topSights.map((i, idx) => (
-            <>{topSep(idx, topSights.length)}<a href={attractionHref(i.data, lang)}>{pickTitle(i.data)}</a></>
+            <>{topSep(idx, topSights.length)}{de ? (DE_TOP_ARTICLE[i.id] ?? '') : ''}<a href={attractionHref(i.data, lang)}>{pickTitle(i.data)}</a></>
           ))}{'. '}</>
         )}{groupsHint}</p>
         <div class="list-sbar">

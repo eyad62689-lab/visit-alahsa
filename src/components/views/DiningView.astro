@@ -18,6 +18,8 @@ import { diningIndexTitle, arPlaces } from '../../lib/seo-title';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS } from '../../data/ru-nouns';
+import { deNum } from '../../lib/de-count';
+import { DE_HUB_NOUNS } from '../../data/de-nouns';
 import { loadLive, liveFor, hoursData, hoursFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { SOCIAL_ICON } from '../../lib/social-icons';
@@ -250,13 +252,17 @@ const ZH = {
   bakeries: BAKERIES,
 };
 
+// de opening answer and description: the same counts as ar/en/ru
+const townsDe = `${['Hofuf', ...(mubarrazEntries.length ? ['Al-Mubarraz'] : []), ...(hasQarah ? ['Al-Qarah'] : [])].join(', ')} und Umgebung`;
+const diningAnswerDe = `Diese Übersicht nennt ${deNum(nPlaces, DE_HUB_NOUNS.place)} zum Essen und Trinken in Al-Ahsa: ${deNum(RESTAURANTS.length, DE_HUB_NOUNS.restaurant)}, ${deNum(CAFES.length, DE_HUB_NOUNS.cafe)} und ${deNum(BAKERIES.length, DE_HUB_NOUNS.bakery)} (Dattelbrot) in ${townsDe}, jeweils mit Foto und Standort in Google Maps. Die Liste wächst stetig weiter.`;
+const diningDescDe = `Essen in Al-Ahsa: ${deNum(RESTAURANTS.length, DE_HUB_NOUNS.restaurant)}, ${deNum(CAFES.length, DE_HUB_NOUNS.cafe)} und ${deNum(BAKERIES.length, DE_HUB_NOUNS.bakery)} in ${townsDe}, jeweils mit Foto und Google-Maps-Link.`;
 // الكتلة الألمانية — خط de-translation-pipeline (دفعتا de-din-1 وde-din-2 2026-09-19، الحكّام 94 · 92 · 92 · 93 · 94/100 · APPROVE من الدورة الأولى).
 // النائبان ${fetchedLabel} و${diningEntries.length} يُبنيان كما في الكتلة العربية، وروابط الأسئلة تقصد
 // صفحة المطبخ الألمانية /de/food/. بطاقات المنشآت تقصد الصفحات الإنجليزية المفردة حتى ج7.
 const DE = {
   heroEyebrow: 'Von den Tafeln Al-Ahsas',
   title: 'Restaurants und Cafés',
-  heroSum: 'Ihr Wegweiser zum Essen in Al-Ahsa: Restaurants, Cafés und Bäckereien für „rotes Brot“ in Hofuf, Al-Mubarraz und Umgebung – vom Kulturerbe-Ambiente bis zu modernen Lokalen, von traditioneller Hausmannskost bis zum Spezialitätenkaffee – jeweils mit Foto und einem Klick oder Fingertipp zum Standort in Google Maps. Die Liste wächst stetig weiter.',
+  heroSum: diningAnswerDe,
   listH: 'Restaurants',
   cafesEyebrow: 'Für Kaffeeliebhaber',
   cafesH: 'Cafés',
@@ -697,12 +703,14 @@ const anyHours = ALL_PLACES.some((p) => hoursData(liveFor(p.img)));
 const pageTitle = ar
   ? `${diningIndexTitle(ALL_PLACES.length, 'ar')} ${titleSep(lang)} ${t('site.brand')}`
   : ru ? `Где поесть в Аль-Ахсе: рестораны, кафе и пекарни ${titleSep(lang)} ${t('site.brand')}`
-  : zh || de || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : de ? `Restaurants und Cafés in Al-Ahsa ${titleSep(lang)} ${t('site.brand')}`
+  : zh || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `${diningIndexTitle(ALL_PLACES.length, 'en')} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
   : ru ? 'Где поесть в Аль-Ахсе: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и окрестностях — у каждого фото и точка в Google Картах.'
-  : zh || de || ur || tr ? C.heroSum
+  : de ? diningDescDe
+  : zh || ur || tr ? C.heroSum
   : `Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.`;
 
 const siteUrl = SITE;

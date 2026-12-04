@@ -18,7 +18,7 @@ import Photo from '../Photo.astro';
 import EventEdition from '../EventEdition.astro';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { ui, type Lang } from '../../i18n/ui';
-import { eventsFor, evStatus, evView, EVENTS_EN, EVENTS_RU, type Ev } from '../../data/events';
+import { eventsFor, evStatus, evView, EVENTS_EN, EVENTS_RU, EVENTS_DE, type Ev } from '../../data/events';
 import { titleLen, SEO_LIMITS } from '../../lib/seo-len.mjs';
 import { attractionHref } from '../../lib/routes';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
@@ -319,6 +319,13 @@ if (ru && !EVENTS_RU.find((x) => x.id === 'palm-village')?.after?.seoTitle?.ends
 const enSeo = ru ? EVENTS_EN.find((x) => x.id === ev.id)?.seoTitle : undefined;
 const ruSeason = ru && !ev.seoTitle && enSeo?.endsWith(' in Al-Ahsa: Season & Location') && !/Аль-Ахс|в Эль-|^Сезон/.test(ev.name)
   && titleLen(`${ev.name}${RU_SEASON_SUFFIX}`) <= SEO_LIMITS.titleMax ? `${ev.name}${RU_SEASON_SUFFIX}` : undefined;
+// de: the same composition with the German suffix (de-translation/output/seo-geo-de-2026-12/ui-titles/de-final.json,
+// ev.DE_SEASON_SUFFIX), guarded by TEXT_DE['palm-village'].after.seoTitle ending in it.
+const DE_SEASON_SUFFIX: string | undefined = ' in Al-Ahsa: Saison & Ort';
+if (de && DE_SEASON_SUFFIX && !EVENTS_DE.find((x) => x.id === 'palm-village')?.after?.seoTitle?.endsWith(DE_SEASON_SUFFIX)) throw new Error('DE_SEASON_SUFFIX is not the approved palm-village after-title suffix');
+const enSeoDe = de && DE_SEASON_SUFFIX ? EVENTS_EN.find((x) => x.id === ev.id)?.seoTitle : undefined;
+const deSeason = de && DE_SEASON_SUFFIX && !ev.seoTitle && enSeoDe?.endsWith(' in Al-Ahsa: Season & Location') && !/Al-Ahsa|^Saison/.test(ev.name)
+  && titleLen(`${ev.name}${DE_SEASON_SUFFIX}`) <= SEO_LIMITS.titleMax ? `${ev.name}${DE_SEASON_SUFFIX}` : undefined;
 const listHref = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
 const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/';
 const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
@@ -401,7 +408,7 @@ if (ev.faq?.length) {
     mainEntity: ev.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 }
 ---
-<Base title={`${ruSeason ?? ev.seoTitle ?? ev.name} ${titleSep(lang)} ${t('site.brand')}`} description={desc} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={(!ev.poster && ev.img) || undefined}>
+<Base title={`${ruSeason ?? deSeason ?? ev.seoTitle ?? ev.name} ${titleSep(lang)} ${t('site.brand')}`} description={desc} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={(!ev.poster && ev.img) || undefined}>
   <Header lang={lang} alt={alt} />
   <div class="rbar" aria-hidden="true"></div>
   <main id="main"

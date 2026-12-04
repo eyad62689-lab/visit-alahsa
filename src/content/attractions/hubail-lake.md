@@ -50,6 +50,7 @@ seo:
   benefit: guide
 description: "بحيرة في شمال الأحساء تكوّنت من مياه الصرف الزراعي لمزارع الواحة. بحيرة الحبيل مسطح مائي يقع في شمال الأحساء، تكوّن بمرور الوقت."
 description_en: "Al-Hubail Lake is a body of water in northern Al-Ahsa, formed over time by the gathering of agricultural drainage water from the oasis farms."
+description_de: "Der Al-Hubail-See ist eine Wasserfläche nördlich von Al-Ahsa. Hier sammelte sich das landwirtschaftliche Drainagewasser der Farmen in der Oase."
 openSite: true
 practical:
   - { label: "الزيارة", value: "موقع طبيعي عام مفتوح — بلا رسوم", label_en: "Visiting", value_en: "Open public natural site — no fee", label_ru: "Посещение", value_ru: "Открытая общедоступная природная территория — вход свободный", label_de: "Besuch", value_de: "Öffentlich zugängliches Naturgelände – kostenlos", label_zh: "游览", value_zh: "开放的公共自然景点，免收门票", label_ur: "سیر", value_ur: "کھلا عوامی قدرتی مقام، کوئی فیس نہیں", label_tr: "Ziyaret", value_tr: "Herkese açık doğal alan — ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }

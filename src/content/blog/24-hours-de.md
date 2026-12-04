@@ -1,6 +1,7 @@
 ---
 title: "Ein Tag in Al-Ahsa: 24-Stunden-Route für Durchreisende"
 description: "Ein kompakter Tagesplan für Al-Ahsa – die Höhlen des Jabal al-Qarah am Morgen, dann Qasr Ibrahim und das Al-Koot-Viertel am Vormittag sowie der Qaisariyah-Souk am Abend."
+seoDescription: "Ein kompakter Tagesplan für Al-Ahsa – am Morgen die Höhlen des Jabal al-Qarah, dann Qasr Ibrahim und das Al-Koot-Viertel, am Abend der Qaisariyah-Souk."
 lang: de
 key: 24-hours-itinerary
 slug: "one-day-in-al-ahsa"

@@ -1,6 +1,8 @@
 ---
 title: "Was kauft man in Al-Ahsa? Ratgeber für Geschenke und Souvenirs"
+seoTitle: "Was kauft man in Al-Ahsa? Geschenke und Souvenirs"
 description: "Ein Einkaufsratgeber aus dem Herzen der Oase: Khalas-Datteln, Hasawi-Limette, Dattelsirup, Bischt, Töpferwaren und Palmblattgeflecht in Hofufs traditionellen Souks."
+seoDescription: "Einkaufsratgeber aus dem Herzen der Oase: Khalas-Datteln, Hasawi-Limette, Dattelsirup, Bischt, Töpferwaren und Palmblattgeflecht in Hofufs traditionellen Souks."
 lang: de
 key: souvenirs-guide
 slug: "al-ahsa-souvenirs-guide"

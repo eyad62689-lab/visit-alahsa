@@ -11,8 +11,11 @@ blurb_en: "A yard with lawns and a pool, a shaded seating area and a fire pit, w
 alt: "أرجوحة بوسائد أمام مسبح شاليهات سن رايز"
 alt_en: "A cushioned swing seat beside the pool at Sunrise Chalets"
 blurb_ru: "Двор с газонами и бассейном, затененная зона отдыха и место для костра — места хватит для семейных встреч."
+blurb_de: "Ein Hof mit Rasenflächen und Pool, dazu ein schattiger Sitzbereich und eine Feuerstelle – mit Platz für Familientreffen."
 area_ru: "Дорога на Бани-Маан, Эль-Хуфуф"
+area_de: "Bani-Ma'an-Straße, Hofuf"
 alt_ru: "Качели с подушками перед бассейном Sunrise Chalets"
+alt_de: "Eine Schaukel mit Kissen am Pool von Sunrise Chalets"
 img: /img/stay/chalets/sunrise-chalets
 maps: "https://maps.google.com/?cid=12102379409126242907"
 phone: "+966565489048"
