@@ -125,3 +125,110 @@ Eine Richterkorrektur nach dem Blindleser (blind-reader.round6.md, Punkt 12: Kon
 - **R7-J1** (Segment 2): „Yaqut überliefert eine Ansicht, wonach [„Hajar die Qasaba von al-Bahrain sei“]“ → „Yaqut überliefert eine Ansicht: [„Hajar ist die Qasaba von al-Bahrain“]“. EN zitiert den Wortlaut direkt (AR «هجر قصبة البحرين»); „überliefert eine Ansicht“ hält die Zuschreibung an einen ungenannten Sprecher, das Zitat steht im Indikativ wie ein Zitat.
 
 `check-final.mjs`: Prüfung und zwei Mutationen der Runde 7 an den neuen Wortlaut angepasst, eine Prüfung und eine Mutation ergänzt: 52/52 bestanden, 32/32 Mutationen erkannt.
+
+## Nachtrag Runde 7: seoTitle und seoDescription (C72 für de)
+
+C72 gilt jetzt auch für die indexierbaren /de/-Seiten. Der Blogtitel ist „seoTitle ?? title“ plus Trennzeichen und Markenname; geprüft wird der Kern vor dem Markennamen (30–60 Codepunkte) und die Meta-Beschreibung (110–160 Codepunkte). Vorher: Kern 69, Beschreibung 260. Neu zwei Frontmatter-Felder, platziert wie in den veröffentlichten deutschen Artikeln (seoTitle nach title, seoDescription nach description); `title` und `description` unverändert. Inhalt nur aus der bestehenden Beschreibung, keine neue Aussage.
+
+| Feld | EN | DE | Länge | Entscheidung |
+|---|---|---|---|---|
+| seoTitle | History of Al-Asfar Lake in Al-Ahsa: What Documents Say | Geschichte des Al-Asfar-Sees in Al-Ahsa: Was Dokumente sagen | 60 | „What Documents Say“ ohne Artikel wie EN („Was Dokumente sagen“); Al-Asfar-See im Genitiv nach Termbase; Kern genau an der Grenze 60. |
+| seoDescription | Is Al-Asfar Lake in Al-Ahsa older than the irrigation and drainage project? What the documents say: the 1908 text, al-Azhari, and its name. | Ist der Al-Asfar-See in Al-Ahsa älter als das Bewässerungs- und Entwässerungsprojekt? Was Dokumente sagen: der Text von 1908, al-Azhari und der Name des Sees. | 158 | Frage wörtlich aus der bestehenden Beschreibung; „its name“ als „der Name des Sees“, damit „sein“ nicht auf al-Azhari bezogen wird; „Was Dokumente sagen“ wie im seoTitle (mit Artikel 162). |
+
+`tm-additions.json`: 2 Paare angehängt (Felder seoTitle, seoDescription), `remove` unverändert.
+
+`check-final.mjs`: die überholte Prüfung „no seoDescription“ ersetzt durch zwei C72-Prüfungen (Feld vorhanden, Länge in den Grenzen); Mutation „seoDescription added“ ersetzt durch drei (Feld entfernt, seoTitle zu lang, seoDescription zu lang).
+
+```
+PASS  12 ## headings  [12/12]
+PASS  48 external links  [48/48]
+PASS  external links identical in order
+PASS  5 internal links  [5]
+PASS  internal links under /de/ with trailing slash
+PASS  internal link targets  [/de/attractions/asfar/ /de/unesco/ /de/blog/tarafa-ibn-al-abd-and-al-ahsa/ /de/attractions/asfar/ /de/blog/jabal-al-qarah-guide/]
+PASS  23 source lines  [23/23]
+PASS  no source line identical to EN
+PASS  frontmatter key copied  [asfar-lake-history]
+PASS  frontmatter slug copied  ["asfar-lake-history"]
+PASS  frontmatter pubDate copied  [2026-12-02]
+PASS  frontmatter heroImage copied  [/img/asfar]
+PASS  lang: de
+PASS  C72: seoTitle present, 30-60 code points  [60]
+PASS  C72: seoDescription present, 110-160 code points  [158]
+PASS  topic
+PASS  4 FAQ items
+PASS  no U+00A0
+PASS  no Arabic-Indic digits
+PASS  no U+2014
+PASS  no CR
+PASS  paragraph/block count equals source  [44/44]
+PASS  no straight double quotes in prose
+PASS  German quotes balanced  [69/69]
+PASS  no Persischer Golf / Golfregion
+PASS  no Gelber See
+PASS  colour Gelb named exactly once (round-4 sentence)
+PASS  no künstlich / natürlicher See / größte natürliche
+PASS  no osman/ottoman
+PASS  no du/dein
+PASS  no banned Denglisch
+PASS  no UNESCO-Welterbekomitee
+PASS  Al-Asfar-See without space form
+PASS  stage-4 fence: no "Planen Sie die Anfahrt"
+PASS  stage-4 fence: no causal weil in epithet
+PASS  removed gloss Ostküstenlande absent (rev5)
+PASS  old descriptive Lorimer title absent (rev5)
+PASS  Gazetteer (Ortslexikon) exactly 3 times (rev5)
+PASS  every Golf carries Arabisch (C76)
+PASS  Kingdom of Bahrain sentence once (rev5)
+PASS  Yaqut quote literal, not modernised (rev5)
+PASS  gloss asch-Scharqiyya once
+PASS  Dual gloss once
+PASS  judge rev5: knapp südlich, not nahe südlich
+PASS  judge rev5: Tracy date sentence stands alone
+PASS  rev6: no Sulaisil-Fluss left
+PASS  rev6: branch named in 4 places
+PASS  rev7: Yaqut relates one view, Hajar qasaba of al-Bahrain, no Hauptstadt/Hauptort
+PASS  rev7: first qasaba view and two-views wording gone
+PASS  rev7: both descriptions named (Tracy, Al-Jabr)
+PASS  rev7: source 10 single view
+PASS  judge rev7: no subjunctive inside the Yaqut quote
+PASS  rev6: Qasaba glossed once
+
+53/53 passed
+CAUGHT  drop a heading
+CAUGHT  reorder external link
+CAUGHT  internal link without /de/
+CAUGHT  internal link no trailing slash
+CAUGHT  source line copied from EN
+CAUGHT  slug changed
+CAUGHT  lang en
+CAUGHT  seoDescription dropped
+CAUGHT  seoTitle too long
+CAUGHT  seoDescription too long
+CAUGHT  NBSP inserted
+CAUGHT  Arabic-Indic digit
+CAUGHT  merge two paragraphs
+CAUGHT  Persischer Golf
+CAUGHT  old Lorimer title back
+CAUGHT  bare Golf in Yaqut quote
+CAUGHT  Indischer Ozean
+CAUGHT  drop Kingdom of Bahrain sentence
+CAUGHT  UNESCO- prefix back
+CAUGHT  du
+CAUGHT  straight quote
+CAUGHT  Gelber See added
+CAUGHT  drop source 23
+CAUGHT  removed gloss back
+CAUGHT  nahe südlich back
+CAUGHT  Tracy semicolon back
+CAUGHT  Sulaisil-Fluss back
+CAUGHT  first qasaba view back
+CAUGHT  source 10 two views back
+CAUGHT  Beide Beschreibungen back
+CAUGHT  qasaba as Hauptstadt
+CAUGHT  drop third Yaqut link
+CAUGHT  subjunctive quote back
+CAUGHT  second gloss
+
+34/34 mutations caught
+```

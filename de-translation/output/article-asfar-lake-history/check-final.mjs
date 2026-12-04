@@ -43,7 +43,11 @@ function run(de) {
   t('no source line identical to EN', sd.every((l) => !se.includes(l)));
   for (const k of ['key', 'slug', 'pubDate', 'heroImage']) t(`frontmatter ${k} copied`, fmVal(D.fm, k) !== null && fmVal(D.fm, k) === fmVal(E.fm, k), fmVal(D.fm, k));
   t('lang: de', fmVal(D.fm, 'lang') === 'de');
-  t('no seoDescription', !/^seoDescription:/m.test(D.fm));
+  // C72 (de): seoTitle is the <title> core (30-60 code points), seoDescription the meta description (110-160)
+  const cp = (v) => (v ? [...JSON.parse(v)].length : -1);
+  const stl = cp(fmVal(D.fm, 'seoTitle')), sdl = cp(fmVal(D.fm, 'seoDescription'));
+  t('C72: seoTitle present, 30-60 code points', stl >= 30 && stl <= 60, stl);
+  t('C72: seoDescription present, 110-160 code points', sdl >= 110 && sdl <= 160, sdl);
   t('topic', fmVal(D.fm, 'topic') === '"Sehenswürdigkeiten Al-Ahsas"');
   t('4 FAQ items', (D.fm.match(/^ {2}- q:/gm) || []).length === 4);
   t('no U+00A0', !de.includes('\u00A0'));
@@ -103,7 +107,9 @@ if (process.argv.includes('--break')) {
     ['source line copied from EN', (s) => s.replace(/^1\. .*$/m, en.match(/^1\. .*$/m)[0])],
     ['slug changed', (s) => s.replace('slug: "asfar-lake-history"', 'slug: "asfar-see"')],
     ['lang en', (s) => s.replace('lang: de', 'lang: en')],
-    ['seoDescription added', (s) => s.replace('lang: de', 'seoDescription: "x"\nlang: de')],
+    ['seoDescription dropped', (s) => s.replace(/^seoDescription: .*\n/m, '')],
+    ['seoTitle too long', (s) => s.replace('seoTitle: "Geschichte', 'seoTitle: "Die ganze Geschichte')],
+    ['seoDescription too long', (s) => s.replace('und der Name des Sees."\nlang', 'und der Name des Sees und seine Geschichte."\nlang')],
     ['NBSP inserted', (s) => s.replace('2.170 Hektar', '2.170\u00A0Hektar')],
     ['Arabic-Indic digit', (s) => s.replace('2.170 Hektar', '٢.170 Hektar')],
     ['merge two paragraphs', (s) => s.replace('Beschluss.\n\n## Der älteste', 'Beschluss.\n## Der älteste')],

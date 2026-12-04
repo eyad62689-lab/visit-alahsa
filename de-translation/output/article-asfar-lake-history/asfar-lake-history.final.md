@@ -1,6 +1,8 @@
 ---
 title: "Die Geschichte des Al-Asfar-Sees in Al-Ahsa: Was sagen die Dokumente?"
+seoTitle: "Geschichte des Al-Asfar-Sees in Al-Ahsa: Was Dokumente sagen"
 description: "Ist der Al-Asfar-See in Al-Ahsa älter als das Bewässerungs- und Entwässerungsprojekt? Was die Dokumente sagen, jeweils mit Datum: der älteste von uns gefundene Text, der ihn nennt (1908), der alte Text al-Azharis und das, was am Namen des Sees unbelegt bleibt."
+seoDescription: "Ist der Al-Asfar-See in Al-Ahsa älter als das Bewässerungs- und Entwässerungsprojekt? Was Dokumente sagen: der Text von 1908, al-Azhari und der Name des Sees."
 lang: de
 key: asfar-lake-history
 slug: "asfar-lake-history"
