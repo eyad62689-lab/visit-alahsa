@@ -50,6 +50,8 @@ area_en: "The Arabian Gulf coast — eastern Al-Ahsa"
 fee: { free: true }
 answer: "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. اليوم تلتقي فيه رمال بيضاء ناعمة بزرقة الخليج الصافية، وتحرسه بقايا المباني الطينية والحصن القديم. موقع عام مفتوح بلا رسوم دخول."
 answer_en: "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast, where vessels moored with dates and goods before the roads were paved. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort; the site is open and free."
+answer_ru: "Эль-Укайр — старый порт Аль-Ахсы на побережье Арабского залива: до того как проложили асфальтированные дороги, сюда приходили суда с финиками и товарами. Сегодня белый песок сходится с чистой синевой моря, а рядом сохранились остатки глинобитных построек и старая крепость. Территория общедоступная, вход свободный."
+answer_de: "Al-Uqair ist der alte Hafen Al-Ahsas am Arabischen Golf: Hier legten Schiffe mit Datteln und Waren an, bevor es asphaltierte Straßen gab. Heute trifft weißer Sand auf das klare Blau des Meeres; Reste der Lehmbauten und die alte Festung stehen noch. Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -58,6 +60,8 @@ seo:
   benefit: free
 description: "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. موقع عام مفتوح بلا رسوم دخول."
 description_en: "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort."
+description_ru: "Эль-Укайр — старый порт Аль-Ахсы на побережье Арабского залива: до того как проложили асфальтированные дороги, сюда приходили суда с финиками и товарами."
+description_de: "Al-Uqair ist der alte Hafen Al-Ahsas am Arabischen Golf: Hier legten Schiffe mit Datteln und Waren an, bevor es asphaltierte Straßen gab."
 location: { lat: 25.643004, lng: 50.213101 }
 sameAs:
   - https://www.wikidata.org/wiki/Q3546517
@@ -83,6 +87,8 @@ faq:
     a_en: "No. Al-Uqair is an open public site with no entry fee."
     q_zh: "去乌盖尔要门票吗？"
     a_zh: "不需要。乌盖尔是开放的公共区域，免收门票。"
+    q_de: "Muss ich für Al-Uqair Eintritt zahlen?"
+    a_de: "Nein. Al-Uqair ist ein frei zugängliches öffentliches Gelände ohne Eintrittsgeld."
     q_ru: "Сколько стоит вход в Эль-Укайр?"
     a_ru: "Вход свободный: Эль-Укайр — открытая общедоступная территория."
     q_ur: "کیا العقیر میں داخلے کی کوئی فیس ہے؟"
@@ -95,6 +101,8 @@ faq:
     a_en: "On the Arabian Gulf coast, in eastern Al-Ahsa."
     q_zh: "乌盖尔在哪里？"
     a_zh: "在阿拉伯湾沿岸，哈萨以东。"
+    q_de: "Wo liegt Al-Uqair?"
+    a_de: "An der Küste Saudi-Arabiens am Arabischen Golf, im Osten von Al-Ahsa."
     q_ru: "Где находится Эль-Укайр?"
     a_ru: "На побережье Арабского залива, к востоку от Аль-Ахсы."
     q_ur: "العقیر کہاں ہے؟"
@@ -107,6 +115,8 @@ faq:
     a_en: "Just before sunset, when the white sands glow against the blue of the water."
     q_zh: "什么时候去乌盖尔最好？"
     a_zh: "日落前的那段时间，白沙映着海水，泛起柔光。"
+    q_de: "Wann besuche ich Al-Uqair am besten?"
+    a_de: "Kurz vor Sonnenuntergang, wenn der weiße Sand vor dem Blau des Wassers leuchtet."
     q_ru: "Когда лучше посетить Эль-Укайр?"
     a_ru: "Незадолго до заката, когда белые пески светятся на фоне синей воды."
     q_ur: "العقیر کی سیر کے لیے بہترین وقت کون سا ہے؟"
@@ -119,6 +129,8 @@ faq:
     a_en: "The remains of the old port’s mud buildings and its fort, and soft white sand that meets the waters of the Arabian Gulf."
     q_zh: "在乌盖尔能看到什么？"
     a_zh: "古港遗留的土坯房舍残迹和城堡，还有从沙漠一路铺展到阿拉伯湾水边的洁白细沙。"
+    q_de: "Was gibt es in Al-Uqair zu sehen?"
+    a_de: "In Al-Uqair sehen Sie die Reste der Lehmbauten des alten Hafens und seine Festung, dazu weichen weißen Sand, der bis an das Wasser des Arabischen Golfs reicht."
     q_ru: "Что можно увидеть в Эль-Укайре?"
     a_ru: "Остатки глинобитных построек старого порта и его крепость, а также мягкий белый песок, который встречается с водами Арабского залива."
     q_ur: "العقیر میں کیا دیکھا جا سکتا ہے؟"

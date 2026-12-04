@@ -14,3 +14,12 @@ export const descLen = (s) => [...String(s)].length;
 
 /** حدود الرأس (العنوان = نواته قبل اسم العلامة). */
 export const SEO_LIMITS = { titleMax: 60, titleMin: 30, descMax: 160, descMin: 110 };
+
+/** Word bounds of the Russian answer paragraph (answer_ru): the content schema and C24 read the same pair,
+ *  the same 35–45 as ar/en. */
+export const ANSWER_WORDS_RU = { min: 35, max: 45 };
+
+/** Word bounds of the German answer paragraph (answer_de), read by the content schema and C24: the same
+ *  35–45 as ar/en/ru. Words = whitespace-separated tokens (a hyphenated or closed compound is one word,
+ *  as in English); no lower bound is relaxed for German. */
+export const ANSWER_WORDS_DE = { min: 35, max: 45 };

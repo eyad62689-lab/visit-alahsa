@@ -1,0 +1,38 @@
+{
+  "lang": "zh",
+  "batch": "dining-mubarraz-answer",
+  "strings": {
+    "mubarraz.a": "选择卡片上方“{menu}”菜单中的“{option}”，即可看到 {count}：{names}；每张卡片均附其谷歌地图位置链接。",
+    "where.a": "它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。"
+  },
+  "count_forms": { "other": "{n} 家" },
+  "list": { "sep": "、", "last": " 与 ", "pair": " 与 " },
+  "rendered_today": "选择卡片上方“区域”菜单中的“穆巴拉兹”，即可看到 4 家：8oz Coffee、Baking Up、Ceremony 与 Dot Bakery & Café；每张卡片均附其谷歌地图位置链接。",
+  "decisions": [
+    "Count noun: '{n} 家', the classifier the page's own counter already uses (countSuffix ' 家（共 N 家）', DiningView.astro line 146); Arabic digits with a half-width space before the CJK character, because the number is a build-time tally (numerals rule: tallies in Arabic numerals) and the site spaces digits from CJK. Chinese has only the CLDR 'other' form.",
+    "List joining: 、 between names with no spaces (full-width mark, as line 159 joins mixed Latin/Chinese names), and ' 与 ' with half-width spaces before the last item and between a pair, following the published answer this one replaces ('Baking Up 与 Dot 烘焙咖啡馆', line 164).",
+    "Sentence shape: an instruction to the reader (选择……即可看到……) rather than the English 'the option shows'; the menu and option labels sit bare inside “”, the page's quote style for UI labels (emptyMsg: 选择“全部区域”). Closing clause reused verbatim from the published FAQ answer on line 157.",
+    "where.a: one insertion only, 位于艾因奈杰姆路沿线 → 位于艾因奈杰姆路沿线及萨拉姆区; 及 rather than 和 so the pair is not read as another item of the 和-joined lists around it.",
+    "Names in rendered_today are taken from the brief (the cards' own Latin names). The termbase row '7st / Baking Up / Dot Bakery & Café' gives 'Dot 烘焙咖啡馆' for running text, but {names} is filled from the cards, which carry no name_zh, so the Latin 'Dot Bakery & Café' appears; this is by design of the template, not a termbase deviation in my text."
+  ],
+  "termbase_additions": [
+    {
+      "en": "Al-Salam district (Al-Mubarraz)",
+      "ar": "حي السلام (المبرز)",
+      "zh": "萨拉姆区",
+      "note": "Suggested scope note only: the existing entry is labelled 'Al-Salam district (Hofuf)' (7st Al-Kinnah), while the dining cards use the same 萨拉姆区 for the Al-Mubarraz district (src/content/dining/ceremony.md area_zh '萨拉姆区——穆巴拉兹'). Same form, different place; in running text pair it with 穆巴拉兹 when the city is not already clear.",
+      "source": "src/content/dining/ceremony.md (area_zh); brief dining-mubarraz-answer"
+    },
+    {
+      "en": "list of Latin-script place names in running text (template joiner)",
+      "ar": "ربط قائمة أسماء لاتينية في المتن",
+      "zh": "A、B、C 与 D · A 与 B",
+      "note": "、 with no spaces between items; ' 与 ' with half-width spaces before the last item and between two. Precedent: DiningView.astro zh FAQ (lines 159, 164).",
+      "source": "batch dining-mubarraz-answer"
+    }
+  ],
+  "unverified": [
+    "No external Chinese reference (UNESCO zh, VisitSaudi zh) was checked at stage 4: no web search was run. Wording was checked only against the termbase, the TM and the published zh page.",
+    "The four card names in rendered_today are taken from the brief; I confirmed 8oz/Ceremony/Baking Up/Dot exist in src data but did not inspect how the zh card renders each title."
+  ]
+}

@@ -13,6 +13,8 @@ blurb_en: "Specialty coffee in a classic sitting room of leather chairs and stai
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "مقهى شارع 7 — ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st» — يقع في حي الرفعة الشمالية بالهفوف بجوار قصر إبراهيم. ويعرّف نفسه بالقهوة المختصة والإسبريسو."
 description_en: "7st — which writes its name in both scripts at once, as Maqha Shari' 7 alongside 7st — sits in the North Al-Rifaa district of Hofuf, beside Qasr Ibrahim."
+seoTitle_de: "7st. Speciality Coffee: Café in Hofuf"
+description_de: "7st ist ein Café im Al-Rifaa-Nord-Viertel von Hofuf, neben Qasr Ibrahim. Es wurde 2025 eröffnet und setzt auf Spezialitätenkaffee und Espresso."
 alt: "ركن جلوس بكراسٍ جلدية ونافذة زجاج ملون داخل مقهى 7st"
 alt_en: "A sitting corner with leather armchairs and a stained-glass window at 7st"
 blurb_zh: "精品咖啡，古典风格的座位区，皮椅配彩色玻璃窗。"

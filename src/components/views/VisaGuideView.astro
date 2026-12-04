@@ -33,6 +33,9 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const C = visaGuide(lang);
+// Traveller-country cards first in the body: the ru single card (russia → #vg-russia, unchanged) and the
+// homeCountries list (de: Germany, Austria, Switzerland → #vg-<id>), in data order.
+const homeCards = [...(C.russia ? [{ id: 'russia', ...C.russia }] : []), ...(C.homeCountries ?? [])];
 const alt: AltLinks = VISA_GUIDE_ALT;
 const selfPath = alt[lang];
 if (!selfPath) throw new Error(`visa-guide: لا مسار للصفحة بلغة ${lang} في VISA_GUIDE_ALT`);
@@ -85,6 +88,16 @@ const jsonLd = [
         <p class="vg-preview-note" role="note" lang="ar" dir="rtl" data-vg-preview-note data-pagefind-ignore>{VISA_PREVIEW_NOTE}</p>
       )}
       <article class="vg-body" data-vg-body>
+        {homeCards.map((c) => (
+          <section class="card vg-sec" aria-labelledby={`vg-${c.id}`}>
+            <h2 id={`vg-${c.id}`}>{c.h}</h2>
+            {c.parts.map((p) => <p>{p}</p>)}
+            <p class="vg-src">{c.src.map((p) => typeof p === 'string' ? p : <a href={p.href} target="_blank" rel="noopener">{p.t}</a>)}</p>
+          </section>
+        ))}
+        {C.homeAdvice && (
+          <p class="vg-src vg-advice">{C.homeAdvice.map((p) => typeof p === 'string' ? p : <a href={p.href} target="_blank" rel="noopener">{p.t}</a>)}</p>
+        )}
         <section class="card vg-sec" aria-labelledby="vg-intro">
           <h2 id="vg-intro">{C.intro.h}</h2>
           <p>{C.intro.parts.map((p) => typeof p === 'string' ? p : <a href={p.href}>{p.t}</a>)}</p>

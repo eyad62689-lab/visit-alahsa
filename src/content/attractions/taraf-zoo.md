@@ -47,11 +47,12 @@ seo:
   benefit: hours
 description: "حديقة حيوانات عائلية في بلدة الطرف شرقي الهفوف. وهي من الجولات العائلية الهادئة في المنطقة، ويسهل جمعها مع زيارة أرياف الطرف وجنوب الواحة."
 description_en: "In the town of Al-Taraf, east of Hofuf among the oasis villages, lies Al-Taraf Zoo. It is one of the area's simple, unhurried family outings."
+description_de: "Im Ort Al-Taraf, östlich von Hofuf, inmitten der Dörfer der Oase, liegt der Al-Taraf-Zoo. Er zählt zu den ruhigen Familienausflügen der Gegend."
 featured: false
 heroImage: /img/taraf-zoo
 order: 65
 practical:
-  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_de: "Öffnungszeiten", value_de: "Täglich 15:30–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.366635, lng: 49.722483 }
 mapUrl: "https://maps.app.goo.gl/LQqCFeu7UHmaMpLn8"
 ---

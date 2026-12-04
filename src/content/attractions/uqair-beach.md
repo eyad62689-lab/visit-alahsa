@@ -12,14 +12,14 @@ bestTime_zh: "清晨或下午稍晚以后，避开一天中最热的时段。"
 title_de: "Al-Uqair-Strand"
 kicker_de: "Naturlandschaft"
 summary_de: "Ein Strand mit klarem, flachem Wasser und weißem Sand – eines der ältesten Sommerziele am Arabischen Golf."
-body_de: "An der Küste des Arabischen Golfs erstreckt sich der historische Al-Uqair-Strand mit ruhigem, flachem Wasser, weißem Sand und Dünen – eines der ältesten Sommerziele am Arabischen Golf. Daneben liegt der historische Hafen von Al-Uqair, einst das Tor Al-Ahsas zum Meer. Der Strand eignet sich für Familien und für alle, die gern fotografieren; in direkter Nachbarschaft finden Sie Schattendächer und Einrichtungen für Besucher."
+body_de: "Am Arabischen Golf erstreckt sich der historische Al-Uqair-Strand mit ruhigem, flachem Wasser, weißem Sand und Dünen – eines der ältesten Sommerziele an dieser Küste. Daneben liegt der historische Hafen von Al-Uqair, einst das Tor Al-Ahsas zum Meer. Der Strand eignet sich für Familien und für alle, die gern fotografieren; in direkter Nachbarschaft finden Sie Schattendächer und Einrichtungen für Besucher."
 area_de: "Küste von Al-Uqair – östlich von Al-Ahsa"
 bestTime_de: "Am frühen Morgen oder ab dem späten Nachmittag – außerhalb der größten Tageshitze."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 6 بدرجة 91/100 (2026-09-07، السجل في ru-translation/memory/scores.csv)
 title_ru: "Пляж Эль-Укайр"
 kicker_ru: "Природная достопримечательность"
 summary_ru: "Пляж с прозрачным мелководьем и белым песком — одно из старейших мест летнего отдыха в регионе Арабского залива."
-body_ru: "Исторический пляж Эль-Укайр тянется вдоль берега Арабского залива: спокойное мелководье, белый песок и дюны. Это одно из старейших мест летнего отдыха в регионе Арабского залива. Рядом находится исторический порт Эль-Укайр, который был морскими воротами Аль-Ахсы. Пляж подходит семьям и любителям фотографии. По соседству устроены навесы и другие удобства для посетителей."
+body_ru: "Исторический пляж Эль-Укайр тянется вдоль берега Арабского залива: спокойное мелководье, белый песок и дюны. Это одно из старейших мест летнего отдыха на этом побережье. Рядом находится исторический порт Эль-Укайр, который был морскими воротами Аль-Ахсы. Пляж подходит семьям и любителям фотографии. По соседству устроены навесы и другие удобства для посетителей."
 area_ru: "Побережье Эль-Укайр, к востоку от Аль-Ахсы"
 bestTime_ru: "Ранним утром или ближе к вечеру, не в часы самого сильного зноя."
 # الحقول الأوردية: معتمدة من خط ur-translation-pipeline بدرجة 91/100 (2026-10-15، الدفعة b16 — السجل في ur-translation/memory/scores.csv).
@@ -51,6 +51,8 @@ bestTime: "الصباح الباكر أو العصر وما بعده، بعيد�
 bestTime_en: "Early morning, or late afternoon onwards, away from the peak heat."
 answer: "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه، من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير التاريخي الذي كان بوّابة الأحساء البحرية. مناسب للعائلات وهواة التصوير، ويجاور مظلّات ومرافق للزوّار وموقعاً مخصّصاً لعربات الكرفان يُحجز إلكترونياً."
 answer_en: "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes, one of the oldest summer destinations on this coast, beside the historic Al-Uqair port. It suits families and photographers, with shades, facilities and a caravan site booked online."
+answer_ru: "Пляж Эль-Укайр тянется вдоль побережья Арабского залива: спокойное мелководье, белый песок и дюны. Это одно из старейших мест летнего отдыха на побережье; неподалеку — исторический порт Эль-Укайр. Пляж подходит семьям и любителям фотографии. Рядом — навесы и удобства; места для домов на колесах бронируют онлайн."
+answer_de: "Der Al-Uqair-Strand östlich von Al-Ahsa zählt zu den ältesten Sommerzielen am Arabischen Golf: ruhiges, flaches Wasser, weißer Sand und Dünen. Daneben liegt der historische Hafen von Al-Uqair. Der Strand eignet sich für Familien und Fotografen und bietet Schattendächer, Besuchereinrichtungen und einen online buchbaren Caravanstellplatz."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -59,6 +61,8 @@ seo:
   benefit: guide
 description: "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه. مناسب للعائلات وهواة التصوير."
 description_en: "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes. It suits families and photographers."
+description_ru: "Пляж Эль-Укайр тянется вдоль побережья Арабского залива: спокойное мелководье, белый песок и дюны. Пляж подходит семьям и любителям фотографии."
+description_de: "Der Al-Uqair-Strand östlich von Al-Ahsa zählt zu den ältesten Sommerzielen am Arabischen Golf: ruhiges, flaches Wasser, weißer Sand und Dünen."
 location: { lat: 25.746988, lng: 50.194863 }
 mapUrl: "https://maps.app.goo.gl/nwATsMpiUuzqxwXw7"
 gallery:

@@ -133,6 +133,9 @@ export const toolsHref = (lang: Lang): string => (lang === 'ar' ? TOOLS_ALT.ar :
 export const MARKETS_ALT = { ar: '/أسواق-المزارعين/', en: '/en/farmers-markets/' } as const;
 export const marketsHref = (lang: Lang): string => (lang === 'ar' ? MARKETS_ALT.ar : MARKETS_ALT.en);
 
+/** Restaurants & cafés index: built in all seven languages (src/pages/<lang>/restaurants-cafes/index.astro). */
+export const DINING_INDEX_ALL = { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/' } as const;
+
 /** الوصول والتنقل في الأحساء (2026-11-18) — مسارات كل اللغات؛ المبنيّ منها فعلاً يقرّره
  *  src/data/transport-i18n.ts (TRANSPORT_LANGS) بعد اعتماد خط كل لغة. */
 export const TRANSPORT_ALL = { ar: '/النقل-والمواصلات/', en: '/en/getting-around/', zh: '/zh/getting-around/', de: '/de/getting-around/', ru: '/ru/getting-around/', ur: '/ur/getting-around/', tr: '/tr/getting-around/' } as const;

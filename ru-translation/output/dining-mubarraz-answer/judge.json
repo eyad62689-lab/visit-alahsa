@@ -1,0 +1,69 @@
+{
+  "batch": "dining-mubarraz-answer",
+  "lang": "ru",
+  "stage": "judge",
+  "round": 1,
+  "score": 95,
+  "breakdown": {
+    "accuracy": 30,
+    "nativeness": 27,
+    "termbase_orthography_style": 19,
+    "fit_for_traveller": 10,
+    "structural_integrity": 9
+  },
+  "decision": "APPROVE",
+  "blind_reader_rulings": [
+    { "n": 1, "ruling": "out of scope", "reason": "Q2/Q3 (Qasr Ibrahim) are published and approved text outside this batch." },
+    { "n": 2, "ruling": "out of scope", "reason": "Q2 wording («парком Каср-Ибрахим») is published text outside this batch." },
+    { "n": 3, "ruling": "rejected", "reason": "For mubarraz.a: the closing sentence is the page's own published FAQ sentence verbatim (tm.json pair, Q2), and «точка на Google Картах» is the pipeline's recorded term across the dining and stay pages (tm). Rewording here would depart from how the page already says the same thing; the Q2/Q4 occurrences are out of scope." },
+    { "n": 4, "ruling": "out of scope", "reason": "Q3 (cafés in old Al-Hofuf) is published text outside this batch." },
+    { "n": 5, "ruling": "out of scope", "reason": "«дорога короля Фахда/Абдул-Азиза» in Q3 is published text; «дорога» is the termbase formula (rule B11-3)." },
+    { "n": 6, "ruling": "out of scope", "reason": "Q3 content and counts are published text outside this batch; the reader also saw only a cut of the cards." },
+    { "n": 7, "ruling": "out of scope", "reason": "Q4 (red bread) is published text outside this batch." },
+    { "n": 8, "ruling": "out of scope", "reason": "Q1 (traditional dishes) is published text outside this batch." },
+    { "n": 9, "ruling": "source", "reason": "The Al-Hofuf part of where.a is outside the edit; the Arabic authority and English source also omit Al-Khalij Road from the Al-Hofuf list, so the Russian keeps faith with the source. The «исторический район Эль-Кут» vs menu «район Эль-Кут» mismatch is published text (out-of-scope note)." },
+    { "n": 10, "ruling": "source", "reason": "Arabic «والقارة شرق الواحة» and the English source say «east of the oasis»; the Al-Qarah part is also outside the edit. Nothing added." },
+    { "n": 11, "ruling": "out of scope", "reason": "Filter counts are page data, not these strings; the reader's cut excludes the bakery section and other cards, so the 31 vs 26 sum reflects the cut." },
+    { "n": 12, "ruling": "out of scope", "reason": "«Аль-Ахса» vs «Эль-» prefixes are fixed termbase transcriptions across the published site." },
+    { "n": 13, "ruling": "rejected", "reason": "No change requested: the reader confirms mubarraz.a reads cleanly and matches the menu «Эль-Мубарраз (4)» and the four cards." },
+    { "n": 14, "ruling": "out of scope", "reason": "Q7 (hours and prices) is published text outside this batch." }
+  ],
+  "ruling_counts": { "applied": 0, "rejected": 2, "source": 2, "out_of_scope": 10 },
+  "source_defects": [
+    "where.a (ar/en source): the Al-Hofuf list omits Al-Khalij Road, which has a place in the Area filter.",
+    "where.a (ar/en source): Al-Qarah is placed «east of the oasis», while its cards say «at the foot of Jabal Al-Qarah»; a reader found «east of the oasis» hard to picture since the whole region is presented as the oasis."
+  ],
+  "out_of_scope_notes": [
+    "Q2 vs Q3 (ru): Q2 says two places near Qasr Ibrahim, Q3 names a third (7st near the fortress); Q2 also calls it a «парк» while the rest of the page says «крепость».",
+    "Q3 (ru): «Dar Huwaija на дороге короля Фахда … Ratio Al-Koot на дороге короля Абдул-Азиза» is ambiguous about which names the road applies to.",
+    "Q4 (ru): two em dashes in a row around «это тот же финиковый хлеб» read clumsily.",
+    "where.a Al-Hofuf part (ru): «исторический район Эль-Кут» while the filter says «район Эль-Кут»."
+  ],
+  "termbase_additions": [
+    {
+      "en": "Al-Salam district (Al-Mubarraz) (حي السلام)",
+      "ar": "حي السلام",
+      "ru": "район Эс-Салям",
+      "rod": "м (по слову «район»)",
+      "sklonenie": "склоняется «район», имя неизменно: в районе Эс-Салям, из района Эс-Салям; в начале строки — «Район Эс-Салям»",
+      "source": "Published dining card area_ru «Район Эс-Салям — Эль-Мубарраз»; article assimilation «Эс-» (solar س) as in the existing entry «улица Эс-Салям». No external Russian reference checked.",
+      "status": "pending",
+      "batch": "dining-mubarraz-answer"
+    }
+  ],
+  "notes": [
+    "Grammar checked with every CLDR form inside «вы увидите {count}: {names}.» ({count} is the accusative object, no verb agrees with it): 1 место, 21 место (one); 2 места, 3 места, 4 места, 22 места (few); 5 мест, 11 мест, 14 мест, 20 мест (many). With one name «вы увидите 1 место: Ceremony.»; with two «2 места: A и B».",
+    "{menu} and {option} stand in ёлочки after «в меню» and «выбрать», so they stay nominative as inserted; each placeholder appears exactly once; no number, name or count-dependent word outside the placeholders.",
+    "where.a verified against the tm.json pair of the published answer: exactly one insertion « и в районе Эс-Салям»; both names as the cards write them; «район» declined, name fixed.",
+    "rendered_today corrected to the built order: the page builds the names in list order (Ceremony first, as in the cards and blind-input-1), not in the English sentence's order the draft used. Not a string change.",
+    "Structural point deducted for the rendered_today order mismatch in draft.json; nativeness points held back for «её точку», kept for consistency with the published page and tm."
+  ],
+  "strings_changed": [],
+  "final_strings": {
+    "mubarraz.a": "Если в меню «{menu}» над карточками выбрать «{option}», вы увидите {count}: {names}. У каждой карточки — ссылка на её точку на Google Картах.",
+    "where.a": "Все они находятся в Эль-Хуфуфе, Эль-Мубарразе и Эль-Каре. В Эль-Хуфуфе это исторический район Эль-Кут, исторический центр Эль-Хуфуфа, район Эр-Рифаа аш-Шамалия, Эль-Халидия, Эр-Рауда, Эль-Мазру, Эль-Улья, район Эль-Увеймирия и район Эль-Худуд; в Эль-Мубарразе — на дороге на Айн-Наджм и в районе Эс-Салям; в Эль-Каре — к востоку от оазиса. У каждой карточки — ссылка на точное место на Google Картах."
+  },
+  "count_forms": { "one": "{n} место", "few": "{n} места", "many": "{n} мест" },
+  "list": { "sep": ", ", "last": " и ", "pair": " и " },
+  "rendered_today": "Если в меню «Расположение» над карточками выбрать «Эль-Мубарраз», вы увидите 4 места: Ceremony, 8oz Coffee, Baking Up и Dot Bakery & Café. У каждой карточки — ссылка на её точку на Google Картах."
+}

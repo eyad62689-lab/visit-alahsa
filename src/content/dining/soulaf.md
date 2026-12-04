@@ -12,6 +12,8 @@ blurb_en: "A calm, modern interior centred on an olive tree beneath a skylight."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "سُلاف مقهى في حي الروضة بالهفوف، على طريق الملك عبدالله. واسمه كلمة عربية فصيحة: السُّلاف والسُّلافة أوّل ما يُعصر من الشيء، وخالصه وصفوته."
 description_en: "Soulaf is a coffee house in Al-Rawdah, Hofuf. Its name is a classical Arabic word: sulaf and sulafah mean the first pressing of a thing."
+seoTitle_de: "Soulaf Coffee: Café in Al-Rawdah, Hofuf"
+description_de: "Soulaf Coffee ist ein Kaffeehaus in Al-Rawdah, Hofuf, an der König-Abdullah-Straße. Sein Name ist ein klassisches arabisches Wort für die erste Pressung."
 alt: "داخلية مقهى سلاف العصرية بشجرة الزيتون وسقفها الخشبي"
 alt_en: "Soulaf Coffee’s modern interior with an olive tree and slatted ceiling"
 blurb_zh: "静谧的现代室内，正中一棵橄榄树，上方开着天窗。"

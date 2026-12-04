@@ -1,0 +1,23 @@
+{
+  "stage": 5,
+  "strings": {
+    "mubarraz.a": "选择卡片上方“{menu}”菜单中的“{option}”，即可看到 {count}：{names}；每张卡片均附其谷歌地图位置链接。",
+    "where.a": "它们分布于胡富夫、穆巴拉兹和卡拉：在胡富夫，有历史悠久的库特区、胡富夫历史城区、里法阿北区、哈利迪亚区、拉乌达区、马兹鲁阿区、奥拉雅区、欧韦米里亚区和胡杜德区；在穆巴拉兹，位于艾因奈杰姆路沿线及萨拉姆区；另有绿洲以东的卡拉。每张卡片均附其在谷歌地图上的精确位置链接。"
+  },
+  "count_forms": { "other": "{n} 家" },
+  "list": { "sep": "、", "last": " 与 ", "pair": " 与 " },
+  "checklist": [
+    "PASS Punctuation: full-width ，：；。“” in prose; 、 between list items; the only half-width characters are the spaces around digits and Latin names, per the site spacing convention.",
+    "PASS Placeholders: {option}, {menu}, {count}, {names} each appear exactly once in mubarraz.a; no number, place name or count-dependent word outside them.",
+    "PASS Any count: rendered with 1 ('即可看到 1 家：Ceremony；'), 2 ('即可看到 2 家：Baking Up 与 Ceremony；') and 4 places, the sentence stays grammatical; 家 does not change with the number.",
+    "PASS Bare labels: {menu} and {option} sit inside “” with nothing attached to them (菜单中的 / ，即可).",
+    "PASS Termbase: 穆巴拉兹, 艾因奈杰姆路, 萨拉姆区, 谷歌地图, 胡富夫, 卡拉 as in the termbase and the published page.",
+    "PASS where.a: identical to the published text (tm.json) except 'Al-Mubarraz' clause 位于艾因奈杰姆路沿线 → 位于艾因奈杰姆路沿线及萨拉姆区; question untouched.",
+    "PASS Simplified characters only; no traditional forms.",
+    "PASS Misparse sweep (style_rules_additions.misparse_sweep): no 上海/北京/中国/东北约/时下/日更 across word boundaries ('卡片上方' checked).",
+    "PASS Plain text: no markdown, no links. Latin digits."
+  ],
+  "notes": [
+    "No fixes needed at this stage."
+  ]
+}

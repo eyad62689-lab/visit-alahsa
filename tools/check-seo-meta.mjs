@@ -17,11 +17,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { titleLen, descLen, SEO_LIMITS } from '../src/lib/seo-len.mjs';
 
 export const BASELINE_PATH = join(dirname(fileURLToPath(import.meta.url)), 'seo-head-baseline.json');
+// de (German pages under /de/, same rules): its own ratchet file, so the ar/en file and messages stay as they were.
+//   node tools/check-seo-meta.mjs dist --lang de [--write-baseline]
+export const BASELINE_PATH_DE = join(dirname(fileURLToPath(import.meta.url)), 'seo-head-baseline.de.json');
 /** أرضية عدد الصفحات المفحوصة: دونها يكون الحارس فارغاً لا ناجحاً. */
 export const MIN_PAGES = 100;
 
 // مسارات دليل التأشيرات (C28 يحكم عنوانها ووصفها بحدود خاصة).
-const VISA_PATHS = new Set(['/دليل-التأشيرات/', '/en/visa-guide/']);
+const VISA_PATHS = new Set(['/دليل-التأشيرات/', '/en/visa-guide/', '/de/visa-guide/']);
 // أدلة ليست صفحات عربية/إنجليزية: لغات أخرى وأدلة الأصول (تُستثنى من الجذر فقط، و«en» تُمشى بنفسها)
 const SKIP_ROOT = /^(zh|de|ru|ur|tr|brand|dev|pagefind|_astro|img|fonts|video|vendor|data)$/;
 const SKIP_EN = /^(img|fonts|video|vendor|data|_astro)$/;
@@ -47,10 +50,11 @@ function walk(dir, scope, out) {
   }
 }
 
-/** يقرأ صفحات ar/en القابلة للفهرسة من dist ويعيد صفاً لكل صفحة. */
-export function auditSeoMeta(dist) {
+/** يقرأ صفحات ar/en القابلة للفهرسة من dist ويعيد صفاً لكل صفحة؛ و'de' يقرأ صفحات /de/ وحدها. */
+export function auditSeoMeta(dist, lang) {
   const files = [];
-  walk(dist, '', files);
+  if (lang === 'de') walk(join(dist, 'de'), 'de', files);
+  else walk(dist, '', files);
   const rows = [];
   for (const f of files) {
     const html = readFileSync(f, 'utf8');
@@ -61,7 +65,7 @@ export function auditSeoMeta(dist) {
     const desc = unesc((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
     const core = titleCore(title);
     rows.push({
-      path, lang: path.startsWith('/en/') ? 'en' : 'ar', title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
+      path, lang: path.startsWith('/en/') ? 'en' : path.startsWith('/de/') ? 'de' : 'ar', title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
       h1: (html.match(/<h1[\s>]/g) || []).length,
     });
   }
@@ -95,7 +99,8 @@ export function checkSeoMeta(rows, baseline) {
   }
   // سقّاطة التقلّص: مدرج في الأساس وقد أُصلح (أو اختفت صفحته) → يُحذف من الملف
   const fixed = baseline.filter((b) => !curPaths.has(b.path));
-  if (fixed.length) problems.push(`${fixed.length} مخالفة أُصلحت وما زالت في seo-head-baseline.json — أعد توليده (node tools/check-seo-meta.mjs dist --write-baseline): ${fixed.slice(0, 3).map((b) => b.path).join('، ')}`);
+  const [bFile, bCmd] = rows[0]?.lang === 'de' ? ['seo-head-baseline.de.json', 'node tools/check-seo-meta.mjs dist --lang de --write-baseline'] : ['seo-head-baseline.json', 'node tools/check-seo-meta.mjs dist --write-baseline'];
+  if (fixed.length) problems.push(`${fixed.length} مخالفة أُصلحت وما زالت في ${bFile} — أعد توليده (${bCmd}): ${fixed.slice(0, 3).map((b) => b.path).join('، ')}`);
 
   const dupGroups = (key) => {
     const seen = new Map();
@@ -124,21 +129,25 @@ export function checkSeoMeta(rows, baseline) {
   };
 }
 
-export function loadBaseline() {
-  return existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) : [];
+export function loadBaseline(lang) {
+  const p = lang === 'de' ? BASELINE_PATH_DE : BASELINE_PATH;
+  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : [];
 }
 
 // ── تشغيل مباشر ──
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const distDir = process.argv[2];
-  if (!distDir) { console.error('usage: node tools/check-seo-meta.mjs <dist> [--write-baseline]'); process.exit(2); }
-  const rows = auditSeoMeta(distDir);
+  if (!distDir) { console.error('usage: node tools/check-seo-meta.mjs <dist> [--lang de] [--write-baseline]'); process.exit(2); }
+  const lang = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : undefined;
+  if (lang !== undefined && lang !== 'de') { console.error('--lang: only de'); process.exit(2); }
+  const rows = auditSeoMeta(distDir, lang);
   if (process.argv.includes('--write-baseline')) {
     const v = violators(rows);
-    writeFileSync(BASELINE_PATH, '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
-    console.log(`baseline: ${v.length} violators of ${rows.length} pages written to ${BASELINE_PATH}`);
+    const out = lang === 'de' ? BASELINE_PATH_DE : BASELINE_PATH;
+    writeFileSync(out, '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
+    console.log(`baseline: ${v.length} violators of ${rows.length} pages written to ${out}`);
   } else {
-    const { problems, stats } = checkSeoMeta(rows, loadBaseline());
+    const { problems, stats } = checkSeoMeta(rows, loadBaseline(lang));
     console.log(JSON.stringify(stats));
     console.log('path\ttitleLen\tdescLen\th1\ttitle');
     for (const r of rows) console.log(`${r.path}\t${r.titleLen}\t${r.descLen}\t${r.h1}\t${r.core}`);

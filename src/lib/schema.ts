@@ -22,8 +22,11 @@ const ORG_DESC: Record<Lang, string> = {
   ar: 'مبادرة مستقلة: دليل سياحي رقمي عن محافظة الأحساء في السعودية — ليست جهة حكومية ولا تمثل أي هيئة رسمية.',
   en: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
   zh: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
-  de: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
-  ru: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
+  // German: the footer line every de page already shows (ui foot.independence), reused verbatim as for ru.
+  de: useTranslations('de')('foot.independence'),
+  // Russian: the independence line every ru page already shows in its footer (ui foot.independence),
+  // reused verbatim so the Organization description matches the visible text.
+  ru: useTranslations('ru')('foot.independence'),
   ur: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
   tr: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
 };

@@ -12,6 +12,8 @@ blurb_en: "A Hasawi-style house strung with lights in the historic heart of Hofu
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
 description: "في وسط الهفوف التاريخي، على مقربة من قصر إبراهيم وسوق القيصرية، يقع بيت الكوت. افتُتح في مايو 2024. ويعرّف نفسه بالقهوة المختصة والشاي والحلويات."
 description_en: "Bait Al-Koot sits in the historic centre of Hofuf, a short way from Qasr Ibrahim and the Qaisariyah Souq. It opened in May 2024."
+seoTitle_de: "Bait Al-Koot: Café im alten Hofuf"
+description_de: "Bait Al-Koot liegt im historischen Zentrum von Hofuf, unweit von Qasr Ibrahim und dem Qaisariyah-Souk – mit Spezialitätenkaffee, Tee und Süßspeisen."
 alt: "واجهة بيت الكوت بإضاءتها المتدلية عند المساء"
 alt_en: "Bait Al-Koot’s façade with hanging lights at dusk"
 blurb_zh: "哈萨风格的宅子，上方垂挂着灯饰，坐落在胡富夫历史城区的中心。"

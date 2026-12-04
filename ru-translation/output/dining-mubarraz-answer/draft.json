@@ -1,0 +1,35 @@
+{
+  "lang": "ru",
+  "batch": "dining-mubarraz-answer",
+  "strings": {
+    "mubarraz.a": "Если в меню «{menu}» над карточками выбрать «{option}», вы увидите {count}: {names}. У каждой карточки — ссылка на её точку на Google Картах.",
+    "where.a": "Все они находятся в Эль-Хуфуфе, Эль-Мубарразе и Эль-Каре. В Эль-Хуфуфе это исторический район Эль-Кут, исторический центр Эль-Хуфуфа, район Эр-Рифаа аш-Шамалия, Эль-Халидия, Эр-Рауда, Эль-Мазру, Эль-Улья, район Эль-Увеймирия и район Эль-Худуд; в Эль-Мубарразе — на дороге на Айн-Наджм и в районе Эс-Салям; в Эль-Каре — к востоку от оазиса. У каждой карточки — ссылка на точное место на Google Картах."
+  },
+  "count_forms": { "one": "{n} место", "few": "{n} места", "many": "{n} мест" },
+  "list": { "sep": ", ", "last": " и ", "pair": " и " },
+  "rendered_today": "Если в меню «Расположение» над карточками выбрать «Эль-Мубарраз», вы увидите 4 места: 8oz Coffee, Baking Up, Ceremony и Dot Bakery & Café. У каждой карточки — ссылка на её точку на Google Картах.",
+  "decisions": [
+    "{count} is the accusative direct object of «увидите», so no verb agrees with the number and every CLDR form reads correctly (1/21 место, 2–4/22 места, 5–20/11–14 мест). Noun «место» = the noun the published page uses for these entries («Два места из этого списка…», option «Все места»).",
+    "{menu} and {option} stand in «ёлочки» after «в меню» and «выбрать», so they stay in the nominative as inserted; precedent: the page's own «выберите «Все места»». Stage 2 replaced the stage-1 calque «Пункт … показывает …» with a reader-action construction (prompt 02: verbs, new information last).",
+    "Closing sentence reused verbatim from the published FAQ on the same page: «У каждой карточки — ссылка на её точку на Google Картах.» (Google Карты per termbase).",
+    "list joins without a serial comma («A, B, C и D»; pair «A и B») — style rule «no English serial comma» and the page's published lists of Latin names; names stay in their own Latin script as on the cards.",
+    "where.a: one insertion only, «… на дороге на Айн-Наджм и в районе Эс-Салям;», both names as the published cards write them (area_ru «Дорога на Айн-Наджм — Эль-Мубарраз», «Район Эс-Салям — Эль-Мубарраз»), generic word declined, name fixed."
+  ],
+  "termbase_additions": [
+    {
+      "en": "Al-Salam district (Al-Mubarraz) (حي السلام)",
+      "ar": "حي السلام",
+      "ru": "район Эс-Салям",
+      "rod": "м (по слову «район»)",
+      "sklonenie": "склоняется «район», имя неизменно: в районе Эс-Салям, из района Эс-Салям; в начале строки — «Район Эс-Салям»",
+      "source": "Published dining card area_ru «Район Эс-Салям — Эль-Мубарраз»; article assimilation «Эс-» (solar س) as in the existing entry «улица Эс-Салям»; pattern of «район Мухайрис». No external Russian reference checked.",
+      "status": "pending",
+      "batch": "dining-mubarraz-answer"
+    }
+  ],
+  "unverified": [
+    "No web lookup was made in stage 4: the UI phrasing «Если в меню «…» выбрать «…», вы увидите …» rests on ordinary Russian interface usage and the page's own precedent, not on a checked external reference.",
+    "«район Эс-Салям» rests on the published card and the termbase article rule; no Russian source for this Al-Mubarraz district was verified.",
+    "«дорога на Айн-Наджм» is status pending in the termbase (B13-3; formula by rule B11-3); kept because the page and cards already publish it."
+  ]
+}

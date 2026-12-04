@@ -1,6 +1,7 @@
 ---
 title: "Der Qaisariyah-Souk in Al-Ahsa: Geschichte, Brand und Name"
 description: "Die Geschichte des Qaisariyah-Souks in Hofuf (Al-Ahsa), wie die Quellen sie erzählen: wann er erbaut und wann er erneuert wurde, wie er 2001 brannte und neu entstand, was ihn mit der Welterbeliste verbindet und woher sein Name kommt."
+seoDescription: "Die Geschichte des Qaisariyah-Souks in Hofuf (Al-Ahsa) nach den Quellen: Bau und Erneuerung, der Brand von 2001, die Welterbeliste und die Herkunft des Namens."
 lang: de
 key: qaisariyah-souq
 slug: "qaisariyah-souq-history"

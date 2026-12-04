@@ -19,6 +19,10 @@ import { getCollection } from 'astro:content';
 import { stayHref } from '../../lib/routes';
 import { arPlaces } from '../../lib/seo-title';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
+import { ruCount } from '../../lib/ru-count';
+import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
+import { deCount } from '../../lib/de-count';
+import { DE_NOUNS, joinDe } from '../../data/de-nouns';
 import { liveFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { localize, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -74,6 +78,13 @@ const KIND_AR = { chalet: AR_NOUNS.chalet, 'heritage-inn': AR_NOUNS.inn, hotel: 
 const KIND_EN = { chalet: ['chalet', 'chalets'], 'heritage-inn': ['heritage inn', 'heritage inns'], hotel: ['hotel', 'hotels'] } as const;
 const stayAnswerAr = `يضم هذا الدليل ${arPlaces(PLACES.length)} للإقامة في الأحساء: ${joinList(kindCounts.map((x) => arCount(x.n, KIND_AR[x.k])), 'ar')}، من نُزلٍ داخل المدينة القديمة إلى فندقٍ على ساحل العقير، لكلٍّ منها صورته وموقعه على خرائط قوقل. القائمة وصفية لا ترشيحية، وتنمو تباعاً.`;
 const stayAnswerEn = `This guide lists ${enCount(PLACES.length, 'place')} to stay in Al-Ahsa: ${joinList(kindCounts.map((x) => enCount(x.n, KIND_EN[x.k][0], KIND_EN[x.k][1])), 'en')}, from an inn inside the old city to a hotel on the Al-Uqair coast, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.`;
+
+const KIND_RU = { chalet: RU_NOUNS.chalet, 'heritage-inn': RU_NOUNS.heritageInn, hotel: RU_NOUNS.hotel } as const;
+const stayAnswerRu = `В этом путеводителе — ${ruCount(PLACES.length, RU_NOUNS.place)} для ночлега в Аль-Ахсе: ${joinRu(kindCounts.map((x) => ruCount(x.n, KIND_RU[x.k])))}, от старого города до побережья Эль-Укайр. У каждого — фото и точка на Google Картах. Это справочный список, а не рейтинг; он пополняется.`;
+
+// de: the same answer from the delivered German template (de-translation-pipeline, seo-geo-de-2026-12/stay-dining)
+const KIND_DE = { chalet: DE_NOUNS.chalet, 'heritage-inn': DE_NOUNS.heritageInn, hotel: DE_NOUNS.hotel } as const;
+const stayAnswerDe = `Hier finden Sie ${deCount(PLACES.length, DE_NOUNS.place)} in Al-Ahsa: ${joinDe(kindCounts.map((x) => deCount(x.n, KIND_DE[x.k])))} – von der Altstadt bis zur Küste von Al-Uqair, jede mit Foto und Standort in Google Maps. Die Liste ist keine Empfehlung und wird laufend ergänzt.`;
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة indexes 2026-09-02، الحاكم 94/100).
 // رابط الأسئلة الشائعة يقصد النظير الإنجليزي: صفحة شاطئ العقير بلا نسخة صينية بعد.
@@ -169,11 +180,12 @@ const C = localize(lang, {
     // الكتلة الألمانية — خط de-translation-pipeline (دفعة de-stay 2026-09-19، الحاكم 97/100 · APPROVE من الدورة الأولى)
     heroEyebrow: 'Übernachten in der Oase',
     title: 'Unterkünfte',
-    heroSum: 'Unterkünfte in Al-Ahsa – ein Kulturerbe-Gasthaus in der Altstadt und ein Hotel an der Küste von Al-Uqair, jeweils mit Foto und Standort in Google Maps. Die Liste beschreibt nur, ohne zu empfehlen, und wächst stetig weiter.',
-    listH: 'Unterkünfte in Al-Ahsa',
+    heroSum: stayAnswerDe,
+    listH: 'Wo können Sie in Al-Ahsa übernachten?',
     kindLabels: {
       'heritage-inn': 'Kulturerbe-Gasthaus',
       hotel: 'Hotel',
+      chalet: 'Chalet',
     },
     openMaps: t('det.openMaps'),
     newWindow: '(öffnet Google Maps in einem neuen Fenster)',
@@ -195,23 +207,28 @@ const C = localize(lang, {
         linkHref: '/de/attractions/uqair-beach/',
       },
       {
+        q: 'Gibt es in Al-Ahsa Chalets mit eigenem Pool?',
+        a: 'Ja – die Liste umfasst elf Chalets in Hofuf und Umgebung, die meisten mit eigenem Pool und Sitzplätzen im Freien. Jeder Eintrag hat eine Schaltfläche zum Anrufen und eine weitere zur Buchungsseite oder zum offiziellen Profil des Chalets; Buchung und Preise regelt das Chalet selbst.',
+      },
+      {
         q: 'Ist diese Liste eine Empfehlung der besten Hotels?',
         a: 'Nein. Die Einträge sind beschreibend: Name, Foto und Standort jedes Ortes in Google Maps. Wir bevorzugen keine Unterkunft gegenüber einer anderen und nennen keine Preise – vergleichen Sie die Angebote auf vertrauenswürdigen Buchungsplattformen.',
       },
     ],
     methodH: 'Über diese Seite',
-    methodP1: 'Namen und Standorte stammen direkt aus Google Maps, und die Kurztexte sind knappe Beschreibungen, wie der jeweilige Ort auf seinem Foto erscheint. Wir führen keine Preise, keine Sternebewertungen und keine Empfehlungen auf.',
+    methodP1: 'Namen, Standorte und Telefonnummern stammen direkt aus Google Maps. Die Kurztexte stellen jeden Ort so vor, wie er auf seinem Foto erscheint und wie die Unterkunft selbst ihre Ausstattung beschreibt; die Fotos der Chalets stammen von deren offiziellen Konten. Wir führen keine Preise, keine Sterne-Einstufungen und keine Empfehlungen auf, und die Reihenfolge der Einträge ist keine Rangfolge.',
     places: PLACES,
   },
   ru: {
     // الكتلة الروسية — خط ru-translation-pipeline (دفعة ru-stay-1 2026-09-17، الحاكم 94/100 · APPROVE من الدورة الأولى)
     heroEyebrow: 'Где остановиться в оазисе',
     title: 'Где остановиться',
-    heroSum: 'Места для ночлега в Аль-Ахсе — от исторического гостевого дома в старом городе до отеля на побережье Эль-Укайр, у каждого своё фото и точка на Google Картах. Список описательный, а не рекомендательный, и постоянно пополняется.',
-    listH: 'Места для ночлега в Аль-Ахсе',
+    heroSum: stayAnswerRu,
+    listH: 'Где можно остановиться в Аль-Ахсе?',
     kindLabels: {
       'heritage-inn': 'Исторический гостевой дом',
       hotel: 'Отель',
+      chalet: 'Шале',
     },
     openMaps: t('det.openMaps'),
     newWindow: '(открывает Google Карты в новом окне)',
@@ -233,12 +250,16 @@ const C = localize(lang, {
         linkHref: '/ru/attractions/uqair-beach/',
       },
       {
+        q: 'Есть ли в Аль-Ахсе шале с собственным бассейном?',
+        a: 'Да — в списке одиннадцать шале в Эль-Хуфуфе и его окрестностях; в большинстве из них есть собственный бассейн и зона отдыха на открытом воздухе. В каждой карточке есть кнопка, чтобы позвонить в шале, и еще одна — на его страницу бронирования или официальный аккаунт; бронированием и ценами занимается само шале.',
+      },
+      {
         q: 'Эта подборка — рекомендация лучших отелей?',
         a: 'Нет. Карточки — описательные: название места, его фото и точка на Google Картах. Мы не ставим одно место выше другого и не указываем цены — сравнивайте варианты на надёжных площадках бронирования.',
       },
     ],
     methodH: 'Об этой странице',
-    methodP1: 'Названия и местоположения взяты напрямую из Google Карт, а короткие описания показывают каждое место таким, каким оно выглядит на фото. Цены, звёздность и рекомендации здесь не указываются.',
+    methodP1: 'Названия, местоположения и номера телефонов взяты напрямую из Google Карт, а короткие описания составлены по фотографиям и по тому, как заведение само описывает свои удобства; фотографии шале взяты из их официальных аккаунтов. Цены, звездность и рекомендации здесь не указываются, а порядок карточек не означает рейтинга.',
     places: PLACES,
   },
   ur: {
@@ -303,16 +324,24 @@ const C = localize(lang, {
 // نوع المنشأتين باقٍ في الوصف.
 const pageTitle = ar
   ? `إقامتك في الأحساء: فنادق ونُزل وشاليهات بمسابح خاصة ${titleSep(lang)} ${t('site.brand')}`
-  : zh || de || ru || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : ru ? `Где остановиться в Аль-Ахсе: отели в Эль-Хуфуфе и Эль-Укайре ${titleSep(lang)} ${t('site.brand')}`
+  : de ? `Unterkünfte in Al-Ahsa: Hotels und Chalets ${titleSep(lang)} ${t('site.brand')}`
+  : zh || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `Where to Stay in Al-Ahsa: Hotels in Hofuf and Al-Uqair ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? 'فنادق الأحساء وشاليهاتها: نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وأحد عشر شاليهاً في الهفوف، بالصور ومواقع خرائط قوقل وأزرار التواصل.'
-  : zh || de || ru || ur || tr ? C.heroSum
+  : ru ? 'Отели и шале Аль-Ахсы: исторический гостевой дом в районе Эль-Кут, отель на побережье Эль-Укайр и 11 шале в Эль-Хуфуфе — с фото и точками в Google Картах.'
+  : de ? 'Hotels und Chalets in Al-Ahsa: ein Kulturerbe-Gasthaus im Al-Koot-Viertel, ein Hotel an der Küste von Al-Uqair und 11 Chalets in Hofuf – mit Foto und Standort.'
+  : zh || ur || tr ? C.heroSum
   : 'Hotels and chalets in Al-Ahsa: a heritage inn in Hofuf’s Al-Koot district, a hotel on the Al-Uqair coast and eleven chalets, with photos and map locations.';
 
-// أزرار تواصل الشاليهات — ar/en وحدهما لأن الشاليهات لا تُعرض في غيرهما بعد (انظر shown).
+// أزرار تواصل الشاليهات — ar/en وru (الشاليهات معروضة بالروسية منذ دفعة drift-b)؛ غيرها لا يعرضها بعد (انظر shown).
 const ACT = ar
   ? { call: 'اتصال', booking: 'صفحة الحجز', instagram: 'حساب إنستقرام', site: 'الحساب الرسمي', callFor: (n: string) => `اتصال بـ${n}` }
+  : de
+  ? { call: 'Anrufen', booking: 'Buchungsseite', instagram: 'Instagram', site: 'Offizielles Profil', callFor: (n: string) => `${n} anrufen` }
+  : ru
+  ? { call: 'Позвонить', booking: 'Страница бронирования', instagram: 'Instagram', site: 'Официальный аккаунт', callFor: (n: string) => `Позвонить в ${n}` }
   : { call: 'Call', booking: 'Booking page', instagram: 'Instagram', site: 'Official account', callFor: (n: string) => `Call ${n}` };
 const bookLabel = (u: string) => {
   const host = new URL(u).hostname;

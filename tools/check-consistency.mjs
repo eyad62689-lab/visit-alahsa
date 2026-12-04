@@ -11,7 +11,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { checkTrails, EXPECT, L10N_LANGS } from './check-trails.mjs';
-import { checkVisaGuide, VISA_GUIDE_ALT, VISA_LANGS, VISA_PREVIEW_NOTE } from './check-visa-guide.mjs';
+import { checkVisaGuide, checkRuEmbassy, checkEmbassies, VISA_GUIDE_ALT, VISA_LANGS, VISA_PREVIEW_NOTE } from './check-visa-guide.mjs';
 import { checkVisitCards, expectFromSource, noticeStrings, LANGS as VISIT_LANGS } from './check-visit-card.mjs';
 import { checkMosqueCards, checkBlogVisitWording, EXPECT as MOSQUE_EXPECT } from './check-mosque-card.mjs';
 import { checkJawathaFriday, EXPECT as JAWATHA_EXPECT } from './check-jawatha-friday.mjs';
@@ -45,6 +45,8 @@ import { checkWorker, readInstalled, readDistWorker, pageWorkerUrl } from './map
 import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { createHashCollector } from './csp-hashes.mjs';
 import { checkCspHashes } from './check-csp-hashes.mjs';
+import { checkRobotsYandex } from './check-robots-yandex.mjs';
+import { ANSWER_WORDS_RU, ANSWER_WORDS_DE } from '../src/lib/seo-len.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -1403,13 +1405,20 @@ async function main() {
       const slugAr = fmField(head, 'slug_ar');
       const slugEn = fmField(head, 'slug_en');
       if (!slugAr || !slugEn) continue;
-      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1] };
+      // ru (answer_ru / description_ru / seoTitle_ru, ru-translation-pipeline): read the same way and held to the
+      // same rules on the ru page; each only beside its ar/en pair (also enforced by the content schema).
+      // de (answer_de / description_de / seoTitle_de, de-translation-pipeline): the same rules as ru, on the de page.
+      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^answer_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^answer_de:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(src.ar) !== Boolean(src.en)) problems.push(`${f}: answer بلغة واحدة`);
-      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1] };
+      if (src.ru && !src.en) problems.push(`${f}: answer_ru بلا answer/answer_en`);
+      if (src.de && !src.en) problems.push(`${f}: answer_de بلا answer/answer_en`);
+      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^description_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^description_de:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(dsrc.ar) !== Boolean(dsrc.en)) problems.push(`${f}: description بلغة واحدة`);
+      if (dsrc.ru && !dsrc.en) problems.push(`${f}: description_ru بلا description/description_en`);
+      if (dsrc.de && !dsrc.en) problems.push(`${f}: description_de بلا description/description_en`);
       const osrc = { ar: head.match(/^offSeasonDescription:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^offSeasonDescription_en:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(osrc.ar) !== Boolean(osrc.en)) problems.push(`${f}: offSeasonDescription بلغة واحدة`);
-      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1] };
+      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^seoTitle_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^seoTitle_de:\s*"(.*)"\s*$/m)?.[1] };
       const fileId = f.replace(/\.md$/, '');
       const dated = Object.entries(evMeta ?? {}).filter(([, m]) => m?.venue === fileId && typeof m?.endISO === 'string');
       if (dated.length > 1) problems.push(`${f}: ${dated.length} نسخ فعاليات مؤرَّخة في المعلم نفسه (${dated.map(([id]) => id).join('، ')})`);
@@ -1418,7 +1427,8 @@ async function main() {
       if (!edition && osrc.ar) problems.push(`${f}: offSeasonDescription بلا نسخة فعالية مؤرَّخة في المعلم (venue + endISO في EVENT_META)`);
       const over = Boolean(edition) && checkDay > edition[1].endISO;
       const answerSrc = src;
-      if (over) { src = { ar: undefined, en: undefined }; dsrc = osrc; }
+      // after the edition: no answer in any language; ru/de have no offSeason pair, so their pages fall back to the summary
+      if (over) { src = { ar: undefined, en: undefined, ru: undefined, de: undefined }; dsrc = osrc; }
       // Advisor knowledge card (dist/data/advisor-kb.json): carries the answer as its ar/en summary while the
       // edition runs, and no trace of it after endISO.
       if (edition && answerSrc.ar) {
@@ -1435,7 +1445,7 @@ async function main() {
           }
         }
       }
-      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`]]) {
+      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ['ru', `/ru/attractions/${slugEn}/`], ['de', `/de/attractions/${slugEn}/`]]) {
         if (!edition || !tsrc[l]) continue;
         const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
         if (!existsSync(fp)) continue;
@@ -1449,8 +1459,8 @@ async function main() {
       for (const [l, p, fp] of pages) {
         const html = await readText(fp);
         const found = [...html.matchAll(/<p class="answer"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unesc(stripTags(m[1], ' ')).trim());
-        const want = l === 'ar' || l === 'en' ? src[l] : undefined;
-        const dWant = l === 'ar' || l === 'en' ? dsrc[l] : undefined;
+        const want = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? src[l] : undefined;
+        const dWant = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? dsrc[l] : undefined;
         if (dWant) {
           descPages++;
           const metaDesc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
@@ -1476,9 +1486,14 @@ async function main() {
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
         const words = wc(want);
-        if (words < 35 || words > 45) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب 35–45`);
+        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : [35, 45];
+        if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
-        if (!dWant && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
+        // ru/de without description_ru/_de: the meta description is the published summary (DetailView), never the answer
+        const ahSumD = unesc(stripTags(html.match(/<p class="ah-sum"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', ' ')).trim();
+        const sumDesc = l === 'ru' || l === 'de';
+        if (!dWant && !sumDesc && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
+        if (!dWant && sumDesc && (!ahSumD || desc !== ahSumD)) problems.push(`${p}: وصف الصفحة ليس الملخص المنشور (لا description_${l})`);
         const prose = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
         const aside = html.match(/<aside\b[^>]*\bclass="att-aside"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
         if (!prose || !aside) { problems.push(`${p}: تعذّر عزل المتن أو بطاقة الزيارة لفحص أرقام الإجابة`); continue; }
@@ -1619,7 +1634,13 @@ async function main() {
       if (near.length) diningNear++;
       const pages = [['ar', `/مطاعم-ومقاهي/${slugAr}/`], ['en', `/en/restaurants-cafes/${slugEn}/`]]
         .map(([l, p]) => [l, p, path.join(DIST, p, 'index.html')]).filter(([, , fp]) => existsSync(fp));
-      diningRecs.push({ dist, near, built: Object.fromEntries(pages.map(([l, p]) => [l, p])) });
+      // the ru page (if built) joins the reverse index of (c) only; its own sights panel is not part of (b)
+      const ruDining = `/ru/restaurants-cafes/${slugEn}/`;
+      const builtRu = existsSync(path.join(DIST, ruDining, 'index.html')) ? { ru: ruDining } : {};
+      // the de page likewise (reverse index only)
+      const deDining = `/de/restaurants-cafes/${slugEn}/`;
+      const builtDe = existsSync(path.join(DIST, deDining, 'index.html')) ? { de: deDining } : {};
+      diningRecs.push({ dist, near, built: { ...Object.fromEntries(pages.map(([l, p]) => [l, p])), ...builtRu, ...builtDe } });
       for (const [l, p, fp] of pages) {
         diningChecked++;
         const html = await readText(fp);
@@ -1636,6 +1657,12 @@ async function main() {
     }
     // (ج) المعالم → مطاعم قربها
     const DINING_NEAR_MAX = 4;
+    // ru joins ar/en here once ui.ru carries det.nearDining.h (the DetailView gate); until then a ru section fails
+    const uiSrc = await readText(path.join(ROOT, 'src/i18n/ui.ts'));
+    const ruBlock = uiSrc.slice(uiSrc.indexOf('\n  ru: {'), uiSrc.indexOf('\n  ur: {'));
+    // de the same, once ui.de carries det.nearDining.h (block: from «de: {» to «ru: {»)
+    const deBlock = uiSrc.slice(uiSrc.indexOf('\n  de: {'), uiSrc.indexOf('\n  ru: {'));
+    const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : []), ...(deBlock.includes("'det.nearDining.h'") ? ['de'] : [])]);
     let nearDiningPages = 0, nearDiningLinks = 0;
     for (const [id, meta] of attrMeta) {
       const pagesA = [['ar', `/${AR_ATTRACTIONS_DIR}/${meta.slugAr}/`], ['en', `/en/attractions/${meta.slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, `/${l}/attractions/${meta.slugEn}/`])]
@@ -1643,7 +1670,7 @@ async function main() {
       for (const [l, p, fp] of pagesA) {
         const html = await readText(fp);
         const sec = html.match(/<section class="nearby-sec near-dining"[\s\S]*?<\/section>/)?.[0] ?? '';
-        if (l !== 'ar' && l !== 'en') { if (sec) problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); continue; }
+        if (!nearLangs.has(l)) { if (sec) problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); continue; }
         const all = diningRecs.filter((r) => r.built[l] && ((r.dist && r.dist === meta.district) || r.near.includes(id)));
         const want = new Set(all.map((r) => r.built[l]));
         const explicit = new Set(all.filter((r) => r.near.includes(id)).map((r) => r.built[l]));
@@ -1664,7 +1691,7 @@ async function main() {
     if (nearDiningPages < 6) fail('C25', `الحارس صار فارغاً: ${nearDiningPages} صفحة معلم تحمل قسم المطاعم القريبة — المتوقع ≥6`);
     else if (posts < 10 || withMentions < 20 || diningChecked < 20 || diningWith < 6) fail('C25', `الحارس صار فارغاً: ${posts} مقالات، ${withMentions} صفحة معلم بمقالات، ${diningChecked} صفحة منشأة (${diningWith} بمعالم حيّ) — المتوقع ≥10 و≥20 و≥20 و≥6`);
     else if (problems.length) fail('C25', `الربط الداخلي: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C25', `${withMentions} صفحة معلم تحمل قسم المقالات (${mentionLinks} رابطاً) مطابقاً للمقالات الـ${posts} التي تذكرها، و${diningWith} من ${diningChecked} صفحة منشأة تعرض معالم حيّها كاملةً (${diningNear} منشأة بمعالم مجاورة مسمّاة في near)، و${nearDiningPages} صفحة معلم (ar/en) تحمل قسم «مطاعم ومقاهٍ قرب هذا المعلم» (${nearDiningLinks} رابطاً) مطابقاً لفهرسها العكسي`);
+    else pass('C25', `${withMentions} صفحة معلم تحمل قسم المقالات (${mentionLinks} رابطاً) مطابقاً للمقالات الـ${posts} التي تذكرها، و${diningWith} من ${diningChecked} صفحة منشأة تعرض معالم حيّها كاملةً (${diningNear} منشأة بمعالم مجاورة مسمّاة في near)، و${nearDiningPages} صفحة معلم (${[...nearLangs].join('/')}) تحمل قسم «مطاعم ومقاهٍ قرب هذا المعلم» (${nearDiningLinks} رابطاً) مطابقاً لفهرسها العكسي`);
   }
 
   // ── C26: تبادل hreflang (الخطوة 10 من خطة التفاعل العالمي — المدونة متعددة اللغات) ──
@@ -1751,10 +1778,17 @@ async function main() {
     if (!context || context === 'production') {
       for (const f of htmlFiles) if (!pagePaths.has(f) && (await readText(f)).includes(VISA_PREVIEW_NOTE)) problems.push(`ملاحظة المعاينة في ${path.relative(DIST, f)} ببناء الإنتاج`);
     }
+    // the Russian-traveller companion on /ru/emergency/ (embassy section and its consular source link)
+    const emRu = path.join(DIST, 'ru/emergency/index.html');
+    problems.push(...checkRuEmbassy(existsSync(emRu) ? await readText(emRu) : ''));
+    // the German-traveller companion on /de/emergency/ (EMBASSIES.de: none until the batch registers them; an
+    // unregistered «…-embassy» section fails)
+    const emDe = path.join(DIST, 'de/emergency/index.html');
+    problems.push(...checkEmbassies('de', existsSync(emDe) ? await readText(emDe) : ''));
     if (problems.length) fail('C28', `دليل التأشيرات: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
     else {
       const per = (f) => VISA_LANGS.map((l) => stats[l]?.[f] ?? 0).join('/');
-      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وملاحظة المعاينة ${!context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`}`);
+      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وقسم سفارة روسيا برابطه في /ru/emergency/، وملاحظة المعاينة ${!context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`}`);
     }
   }
 
@@ -1948,6 +1982,14 @@ async function main() {
       pass('C72', `رأس ${stats.pages} صفحة ar/en مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة لحدّ النواة 60 أو الوصف 160 ولا مدرجة ازدادت سوءاً`);
       if (stats.tolerated) warn('C72', `${stats.tolerated} صفحة مدرجة في seo-head-baseline.json خارج الحدود (عنوان قصير ${stats.titleShort} · طويل ${stats.titleLong} · وصف قصير ${stats.descShort} · طويل ${stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
     }
+    // de: the same rules on the indexable /de/ pages, with their own ratchet file (tools/seo-head-baseline.de.json)
+    const deRows = auditSeoMeta(DIST, 'de');
+    const de = checkSeoMeta(deRows, loadSeoBaseline('de'));
+    if (de.problems.length) fail('C72', `رأس الصفحة (de): ${de.problems.length} مشكلة — ${de.problems.slice(0, 4).join(' · ')}`);
+    else {
+      pass('C72', `رأس ${de.stats.pages} صفحة de مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة ولا مدرجة ازدادت سوءاً`);
+      if (de.stats.tolerated) warn('C72', `${de.stats.tolerated} صفحة de مدرجة في seo-head-baseline.de.json خارج الحدود (عنوان قصير ${de.stats.titleShort} · طويل ${de.stats.titleLong} · وصف قصير ${de.stats.descShort} · طويل ${de.stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
+    }
   }
 
   // ── C73: انجراف الترجمة (تحذير لا إخفاق) ──────────────────────────────────────────────────
@@ -2118,6 +2160,20 @@ async function main() {
     const { problems, stats } = checkCspHashes({ headers: existsSync(hdrPath) ? await readText(hdrPath) : '', collected: collector.result() });
     if (problems.length) fail('C86', `بصمات CSP: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
     else pass('C86', `${stats.distinct} بصمة تغطي ${stats.scripts} سكربتاً مضمَّناً في ${stats.pages} صفحة؛ السياسة الصارمة ${stats.policyLength} محرفاً بلا 'unsafe-inline'، وبقية توجيهاتها كالنافذة`);
+  }
+
+  // ── C87: robots.txt لا يحجب الجذر ولا /ru/ عن ياندكس (البحث وإجابات الذكاء الاصطناعي) ──────────
+  // /ru/ مدخل الموقع الرئيسي إلى ياندكس، وYandexAdditional/YandexAdditionalBot يقرّران ظهور المحتوى في
+  // إجاباته الذكية؛ «Disallow: /» تبلغهما عبر مجموعة * أو مجموعة باسمهما تُسقط النسخة الروسية بصمت.
+  // المنطق في tools/check-robots-yandex.mjs (دالة نقية يختبر كسرها tools/test-robots-yandex.mjs).
+  {
+    const robotsPath = path.join(DIST, 'robots.txt');
+    if (!existsSync(robotsPath)) fail('C87', 'robots.txt غير موجود في dist');
+    else {
+      const { problems, stats } = checkRobotsYandex(await readText(robotsPath));
+      if (problems.length) fail('C87', `robots.txt يحجب ياندكس: ${problems.length} مشكلة — ${problems.slice(0, 3).join(' · ')}`);
+      else pass('C87', `robots.txt يسمح بـ/ و/ru/ لـ${stats.tokens} رموز (* وYandex وYandexBot وYandexComBot وYandexAdditional وYandexAdditionalBot) في ${stats.checked} فحص مجموعة×مسار، و${stats.yandexGroups} مجموعة باسم ياندكس`);
+    }
   }
 
   // ── التقرير ──────────────────────────────────────────────────────────────

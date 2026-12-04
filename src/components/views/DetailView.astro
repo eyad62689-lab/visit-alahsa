@@ -54,7 +54,8 @@ const summary = pick(a.summary, a.summary_en, a.summary_zh, a.summary_de, a.summ
 // edition-specific answer, description and hand-written title give way to offSeasonDescription and the
 // composed title, at the next build after endISO (single date source: the event's endISO).
 const offSeason = venueEditionOver(entry.id.replace(/\.md$/, ''));
-const answer = offSeason ? undefined : ar ? a.answer : lang === 'en' ? a.answer_en : undefined;
+// ru/de: answer_ru/answer_de when the pipeline has delivered it (scaffold); zh/ur/tr have none.
+const answer = offSeason ? undefined : ar ? a.answer : lang === 'en' ? a.answer_en : ru ? a.answer_ru : de ? a.answer_de : undefined;
 // عنوان قسم الصور بلغة الصفحة بلا تراجع لغة أخرى: الغائب يعطي العنوان الافتراضي من قاموسها
 const galleryH = (ar ? a.galleryTitle : zh ? a.galleryTitle_zh : de ? a.galleryTitle_de : ru ? a.galleryTitle_ru : ur ? a.galleryTitle_ur : tr ? a.galleryTitle_tr : a.galleryTitle_en) ?? t('det.fromPlace');
 // زر الإجراء الخارجي: لا يظهر في لغة بلا نصّه (لا تراجع لنصّ لغة أخرى)؛ غير العربية تفتح الرابط الإنجليزي
@@ -66,10 +67,13 @@ const cta = a.cta && ctaLabel ? {
 // وصف الصفحة: description المخصّص (ar/en فقط، جمل حرفية من الإجابة أو النبذة) ثم الإجابة ثم النبذة.
 const customDescription = offSeason
   ? (ar ? a.offSeasonDescription : lang === 'en' ? a.offSeasonDescription_en : undefined)
-  : (ar ? a.description : lang === 'en' ? a.description_en : undefined);
-const description = customDescription ?? answer ?? summary;
-// عنوان <title> المبنيّ بنية (الاسم في المكان: الفائدة) لـar/en فقط؛ بقية اللغات كما هي. H1 والفتات لا يتغيران.
-const seoTitle = ar || lang === 'en' ? attractionTitle(entry, lang, { editionOver: offSeason }) : title;
+  : (ar ? a.description : lang === 'en' ? a.description_en : ru ? a.description_ru : de ? a.description_de : undefined);
+// ru/de without description_ru/_de: the summary (the answer is far above the description limit, and is not cut)
+const description = customDescription ?? (ru || de ? summary : answer ?? summary);
+// عنوان <title> المبنيّ بنية (الاسم في المكان: الفائدة) لـar/en، وللروسية من حقولها الروسية متى وُجدت
+// (بدونها = title كما كان)؛ بقية اللغات كما هي. H1 والفتات لا يتغيران.
+// de: the same from its de fields (title unchanged until the de benefit strings and/or seoTitle_de exist).
+const seoTitle = ar || lang === 'en' || ru || de ? attractionTitle(entry, lang, { editionOver: offSeason }) : title;
 // المعلم الحامل لمعرّف مكوّن يونسكو يربط صفحة المكوّنات بلغة الصفحة (بلغاتها الخمس منذ المرحلة هـ)
 const unescoHref = a.unesco ? staticHref('unesco', lang) : undefined;
 // الشارة برقم المكوّن وشرحه حيث يحمل قاموس اللغة det.unescoNo؛ وإلا الصيغة السابقة (التسمية · الرقم)
@@ -235,7 +239,7 @@ const galTailM = galN % 2 === 1 ? 2 : 0;
 const galFrame = 'min(100vw - 2rem, 1120px)';
 const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTailD === 3 ? galFrame : galTailD === 2 ? `calc(${galFrame} * .67)` : '33vw'}`;
 ---
-<Base title={`${seoTitle} ${titleSep(lang)} ${t('site.brand')}`} ogTitle={ar || lang === 'en' ? title : undefined} description={description} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={a.heroImage} noindex={thin}>
+<Base title={`${seoTitle} ${titleSep(lang)} ${t('site.brand')}`} ogTitle={ar || lang === 'en' || ((ru || de) && seoTitle !== title) ? title : undefined} description={description} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={a.heroImage} noindex={thin}>
   <Header lang={lang} alt={alt} />
   <div class="rbar" aria-hidden="true"></div>
   <main id="main">

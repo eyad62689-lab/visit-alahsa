@@ -50,6 +50,8 @@ hoursSpec:
 fee: { amount: 50, currency: SAR }
 answer: "أرض الحضارات قرية تراثية ومعرض عند سفح جبل القارة في مدينة العمران شرق الهفوف، تستعرض مراحل الحضارة في المنطقة وتتكامل معها تجربة زيارة الجبل وكهوفه بمسارات ومرافق ومطلّات. تفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين وتشمل تجربة كهوف جبل القارة."
 answer_en: "Land of Civilisations is a heritage village and exhibition at the foot of Al-Qarah Mountain, tracing the region’s stages of civilisation, with trails and viewpoints linking it to the mountain’s caves. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50 include the caves."
+answer_ru: "«Земля цивилизаций» — этнографическая деревня и выставка у подножия горы Эль-Кара: здесь показаны этапы цивилизации края, а тропы и смотровые площадки ведут к пещерам горы. Деревня открыта ежедневно 8:00–23:00. Билет для взрослых стоит 50 саудовских риялов (SAR) и включает посещение пещер."
+answer_de: "„Land of Civilisations“ ist ein Kulturerbe-Dorf mit Ausstellung am Fuß des Jabal al-Qarah, in Al-Omran östlich von Hofuf. Es zeigt die Kulturepochen der Region; Pfade und Aussichtspunkte führen zu den Höhlen des Bergs. Geöffnet täglich 8:00–23:00 Uhr; Erwachsene zahlen 50 Saudi-Riyal (SAR) inklusive Höhlenbesuch."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -58,6 +60,7 @@ seo:
   benefit: hours-fees
 description: "أرض الحضارات قرية تراثية ومعرض عند سفح جبل القارة في مدينة العمران شرق الهفوف. تفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين."
 description_en: "Land of Civilisations is a heritage village and exhibition at the foot of Al-Qarah Mountain. Open daily 8:00 am to 11:00 pm."
+description_de: "„Land of Civilisations“ ist ein Kulturerbe-Dorf mit Ausstellung am Fuß des Jabal al-Qarah, in Al-Omran östlich von Hofuf."
 district: qarah
 location: { lat: 25.41184, lng: 49.6927 }
 mapUrl: "https://maps.app.goo.gl/uCahvRZfgCzKpkxc7"

@@ -48,6 +48,7 @@ seo:
   benefit: free
 description: "مسجد الفاتح التاريخي — من أقدم مساجد حي الكوت، بُني في العهد العثماني عام 962هـ/1555م. أُزيلت مئذنته الشرقية عام 1391هـ/1971م عند فتح شارع الكوت."
 description_en: "The historic Al-Fatih Mosque — one of the Al-Koot district's oldest, built in the Ottoman era in 962 AH / 1555 CE. Covering some 350 square metres."
+description_de: "Die historische Al-Dibs-Moschee, offiziell Al-Fatih-Moschee – eine der ältesten im Al-Koot-Viertel. Sie nimmt rund 350 Quadratmeter ein."
 featured: false
 order: 22
 practical:

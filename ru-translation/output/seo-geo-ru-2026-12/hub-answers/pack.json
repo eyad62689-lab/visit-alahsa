@@ -1,0 +1,171 @@
+{
+  "lang": "ru",
+  "batch": "seo-geo-ru-2026-12/hub-answers",
+  "part": "Direct-answer openings and question-form headings that commit e608d17 gave ar/en and ru lacks (10 hub pages).",
+  "source": "en = current en string in each file (computed at build time where noted), ar = authority. Rendered en values below are from dist-base (main, 2026-12-02).",
+  "placeholder_convention": "{name} = value computed by code at build time. ruCount(n, [one, few, many]) returns `${n} ${form}` (one: n%10==1 && n%100!=11; few: n%10 in 2..4 && n%100 not in 12..14; many: otherwise). Noun forms for every counted noun are in ru-final.json under `nouns`. joinRu(items) = items.slice(0,-1).join(', ') + ' и ' + last (no serial comma; single item as is).",
+  "strings": {
+    "souqs.lead": {
+      "file": "src/components/views/AttractionsView.astro",
+      "anchor": "const heroLead = leisure && ar ? … : leisureEn ? … : lead;  → add a ru branch (leisure && lang === 'ru')",
+      "renders": "hero lead (PageHero lead) of /ru/souqs-parks-farms/",
+      "en": "This page lists ${items.length} places to shop and stroll in Al-Ahsa: ${joinList(groups.map(g => `${catLabel(g.cat,'en').toLowerCase()} (${g.list.length})`), 'en')}.",
+      "en_rendered": "This page lists 18 places to shop and stroll in Al-Ahsa: heritage souqs (4), parks & gardens (11) and farms (3).",
+      "ar": "هنا ${arPlaces(items.length)} في الأحساء: ${joinList(groups.map(g => `${catLabel(g.cat,'ar')} (${g.list.length})`), 'ar')}.",
+      "ru_current": "От старинного рынка Эль-Кайсария до садов и ферм оазиса — ходите за покупками, гуляйте и пробуйте то, чем щедра Аль-Ахса.",
+      "ru_current_chars": 121,
+      "constraints": "≤ ~133 chars rendered (121 + 10%). Placeholders: {places} = ruCount(items.length, place), {groups} = joinRu(groups.map(g => `${catLabel(g.cat,'ru').toLocaleLowerCase('ru')} (${g.list.length})`))."
+    },
+    "events.lead": {
+      "file": "src/components/views/EventsView.astro",
+      "anchor": "C.ru.lead (currently the poetic lead) → computed answerRu like answerEn",
+      "renders": "hero lead of /ru/events/",
+      "en": "This page covers ${enCount(nRecurring,'annual event')} in Al-Ahsa${exEn.length ? `, among them ${joinList(exEn.map(n => `“${n}”`),'en')}` : ''}${hasOneOff ? ', alongside limited-time events as they are announced' : ''}; each lists its season, location and organisers.",
+      "en_rendered": "This page covers 10 annual events in Al-Ahsa, among them “Processed Dates Festival” and “Qaisariyah Nights”, alongside limited-time events as they are announced; each lists its season, location and organisers.",
+      "ar": "في هذه الصفحة ${evAr(nRecurring,'سنوية','سنويتان')} في الأحساء تعود كل عام في مواسمها${exAr.length ? `، منها ${exAr.join(' و')}` : ''}${hasOneOff ? '، إلى جانب ما يُعلَن من فعاليات مؤقتة' : ''}؛ ولكلٍّ منها موسمها وموقعها والجهات المنظّمة لها.",
+      "ru_current": "От рынка Эль-Кайсария до пальмовых садов — Аль-Ахса живёт сезонами, которые круглый год возрождают её наследие, — праздниками и фестивалями, что возвращаются из года в год, каждый в свой сезон.",
+      "ru_current_chars": 193,
+      "constraints": "≤ ~212 chars. Count and examples from EVENTS_RU (ru shows the 10 recurring events only; one-off events are ar/en only, see events.ts L292). Examples = firstTwo(EVENTS_RU) (ru names, rendered in «ёлочки»). One-off clause only if EVENTS_RU has a oneOff event (none today)."
+    },
+    "dining.heroSum": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "const RU = { … heroSum } (L266) → template literal",
+      "renders": "hero lead of /ru/restaurants-cafes/; ALSO the ru meta description (description = C.heroSum for ru, L627)",
+      "en": "This guide lists ${nPlaces} places to eat and drink in Al Ahsa: ${countsEn} (red bread is date bread), across ${townsEn}, each with its photo and its place on Google Maps. The list keeps growing.",
+      "en_rendered": "This guide lists 31 places to eat and drink in Al Ahsa: 11 restaurants, 17 cafés and 3 red-bread bakeries (red bread is date bread), across Hofuf, Al-Mubarraz, Al-Qarah and beyond, each with its photo and its place on Google Maps. The list keeps growing.",
+      "ar": "في هذا الدليل ${arPlaces(nPlaces)} للأكل والقهوة في الأحساء: ${countsAr} (خبز التمر)، في ${townsAr}، لكلٍّ منها صورته وموقعه على خرائط قوقل. والقائمة تنمو تباعاً.",
+      "ru_current": "Ваш путеводитель по кухне Аль-Ахсы: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и в округе — от исторической обстановки и народных блюд до современных заведений и спешелти-кофе. У каждого места — своё фото и точка на Google Картах, куда можно перейти одним нажатием. Список постоянно пополняется.",
+      "ru_current_chars": 323,
+      "constraints": "≤ ~355 chars. towns built like townsEn: Эль-Хуфуф always, Эль-Мубарраз if mubarrazEntries.length, Эль-Кара if hasQarah, then «и в округе»."
+    },
+    "dining.hofufFaq.q": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "hofufFaq: Record<'ar'|'en'|'ru', DiningFaq> → add ru; insert hofufFaq.ru in RU.faqs before the existing «Где поесть в Эль-Мубарразе?» item (same position as ar/en). Do NOT touch the Mubarraz FAQ or the «Где находятся рестораны…» FAQ (another session owns them).",
+      "renders": "FAQ question (visible + FAQPage JSON-LD)",
+      "en": "Where can I eat in Hofuf?",
+      "ar": "أين آكل في الهفوف؟",
+      "constraints": "parallel to the existing ru FAQ «Где поесть в Эль-Мубарразе?»"
+    },
+    "dining.hofufFaq.a": {
+      "file": "src/components/views/DiningView.astro",
+      "anchor": "hofufFaq.ru.a",
+      "renders": "FAQ answer (visible + FAQPage JSON-LD), plain text",
+      "en": "The “Area” menu above the cards offers ${enCount(hofufByDistrict.length,'Hofuf district')} with ${enCount(nHofuf,'place')} between them: ${joinList(hofufByDistrict.map(x => `${DISTRICT_NAMES.en[x.k]} (${x.n})`),'en')}. Pick one to show only its places; each card links to its spot on Google Maps.",
+      "en_rendered": "The “Area” menu above the cards offers 9 Hofuf districts with 19 places between them: Al-Koot district (2), Historic downtown Hofuf (3), Al-Raf‘ah North (4), Al-Khalidiyah (3), Al-Rawdah (1), Al-Mazrou‘ (2), Al-Uwaimriyah (1), Al-Olaya (1) and Al-Khudud (2). Pick one to show only its places; each card links to its spot on Google Maps.",
+      "ar": "في قائمة «الموقع» فوق البطاقات ${arCount(hofufByDistrict.length, AR_NOUNS.district)} من الهفوف تضم معاً ${arPlaces(nHofuf)}: ${joinList(…DISTRICT_NAMES.ar…)}. اختر أحدها لتعرض أماكنه وحدها، ولكل بطاقة موقعها على خرائط قوقل.",
+      "constraints": "{label} = RU.districtLabel («Расположение»); district names = DISTRICT_NAMES.ru (nominative, as the menu shows them)."
+    },
+    "stay.heroSum": {
+      "file": "src/components/views/StayView.astro",
+      "anchor": "C.ru.heroSum (L210) → stayAnswerRu",
+      "renders": "hero lead of /ru/stay/; ALSO the ru meta description (L310)",
+      "en": "This guide lists ${enCount(PLACES.length,'place')} to stay in Al-Ahsa: ${joinList(kindCounts.map(x => enCount(x.n, …)),'en')}, from an inn inside the old city to a hotel on the Al-Uqair coast, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.",
+      "en_rendered": "This guide lists 13 places to stay in Al-Ahsa: 11 chalets, 1 heritage inn and 1 hotel, from an inn inside the old city to a hotel on the Al-Uqair coast, each with its photo and its spot on Google Maps. The list is descriptive rather than a set of recommendations, and it keeps growing.",
+      "ar": "يضم هذا الدليل ${arPlaces(PLACES.length)} للإقامة في الأحساء: ${joinList(kindCounts.map(x => arCount(x.n, KIND_AR[x.k])),'ar')}، من نُزلٍ داخل المدينة القديمة إلى فندقٍ على ساحل العقير، لكلٍّ منها صورته وموقعه على خرائط قوقل. القائمة وصفية لا ترشيحية، وتنمو تباعاً.",
+      "ru_current": "Места для ночлега в Аль-Ахсе — от исторического гостевого дома в старом городе до отеля на побережье Эль-Укайр, у каждого своё фото и точка на Google Картах. Список описательный, а не рекомендательный, и постоянно пополняется.",
+      "ru_current_chars": 226,
+      "constraints": "≤ ~249 chars. Counts from the list the ru page shows (today 2: 1 heritage inn + 1 hotel; 13 once chalets get ru text). Must read correctly for n = 2 and n = 13."
+    },
+    "stay.listH": {
+      "file": "src/components/views/StayView.astro",
+      "anchor": "C.ru.listH (L211)",
+      "renders": "H2 above the cards",
+      "en": "Where can you stay in Al-Ahsa?",
+      "ar": "أين تقيم في الأحساء؟",
+      "ru_current": "Места для ночлега в Аль-Ахсе",
+      "constraints": "question form; must differ from the H1 «Где остановиться»"
+    },
+    "fruits.heroSum": {
+      "file": "src/components/views/FruitsView.astro",
+      "anchor": "RU.heroSum (L82) → template literal (nFruits computed from FRUIT_GROUPS_RU)",
+      "renders": "hero lead of /ru/fruits/",
+      "en": "Al-Ahsa Oasis has more than ${OASIS_FACTS.palms.value / 1_000_000} million palm trees. This page covers ${nFruits} of its fruits season by season, from golden summer rutab to winter kanar and the oasis’s famous lime.",
+      "en_rendered": "Al-Ahsa Oasis has more than 2.5 million palm trees. This page covers 15 of its fruits season by season, from golden summer rutab to winter kanar and the oasis’s famous lime.",
+      "ar": "في واحة الأحساء أكثر من ${OASIS_FACTS.palms.short.ar} نخلة، وتعرض هذه الصفحة ${arCount(nFruits, AR_NOUNS.fruit)} بمواسمها: من رطب الصيف إلى كنار الشتاء ولومي الواحة.",
+      "ru_current": "В крупнейшем оазисе мира времена года сменяют друг друга в садах, и каждое дарит гостю свой плод и свой вкус — от золотистого летнего рутаба (фиников на стадии перед полной спелостью) до зимнего канара и знаменитого лайма оазиса.",
+      "ru_current_chars": 229,
+      "constraints": "≤ ~252 chars. Palm figure = OASIS_FACTS.palms.short.ru («2,5 млн»). The rutab gloss is the page's one-time gloss at first body mention (termbase «рутаб»; it currently sits in this heroSum) — it must stay here."
+    },
+    "food.listH": {
+      "file": "src/components/views/FoodView.astro",
+      "anchor": "RU.listH (L52)",
+      "renders": "H2 above the dish list",
+      "en": "Which traditional dishes is Al-Ahsa known for?",
+      "ar": "ما أشهر أكلات الأحساء الشعبية؟",
+      "ru_current": "Восемь блюд из сердца оазиса"
+    },
+    "trails.heroLead": {
+      "file": "src/components/views/TrailsIndexView.astro",
+      "anchor": "const heroLead = ar ? … : lang === 'en' ? … : t('trails.lead') → add ru branch",
+      "renders": "hero lead of /ru/trails/",
+      "en": "Pick from ${TRAILS.length} suggested trails: ${joinList(durCounts.map(x => `${x.n} ${x.d}`),'en')}, each with ordered stops and a source for every stop.",
+      "en_rendered": "Pick from 5 suggested trails: 3 half-day and 2 full-day, each with ordered stops and a source for every stop.",
+      "ar": "اختر من ${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة: ${…} لنصف يوم و… ليوم كامل، بمحطات مرتّبة ومصادر لكل محطة.",
+      "ru_current": "Тематические маршруты по достопримечательностям Аль-Ахсы: точки каждого маршрута даны в порядке посещения, у каждой указаны источники сведений.",
+      "ru_current_chars": 143,
+      "constraints": "≤ ~157 chars. Duration words must match the ru cards («Полдня», «Целый день»)."
+    },
+    "map.loc": {
+      "file": "src/components/views/MapView.astro",
+      "anchor": "const loc = ar ? … : lang === 'en' ? … : null → add ru branch (lead with a link to TRANSPORT_ALL.ru)",
+      "renders": "lead paragraph under the map H1 (p.map-sum), with an inline link",
+      "en": "{n} {place|places} in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See <a href=TRANSPORT_ALL.en>how to get there</a>.",
+      "en_rendered": "59 places in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See how to get there.",
+      "ar": "${arPlaces(n)} في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر <a>طرق الوصول</a>.",
+      "ru_current": "Ищите достопримечательности на карте оазиса — здесь их 59: выбирайте категорию или пользуйтесь поиском, а затем нажимайте на любой объект в списке или на карте, чтобы открыть его карточку.",
+      "ru_current_chars": 188,
+      "constraints": "≤ ~207 chars. Count noun = «место» (places, not «достопримечательности»: the map also plots souqs, parks, farms). Carries the page's one «(Эль-Хаса)» gloss (common brief §4)."
+    },
+    "transport.lead": {
+      "file": "src/data/transport.ru.ts",
+      "anchor": "TRANSPORT_RU.lead",
+      "renders": "hero lead of /ru/getting-around/",
+      "en": "You can reach Al-Ahsa by air, train, intercity bus or car, and get around it by city bus, taxi, ride-hailing app or rental car. Each option links to its official source; check it before booking, as times and fares change.",
+      "ar": "تصل إلى الأحساء بالطائرة أو القطار أو الحافلة أو السيارة، وتتنقّل فيها بالحافلات وسيارات الأجرة وتطبيقات النقل والسيارات المستأجرة؛ ولكل وسيلة هنا رابط مصدرها الرسمي، فراجعه قبل الحجز.",
+      "ru_current": "Выберите, как вы доберётесь до Аль-Ахсы, а затем спланируйте передвижение между её достопримечательностями. На этой странице собрано то, что публикуют официальные органы и перевозчики, со ссылкой на каждый источник. Перед бронированием открывайте источник: расписание и цены меняются.",
+      "ru_current_chars": 284,
+      "constraints": "≤ ~312 chars"
+    },
+    "transport.groups0.h": {
+      "file": "src/data/transport.ru.ts",
+      "anchor": "TRANSPORT_RU.groups[0].h",
+      "renders": "H2 (also the TOC group label)",
+      "en": "How do you get to Al-Ahsa?",
+      "ar": "كيف تصل إلى الأحساء؟",
+      "ru_current": "Как добраться до Аль-Ахсы"
+    },
+    "transport.groups1.h": {
+      "file": "src/data/transport.ru.ts",
+      "anchor": "TRANSPORT_RU.groups[1].h",
+      "renders": "H2 (also the TOC group label)",
+      "en": "How do you get around Al-Ahsa?",
+      "ar": "كيف تتنقّل داخل الأحساء؟",
+      "ru_current": "Передвижение по Аль-Ахсе"
+    },
+    "transport.air.p1": {
+      "file": "src/data/transport.ru.ts",
+      "anchor": "TRANSPORT_RU.groups[0].sections[id='air'].paras[0]",
+      "renders": "body paragraph — first body mention of Эль-Хуфуф on the page; carries the one «Хофуф» gloss (common brief §4)",
+      "en": "Al-Ahsa International Airport uses the code HOF, and airlines list it as Hofuf. flyadeal’s pages show flights between Hofuf and destinations including Jeddah and Medina; search your travel date in its booking tool to see which flights are available, whether they are non-stop, and their fares.",
+      "ar": "رمز مطار الأحساء الدولي HOF، وتسمّيه شركات الطيران «الهفوف». …",
+      "ru_current": "У Международного аэропорта Аль-Ахсы код HOF, а авиакомпании называют его Эль-Хуфуф (Hofuf). На сайте flyadeal указаны рейсы между Эль-Хуфуфом и другими городами, в том числе Джиддой и Мединой. Чтобы узнать, какие рейсы есть на ваши даты, прямые ли они и сколько стоят, введите дату поездки в системе бронирования flyadeal.",
+      "constraints": "change only the first sentence's parenthesis (gloss); rest byte-identical"
+    },
+    "emergency.coreH": {
+      "file": "src/data/emergency.ru.ts",
+      "anchor": "EMERGENCY_RU.coreH",
+      "renders": "H2",
+      "en": "What are the emergency numbers in Al-Ahsa?",
+      "ar": "ما أرقام الطوارئ في الأحساء؟",
+      "ru_current": "Основные номера экстренных служб"
+    },
+    "emergency.whatToSay.h": {
+      "file": "src/data/emergency.ru.ts",
+      "anchor": "EMERGENCY_RU.sections[id='what-to-say'].h",
+      "renders": "H2 (and TOC label if the page builds one from it)",
+      "en": "What should you say when you call?",
+      "ar": "ماذا تقول عند الاتصال بالطوارئ؟",
+      "ru_current": "Что сказать, когда вы звоните"
+    }
+  }
+}

@@ -54,7 +54,7 @@ export const UNESCO_I18N: Partial<Record<Exclude<Lang, 'ar' | 'en'>, UnescoI18n>
   de: {
     page: {
       title: "Oase Al-Ahsa auf der UNESCO-Welterbeliste",
-      lead: "Die Oase Al-Ahsa wurde 2018 mit zwölf Bestandteilen in die UNESCO-Welterbeliste aufgenommen (Stätte Nr. 1563). Die Bestandteile vereinen die Palmenhaine, Festungen, den Markt, die archäologischen Stätten und den See der Oase und erstrecken sich zusammen über {total} Hektar. Diese Seite stellt die Bestandteile so vor, wie sie aufgenommen wurden. Ein Reiseführer ist sie nicht: Manche Bestandteile sind weite Agrarflächen, andere umzäunte archäologische Areale.",
+      lead: "Die Oase Al-Ahsa (auch: Al-Hasa) wurde 2018 mit zwölf Bestandteilen in die UNESCO-Welterbeliste aufgenommen (Stätte Nr. 1563). Dazu gehören die Palmenhaine, Festungen, der Markt, die archäologischen Stätten und der See der Oase – zusammen {total} Hektar. Diese Seite stellt die Bestandteile so vor, wie sie eingetragen sind. Ein Reiseführer ist sie nicht: Manche Bestandteile sind weite Agrarflächen, andere umzäunte archäologische Areale.",
       comp: "Bestandteil",
       area: "Ausgewiesene Fläche {n} ha",
       noImg: "Noch kein lizenziertes Foto",
@@ -89,7 +89,7 @@ export const UNESCO_I18N: Partial<Record<Exclude<Lang, 'ar' | 'en'>, UnescoI18n>
   ru: {
     page: {
       title: "Оазис Аль-Ахса в Списке всемирного наследия ЮНЕСКО",
-      lead: "Оазис Аль-Ахса включён в Список всемирного наследия ЮНЕСКО в 2018 году (объект 1563) двенадцатью компонентами: в их числе пальмовые рощи оазиса, его крепости, рынок, археологические памятники и озеро. Общая площадь — {total} га. Страница представляет компоненты так, как они внесены в Список; это не путеводитель, поскольку одни из них — обширные сельскохозяйственные угодья, другие — огороженные археологические участки.",
+      lead: "Оазис Аль-Ахса (или Эль-Хаса) включен в Список всемирного наследия ЮНЕСКО в 2018 году (объект 1563) двенадцатью компонентами: в их числе пальмовые рощи оазиса, его крепости, рынок, археологические памятники и озеро. Общая площадь — {total} га. Страница представляет компоненты так, как они внесены в Список; это не путеводитель, поскольку одни из них — обширные сельскохозяйственные угодья, другие — огороженные археологические участки.",
       comp: "Компонент",
       area: "Площадь, включённая в Список: {n} га",
       noImg: "Лицензионного фото пока нет",
@@ -103,7 +103,7 @@ export const UNESCO_I18N: Partial<Record<Exclude<Lang, 'ar' | 'en'>, UnescoI18n>
       srcMaps: "Таблица компонентов и карты на сайте ЮНЕСКО ↗",
       srcSite: "Объект 1563 на сайте ЮНЕСКО ↗",
       seoTitle: "Двенадцать компонентов объекта ЮНЕСКО «Оазис Аль-Ахса»",
-      seoDesc: "Двенадцать компонентов объекта ЮНЕСКО «Оазис Аль-Ахса»: два оазиса, Эс-Сайф, три крепости, рынок, мечеть, два археологических памятника, деревню и озеро.",
+      seoDesc: "Двенадцать компонентов объекта ЮНЕСКО «Оазис Аль-Ахса»: два оазиса, Эс-Сайф, три крепости, рынок, мечеть, два археологических памятника, деревня и озеро.",
     },
     comps: {
       '1563-001': { name: "Восточный оазис", desc: "Самый крупный компонент: обширная часть восточного оазиса в форме полумесяца, протянувшаяся примерно на 9 км с севера на юг и на 12 км с востока на запад. Густые пальмовые рощи и сельскохозяйственные угодья окаймлены сетью каналов, а в северо-восточной части компонента находится гора Эль-Кара.", imgNote: "На снимке: гора Эль-Кара с воздуха" },

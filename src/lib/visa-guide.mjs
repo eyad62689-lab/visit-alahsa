@@ -44,6 +44,20 @@ export const VISA_OFFICIAL_LINKS = {
   helpCenter: 'https://www.visitsaudi.com/en/help-center',
 };
 
+/** Official links that belong to one language page only: allowed AND required there (C28 (c)), and still
+ *  strangers on every other language page. ru: the Russian consular page that sources the visa-free card. */
+export const VISA_EXTRA_OFFICIAL_LINKS = {
+  ru: { kdmidCountry: 'https://www.kdmid.ru/docs/saudi-arabia/information-about-the-country/' },
+  // de: the Auswärtiges Amt, BMEIA and EDA pages that source the three country cards (batch seo-geo-de-2026-12/dach-traveller)
+  de: { aaSaudi: 'https://www.auswaertiges-amt.de/de/service/laender/saudiarabien-node/saudiarabiensicherheit-202298', bmeiaSaudi: 'https://www.bmeia.gv.at/reise-services/reiseinformation/land/saudi-arabien', edaSaudi: 'https://www.eda.admin.ch/de/reisehinweise-fuer-saudi-arabien' },
+};
+
+/** Traveller-country cards (homeCountries) a language page carries: all of these ids or none (C28). */
+export const VISA_HOME_CARD_IDS = { de: ['germany', 'austria', 'switzerland'] };
+
+/** The official link set of one language page: the shared links plus that language's own. */
+export const visaOfficialLinks = (lang) => [...Object.values(VISA_OFFICIAL_LINKS), ...Object.values(VISA_EXTRA_OFFICIAL_LINKS[lang] ?? {})];
+
 /** عبارات الشك والتعليم التي لا يجوز أن تُنشر في الصفحة بعد إعادة الكتابة. */
 export const VISA_FORBIDDEN_PHRASES = ['لم يُتحقَّق', 'لم يتحقق', 'لم يُتحقق', 'غير مؤكد', 'بانتظار التأكيد', 'unverified', 'not verified', 'not confirmed', 'pending confirmation'];
 

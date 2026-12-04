@@ -14,12 +14,12 @@ kicker_de: "Historische Festung"
 summary_de: "Eine Festung mit Lehmmauern und Dächern aus Palmstämmen vereint Moschee, Kasernen und Türme."
 area_de: "Zentrum von Hofuf – Al-Ahsa"
 bestTime_de: "Tagsüber, um die Details der Architektur und das Licht des Innenhofs zu sehen."
-body_de: "Im Herzen von Hofuf steht Qasr Ibrahim (der Ibrahim-Palast) als Zeuge jahrhundertelangen Wandels. Kein Palast im prunkvollen Sinne, sondern eine Festung, die hinter einer einzigen Mauer vereinte, was selten zusammenkommt: eine Moschee mit anmutiger Kuppel, Kasernen, Wachtürme, Ställe und Lagerräume. Errichtet wurde die Festung in der traditionellen Bauweise der Region am Arabischen Golf: Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen, Chandal-Holz (Bauholz, das früher in die Region am Arabischen Golf eingeführt wurde) und Steinen; zum Minarett führt eine steinerne Wendeltreppe hinauf. Gehen Sie durch den weiten Hof, sehen Sie, wie die Kuppel den Mihrab (die Gebetsnische) beschattet, und Sie lesen Schichten von Geschichte, die sich Generation für Generation angesammelt haben. Heute zählt die Festung zu den bedeutendsten Kulturdenkmälern Al-Ahsas und gehört zu jenem städtischen Gefüge, dem die Oase ihre Aufnahme in die Welterbeliste der UNESCO im Jahr 2018 verdankt."
+body_de: "Im Herzen von Hofuf steht Qasr Ibrahim (der Ibrahim-Palast) als Zeuge jahrhundertelangen Wandels. Kein Palast im prunkvollen Sinne, sondern eine Festung, die hinter einer einzigen Mauer vereinte, was selten zusammenkommt: eine Moschee mit anmutiger Kuppel (die Al-Qubba-Moschee), Kasernen, Wachtürme, Ställe und Lagerräume. Errichtet wurde die Festung in der traditionellen Bauweise der Region am Arabischen Golf: Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen, Chandal-Holz (Bauholz, das früher in die Region am Arabischen Golf eingeführt wurde) und Steinen; zum Minarett führt eine steinerne Wendeltreppe hinauf. Gehen Sie durch den weiten Hof, sehen Sie, wie die Kuppel den Mihrab (die Gebetsnische) beschattet, und Sie lesen Schichten von Geschichte, die sich Generation für Generation angesammelt haben. Heute zählt die Festung zu den bedeutendsten Kulturdenkmälern Al-Ahsas und gehört zu jenem städtischen Gefüge, dem die Oase ihre Aufnahme in die Welterbeliste der UNESCO im Jahr 2018 verdankt."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 1 بدرجة 92/100 (2026-09-05، السجل في ru-translation/memory/scores.csv)
 title_ru: "Каср-Ибрахим"
 kicker_ru: "Историческая крепость"
 summary_ru: "Крепость с глиняными стенами и кровлей из пальмовых стволов вмещает мечеть, казармы и башни."
-body_ru: "В сердце Эль-Хуфуфа стоит Каср-Ибрахим (в переводе — дворец Ибрахима), свидетель столетий перемен. Это не роскошный дворец, а крепость, собравшая за одной стеной то, что редко встречается вместе: мечеть с изящным куполом, казармы, сторожевые башни, конюшни и склады. Ее возвели в традициях зодчества Арабского залива: стены сложены из глины, смешанной с соломой, кровля — из пальмовых стволов, дерева шандаль (его когда-то привозили в регион Арабского залива) и камня. На минарет мечети ведет каменная винтовая лестница. Пройдитесь по просторному двору, посмотрите, как купол затеняет михраб (молитвенную нишу), и вы прочтете на стенах слои истории, которые копились поколение за поколением. Сегодня крепость — один из главных исторических памятников Аль-Ахсы и часть той городской застройки, благодаря которой оазис в 2018 году вошел в Список всемирного наследия ЮНЕСКО."
+body_ru: "В сердце Эль-Хуфуфа стоит Каср-Ибрахим (в переводе — дворец Ибрахима, или дворец Ибрагима), свидетель столетий перемен. Это не роскошный дворец, а крепость, собравшая за одной стеной то, что редко встречается вместе: мечеть Эль-Кубба с изящным куполом, казармы, сторожевые башни, конюшни и склады. Ее возвели в традициях зодчества Арабского залива: стены сложены из глины, смешанной с соломой, кровля — из пальмовых стволов, дерева шандаль (его когда-то привозили в регион Арабского залива) и камня. На минарет мечети ведет каменная винтовая лестница. Пройдитесь по просторному двору, посмотрите, как купол затеняет михраб (молитвенную нишу), и вы прочтете на стенах слои истории, которые копились поколение за поколением. Сегодня крепость — один из главных исторических памятников Аль-Ахсы и часть той городской застройки, благодаря которой оазис в 2018 году вошел в Список всемирного наследия ЮНЕСКО."
 area_ru: "Центр Эль-Хуфуфа, Аль-Ахса"
 bestTime_ru: "Днем, чтобы увидеть детали архитектуры и свет во внутреннем дворе."
 # الحقول الأوردية: معتمدة من خط ur-translation-pipeline بدرجة 91/100 (2026-10-12، الدفعة b1 — السجل في ur-translation/memory/scores.csv).
@@ -51,6 +51,8 @@ hoursSpec:
 fee: { free: true }
 answer: "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف يجمع تحت سوره مسجداً بقبّة وثكنات وأبراج مراقبة وإسطبلات ومخازن، بُنيت جدرانه من الطين المخلوط بالقش وأسقفه من جذوع النخل، وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين."
 answer_en: "Qasr Ibrahim is a fortress in central Hofuf gathering a domed mosque, barracks, watchtowers, stables and stores, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
+answer_ru: "Каср-Ибрахим — крепость в центре Эль-Хуфуфа: за одной стеной собраны купольная мечеть, казармы, сторожевые башни, конюшни и склады. Стены сложены из глины с соломой, кровля — из пальмовых стволов. С 2018 года крепость — часть объекта ЮНЕСКО «Оазис Аль-Ахса». Вход свободный; осмотр займет один-два часа."
+answer_de: "Qasr Ibrahim im Zentrum von Hofuf in Al-Ahsa ist eine Festung mit Kuppelmoschee, Kasernen, Wachtürmen, Ställen und Lagerräumen. Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen. Die Festung gehört zur UNESCO-Welterbestätte Oase Al-Ahsa (2018). Geöffnet Sa.–Do. 8–16 Uhr, freitags geschlossen; Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة مكوّن اليونسكو (unesco 1563-004 أدناه، وتذكره الإجابة والوصف).
 # الوصف جمل حرفية من answer أعلاه (يفرضه المخطط، ويحرسه C24 على dist).
 seo:
@@ -59,6 +61,8 @@ seo:
   benefit: unesco
 description: "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف. وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين."
 description_en: "Qasr Ibrahim is a fortress in central Hofuf. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
+description_ru: "Каср-Ибрахим — крепость в центре Эль-Хуфуфа: за одной стеной собраны купольная мечеть, казармы, сторожевые башни, конюшни и склады."
+description_de: "Qasr Ibrahim im Zentrum von Hofuf in Al-Ahsa ist eine Festung mit Kuppelmoschee, Kasernen, Wachtürmen, Ställen und Lagerräumen."
 district: downtown
 location: { lat: 25.378866, lng: 49.586894 }
 sameAs:
@@ -87,6 +91,8 @@ faq:
     a_en: "Saturday to Thursday 8 am–4 pm; closed on Friday."
     q_zh: "易卜拉欣宫的开放时间是几点到几点？"
     a_zh: "周六至周四 8:00–16:00，周五闭馆。"
+    q_de: "Welche Öffnungszeiten hat Qasr Ibrahim?"
+    a_de: "Qasr Ibrahim ist samstags bis donnerstags von 8 bis 16 Uhr geöffnet und freitags geschlossen."
     q_ru: "В какие часы открыт Каср-Ибрахим?"
     a_ru: "С субботы по четверг 8:00–16:00, в пятницу — выходной."
     q_ur: "قصر ابراہیم کب سے کب تک کھلا رہتا ہے؟"
@@ -99,6 +105,8 @@ faq:
     a_en: "No, entry is free."
     q_zh: "去易卜拉欣宫要门票吗？"
     a_zh: "不需要。易卜拉欣宫免费入场。"
+    q_de: "Muss ich für Qasr Ibrahim Eintritt zahlen?"
+    a_de: "Nein, der Eintritt in Qasr Ibrahim ist kostenlos."
     q_ru: "Сколько стоит вход в Каср-Ибрахим?"
     a_ru: "Вход свободный."
     q_ur: "کیا قصر ابراہیم میں داخلے کی کوئی فیس ہے؟"
@@ -111,6 +119,8 @@ faq:
     a_en: "One to two hours."
     q_zh: "参观易卜拉欣宫需要多长时间？"
     a_zh: "建议预留 1–2 小时。"
+    q_de: "Wie lange dauert ein Besuch von Qasr Ibrahim?"
+    a_de: "Ein bis zwei Stunden."
     q_ru: "Сколько времени нужно на осмотр крепости Каср-Ибрахим?"
     a_ru: "От одного до двух часов."
     q_ur: "قصر ابراہیم کی سیر میں کتنا وقت لگتا ہے؟"
@@ -123,6 +133,8 @@ faq:
     a_en: "A fortress gathering beneath one wall a domed mosque, military barracks, watchtowers, stables and stores; it is part of the urban fabric that placed the oasis on UNESCO’s World Heritage list in 2018."
     q_zh: "易卜拉欣宫里有什么？"
     a_zh: "易卜拉欣宫其实是一座城堡：同一道围墙之内，有穹顶秀雅的清真寺、军营、瞭望塔、马厩与仓廪。它也是老城肌理的一部分，而哈萨绿洲正是凭这片老城肌理，于 2018 年列入联合国教科文组织世界遗产名录。"
+    q_de: "Was befindet sich in Qasr Ibrahim?"
+    a_de: "Qasr Ibrahim ist eine Festung, die hinter einer einzigen Mauer eine Moschee mit Kuppel, Kasernen, Wachtürme, Ställe und Lagerräume vereint. Die Festung gehört zu jenem städtischen Gefüge, dem die Oase ihre Aufnahme in die Welterbeliste der UNESCO im Jahr 2018 verdankt."
     q_ru: "Что можно увидеть в крепости Каср-Ибрахим?"
     a_ru: "За одной стеной здесь мечеть с куполом, казармы, сторожевые башни, конюшни и склады; крепость — часть той городской застройки, благодаря которой оазис в 2018 году вошел в Список всемирного наследия ЮНЕСКО."
     q_ur: "قصر ابراہیم کے اندر کیا ہے؟"

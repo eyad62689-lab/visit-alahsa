@@ -48,11 +48,12 @@ seo:
   benefit: hours
 description: "متحف خاص على هيئة سوق شعبي يحاكي القيصرية، بمعروضات تراثية تغطي مهن الأحساء وحياتها القديمة. شمال المبرز، بين بلدتي الشعبة والقرين."
 description_en: "A private museum built like a folk souq echoing the Qaisariyah. North of Al-Mubarraz, between the villages of Al-Shu'bah and Al-Qurain."
+description_de: "Nördlich von Al-Mubarraz, zwischen den Dörfern Al-Shu'bah und Al-Qurain, liegt das Al-Khalifa-Kulturerbe-Museum, eines der bekanntesten Privatmuseen Al-Ahsas."
 featured: false
 order: 53
 district: mubarraz
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily 4:00–9:30 pm", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily 4:00–9:30 pm", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–21:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.4859689, lng: 49.6140298 }
 mapUrl: "https://www.google.com/maps?cid=9365823654325324539"
 ---

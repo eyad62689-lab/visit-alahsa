@@ -44,6 +44,8 @@ featured: false
 order: 51
 answer: "متحف الأحساء للآثار والتراث الشعبي في الهفوف هو المتحف الحكومي الرسمي للواحة، افتُتح أوائل الثمانينيات الميلادية (1404هـ). يعرض قطعاً أثرية وتراثية في تسلسل زمني من العصور الحجرية وحضارات دلمون والجرهاء إلى العصور الإسلامية والدولتين السعوديتين، وهو نقطة انطلاق مثالية قبل جولتك على المعالم."
 answer_en: "The Al-Ahsa Museum in Hofuf is the oasis’s official government museum, opened in the early 1980s (1404 AH). Its archaeological and heritage pieces tell the region’s story in sequence, from Stone Age finds through Dilmun and Gerrha to the Islamic eras and the Saudi States."
+answer_ru: "Музей Аль-Ахсы в Эль-Хуфуфе — официальный государственный музей оазиса; он открылся в начале 1980-х годов (1404 год хиджры). Археологические находки и предметы народного наследия рассказывают здесь историю края в хронологическом порядке: от каменного века через Дильмун и Герру к исламским эпохам и Саудовским государствам."
+answer_de: "Das Al-Ahsa-Museum in Hofuf ist das offizielle staatliche Museum der Oase und wurde Anfang der 1980er-Jahre (1404 nach der Hidschra) eröffnet. Seine Bestände erzählen die Geschichte der Region von der Steinzeit über Dilmun und Gerrha bis zu den islamischen Epochen und den saudischen Staaten."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -52,9 +54,11 @@ seo:
   benefit: hours-fees
 description: "متحف الأحساء للآثار والتراث الشعبي في الهفوف هو المتحف الحكومي الرسمي للواحة، افتُتح أوائل الثمانينيات الميلادية (1404هـ)."
 description_en: "The Al-Ahsa Museum in Hofuf is the oasis’s official government museum. Its archaeological and heritage pieces tell the region’s story in sequence."
+description_ru: "Музей Аль-Ахсы в Эль-Хуфуфе — официальный государственный музей оазиса; он открылся в начале 1980-х годов (1404 год хиджры)."
+description_de: "Das Al-Ahsa-Museum in Hofuf ist das offizielle staatliche Museum der Oase und wurde Anfang der 1980er-Jahre (1404 nach der Hidschra) eröffnet."
 practical:
-  - { label: "المواعيد", value: "الأحد - الخميس: 8:00 ص - 2:30 م (مغلق الجمعة والسبت)", label_en: "Hours", value_en: "Sunday–Thursday 8:00 am – 2:30 pm (closed Friday & Saturday)", label_ur: "اوقات", value_ur: "اتوار تا جمعرات صبح 8 بجے سے دوپہر 2:30 بجے تک (جمعہ اور ہفتہ بند)", label_tr: "Ziyaret saatleri", value_tr: "Pazar–Perşembe 08.00–14.30 (cuma ve cumartesi kapalı)", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الأحد - الخميس: 8:00 ص - 2:30 م (مغلق الجمعة والسبت)", label_en: "Hours", value_en: "Sunday–Thursday 8:00 am – 2:30 pm (closed Friday & Saturday)", label_de: "Öffnungszeiten", value_de: "Sonntag–Donnerstag 8:00–14:30 Uhr (freitags und samstags geschlossen)", label_ur: "اوقات", value_ur: "اتوار تا جمعرات صبح 8 بجے سے دوپہر 2:30 بجے تک (جمعہ اور ہفتہ بند)", label_tr: "Ziyaret saatleri", value_tr: "Pazar–Perşembe 08.00–14.30 (cuma ve cumartesi kapalı)", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.35964, lng: 49.599078 }
 sameAs:
   - https://www.wikidata.org/wiki/Q20400438
