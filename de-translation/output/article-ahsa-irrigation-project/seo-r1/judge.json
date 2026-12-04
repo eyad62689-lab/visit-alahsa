@@ -1,0 +1,40 @@
+{
+  "stage": "07-judge",
+  "batch": "article-ahsa-irrigation-project/seo-r1",
+  "date": "2026-12-04",
+  "pass_threshold": 90,
+  "score": 92,
+  "breakdown": {
+    "accuracy": 29,
+    "nativeness": 26,
+    "termbase_orthography_style": 20,
+    "traveller_fit": 8,
+    "structure": 9
+  },
+  "decision": "APPROVE",
+  "return_to_stage": null,
+  "blind_reader_rulings": [
+    {"point": "Title ends on bare ': 55 Jahre' ('55 Jahre was?')", "ruling": "applied (partly)", "reason": "Valid: the colon tail dangles. '…: 55 Jahre Geschichte' would be 70 code points (>60). Fronting the figure gives the idiomatic German anniversary headline pattern ('50 Jahre Bundesliga') with the termbase name intact: '55 Jahre Bewässerungs- und Entwässerungsprojekt von Al-Ahsa' (59). Carries en '55 Years On'; no new fact."},
+    {"point": "Drop 'von' ('Projekt Al-Ahsa' / 'in Al-Ahsa')", "ruling": "rejected", "reason": "Breaks the termbase form 'das Bewässerungs- und Entwässerungsprojekt von Al-Ahsa' used throughout the approved article."},
+    {"point": "'eröffnet' unsuitable; use 'in Betrieb genommene Anlage'", "ruling": "rejected", "reason": "The body narrates a formal opening by King Faisal ('eröffnete es', 'Eröffnungsfeier', 'eröffnen wir dieses Projekt'); the approved description uses 'eröffnete'. 'Inbetriebnahme' would also contradict the body (sections were 'in Betrieb genommen' years earlier). 'Anlage' is not the termbase short form 'das Projekt'."},
+    {"point": "Past tense reads as a single flood; use 'überschüssige Wasser … vernässte und versalzen ließ'", "ruling": "rejected", "reason": "Präteritum 'überflutete und versalzte' is durative in German and is verbatim the approved body/description wording ('Quellwasser überflutete die Felder der Oase und versalzte sie'). 'überschüssige' is supported by the body but not in the en source and does not fit the 160 limit; 'vernässte' changes the term set without need."},
+    {"point": "'Oase Al-Ahsa' more idiomatic than 'Al-Ahsa-Oase'", "ruling": "rejected", "reason": "Termbase: running text uses 'die Al-Ahsa-Oase' (Durchkopplung); 'Oase Al-Ahsa' only when quoting UNESCO."},
+    {"point": "'Seine Spuren sehen Sie bis zum Al-Asfar-See' ambiguous/translated; 'reichen bis zum' / 'lassen sich … verfolgen'", "ruling": "applied (adapted)", "reason": "Valid: 'sehen … bis zum' can read temporally. 'lassen sich bis zum Al-Asfar-See verfolgen' variants measure 168 (>160); 'reichen bis zum' loses the visitor address ('where to see it'). Adopted: 'Seine Spuren führen Sie bis zum Al-Asfar-See.' (158) — unambiguously spatial, keeps Sie-address and the 'where to see / up to Al-Asfar Lake' facts, adds nothing."},
+    {"point": "Travel angle only in last sentence", "ruling": "noted, no change", "reason": "Mirrors the en source structure (history, then where to see it); 160-code-point limit leaves no room and the fence forbids additions."},
+    {"point": "Naturalness 76/100", "ruling": "addressed", "reason": "Both substantive naturalness defects (dangling title tail, ambiguous 'bis zum') resolved in the final strings above."}
+  ],
+  "fact_check": {
+    "1 December 1971": "kept",
+    "drained the water that flooded and salted the oasis": "kept ('leitete das Wasser ab, das die Al-Ahsa-Oase überflutete und versalzte')",
+    "where to see its traces": "kept ('Seine Spuren führen Sie')",
+    "up to Al-Asfar Lake": "kept ('bis zum Al-Asfar-See')",
+    "55 years": "kept (title)",
+    "new facts": "none"
+  },
+  "must_fix": [],
+  "final": {
+    "seoTitle": {"value": "55 Jahre Bewässerungs- und Entwässerungsprojekt von Al-Ahsa", "length": 59},
+    "seoDescription": {"value": "Das am 1. Dezember 1971 eröffnete Projekt leitete das Wasser ab, das die Al-Ahsa-Oase überflutete und versalzte. Seine Spuren führen Sie bis zum Al-Asfar-See.", "length": 158}
+  },
+  "notes": "Integrator: use the 'final' strings (not de-final.json, which holds the pre-judge versions) and update tm-additions.json pairs accordingly. Lengths measured with node [...s].length."
+}
