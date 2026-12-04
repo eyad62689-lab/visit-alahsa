@@ -19,8 +19,8 @@ function split(md) {
   return { fm: m[1], body: m[2] };
 }
 function fmVal(fm, key) {
-  const m = new RegExp('^' + key + ':\\s*(.*)$', 'm').exec(fm);
-  return m ? m[1].trim() : null;
+  const l = fm.split(String.fromCharCode(10)).find((s) => s.startsWith(key + ':'));
+  return l === undefined ? null : l.slice(key.length + 1).trim();
 }
 function blocks(body) {
   // classify each non-empty line: heading, bullet, numbered, paragraph

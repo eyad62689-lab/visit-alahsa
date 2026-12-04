@@ -47,7 +47,7 @@ faq:
 
 ## 工程之前阿斯法的萨布哈：1965 年与 1984 年的描述
 
-在《阿美世界》（Aramco World）杂志 1965 年 5—6 月号上，威廉·特雷西（William Tracy）写道，绿洲的排水渠向东流入浅浅的洼地，也就是萨布哈（sabkha），[这些萨布哈名叫“Birkat al-Asfar”](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm)。萨布哈是低洼的盐碱地。按他的描述，这些萨布哈过去经由一道狭窄的颈状通道向外排水，通道位于农田以北约 6 英里处。
+在《Aramco World》杂志 1965 年 5—6 月号上，威廉·特雷西（William Tracy）写道，绿洲的排水渠向东流入浅浅的洼地，也就是萨布哈（sabkha），[这些萨布哈名叫“Birkat al-Asfar”](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm)。萨布哈是低洼的盐碱地。按他的描述，这些萨布哈过去经由一道狭窄的颈状通道向外排水，通道位于农田以北约 6 英里处。
 
 后来，步步推进的流沙堵住了这个出口，水流受阻壅积，形成了一座湖。特雷西没有说这个出口是什么时候被堵住的；他说，这座湖有时能达到他用“two miles square”来形容的大小，水深 6 英尺，而且很快就变成了一片散发恶臭的沼泽。他对面积的这一说法，既可以理解为长宽各 2 英里，也可以理解为 2 平方英里。
 
@@ -59,7 +59,7 @@ faq:
 
 灌溉与排水工程投入运行后，阿斯法湖成了工程中一条排水渠的汇入之处。不过，我们翻阅过的文献并没有说，这座湖是工程凭空造出来的。而在工程之前，我们找到的描述中，给出湖水面积和深度的只有一份：特雷西 1965 年那段出自记者笔下的描述，上文已经引过，其中还有“有时”二字作限定。
 
-1962 年，[沙特阿拉伯邀请瑞士工程咨询公司 Wakuti](https://archive.aramcoworld.com/issue/197006/the.twice-used.water.htm) 研究绿洲的用水问题，这一说法见于《阿美世界》1970 年 11—12 月号。该公司建议修建地表与地下排水渠，最终通往巨大的蒸发湖。
+1962 年，[沙特阿拉伯邀请瑞士工程咨询公司 Wakuti](https://archive.aramcoworld.com/issue/197006/the.twice-used.water.htm) 研究绿洲的用水问题，这一说法见于《Aramco World》1970 年 11—12 月号。该公司建议修建地表与地下排水渠，最终通往巨大的蒸发湖。
 
 2009 年发表的一项科学研究以这座湖及其萨布哈为对象。据该研究，1971 年，[灌溉网投入运行，其混凝土渠道绵延 1,450 公里](https://scialert.net/fulltext/?doi=ajes.2009.1.21)，排水网也同时启用。研究指出，工程东区的排水汇集到主排水渠 D2，再流向阿斯法湖；研究称这座湖为“蒸发湖”。至于排水渠 D1，则通往乌尤恩湖（Al-Uyun Lake），那是绿洲之外的另一座蒸发湖。
 
@@ -115,9 +115,9 @@ faq:
 2. 1563 号遗产地的组成部分表格：阿斯法湖组成部分的编号、边界及其缓冲区。[联合国教科文组织世界遗产中心](https://whc.unesco.org/archive/2018/whc18-42com-8B-en.pdf)
 3. 关于“Birkat-al-Asfar”的记载，对苏莱西勒河的描述，以及其一条支流的余水最终流入那里。J. G. Lorimer，《地名志》（Gazetteer），第 2 卷，加尔各答，1908 年，第 644、655 页。[互联网档案馆](https://archive.org/download/in.ernet.dli.2015.206964/2015.206964.Gazetteer-Of_djvu.txt)
 4. “那座名为阿斯法的著名湖泊”，以及书中对艾兹哈里相关论述的引用。穆罕默德·本·阿卜杜拉·阿卜杜勒卡迪尔·安萨里，《تحفة المستفيد بتاريخ الأحساء في القديم والجديد》（Tuhfat al-Mustafid），第 1 版，利雅得印刷厂（Matabi' al-Riyadh），伊历 1379 年（公元 1960 年），第 47 页。[互联网档案馆](https://archive.org/details/1379-1960/page/n66)
-5. Birkat al-Asfar 的萨布哈、流沙对其出口的堵塞，以及由此形成的湖。William Tracy，《The Restless Sands》，1965 年 5—6 月号。[《阿美世界》](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm)
+5. Birkat al-Asfar 的萨布哈、流沙对其出口的堵塞，以及由此形成的湖。William Tracy，“The Restless Sands”，1965 年 5—6 月号。[《Aramco World》](https://archive.aramcoworld.com/issue/196503/the.restless.sands.htm)
 6. 20 世纪 60 年代土地开垦之前阿斯法的萨布哈及其中的湖。Mohammed A. Al-Jabr，《Agriculture in al-Hassa Oasis, Saudi Arabia》，硕士论文，1984 年。[杜伦大学](https://etheses.durham.ac.uk/id/eprint/7146/1/7146_4328.PDF)
-7. 1962 年对 Wakuti 公司的邀请，以及该公司关于蒸发湖的建议。Tor Eigeland，《The Twice-Used Water》，1970 年 11—12 月号。[《阿美世界》](https://archive.aramcoworld.com/issue/197006/the.twice-used.water.htm)
+7. 1962 年对 Wakuti 公司的邀请，以及该公司关于蒸发湖的建议。Tor Eigeland，“The Twice-Used Water”，1970 年 11—12 月号。[《Aramco World》](https://archive.aramcoworld.com/issue/197006/the.twice-used.water.htm)
 8. 灌溉与排水网 1971 年投入运行，以及排水渠 D2 与 D1。Al-Dakheel 等，2009 年。[Asian Journal of Earth Sciences](https://scialert.net/fulltext/?doi=ajes.2009.1.21)
 9. “在哈萨城门前”的湖及对它的描述。艾兹哈里（卒于伊历 370 年），《تهذيب اللغة》（Tahdhib al-Lugha），第 5 卷第 27 页。[沙米拉文库（Al-Maktaba Al-Shamela）](https://shamela.ws/book/7031/1145)
 10. 雅库特对巴林的界定，“哈杰尔是巴林的 qasaba”这一说法，以及他在巴林得名问题上认为艾兹哈里的说法更可取。雅库特·哈马维（卒于伊历 626 年），《معجم البلدان》（Mu'jam al-Buldan），第 1 卷第 347 页。[沙米拉文库](https://shamela.ws/book/23735/342)

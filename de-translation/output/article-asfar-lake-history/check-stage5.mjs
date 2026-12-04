@@ -17,7 +17,7 @@ function split(md) {
   if (!m) throw new Error('no frontmatter');
   return { fm: m[1], body: m[2] };
 }
-const fmVal = (fm, k) => { const r = fm.match(new RegExp('^' + k + ':\\s*(.*)$', 'm')); return r ? r[1].trim() : null; };
+const fmVal = (fm, k) => { const l = fm.split(String.fromCharCode(10)).find((s) => s.startsWith(k + ':')); return l === undefined ? null : l.slice(k.length + 1).trim(); };
 const extLinks = (s) => [...s.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((x) => x[1]);
 const intLinks = (s) => [...s.matchAll(/\]\((\/[^)\s]*)\)/g)].map((x) => x[1]);
 const blocks = (body) => body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
