@@ -100,22 +100,40 @@ const sb = r1(10 * sc), sbX = W - PAD - sb, sbY = H - 18;
   const LEAFLET = '/vendor/leaflet-1.9.4/';
 
   // تحميل Leaflet مرة واحدة عند الحاجة (هو نفسه الذي تحمّله صفحة الخريطة الكاملة)
-  let leafletReady: Promise<boolean> | null = null;
-  function loadLeaflet(): Promise<boolean> {
-    if ((window as any).L) return Promise.resolve(true);
-    if (leafletReady) return leafletReady;
-    leafletReady = new Promise((resolve) => {
+  // ورقة الأنماط تُفحص في كل نداء بمعزل عن المكتبة: استبدال الترويسة عند التنقّل الداخلي يحذف الوسم
+  // المُضاف بالسكربت بينما يبقى window.L، وبلا الأنماط تنساب البلاطات في تدفّق الصفحة.
+  function loadLeafletCss(): Promise<boolean> {
+    const href = LEAFLET + 'leaflet.css';
+    const have = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).find((l) => l.getAttribute('href') === href);
+    if (have?.sheet) return Promise.resolve(true);
+    // وسم قائم بلا ورقة (تحميل جارٍ أو أخفق): يُستبدل بوسم جديد نملك حدثَيه
+    have?.remove();
+    return new Promise((resolve) => {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = LEAFLET + 'leaflet.css';
+      css.href = href;
+      css.onload = () => resolve(true);
+      css.onerror = () => resolve(false);
       document.head.appendChild(css);
+    });
+  }
+  let leafletJs: Promise<boolean> | null = null;
+  function loadLeafletJs(): Promise<boolean> {
+    if ((window as any).L) return Promise.resolve(true);
+    if (leafletJs) return leafletJs;
+    leafletJs = new Promise((resolve) => {
       const js = document.createElement('script');
       js.src = LEAFLET + 'leaflet.js';
       js.onload = () => resolve(Boolean((window as any).L));
       js.onerror = () => resolve(false);
       document.head.appendChild(js);
     });
-    return leafletReady;
+    return leafletJs;
+  }
+  // الخريطة لا تُبنى قبل وصول الأنماط والمكتبة معاً؛ إن تعذّر أحدهما تبقى الخريطة التحريرية
+  async function loadLeaflet(): Promise<boolean> {
+    const [css, js] = await Promise.all([loadLeafletCss(), loadLeafletJs()]);
+    return css && js;
   }
 
   function initMap() {
