@@ -193,7 +193,7 @@ export const GET: APIRoute = async () => {
 ## Main sections (English mirror)
 
 - [Attractions](${SITE}/en/attractions/) — ${attractionCount} places with individual pages: Jabal Al-Qarah, Qasr Ibrahim, Jawatha Mosque, Al-Uqair, museums, springs and lakes. Each page carries verified opening hours and fees where confirmed (structured as openingHoursSpecification / isAccessibleForFree).
-- [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/) — Qaisariyah Souq, gardens, date-palm and Hasawi-lime farms.
+- [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/) — Al-Qaisariyah Souq, gardens, date-palm and Hasawi-lime farms.
 - [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffCount ? ` and ${oneOffCount} one-off ${oneOffCount === 1 ? 'event' : 'events'}` : ''}; dates of an edition are published only once officially confirmed.
 - [Oasis Fruits](${SITE}/en/fruits/) — Khalas dates, the Hasawi lime and harvest seasons, with a season table.
 - [Al-Ahsa Cuisine](${SITE}/en/food/) — Hasawi rice, mandi, harees, date bread and oasis sweets.
