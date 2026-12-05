@@ -10,6 +10,10 @@ import { HOME_COPY, type HomeLang } from '../data/home-copy';
 
 type Loc = { title: string; title_en?: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string };
 
+const FRIDAY_TRAIL = 'historic-hofuf';
+// the word for Friday as each language's trail intro writes it (a match key, never rendered)
+const FRIDAY_WORD: Record<HomeLang, string> = { ar: 'الجمعة', en: 'Friday', zh: '周五', de: 'Freitag', ru: 'пятниц', ur: 'جمعہ', tr: 'Cuma' };
+
 export async function planData(lang: HomeLang) {
   const H = HOME_COPY[lang];
   const L = lang as Lang;
@@ -34,12 +38,23 @@ export async function planData(lang: HomeLang) {
     if (!own(d)) throw new Error(`plan-data: ${s.place} بلا ترجمة ${lang}`);
     return { name: locTitle(d), href: attractionHref(d, L), kind: 'place' as const };
   };
-  const templates = Object.fromEntries(Object.entries(TEMPLATES).map(([k, v]) => [k, {
-    title: v.title[lang],
-    note: v.note?.[lang],
-    trails: v.days.flatMap((d) => d.stops.flatMap((s) => ('trail' in s ? [s.trail] : []))),
-    days: v.days.map((d) => d.stops.map(resolveStop)),
-  }]));
+  // Friday notice of the Historic Hofuf Trail: the one sentence of the trail intro that names Friday, taken
+  // verbatim in the page language (no new copy). A reworded intro that drops or splits it fails the build.
+  const fridayTrail = trails.get(FRIDAY_TRAIL);
+  if (!fridayTrail) throw new Error(`plan-data: trail not found: ${FRIDAY_TRAIL}`);
+  const fridayHits = trailText(fridayTrail, lang).intro.split(/(?<=[.。۔])\s*/).filter((s) => s.includes(FRIDAY_WORD[lang]));
+  if (fridayHits.length !== 1) throw new Error(`plan-data: expected one Friday sentence in the ${FRIDAY_TRAIL} intro (${lang}), found ${fridayHits.length}`);
+  const friday = fridayHits[0].trim();
+  const templates = Object.fromEntries(Object.entries(TEMPLATES).map(([k, v]) => {
+    const tplTrails = v.days.flatMap((d) => d.stops.flatMap((s) => ('trail' in s ? [s.trail] : [])));
+    return [k, {
+      title: v.title[lang],
+      note: v.note?.[lang],
+      friday: tplTrails.includes(FRIDAY_TRAIL) ? friday : undefined,
+      trails: tplTrails,
+      days: v.days.map((d) => d.stops.map(resolveStop)),
+    }];
+  }));
   const tips = Object.fromEntries(Object.entries(COMPANION_TIPS).map(([k, parts]) => [k, parts.map((p) => ({ when: p.when, text: p.text[lang] }))]));
   const places = Object.fromEntries(all.map((e) => [e.data.slug_ar, { name: locTitle(e.data), href: attractionHref(e.data, hrefLang(e.data)) }]));
   return { templates, tips, places };

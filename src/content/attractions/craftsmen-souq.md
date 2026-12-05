@@ -49,8 +49,8 @@ hoursSpec:
   - { days: "Tu We Th Sa", opens: "07:30", closes: "23:59" }
   - { days: "Su Mo", opens: "07:00", closes: "23:59" }
   - { days: "Fr", opens: "14:30", closes: "23:59" }
-answer: "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية، ويمتد على أكثر من 12 ألف متر مربع بـ112 متجراً للحرفيين وفناء وأكاديمية لتعليم الحرف، بإشراف أمانة الأحساء. يفتح يومياً حتى 12 منتصف الليل، والافتتاح من 7:30 ص عدا الأحد والاثنين والجمعة."
-answer_en: "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts: more than 12,000 square metres with 112 artisan shops and an academy where craftspeople teach their trades, run by Al-Ahsa Municipality. Open daily until midnight, from 7:30 am except Sunday, Monday and Friday."
+answer: "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية، ويمتد على أكثر من 12 ألف متر مربع بـ112 متجراً للحرفيين وفناء وأكاديمية لتعليم الحرف. يفتح 7:30 ص – 12 منتصف الليل، إلا الأحد والاثنين من 7 ص، والجمعة من 2:30 م."
+answer_en: "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts: over 12,000 square metres with 112 artisan shops and an academy where craftspeople teach their trades. Open 7:30 am – midnight, except Sunday and Monday (from 7:00 am) and Friday (from 2:30 pm)."
 answer_ru: "Рынок ремесленников в Эль-Хуфуфе открылся в марте 2020 года в поддержку ремесел. На площади более 12 000 м² разместились 112 лавок и академия, где мастера учат своему делу. Управляет рынком муниципалитет Аль-Ахсы. Открыт ежедневно 7:30–24:00, по воскресеньям и понедельникам с 7:00, по пятницам с 14:30."
 answer_de: "Der Handwerker-Souk im historischen Zentrum von Hofuf wurde im März 2020 eröffnet, um Kunsthandwerk und Volkskunst zu fördern. Auf über 12.000 Quadratmetern liegen 112 Läden und eine Akademie für Kunsthandwerk. Geöffnet täglich 7:30–24:00 Uhr, sonntags und montags ab 7:00 Uhr, freitags ab 14:30 Uhr."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة بند المواعيد موثّق بترجمته.
@@ -59,8 +59,8 @@ seo:
   place: "الهفوف"
   place_en: "Hofuf"
   benefit: hours
-description: "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية. يفتح يومياً حتى 12 منتصف الليل، والافتتاح من 7:30 ص عدا الأحد والاثنين والجمعة."
-description_en: "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts. Open daily until midnight, from 7:30 am except Sunday, Monday and Friday."
+description: "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية. يفتح 7:30 ص – 12 منتصف الليل، إلا الأحد والاثنين من 7 ص، والجمعة من 2:30 م."
+description_en: "The Craftsmen Souq in Hofuf opened in March 2020. Open 7:30 am – midnight, except Sunday and Monday (from 7:00 am) and Friday (from 2:30 pm)."
 description_ru: "Рынок ремесленников в Эль-Хуфуфе открылся в марте 2020 года. Открыт ежедневно 7:30–24:00, по воскресеньям и понедельникам с 7:00, по пятницам с 14:30."
 description_de: "Der Handwerker-Souk im historischen Zentrum von Hofuf wurde im März 2020 eröffnet, um Kunsthandwerk und Volkskunst zu fördern."
 location: { lat: 25.3763032, lng: 49.5939642 }

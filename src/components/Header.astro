@@ -10,6 +10,8 @@ import { LANG_META } from '../i18n/langs';
 import { listedAlt } from '../i18n/unlisted';
 import { storesHref, marketsHref } from '../lib/routes';
 import { TRANSPORT_LANGS, transportHref } from '../data/transport-i18n';
+import { EMERGENCY_LANGS, emergencyHref } from '../data/emergency-i18n';
+import { VISA_LANGS, visaHref } from '../lib/visa-guide.mjs';
 
 // overlay: رأس الرئيسية «الواحة تتكشّف» (القرار أ3، البند 4) — شفاف فوق الفصل الأول، ومضبّب
 // كالمعتاد حين يعبر حارس [data-header-sentinel] (عند 60% من ارتفاع الشاشة) أعلى الإطار.
@@ -77,6 +79,9 @@ const groups: { id: string; label: string; flat?: boolean; items: NavItem[] }[] 
     { href: routes.stay, label: t('nav.stayShort') },
     // الوصول والتنقل باللغات المبنيّة (transport-i18n)، وفي القائمة المطويّة وحدها فلا يتغيّر اتّساع الشريط المقيس
     ...(TRANSPORT_LANGS.includes(lang) ? [{ href: transportHref(lang), label: t('foot.l.transport'), only: 'drawer' as const }] : []),
+    // visa guide and emergency page: same keys, hrefs and language gates as the footer; drawer only
+    ...(VISA_LANGS.includes(lang) ? [{ href: visaHref(lang), label: t('foot.l.visa'), only: 'drawer' as const }] : []),
+    ...(EMERGENCY_LANGS.includes(lang) ? [{ href: emergencyHref(lang), label: t('foot.l.emergency'), only: 'drawer' as const }] : []),
     { href: routes.map, label: t('nav.map'), only: 'bar' },
     { href: routes.myTrip, label: t('nav.myTrip'), only: 'drawer', badge: true },
   ] },
