@@ -17,7 +17,7 @@ export const DISTRICT_NAMES: Record<'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 't
     khudud: 'حي الخدود', qarah: 'القارة',
   },
   en: {
-    alkoot: 'Al-Koot district', downtown: 'Historic downtown Hofuf', 'rafah-north': 'Al-Raf‘ah North',
+    alkoot: 'Al-Koot district', downtown: 'Historic centre of Hofuf', 'rafah-north': 'Al-Raf‘ah North',
     khalidiyah: 'Al-Khalidiyah', rawdah: 'Al-Rawdah', mazrou: 'Al-Mazrou‘', uwaimriyah: 'Al-Uwaimriyah',
     olaya: 'Al-Olaya', khaleej: 'Al-Khaleej Road', mubarraz: 'Al-Mubarraz',
     khudud: 'Al-Khudud', qarah: 'Al-Qarah',

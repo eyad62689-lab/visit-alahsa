@@ -675,7 +675,7 @@ const TEXT_EN: EventTexts = {
     seoTitle: 'Al-Wafrah Winter in Al-Ahsa: Season & Location',
     season: 'Winter', time: 'From around November', span: 'An extended winter season',
     org: 'Private operators under Al-Ahsa Municipality supervision',
-    acts: ['150+ food trucks', 'Hasawi folk dishes', 'Open-air winter gatherings'],
+    acts: ['150+ food trucks', 'Traditional Hasawi dishes', 'Open-air winter gatherings'],
     hours: 'Open all day, with each food truck and activity keeping its own hours. The busiest time is from 4:00 pm to midnight.',
     sections: [
       { h: 'The 2026–2027 season', ps: ['The 2026–2027 Al-Wafrah Winter season began in November 2026; no closing date has been announced.'] },
@@ -694,7 +694,7 @@ const TEXT_EN: EventTexts = {
   },
   'creative-ahsa': {
     slug: 'creative-alahsa-festival',
-    name: 'Creative Al-Ahsa Festival', place: 'Heritage Freej inside the Municipality Fort',
+    name: 'Creative Al-Ahsa Festival', place: 'Heritage Freej (traditional quarter) inside the Municipality Fort',
     seoTitle: 'Creative Al-Ahsa Festival: Season, Location & Activities',
     season: 'Spring', time: 'March – April', span: 'About a week',
     org: 'Al-Ahsa Municipality',

@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const ar = lang === 'ar';
 const C = ar
   ? { title: 'فعاليات في موسمها الآن', lead: 'ما يحلّ موسمه في الأحساء هذه الأيام، لتضيفه إلى رحلتك. تفاصيل كل فعالية في صفحتها.', placeK: 'المكان', all: 'كل الفعاليات', arrow: '←' }
-  : { title: 'Events in season now', lead: 'What is in season in Al-Ahsa these days, to add to your trip. Each event page has the details.', placeK: 'Venue', all: 'All events', arrow: '→' };
+  : { title: 'What’s on in Al-Ahsa now', lead: 'Events running in Al-Ahsa right now, to add to your trip. Select an event for dates and details.', placeK: 'Venue', all: 'All events', arrow: '→' };
 const base = ar ? '/فعاليات/' : '/en/events/';
 const MAX = 4;
 

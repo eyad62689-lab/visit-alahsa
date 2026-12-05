@@ -23,7 +23,7 @@ One note before you start: the stops here are arranged by the **rhythm of the da
 
 ### Morning: Qasr Ibrahim
 
-Begin at [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) in central Hofuf — the fortress of mud walls and palm-trunk roofs, gathering mosque, barracks and towers beneath one wall. Daytime is the best time to take in the architecture and the inner courtyard. The fortress does not open on Fridays.
+Begin at [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) in central Hofuf — the fortress of mud walls and palm-trunk roofs that houses a mosque, barracks and towers. Daytime is the best time to take in the architecture and the inner courtyard. The fortress does not open on Fridays.
 
 ### Mid-morning: Al-Koot District and the City's Memory
 
@@ -41,7 +41,7 @@ Head east of Hofuf to [Jabal Al-Qarah](/en/attractions/jabal-al-qarah/) — the 
 
 ### Mid-morning: Jawatha Mosque
 
-Northeast of Hofuf, in the village of Al-Kilabiyah, stands [Jawatha Mosque](/en/attractions/jawatha-mosque/) — one of the oldest mosques in Islam, and the first place a Friday prayer was held after Medina. Its mud walls carry one of the oldest stories in Islam. The mosque is open to visitors, with modest dress and respect for the sanctity of the place.
+Northeast of Hofuf, in the village of Al-Kilabiyah, stands [Jawatha Mosque](/en/attractions/jawatha-mosque/) — one of the oldest mosques in Islam, and the first place a Friday prayer was held after the Prophet's Mosque in Medina. Its mud walls carry one of the oldest stories in Islam. The mosque is open to visitors, with modest dress and respect for the sanctity of the place.
 
 ### Late Afternoon: The Green of the Farms
 

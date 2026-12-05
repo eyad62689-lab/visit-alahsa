@@ -60,8 +60,8 @@ export const HYBRID_COPY: Record<HybridLang, {
   },
   en: {
     quick: {
-      label: 'Quick entries',
-      first: ['First visit?', 'A ready 48-hour itinerary'],
+      label: 'Quick links',
+      first: ['First visit?', 'Your 48-hour itinerary'],
       arrive: ['Getting there', 'How to reach Al-Ahsa'],
       trip: ['My trip', 'Your saved places'],
     },
@@ -180,15 +180,15 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       link: 'Explore nature sites',
     },
     qarah: {
-      title: 'Jabal Al-Qarah: move the day yourself',
+      title: 'Jabal Al-Qarah from dawn to sunset',
       drag: 'Drag the slider from dawn to sunset.',
       timeLabel: 'Time of day',
-      times: ['Dawn', 'Morning', 'Afternoon', 'Sunset'],
+      times: ['Dawn', 'Mid-morning', 'Late afternoon', 'Sunset'],
       link: 'Jabal Al-Qarah page',
     },
     map: {
       title: 'Choose your destination',
-      lead: 'Landmarks in their true positions. Open one to see it, and save it for your trip.',
+      lead: 'Each landmark is shown at its real location. Select one to see its details or save it for your trip.',
       svgLabel: 'Interactive map of Al-Ahsa with landmark locations',
       km: '10 km',
       legend: 'Map landmarks',
@@ -218,7 +218,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
       open: 'Open my trip',
       replay: 'Replay the story',
     },
-    saved: { count: 'My places:', build: 'Build my trip from them' },
+    saved: { count: 'My places:', build: 'Plan a trip with my saved places' },
   },
   // الصينية من خط zh-translation-pipeline (دفعة zh-home-1، 2026-10-20)؛ seo منقول من HomeView (misc.seo.*، 2026-08-29)
   zh: {

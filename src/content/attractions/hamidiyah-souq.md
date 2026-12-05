@@ -37,7 +37,7 @@ category: historic
 kicker: "معلم تراثي"
 summary: "مبنى السوق التراثي في وسط الهفوف، رُمِّم ضمن تطوير المدينة التاريخية — ولم يعد يعمل سوقاً، والنشاط القائم فيه اليوم مطعم شرق."
 summary_en: "The heritage souq building in central Hofuf, restored as part of the historic downtown development — no longer trading as a souq; Sharq Restaurant occupies it today."
-body_en: "Al-Hamidiyah Souq is a building in central Hofuf, in the North Al-Rifaa district on King Abdulaziz Road. It was restored as part of the development of historic downtown Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq, joining the cluster of heritage souq buildings at the city's core. Today it is a heritage landmark rather than a working souq: it no longer trades as a folk market, and the activity in its building is Sharq Restaurant. Further details of the building and its history are pending confirmation from reliable sources before being published here."
+body_en: "Al-Hamidiyah Souq is a building in central Hofuf, in the North Al-Rifaa district on King Abdulaziz Road. It was restored as part of the development of the historic centre of Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq, joining the cluster of heritage souq buildings at the city's core. Today it is a heritage landmark rather than a working souq: it no longer trades as a folk market, and the activity in its building is Sharq Restaurant. Further details of the building and its history are pending confirmation from reliable sources before being published here."
 heroImage: /img/hamidiyah-souq
 featured: false
 order: 66
@@ -97,7 +97,7 @@ faq:
   - q: "ما علاقة سوق الحميدية بالأسواق التراثية المجاورة؟"
     a: "رُمِّم ضمن تطوير وسط الهفوف التاريخي، إلى جانب إعادة بناء سوق القيصرية وإنشاء سوق الحرفيين."
     q_en: "How does Al-Hamidiyah Souq relate to the neighbouring heritage souqs?"
-    a_en: "It was restored as part of the development of historic downtown Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq."
+    a_en: "It was restored as part of the development of the historic centre of Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq."
     q_zh: "哈米迪耶集市与相邻的几座遗产集市有什么关系？"
     a_zh: "哈米迪耶集市是在胡富夫历史城区开发项目中重建的，同一项目还重建了凯撒利亚集市，并新建了手工艺人集市。哈米迪耶集市由此成为老城中心彼此相邻的一片遗产集市的一部分。"
     q_de: "In welchem Verhältnis steht der Al-Hamidiyah-Souk zu den benachbarten Kulturerbe-Souks?"

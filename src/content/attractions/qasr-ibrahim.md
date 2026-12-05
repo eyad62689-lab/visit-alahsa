@@ -42,15 +42,15 @@ heroImage: /img/qasr-ibrahim
 kicker: قلعة تاريخية
 summary: جدرانٌ من الطين وأسقفٌ من جذوع النخل في حصنٍ يجمع المسجد والثكنات والأبراج.
 ar: https://visit-alahsa-ar.netlify.app/qasr-ibrahim
-summary_en: "Mud walls and palm-trunk roofs in a fortress that gathers mosque, barracks and towers."
-body_en: "In the heart of Hofuf, Qasr Ibrahim (Ibrahim Palace) stands witness to centuries of change. Not a palace in the lavish sense, but a fortress that brought together beneath one wall what rarely meets: an elegantly domed mosque (Al-Qubba Mosque), military barracks, watchtowers, stables and stores. It was built in the traditional manner of the Arabian Gulf region: walls of mud mixed with straw, roofs of palm trunks, chandal wood (timber once imported to the Arabian Gulf region) and stone, and a minaret reached by a spiral stone staircase. Wander its broad courtyard, watch the dome shade the mihrab, and you will read layers of history accumulated generation by generation. Today the fort is among Al-Ahsa’s foremost heritage landmarks, part of the urban fabric that placed the oasis on UNESCO’s World Heritage list in 2018."
+summary_en: "Mud walls and palm-trunk roofs in a fortress that houses a mosque, barracks and towers."
+body_en: "In the heart of Hofuf, Qasr Ibrahim (Ibrahim Palace) stands witness to centuries of change. Despite its name, it is not a lavish palace but a fortress. Within its walls stand Al-Qubba Mosque, with its elegant dome, as well as barracks, watchtowers, stables and storerooms. It was built in the traditional manner of the Arabian Gulf region: walls of mud mixed with straw, roofs of palm trunks, chandal wood (timber once imported to the Arabian Gulf region) and stone, and a minaret reached by a spiral stone staircase. Wander its broad courtyard, watch the dome shade the mihrab (the prayer niche facing Mecca), and you will read layers of history accumulated generation by generation. Today the fort is one of Al-Ahsa’s best-known heritage sites. It forms part of the historic townscape of Al-Ahsa Oasis, which UNESCO added to its World Heritage List in 2018."
 area: وسط الهفوف — الأحساء
 area_en: "Central Hofuf — Al-Ahsa"
 hoursSpec:
   - { days: "Mo Tu We Th Sa Su", opens: "08:00", closes: "16:00" }
 fee: { free: true }
 answer: "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف يجمع تحت سوره مسجداً بقبّة وثكنات وأبراج مراقبة وإسطبلات ومخازن، بُنيت جدرانه من الطين المخلوط بالقش وأسقفه من جذوع النخل، وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين."
-answer_en: "Qasr Ibrahim is a fortress in central Hofuf gathering a domed mosque, barracks, watchtowers, stables and stores, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
+answer_en: "Qasr Ibrahim is a fortress in central Hofuf that houses a domed mosque, barracks, watchtowers, stables and storerooms, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours."
 answer_ru: "Каср-Ибрахим — крепость в центре Эль-Хуфуфа: за одной стеной собраны купольная мечеть, казармы, сторожевые башни, конюшни и склады. Стены сложены из глины с соломой, кровля — из пальмовых стволов. С 2018 года крепость — часть объекта ЮНЕСКО «Оазис Аль-Ахса». Вход свободный; осмотр займет один-два часа."
 answer_de: "Qasr Ibrahim im Zentrum von Hofuf in Al-Ahsa ist eine Festung mit Kuppelmoschee, Kasernen, Wachtürmen, Ställen und Lagerräumen. Die Mauern bestehen aus strohvermischtem Lehm, die Dächer aus Palmstämmen. Die Festung gehört zur UNESCO-Welterbestätte Oase Al-Ahsa (2018). Geöffnet Sa.–Do. 8–16 Uhr, freitags geschlossen; Eintritt frei."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة مكوّن اليونسكو (unesco 1563-004 أدناه، وتذكره الإجابة والوصف).
@@ -130,7 +130,7 @@ faq:
   - q: "ماذا يضمّ قصر إبراهيم؟"
     a: "حصن يجمع تحت سوره مسجداً بقبّة أنيقة وثكنات عسكرية وأبراج مراقبة وإسطبلات ومخازن، وهو جزء من النسيج العمراني الذي أدرج الواحة على قائمة التراث العالمي لليونسكو عام 2018."
     q_en: "What is inside Qasr Ibrahim?"
-    a_en: "A fortress gathering beneath one wall a domed mosque, military barracks, watchtowers, stables and stores; it is part of the urban fabric that placed the oasis on UNESCO’s World Heritage list in 2018."
+    a_en: "Inside the fort are a domed mosque, military barracks, watchtowers, stables and storerooms. These buildings form part of the historic townscape of Al-Ahsa Oasis, inscribed on the UNESCO World Heritage List in 2018."
     q_zh: "易卜拉欣宫里有什么？"
     a_zh: "易卜拉欣宫其实是一座城堡：同一道围墙之内，有穹顶秀雅的清真寺、军营、瞭望塔、马厩与仓廪。它也是老城肌理的一部分，而哈萨绿洲正是凭这片老城肌理，于 2018 年列入联合国教科文组织世界遗产名录。"
     q_de: "Was befindet sich in Qasr Ibrahim?"
