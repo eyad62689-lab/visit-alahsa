@@ -6,7 +6,7 @@ slug_en: "bait-alkoot"
 kind: cafe
 district: downtown
 area: "وسط الهفوف التاريخي"
-area_en: "Historic downtown Hofuf"
+area_en: "Historic centre of Hofuf"
 blurb: "بيت بطراز أحسائي تتدلى فوقه الإضاءة في قلب الهفوف التاريخي."
 blurb_en: "A Hasawi-style house strung with lights in the historic heart of Hofuf."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.

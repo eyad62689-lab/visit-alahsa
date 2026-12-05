@@ -13,7 +13,7 @@ export const MAP_SLUGS = ['jabal-al-qarah', 'qasr-ibrahim', 'jawatha-mosque', 'a
 /** بطاقات الفصل 5 (القرار ج6): التاريخ بصيغته من متن صفحة المعلم، وما لا تاريخ في متنه بلا تاريخ. */
 export const MEMORY_CARDS: { slug: string; date?: Record<HomeLang, string> }[] = [
   // متن الجعلانية: «في القرن الخامس الهجري» / «in the fifth century AH»
-  { slug: 'jalaniyah', date: { ar: 'القرن الخامس الهجري', en: 'Fifth century AH', zh: '伊斯兰历 5 世纪', de: '5. Jahrhundert n. H.', ru: 'V век хиджры', ur: 'پانچویں صدی ہجری', tr: 'Hicri beşinci yüzyıl' } },
+  { slug: 'jalaniyah', date: { ar: 'القرن الخامس الهجري', en: '5th century AH (Islamic calendar)', zh: '伊斯兰历 5 世纪', de: '5. Jahrhundert n. H.', ru: 'V век хиджры', ur: 'پانچویں صدی ہجری', tr: 'Hicri beşinci yüzyıl' } },
   // متن القيصرية: «يعود لأكثر من قرنين» / «going back more than two centuries»
   { slug: 'qaisariyah', date: { ar: 'أكثر من قرنين', en: 'Over two centuries', zh: '200 多年历史', de: 'Mehr als zwei Jahrhunderte', ru: 'Более двух веков', ur: 'دو صدیوں سے زیادہ', tr: '200 yılı aşkın geçmiş' } },
   { slug: 'qasr-ibrahim' },

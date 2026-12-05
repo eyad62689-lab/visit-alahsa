@@ -6,7 +6,7 @@ slug_en: "ratio-alkoot"
 kind: cafe
 district: downtown
 area: "طريق الملك عبدالعزيز — وسط الهفوف التاريخي"
-area_en: "King Abdulaziz Road — historic downtown Hofuf"
+area_en: "King Abdulaziz Road — historic centre of Hofuf"
 blurb: "مجلس عربي بوسائد وسجاد تحت سقف من جذوع النخل."
 blurb_en: "An Arabian majlis of cushions and rugs beneath a palm-trunk ceiling."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.

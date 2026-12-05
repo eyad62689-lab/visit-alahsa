@@ -207,7 +207,7 @@ const EN: VisaGuideContent = {
   intro: {
     h: 'What awaits you in Al-Ahsa?',
     parts: [
-      'Al-Ahsa Oasis is inscribed on the UNESCO World Heritage List, and is home to Jabal Al-Qarah, Qasr Ibrahim, Al-Qaisariyah Souq, the oasis springs and its palms. Browse ',
+      'Al-Ahsa Oasis is inscribed on the UNESCO World Heritage List, and is home to Jabal Al-Qarah, Qasr Ibrahim, Qaisariyah Souq, the oasis springs and its palms. Browse ',
       { t: "Al-Ahsa's attractions", href: '/en/attractions/' }, ', check the ', { t: 'events', href: '/en/events/' },
       ' close to your travel dates, choose ', { t: 'where to stay', href: '/en/stay/' }, ', then ', { t: 'plan your trip', href: '/en/plan-your-trip/' },
       ' in detail. If you are looking for a tourist visa for Al-Ahsa specifically, Al-Ahsa is a Saudi city, and a Saudi visit visa is what you need.',

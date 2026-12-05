@@ -157,7 +157,7 @@ export const PAGE = {
       typeOpts: [['heritage', 'Sights and souqs'], ['nature', 'Nature and walking'], ['business', 'Business']],
       kidsOpts: [['no', 'Without children'], ['yes', 'With children']],
       build: 'Build my list', custom: 'Add your own item', add: 'Add',
-      seasonNote: 'The weather in Al-Ahsa is gentlest from October to March.', seasonLink: 'When to visit',
+      seasonNote: 'The weather in Al-Ahsa is mildest from October to March.', seasonLink: 'When to visit',
       visaLink: 'visa guide', visaNote: 'Before you travel, check entry requirements in the',
       progress: 'Bag readiness', download: 'Download list', reset: 'New list',
     },

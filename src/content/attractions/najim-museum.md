@@ -52,7 +52,7 @@ description_de: "Im Ort Al-Jafr, östlich der Oase, liegt das Museum von Walid A
 featured: false
 order: 57
 practical:
-  - { label: "المواعيد", value: "الفترة المسائية (بالاتصال والتنسيق المسبق)", label_en: "Hours", value_en: "Evenings, by prior arrangement", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الفترة المسائية (بالاتصال والتنسيق المسبق)", label_en: "Hours", value_en: "Evenings; call ahead to arrange your visit", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "15 ريال", label_en: "Fees", value_en: "SAR 15", label_de: "Eintritt", value_de: "15 Saudi-Riyal (SAR)", label_ur: "فیس", value_ur: "15 سعودی ریال", label_tr: "Ücretler", value_tr: "15 Suudi riyali (SAR)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.376243, lng: 49.715393 }
 mapUrl: "https://goo.gl/maps/D7TWfsPXagcZHpAY9"

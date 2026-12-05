@@ -1,5 +1,5 @@
 ---
-title: "One Day in Al-Ahsa: A 24-Hour Itinerary for the Passing Visitor"
+title: "One Day in Al-Ahsa: A 24-Hour Itinerary for a Short Visit"
 seoTitle: "One Day in Al-Ahsa: A 24-Hour Itinerary"
 description: "A concentrated one-day plan for Al-Ahsa — the caves of Jabal Al-Qarah in the morning, then Qasr Ibrahim and the Al-Koot district in the mid-morning, and Qaisariyah Souq in the evening."
 seoDescription: "A concentrated one-day plan for Al-Ahsa — the caves of Jabal Al-Qarah in the morning, then Qasr Ibrahim and Al-Koot, and Qaisariyah Souq in the evening."
@@ -27,7 +27,7 @@ Start your day east of Hofuf at [Jabal Al-Qarah](/en/attractions/jabal-al-qarah/
 
 ## Mid-morning: Qasr Ibrahim and the Al-Koot District
 
-Return to central Hofuf for [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) — the fortress that gathers mosque, barracks and towers beneath one wall; the mid-morning light brings out its architecture and inner courtyard. The fortress does not open on Fridays. Close by lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum.
+Return to central Hofuf for [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) — the fortress that houses a mosque, barracks and towers within its walls; the mid-morning light brings out its architecture and inner courtyard. The fortress does not open on Fridays. Close by lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum.
 
 For lunch, with the city centre around you, the restaurants and cafés are gathered in the [Restaurants & Cafés](/en/restaurants-cafes/) guide.
 
@@ -37,7 +37,7 @@ End your day at [Qaisariyah Souq](/en/attractions/qaisariyah/), about half a kil
 
 ## If Time Allows
 
-- [Jawatha Mosque](/en/attractions/jawatha-mosque/) in the village of Al-Kilabiyah, northeast of Hofuf — one of the oldest mosques in Islam, and the first place a Friday prayer was held after Medina; it is open to visitors, with modest dress and respect for the sanctity of the place.
+- [Jawatha Mosque](/en/attractions/jawatha-mosque/) in the village of Al-Kilabiyah, northeast of Hofuf — one of the oldest mosques in Islam, and the first place a Friday prayer was held after the Prophet's Mosque in Medina; it is open to visitors, with modest dress and respect for the sanctity of the place.
 - The [Souqs, Parks & Farms](/en/souqs-parks-farms/) page gathers the oasis's folk souqs, parks and farms — pick one close to your route.
 
 ## Practical Tips

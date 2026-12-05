@@ -41,7 +41,7 @@ category: market
 heroImage: /img/qaisariyah
 kicker: "سوق تراثي"
 summary: "سوق تراثي يعود لأكثر من قرنين، من أعرق أسواق الأحساء الشعبية والتراثية ووجهة للحرف والمنتجات المحلية."
-summary_en: "A heritage souq over two centuries old, one of Al-Ahsa's oldest folk and heritage markets and a destination for crafts and local products."
+summary_en: "A heritage souq more than two centuries old, one of Al-Ahsa's oldest traditional markets and still a place to shop for crafts and local products."
 body_en: "Qaisariyah Souq in Hofuf is one of the oldest and most storied souqs in the Arabian Gulf region, going back more than two centuries. Its architecture is distinctive, and its close-packed shops lead you through passages fragrant with spices and perfume and gleaming with copper — here beats the heart of heritage shopping in Al-Ahsa. The souq is the ideal place to acquire the famous Hasawi bisht, the cloak of standing and of great occasions; “Hasawi needlework” is distinguished by the precision of its hand embroidery in zari thread washed with gold or silver, a craft Al-Ahsa families have handed down generation after generation. Alongside the bisht you will find local crafts in palm frond and pottery, dates of every variety, coffee and spices.\n\n## Qaisariyah Souq hours\n\nOpening hours and fees are listed in the visit-information card below, and its best hours are in the morning and the evening."
 featured: false
 order: 58
