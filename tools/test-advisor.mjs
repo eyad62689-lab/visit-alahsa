@@ -147,7 +147,10 @@ ok(ipBucket('garbage') === 'garbage' && ipBucket('') === '', 'غير الصال�
 if (existsSync(KB_PATH)) {
   console.log('\n[5] البطاقة الفعلية');
   const kinds = new Set(kb.entries.map((e) => e.kind));
-  ok(['attraction', 'dining', 'stay', 'post', 'event', 'trail', 'dish', 'fruit', 'page'].every((k) => kinds.has(k)), 'كل الأنواع التسعة حاضرة');
+  ok(['attraction', 'dining', 'stay', 'post', 'event', 'trail', 'dish', 'fruit', 'guide', 'page'].every((k) => kinds.has(k)), 'كل الأنواع العشرة حاضرة');
+  const guideIds = new Set(kb.entries.filter((e) => e.kind === 'guide').map((e) => e.id));
+  ok(['transport/taxi', 'transport/gcc', 'visa/routes', 'emergency/numbers'].every((id) => guideIds.has(id)), 'أدلة التنقل والتأشيرات والطوارئ في البطاقة');
+  ok(/Friday and Saturday/.test(buildSystem('ar', '')[0].text), 'قاعدة مطابقة المواعيد بيوم الزيارة في البرومبت');
   ok(kb.entries.every((e) => e.href && Object.keys(e.href).length), 'كل مدخل له رابط واحد على الأقل');
   ok(new Set(kb.entries.map((e) => e.id)).size === kb.entries.length, 'المعرّفات فريدة');
   const qarah = kb.entries.find((e) => e.id === 'jabal-al-qarah');

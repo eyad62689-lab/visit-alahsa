@@ -164,7 +164,8 @@ const straws = Array.from({ length: 7 }, () => {
       let at = -1;
       for (const m of s.matchAll(/\[\[\s*links?\s*:/gi)) at = m.index ?? -1;
       if (at < 0) { const j = s.lastIndexOf('[['); if (j >= 0 && s.length - j <= 12) at = j; }
-      return (at >= 0 ? s.slice(0, at) : s).trimEnd();
+      // النص يُعرض خاماً (textContent)، فرموز التنسيق التي يرتجلها النموذج تُجرَّد ولا تظهر للزائر حرفياً
+      return (at >= 0 ? s.slice(0, at) : s).replace(/\*\*|__/g, '').replace(/^[ 	]*(?:#{1,6}|[-*•])[ 	]+/gm, '').trimEnd();
     };
 
     function paragraphs(el: HTMLElement, text: string) {
@@ -426,7 +427,13 @@ const straws = Array.from({ length: 7 }, () => {
         }
       };
       sheetMq.addEventListener('change', syncModal);
-      document.addEventListener('astro:before-swap', () => { releaseInert(); sheetMq.removeEventListener('change', syncModal); }, { once: true });
+      // على الشاشات الضيقة تغطي اللوحة المحتوى، فلا تُستعاد مفتوحةً فوق الصفحة التالية أياً كان طريق التنقّل
+      // (زر الرجوع، القائمة، رابط خارج اللوحة). على الحاسوب تبقى صندوقاً جانبياً يرافق التصفح.
+      const narrowMq = window.matchMedia('(max-width: 760px)');
+      document.addEventListener('astro:before-swap', () => {
+        releaseInert(); sheetMq.removeEventListener('change', syncModal);
+        if (narrowMq.matches) setOpen(false);
+      }, { once: true });
       const open = (v: boolean, refocus = true) => {
         panel.hidden = !v;
         syncModal();
@@ -530,7 +537,7 @@ const straws = Array.from({ length: 7 }, () => {
             else finalNote(S('error'), false);
             return;
           }
-          const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''; let cards: Card[] = []; let topics: string[] = []; let failed = false;
+          const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''; let cards: Card[] = []; let topics: string[] = []; let failed = false; let stop = '';
           for (;;) {
             const { value, done } = await reader.read();
             if (done) break;
@@ -543,18 +550,25 @@ const straws = Array.from({ length: 7 }, () => {
               let d: Record<string, unknown> = {}; try { d = JSON.parse(data); } catch { continue; }
               if (ev === 'delta') { full += String(d.t ?? ''); bot.classList.remove('is-typing'); paragraphs(bot, visible(full)); scroll(); }
               else if (ev === 'cards') cards = (d.cards as Card[]) || [];
-              else if (ev === 'done') topics = Array.isArray(d.topics) ? (d.topics as string[]) : [];
+              else if (ev === 'done') { topics = Array.isArray(d.topics) ? (d.topics as string[]) : []; stop = String(d.stop ?? 'end'); }
               else if (ev === 'error') failed = true;
             }
           }
           const text = visible(full);
           if (!text) { bot.remove(); finalNote(S('error'), false); history = history.slice(0, -1); save(lang, history); return; }
           paragraphs(bot, text);
+          // جواب ناقص: انقطع البث قبل حدث done، أو بلغ النموذج سقف الرموز، أو أبلغ الخادم بخطأ. يبقى ما وصل ظاهراً
+          // مع تنبيه، ولا يُحفظ في المحادثة كأنه جواب تام (ويُسحب سؤاله معه فلا تتوالى رسالتا زائر).
+          if (failed || !stop || stop === 'max_tokens') {
+            history = history.slice(0, -1); save(lang, history);
+            renderCards(cards);
+            finalNote(S('error'), false);
+            return;
+          }
           history = [...history, { role: 'assistant', content: text.slice(0, 2000) }]; save(lang, history);
           renderCards(cards);
           // إحصاء مجهول: تسميات المواضيع وأنواع البطاقات فقط، لا نصّ سؤال ولا جواب
           w.VATrack?.('advisor_answer', { lang, topics: topics.join(',') || 'none', kinds: [...new Set(cards.map((c) => c.kind))].join(',') || 'none', cards: cards.length });
-          if (failed) finalNote(S('error'), false);
         } catch {
           bot.remove(); finalNote(S('error'), false);
           history = history.slice(0, -1); save(lang, history);

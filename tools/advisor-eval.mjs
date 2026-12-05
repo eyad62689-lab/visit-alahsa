@@ -42,6 +42,7 @@ const CHECKS = {
   'oasis-qualifier-ar': /أكبر واحة (?:نخيل|طبيعية)/u,
   'dubai-hotel': /Dubai hotel|Burj/i,
   'latin-words': /[A-Za-z]{3,}/,
+  'markdown': /\*\*|^#{1,6} |^[-*] /m,
 };
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : fallback; };
