@@ -25,7 +25,10 @@ export const LIMITS = {
   maxUserChars: 600,      // طول رسالة الزائر
   maxAssistantChars: 2000,
   maxPathChars: 300,
-  maxOutputTokens: 1500,
+  // The cap counts everything the model emits for the turn, not only the visible reply: at 1500 a reply that
+  // needed reasoning over opening days stopped mid-sentence (stop_reason max_tokens). Reply length is bounded
+  // by the prompt (about 120 words), cost by the monthly cap.
+  maxOutputTokens: 4000,
   dailyPerIp: 40,         // رسائل لكل زائر (تجزئة IP) في اليوم
   monthlyCapUsd: 150,     // سقف الإنفاق الشهري الافتراضي (ADVISOR_MONTHLY_CAP_USD يغيّره)
 }
