@@ -1,0 +1,969 @@
+{
+ "round": 3,
+ "date": "2026-12-04",
+ "batch_score": 94,
+ "decision": "APPROVE",
+ "return_to_stage": null,
+ "pass_threshold": 90,
+ "correction_loops_used": 2,
+ "max_correction_loops": 3,
+ "judged_file": "asfar-lake-history.final.md (rev7 carry)",
+ "final_file": "asfar-lake-history.final.md",
+ "pages": [
+  {
+   "key": "asfar-lake-history",
+   "score": 94,
+   "breakdown": {
+    "accuracy": 29,
+    "nativeness": 27,
+    "termbase_style": 19,
+    "cultural_fit": 9,
+    "structure": 10
+   }
+  }
+ ],
+ "must_fix": [],
+ "optional": [
+  {
+   "where": "## 归根结底",
+   "problem": "The English heading is 'In Brief' (Arabic الخلاصة); 归根结底 says more. Kept on the precedent of the published history articles (lomi history, Tarafa, Qaisariyah); the owner flag '归根结底 vs 小结' is still open.",
+   "fix": "## 小结 (owner decision, to be applied to all the history articles together)"
+  },
+  {
+   "where": "这是列入名录的组成部分的面积 / 该组成部分边界以内",
+   "problem": "组成部分 recurs five times in two paragraphs (blind note 17). The repetition carries the distinction the brief binds (component area, not water area), so no change.",
+   "fix": "none required"
+  },
+  {
+   "where": "工程之前阿斯法的萨布哈 (heading 5)",
+   "problem": "The heading still names the sabkha before the body defines it; that order is the source's (heading and body in English and Arabic). 的 now marks sabkha as a common noun.",
+   "fix": "none required"
+  }
+ ],
+ "round1": {
+  "on": "asfar-lake-history.stage5.md",
+  "score": 89,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 23,
+   "termbase_style": 19,
+   "cultural_fit": 8,
+   "structure": 10
+  },
+  "decision": "RETURN (below the threshold of 90)",
+  "return_to_stage": 3,
+  "must_fix": [
+   {
+    "where": "closing sentence after 归根结底",
+    "problem": "一湖后来由工程注入的水 misparses on first reading (一湖后来／由工程…); the blind reader needed three readings.",
+    "fix": "一个比工程更古老的名字，工程后来才注入湖中的水，还有几个仍在等待一份文献来解答的问题。"
+   },
+   {
+    "where": "1971 sentence (2009 study)",
+    "problem": "一套混凝土渠道绵延 1,450 公里的灌溉网与排水网一同投入运行: the attributive leaves unclear whether 1,450 km is the irrigation network's or both networks'; the source assigns it to the irrigation canals.",
+    "fix": "[灌溉网投入运行，其混凝土渠道绵延 1,450 公里](…)，排水网也同时启用"
+   },
+   {
+    "where": "阿斯法萨布哈 (heading 5, Al-Jabr paragraph, source line 6)",
+    "problem": "Read as an unknown place name; the English 'the sabkha of al-Asfar' makes sabkha a common noun.",
+    "fix": "阿斯法的萨布哈"
+   },
+   {
+    "where": "在当代人中，《祖国报》……援引",
+    "problem": "Subject mismatch (a newspaper after 当代人中); read twice.",
+    "fix": "到了当代，《祖国报》……援引"
+   }
+  ],
+  "note": "Below the threshold by one point, on nativeness only: no meaning error, no added or dropped fact, no termbase breach, structure intact (43/43 on check-stage5.mjs). Per 06-judge.md the score returns the text to the responsible stage (3, the stylist). As instructed for this line and on the qaisariyah-souq precedent, the judge carried out that correction loop itself: 12 edits (4 must_fix, 8 wording fixes from the blind reader) applied in asfar-lake-history.loop1.md, listed in loop1-changes.md. One correction loop used of 3. Round 2 below is an independent reading of loop1.md against the English with the Arabic as arbiter."
+ },
+ "round2": {
+  "on": "asfar-lake-history.loop1.md",
+  "score": 92,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 26,
+   "termbase_style": 19,
+   "cultural_fit": 8,
+   "structure": 10
+  },
+  "decision": "APPROVE",
+  "must_fix": [],
+  "optional": [
+   {
+    "where": "## 归根结底",
+    "problem": "The English heading is 'In Brief' (Arabic الخلاصة); 归根结底 says more. Kept on the precedent of the published history articles (lomi history, Tarafa, Qaisariyah); the owner flag '归根结底 vs 小结' is still open.",
+    "fix": "## 小结 (owner decision, to be applied to all the history articles together)"
+   },
+   {
+    "where": "这是列入名录的组成部分的面积 / 该组成部分边界以内",
+    "problem": "组成部分 recurs five times in two paragraphs (blind note 17). The repetition carries the distinction the brief binds (component area, not water area), so no change.",
+    "fix": "none required"
+   },
+   {
+    "where": "工程之前阿斯法的萨布哈 (heading 5)",
+    "problem": "The heading still names the sabkha before the body defines it; that order is the source's (heading and body in English and Arabic). 的 now marks sabkha as a common noun.",
+    "fix": "none required"
+   }
+  ],
+  "note": "Round 2 on asfar-lake-history.loop1.md: 92 >= 90, no must_fix: APPROVE. Round 1 on stage5.md was 89 (29/23/19/8/10), one point below the threshold on nativeness alone; the correction loop was carried out by the judge (12 edits, loop1-changes.md); 1 loop of 3 used. Accuracy 29/30: title, description, the 4 FAQ answers, 29 paragraphs, 8 bullets and 22 source lines read against the English, Arabic as arbiter. No fact, year, unit, identification or tip added or dropped; every report under its narrator (洛里默, 安萨里, 特雷西, 贾卜尔, 《阿美世界》, the 2009 study, 艾兹哈里, 詹比 via 《祖国报》, 雅库特, 哈姆达尼, 哈齐米/艾斯玛仪, 《半岛报》, 沙特通讯社, Ajel, 国际鸟盟); hedges whole (我们找到的最早 ×5, 我们翻阅过的文献并没有说…凭空造出来, 有时, 这一认定是有可能的，但我们没有找到…, 可能就是这座湖, 至今没有得到证实, 该报没有给出这一说法的出处, 我们不断言). No 天然湖/人工湖; the three naming accounts side by side; reserve verbs as bound (着手致函 keeps 'had begun'); 2,170/10,780 公顷 as component and buffer zone only; 阿拉伯湾 untouched; no 奥斯曼. One point off for the heading 归根结底 against 'In Brief'. Nativeness 26/30: sober Chinese historical prose; after loop 1 no misparse remains; residual weight from long transliterated names and the repeated 组成部分, which the bound distinction requires. Termbase and style 19/20: all bound forms and the 46 stage-4 additions present (43/43 on check-stage5.mjs, one record aligned: 阿斯法的萨布哈); one point for 归根结底 pending the owner's ruling. Cultural fit 8/10: the visitor tips point to the landmark page by design and the reader missed vehicle and season (source); 阿拉伯湾 is unfamiliar to mainland readers but is the owner's decision. Structure 10/10: final.md verified by script: 12 ## headings, 44 external links identical in target and order to the English, 5 internal links under /zh/ with trailing slash in the English order, 22 numbered source lines none identical to the English, lang zh, key/slug/pubDate/heroImage as the English, no seoDescription, no U+00A0; break test 6/6 caught. The judge's edits have not been read by a fresh blind reader. tm-additions.json: 81 pairs (title, description, 4 FAQ q/a, 12 headings, 29 paragraphs, 8 bullets, 22 source lines), aligned block by block."
+ },
+ "blind_reader_rulings": [
+  {
+   "note": 1,
+   "ruling": "source_defect",
+   "text": "The dual of al-Bahrayn against one lake: the source states the dual and the lake and does not give the meaning of the name; the brief forbids explaining it (no 两海). Translation is faithful to «ثُنّي لأن في ناحية قرى البحرين بحيرة». Raised to the owner."
+  },
+  {
+   "note": 2,
+   "ruling": "source_defect",
+   "text": "'two miles square' stays Latin in quotation marks by the brief, unconverted; the source does not say which reading Tracy meant. Raised to the owner."
+  },
+  {
+   "note": 3,
+   "ruling": "rejected",
+   "text": "The source opens with 'the irrigation and drainage project' and dates it (1971) only later; moving the year forward would reorder the article's facts. Same in English and Arabic."
+  },
+  {
+   "note": 4,
+   "ruling": "source_defect",
+   "text": "Al-Ansari 'estimates it at three miles' (يقدّرها بثلاثة أميال): the source does not say length, perimeter or area. Raised to the owner."
+  },
+  {
+   "note": 5,
+   "ruling": "source_defect",
+   "partial": true,
+   "text": "Wording part applied (E6: 新闻性描述 -> 出自记者笔下的描述). The apparent contradiction is the source's: it calls Tracy's 1965 description 'the only measurement we have found of its water before the project' after quoting Al-Ansari's 1960 estimate. Raised to the owner."
+  },
+  {
+   "note": 6,
+   "ruling": "applied",
+   "partial": true,
+   "text": "阿斯法萨布哈 -> 阿斯法的萨布哈 in heading 5, the Al-Jabr paragraph and source line 6 (E3-E5); termbase-additions record aligned. The heading-before-definition order and 1984 under 'before the project' are the source's and stay."
+  },
+  {
+   "note": 7,
+   "ruling": "applied",
+   "partial": true,
+   "text": "在当代人中 -> 到了当代 (E8). Hajar is explained in the next section with its link, in the source's order; nothing added here."
+  },
+  {
+   "note": 8,
+   "ruling": "rejected",
+   "text": "The source does not identify Wakuti's 'huge evaporation lakes' with Al-Asfar Lake; the 2009 study's 'evaporation lake' follows in the source's order. Identifying them would add a fact."
+  },
+  {
+   "note": 9,
+   "ruling": "applied",
+   "text": "1,450 km now attaches to the irrigation network's canals (E7), as in the source."
+  },
+  {
+   "note": 10,
+   "ruling": "source_defect",
+   "text": "The meaning of the word al-Asfar is not given in the source, and the brief forbids glossing it (the reason for the name is unproven; no 黄). Raised to the owner."
+  },
+  {
+   "note": 11,
+   "ruling": "source_defect",
+   "text": "Whether the reserve was established is not in the source; the article stops at the 2019 allocation, the SPA title and the 2022 study, and the brief binds those verbs. Raised to the owner."
+  },
+  {
+   "note": 12,
+   "ruling": "source_defect",
+   "text": "The vehicle condition and the bird season are referred to the landmark page by design in all languages; location and distance are not in the article. Raised to the owner."
+  },
+  {
+   "note": 13,
+   "ruling": "applied",
+   "partial": true,
+   "text": "Misparse fixed (E12). The register objection is rejected: the rhetorical close is the source's."
+  },
+  {
+   "note": 14,
+   "ruling": "rejected",
+   "text": "阿拉伯湾 is the owner's decision (O-GULF, 2026-10-27) and is not touched; the gulf-unify ruling R1 adds no locator."
+  },
+  {
+   "note": 15,
+   "ruling": "rejected",
+   "text": "FAQ 1 mirrors the source's FAQ answer, which does not cite the 1965 description; adding it would change the source's answer."
+  },
+  {
+   "note": 16,
+   "ruling": "applied",
+   "text": "它所称的 -> 决定中所说的 (E1)."
+  },
+  {
+   "note": 17,
+   "ruling": "rejected",
+   "text": "The repetition of 组成部分 carries the bound distinction (component area, not water area)."
+  },
+  {
+   "note": 18,
+   "ruling": "rejected",
+   "text": "Birkat-al-Asfar and Birkat al-Asfar are Lorimer's two spellings, kept as the brief requires."
+  },
+  {
+   "note": 19,
+   "ruling": "applied",
+   "text": "即该书……的第一版 -> ……第一版，该版出版于…… (E2)."
+  },
+  {
+   "note": 20,
+   "ruling": "rejected",
+   "text": "'bitter and briny; zu'aq is intensely salty water' is the source's own gloss, kept as the brief requires."
+  },
+  {
+   "note": 21,
+   "ruling": "rejected",
+   "text": "The source says only 'Then'; no date may be added."
+  },
+  {
+   "note": 22,
+   "ruling": "rejected",
+   "text": "Units are kept unconverted by the brief (miles, feet, metres, hectares, kilometres as in the source)."
+  },
+  {
+   "note": 23,
+   "ruling": "rejected",
+   "text": "Muhallim is a river in al-Hamdani's account and a spring in al-Asma'i's; that difference is the point of the three accounts. 盖提夫 is the bound termbase form; the source does not explain Qatif."
+  },
+  {
+   "note": 24,
+   "ruling": "applied",
+   "text": "已开始致函 -> 已着手致函 (E9); the bound verb 'had begun writing' is kept, so not 已致函."
+  },
+  {
+   "note": 25,
+   "ruling": "applied",
+   "partial": true,
+   "text": "它的页面 -> 国际鸟盟关于这处地点的页面 (E10). 东部省 is the bound termbase form and the source does not explain it."
+  },
+  {
+   "note": 26,
+   "ruling": "applied",
+   "text": "页面认为 -> 页面把日落算作湖最美的时刻 (E11)."
+  },
+  {
+   "note": 27,
+   "ruling": "rejected",
+   "text": "伊斯兰历 at the first mention and 伊历 afterwards is the bound calendar rule (style_rules_additions.calendar)."
+  },
+  {
+   "note": 28,
+   "ruling": "rejected",
+   "text": "Arabic titles in the source list stay in Arabic script with the Latin title, as the brief requires (section 8 of the article rules)."
+  },
+  {
+   "note": 29,
+   "ruling": "rejected",
+   "text": "哈萨 is the bound termbase form for Al-Ahsa across the site; a Latin gloss in the title is not the site's practice."
+  },
+  {
+   "note": 30,
+   "ruling": "rejected",
+   "text": "The shift from the article's purpose to the second-person scene is the source's opening order."
+  }
+ ],
+ "blind_reader_tally": "30 notes: 9 applied (6, 7, 13, 25 in part), 14 rejected, 7 source defects raised to the owner (1, 2, 4, 5, 10, 11, 12; the wording part of note 5 applied as E6).",
+ "post_judgement_reader": {
+  "file": "blind-reader.round2.md",
+  "read": "asfar-lake-history.final.md as of loop 1 (byte copy of loop1.md)",
+  "readability": 74,
+  "tally": "20 notes: 10 applied (7 in part: 1, 2, 8, 14, 16, 19, 20), 6 rejected, 4 source defects (6, 7, 11, 15), all already in source_defects_for_owner; edits F1-F15 in loop2.md (loop2-changes.md).",
+  "rulings": [
+   {
+    "note": 1,
+    "ruling": "applied",
+    "text": "写出湖名 -> 提到湖名 and 之处 -> 的地方 in the description (F1). The first mention of al-Azhari without introduction is the source description's (\"al-Azhari's old text\"); nothing added.",
+    "partial": true
+   },
+   {
+    "note": 2,
+    "ruling": "applied",
+    "text": "The 写出……之名的文字 pattern was the translation's, not the source's (\"names\", \"carries the name\", \"mentions … by name\"): 提到 throughout (F1-F3, F5-F7); 印行的……之名 recast so that the work is printed (F7). The repeated 我们找到的最早 is the source's bound hedge and stays.",
+    "partial": true
+   },
+   {
+    "note": 3,
+    "ruling": "rejected",
+    "text": "The source introduces the project before dating it; same as blind round 1 note 3."
+   },
+   {
+    "note": 4,
+    "ruling": "rejected",
+    "text": "组成部分 carries the bound distinction (component area, not water area); same as round 1 note 17."
+   },
+   {
+    "note": 5,
+    "ruling": "rejected",
+    "text": "阿拉伯湾 is the owner's decision (O-GULF); not touched."
+   },
+   {
+    "note": 6,
+    "ruling": "source_defect",
+    "text": "Al-Ansari's three miles: the source does not say which dimension (owner, already raised). murr zu'aq in Latin with its gloss is required by the brief."
+   },
+   {
+    "note": 7,
+    "ruling": "source_defect",
+    "text": "two miles square kept Latin by the brief, unconverted (owner, already raised). The frame 他用……来形容的大小 renders \"what he described in the words\" and stays."
+   },
+   {
+    "note": 8,
+    "ruling": "applied",
+    "text": "Wording part applied (F8). The contradiction with the 1960 estimate is the source's (owner, already raised).",
+    "partial": true
+   },
+   {
+    "note": 9,
+    "ruling": "rejected",
+    "text": "The gloss 此处指历史上的东部沿海地区 is the termbase/Tarafa precedent form bound by the brief; adding \"of Arabia\" or \"not the modern state\" would go beyond it."
+   },
+   {
+    "note": 10,
+    "ruling": "rejected",
+    "text": "Hajar is explained in the next section, in the source's order."
+   },
+   {
+    "note": 11,
+    "ruling": "source_defect",
+    "text": "Meaning of al-Bahrayn (owner, already raised); no 两海 by the brief."
+   },
+   {
+    "note": 12,
+    "ruling": "applied",
+    "text": "Misparse 不断／言 fixed: 并不就此断定 (F11)."
+   },
+   {
+    "note": 13,
+    "ruling": "applied",
+    "text": "着手致函 -> 开始……函商, 以期 -> 希望 (F9); the bound \"had begun\" stays."
+   },
+   {
+    "note": 14,
+    "ruling": "applied",
+    "text": "Agent clause moved before the noun (F10). 开发 is the source's \"develop\" (تطوير) and stays.",
+    "partial": true
+   },
+   {
+    "note": 15,
+    "ruling": "source_defect",
+    "text": "Vehicle condition referred to the landmark page by design (owner, already raised)."
+   },
+   {
+    "note": 16,
+    "ruling": "applied",
+    "text": "算作 removed (F12). The colour is not named in the source; nothing added.",
+    "partial": true
+   },
+   {
+    "note": 17,
+    "ruling": "applied",
+    "text": "Closing sentence: 一股 opens the middle noun phrase (F13)."
+   },
+   {
+    "note": 18,
+    "ruling": "rejected",
+    "text": "The FAQ answer mirrors the source, which declines a verdict; the brief forbids calling the lake natural or man-made. The summary the reader proposes would be a conclusion the documents do not state."
+   },
+   {
+    "note": 19,
+    "ruling": "applied",
+    "text": "那一期 -> 刊 in source lines 15 and 16 (F14, F15). The Arabic titles in the source list are required by the brief.",
+    "partial": true
+   },
+   {
+    "note": 20,
+    "ruling": "applied",
+    "text": "伊历/伊斯兰历: FAQ 3 corrected to 伊历 under the calendar rule (F4); the body's first mention keeps 伊斯兰历, as checked at stage 5. Birkat-al-Asfar / Birkat al-Asfar are Lorimer's and the source's two spellings, kept by the brief. Meaning of al-Asfar: source defect (owner, already raised).",
+    "partial": true
+   }
+  ]
+ },
+ "source_defects_for_owner": [
+  "Hajar (for information; the owner settled the qasaba question in rounds 6 and 7): the sixth reader still asked whether Hajar is a town or the region, since al-Qalqashandi's 'Hajar was called al-Bahrayn' stays in the source's words, and noted that Hajar is first named in Al-Janbi's statement before it is explained. Recorded, nothing added.",
+  "Al-Ahsa and Hofuf: 'at the gate of Al-Ahsa', 'the eastern villages of Al-Ahsa' and 'a mile east of Hofuf' stand side by side; the article never says how the old Al-Ahsa relates to Hofuf or to the oasis.",
+  "Jabal Al-Qarah is named in the 1908 section and explained only by the closing link. New (blind reader round 6), minor.",
+  "zu'aq: the Al-Ansari paragraph says the word zu'aq is in al-Azhari's description, but the English renders al-Azhari's زعاق as 'briny', so the claim cannot be checked in the English or the languages translated from it.",
+  "Al-Azhari's own reason names only the lake; the second sea appears only in al-Qalqashandi's paraphrase.",
+  "Visiting: location, distance, road, hire or guide, permits, hours, fees, summer heat and the 1965 smell are not in the article.",
+  "The lake today: only the component area is given; nothing on its present size, depth or salinity, nor whether the 1908 pool and today's lake are the same water. Al-Uyun Lake is located only as 'outside the oasis'.",
+  "Whether the reserve was established: the article stops at the 2019 allocation, the SPA headline and the 2022 study.",
+  "The colour explanation: the article says the explanation by colour has no reliable source, but not what the explanation is. Not filled (no source).",
+  "Reader reactions to the owner rulings, for information (no change made): the bare title 《地名志》; 印度海 unfamiliar; Sulaisil / Salaisil and the unglossed Nahr."
+ ],
+ "notes": "Round 3 on asfar-lake-history.loop2.md, judged afresh against the English with the Arabic as arbiter: 93 (29/27/19/8/10) >= 90, no must_fix: APPROVE. History: round 1 on stage5.md 89 (RETURN, loop 1 by the judge, 12 edits); round 2 on loop1.md 92 APPROVE; a second blind reader then read that final (readability 74, 20 notes), and loop 2 applied 15 wording edits (loop2-changes.md): the 写出……之名 pattern, which was the translation's, became 提到; the misparse 不断言 became 并不就此断定; the closing sentence opens its middle phrase with 一股; 着手致函 became 开始……函商; FAQ 3 follows the calendar rule (伊历 after the first 伊斯兰历). 2 loops of 3 used. Accuracy 29/30 unchanged: no fact, number, date, unit, link, hedge or attribution moved in loop 2; the hedge 'we do not assert' is kept as 并不就此断定, the bound 'had begun' as 开始, 'develop' as 开发; one point for 归根结底 against 'In Brief'. Nativeness 27/30 (up from 26): no remaining first-pass misparse found in a full reading; residual weight from long transliterations, Latin quotations the brief requires, and 组成部分. Termbase and style 19/20, cultural fit 8/10, structure 10/10 as in round 2. final.md re-verified: structure script 17/17 (12 ## headings, 44 external links identical to the English in target and order, 5 internal /zh/ links with trailing slash, 22 source lines none identical to the English, lang zh, key/slug/pubDate/heroImage as the English, no seoDescription, no U+00A0, byte copy of loop2), break 6/6; check-stage5.mjs 43/43, break 11/11. No new source defect: every fact-seeking note of the second reader is already among source_defects_for_owner. The loop-2 edits have not been read by a third blind reader. tm-additions.json regenerated from final.md: 81 pairs. | rev4 (2026-12-02): the round-4 source changes carried (R1-R16), judged 93 as received; third blind reader 78; four wording edits J1-J4; 94 (29/27/19/9/10) APPROVE. See rev4. | rev5 (2026-12-03): the round-5 source changes and owner rulings carried in 12 segments (Gazetteer title, old gloss removed, Yaqut's definition with 印度海, Sulaisil, three conflict sentences, Yaqut before al-Qalqashandi, sources 10-12), judged 93 as received; fourth blind reader: 13 notes, 3 applied, plus one judge find, as K1-K4; 94 (29/27/19/9/10) APPROVE. See rev5. | rev6 (2026-12-03): branch of the Sulaisil in 4 places, Yaqut's two views on the qasaba, source 10; judged 93 as received; fifth blind reader: 17 notes, 4 applied as L1-L4; 94 (29/27/19/9/10) APPROVE. See rev6. | rev7 (2026-12-04): Tracy's and Al-Jabr's descriptions named, one relayed qasaba view, source 10; judged 94; sixth blind reader 8/8, 13 notes, none caused by the translation; no edit; APPROVE. See rev7.",
+ "rev4": {
+  "date": "2026-12-02",
+  "on": "asfar-lake-history.final.md after the rev4 carry (input: final.pre-rev4.md, approved at 93; edits R1-R16 in rev4-changes.md)",
+  "judged": "The 16 segments whose English source changed in round 4 (FAQ 1, 3, 4; body paragraphs 8, 10, 12, 13, 15, 17, 18, 21, 22, 24; visit bullets 1 and 2; new source line 11 and the renumbering of lines 12-23), read against the new English with the new Arabic as arbiter, then the whole page re-read with the third blind reader's report (blind-reader.round3.md, readability 78).",
+  "accuracy_of_rev4_segments": "No fact, number, date, link or hedge added or dropped. Al-Ansari: 'without saying whether that is its length or its width' carried; the old claim that the two estimates agree is gone; 'we do not count ... as a measurement taken in 1960' kept as a hedge. Tracy: both readings of 'two miles square' stated, the Latin kept, no unit conversion. Al-Jabr: 'what he calls' attributed. 'No description that gives its water an area and a depth except Tracy's' replaces 'the only measurement'. D1: 'another evaporation lake outside the oasis'. Dual of bahr explained, the question 'which two seas?' asked, Qalqashandi's quotation literal (咸水之海, no Gulf named, no 咸海). CE years approximate as in the source (约 on the CE year; on the AH year only for al-Hamdani); century 伊历 4 世纪（公元 10 世纪）; source list Hijri only. Meaning of al-Asfar given in the body sentence only (黄色), the FAQ says only 'by the colour'; 黄湖 nowhere. Visit bullets: 只能乘坐四驱车前往 and 从入冬到次年 5 月，湖上有候鸟栖居 match the published attraction page, attributed to it.",
+  "score_as_received": 93,
+  "breakdown_as_received": {
+   "accuracy": 29,
+   "nativeness": 26,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "edits": [
+   {
+    "id": "J1",
+    "where": "body[10] (Al-Ansari paragraph)",
+    "old": "他估计湖有 3 英里，但没有说明这是长度还是宽度，并说湖水……这个数字和“zu'aq”一词，都见于古代词典学家艾兹哈里（al-Azhari）对其笔下那座湖的描述，艾兹哈里估计那座湖“长宽各 3 英里”；而安萨里描述完这座湖，紧接着便引用了艾兹哈里的话。因此，我们不把安萨里的估计算作 1960 年测得的数据。",
+    "new": "他给出的估计是 3 英里，但没有说明这指的是长度还是宽度，并说湖水……这个数字和“zu'aq”一词，在古代词典学家艾兹哈里（al-Azhari）描述他所记的那座湖时都已出现：艾兹哈里估计那座湖“长宽各 3 英里”。而且，安萨里刚描述完这座湖，紧接着就引用了艾兹哈里的话。因此，我们不把安萨里的估计当作 1960 年实测的数据。",
+    "why": "Blind note 2: 湖有 3 英里 is not idiomatic and 其笔下那座湖 is roundabout; the reasoning needed two readings. 方圆/长约 (the reader's proposal) would choose a dimension the source leaves open, so the figure is attached to the estimate instead. Order of the source's four steps kept."
+   },
+   {
+    "id": "J2",
+    "where": "body[21] (al-Bahrayn paragraph)",
+    "old": "他说，这个名字采用了阿拉伯语语法中的双数形式，是因为巴林的村落一带有一座湖。",
+    "new": "他说，这个名字之所以用双数，是因为巴林的村落一带有一座湖。",
+    "why": "Blind note 3 (flow of the naming paragraph): the dual is now explained two sentences earlier, so the grammatical gloss repeated it; 'was put in the dual because' kept."
+   },
+   {
+    "id": "J3",
+    "where": "body[13] (Al-Jabr)",
+    "old": "在他所说的 20 世纪 60 年代土地开垦之前",
+    "new": "在他所称的“20 世纪 60 年代土地开垦”之前",
+    "why": "Blind note 9: 他所说的 read as literal; the quotation marks mark the term as Al-Jabr's, which is what 'what he calls' says."
+   },
+   {
+    "id": "J4",
+    "where": "body[15]",
+    "old": "上文已经引过，其中还带着限定词“有时”。",
+    "new": "上文已经引过，其中还有“有时”二字作限定。",
+    "why": "Blind note 10: 带着限定词 bookish; the qualifier 'sometimes' is kept."
+   }
+  ],
+  "score": 94,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 27,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_round3": {
+   "file": "blind-reader.round3.md",
+   "readability": 78,
+   "tally": "14 wording notes: 4 applied (2; 3 and 10 in part; 9) as J1-J4, 8 rejected (1, 5, 6, 7, 8, 11, 13, 14), 2 source defects (4, 12). 11 questions and 5 consistency points: source matters; the new ones are in source_defects_for_owner.",
+   "rulings": [
+    {
+     "note": "2.1",
+     "ruling": "rejected",
+     "text": "Al-Azhari named in the description and FAQ before his introduction: the source's order (rounds 1 and 2)."
+    },
+    {
+     "note": "2.2",
+     "ruling": "applied",
+     "text": "J1."
+    },
+    {
+     "note": "2.3",
+     "ruling": "applied",
+     "partial": true,
+     "text": "J2. That al-Azhari's own reason names one lake and only Qalqashandi's paraphrase names the sea is the source's content; raised to the owner."
+    },
+    {
+     "note": "2.4",
+     "ruling": "source_defect",
+     "text": "Hajar a town of the region, then 'Hajar was called al-Bahrayn' in Qalqashandi's quotation; Hajar and Al-Ahsa not related. Raised."
+    },
+    {
+     "note": "2.5",
+     "ruling": "rejected",
+     "text": "组成部分 carries the bound distinction (component area, not water area)."
+    },
+    {
+     "note": "2.6",
+     "ruling": "rejected",
+     "text": "'sand all around you' and 'in the middle of the desert' are both in the source."
+    },
+    {
+     "note": "2.7",
+     "ruling": "rejected",
+     "text": "颈状通道 renders 'narrow neck'; heading before definition is the source's order."
+    },
+    {
+     "note": "2.8",
+     "ruling": "rejected",
+     "text": "'two miles square' stays Latin by the brief; the new sentence explains it."
+    },
+    {
+     "note": "2.9",
+     "ruling": "applied",
+     "text": "J3."
+    },
+    {
+     "note": "2.10",
+     "ruling": "applied",
+     "partial": true,
+     "text": "J4; 出自记者笔下 renders 'journalistic' and stays."
+    },
+    {
+     "note": "2.11",
+     "ruling": "rejected",
+     "text": "Claim then attribution is the source's order; unchanged segment."
+    },
+    {
+     "note": "2.12",
+     "ruling": "source_defect",
+     "text": "Yaqut (d. 1229) after Qalqashandi (d. 1418): the source's order. Raised."
+    },
+    {
+     "note": "2.13",
+     "ruling": "rejected",
+     "text": "The epithet is quoted as the source quotes it; 黛色 renders kohl."
+    },
+    {
+     "note": "2.14",
+     "ruling": "rejected",
+     "text": "本站 is the site's standard self-reference on a web page."
+    },
+    {
+     "note": "3.1-3.11, 4(d)",
+     "ruling": "source_defect",
+     "text": "Location, distance and access; ancient al-Bahrayn and the modern state; Hajar/Al-Ahsa; salt vs fresh water; natural or man-made verdict (rejected as before: the brief forbids it); rivers vs springs (the point of the three accounts); colour explanation (the source gives none and cites none); reserve status; present water area; Eastern Province (bound form); visiting hours, fees, heat, smell; Tracy's lake forming vs al-Azhari's lake. New items raised below."
+    }
+   ]
+  },
+  "checks": "final.md after J1-J4: 12 ## headings; 23 sources numbered 1-23; 46 external links identical to the English in target and order; 5 internal links under /zh/ with trailing slash in the English order; no U+00A0; no 黄湖, 咸海 or 波斯湾; no Arabic-Indic digits; every tm-additions pair present verbatim in final.md (11/11). check-stage5.mjs on final.md: 38/43, the 5 failures being the stage-5 expectations that round 4 changed (44 links, 22 source lines, no 黄 anywhere, a termbase pattern record, and the English seoTitle that no zh post carries); none caused by J1-J4.",
+  "note": "rev4 carry judged at 93 as received; four wording edits from the third blind reader (J1-J4) in segments that rev4 had already changed, so tm-additions.json only updates their pairs (remove unchanged). 94 >= 90: APPROVE; no correction loop needed (2 of 3 used before). Cultural fit up to 9: the vehicle condition and the bird season are now in the article."
+ },
+ "previous_decision": {
+  "batch_score": 93,
+  "decision": "APPROVE",
+  "judged_file": "asfar-lake-history.loop2.md",
+  "final_file": "asfar-lake-history.final.md (byte copy of loop2.md)"
+ },
+ "source_defects_resolved_in_rev4": [
+  "Meaning of al-Bahrayn (dual of bahr, Qalqashandi)",
+  "Meaning of al-Asfar",
+  "'two miles square' (both readings now stated)",
+  "Al-Ansari's three miles (length or width unstated, said so)",
+  "'Only measurement' vs the 1960 estimate (now 'no description giving area and depth'; Al-Ansari's estimate not counted as a measurement)",
+  "Vehicle condition and bird season (now stated, attributed to the landmark page)"
+ ],
+ "previous_decision_rev4": {
+  "date": "2026-12-02",
+  "batch_score": 94,
+  "decision": "APPROVE",
+  "judged_file": "asfar-lake-history.final.md (rev4 carry + J1-J4)"
+ },
+ "rev5": {
+  "date": "2026-12-03",
+  "on": "asfar-lake-history.final.md after the rev5 carry (input: final.pre-rev5.md, approved at 94; 12 changed segments in rev5-changes.md)",
+  "judged": "The segments whose source changed in round 5 (FAQ 2 answer, body paragraphs 6, 7, 12, 14, 18, 21, 28; source lines 3, 10, 11, 12), read against the new English with the new Arabic as arbiter, and checked against the owner rulings of brief.rev5.md; then the whole page re-read with the fourth blind reader report (blind-reader.round4.md).",
+  "owner_rulings": {
+   "lorimer_title": "Kept: 《地名志》（Gazetteer） in all three places (FAQ 2, body, source 3), no name of the Gulf, no full English title; old title 0 occurrences.",
+   "old_gloss": "Kept: （此处指历史上的东部沿海地区） removed; the new source sentence carries the definition (这里的巴林并不是今天的巴林王国); one definition only.",
+   "sea_of_india": "Kept: Yaqut quoted literally, 印度海 (bound entry), no 印度洋, no Gulf name; no 湾 anywhere in the article.",
+   "sulaisil": "Lorimer's definition inside quotes; “Nahr Salaisil” Latin in quotes, unglossed, as in the English.",
+   "conflicts": "The three new sentences (Tracy silent on the date; the wordings of the position; fresh against briny) state the silence or the disagreement and add no preference.",
+   "yaqut_order": "Yaqut's full name, dates and 《地名辞典》（Mu'jam al-Buldan） at his first mention; the naming section places him before al-Qalqashandi.",
+   "subject": "艾兹哈里估计这座湖…… carries the explicit subject.",
+   "sources": "23 lines; 10 Yaqut with the new description, 11 Al-Janbi, 12 Al-Qalqashandi (texts unchanged); 47 external links in the English order."
+  },
+  "accuracy_of_rev5_segments": "No fact, number, date, link or hedge added or dropped. a mile east of Hofuf = 胡富夫以东 1 英里处 (unit unconverted); passes close to the south of Jabal Al-Qarah = 从卡拉山南侧近旁流过; the three positions reuse the article's existing wording for each author; 'we do not derive one precise position' and 'we do not reconcile them' kept as hedges; 'each of whom describes the water of his lake' = 两人都说各自所记那座湖的湖水是咸的. Source line 10 description matches the English.",
+  "score_as_received": 93,
+  "breakdown_as_received": {
+   "accuracy": 29,
+   "nativeness": 26,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "note_as_received": "One point off nativeness against rev4 for two first-reading stumbles introduced by the carry: 其余水 in source line 3 (misparse 其余／水) and 河水 in body[7] (river or branch?).",
+  "edits": [
+   {
+    "id": "K1",
+    "where": "body[7]",
+    "old": "凡是没有在灌溉中用尽的河水，最终都流进“Birkat al-Asfar”。",
+    "new": "其水凡是没有在灌溉中用尽的，最终都流进“Birkat al-Asfar”。",
+    "why": "Blind note 2.3: the English 'whatever of its water' refers to the branch; 河水 left it open."
+   },
+   {
+    "id": "K2",
+    "where": "body[21]",
+    "old": "在盖勒盖尚迪之前、艾兹哈里几个世纪之后，雅库特在他的辞典中认为",
+    "new": "雅库特早于盖勒盖尚迪，又晚于艾兹哈里几个世纪；他在自己的辞典中认为",
+    "why": "Blind note 2.11: the fronted time phrase needed two readings; same two relations, subject first."
+   },
+   {
+    "id": "K3",
+    "where": "source[3]",
+    "old": "以及其余水最终流入那里",
+    "new": "以及该河余水最终流入那里",
+    "why": "Misparse 其余／水 found by the judge."
+   },
+   {
+    "id": "K4",
+    "where": "bullet[1]",
+    "old": "[阿斯法湖页面](/zh/attractions/asfar/)上是这样写的",
+    "new": "本站[阿斯法湖页面](/zh/attractions/asfar/)上是这样写的",
+    "why": "Blind note 2.12: the internal page read as another site's; the next bullet already says 本站."
+   }
+  ],
+  "score": 94,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 27,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_round4": {
+   "file": "blind-reader.round4.md",
+   "summary": "The reader found the text close to native Chinese, with no severe stumble; four medium and nine light notes, six open questions, four targeted answers.",
+   "tally": "13 notes: 3 applied (2.3 in part, 2.11, 2.12) as K1, K2, K4 (K3 found by the judge); 8 rejected (2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.13); 2 source defects (2.1, 2.2), plus the source part of 2.3. Questions and 4(c): source matters, in source_defects_for_owner.",
+   "rulings": [
+    {
+     "note": "2.1",
+     "ruling": "source_defect",
+     "text": "哈萨城 vs 胡富夫: 在哈萨城门前 renders 'at the gate of Al-Ahsa' (على باب الأحساء) in every place it occurs; the source never relates the old Al-Ahsa to Hofuf or to the oasis. Raised."
+    },
+    {
+     "note": "2.2",
+     "ruling": "source_defect",
+     "text": "Hajar town or region: already raised."
+    },
+    {
+     "note": "2.3",
+     "ruling": "applied",
+     "partial": true,
+     "text": "K1 makes the branch the subject of the water clause, as in the English. The two spellings Sulaisil / Salaisil are Lorimer's and the source glosses neither (owner ruling 4); and the article elsewhere (FAQ 1, the paragraph after, summary bullet 1, source 3) says the surplus of the Sulaisil river as a whole ends in the pool. Raised."
+    },
+    {
+     "note": "2.4",
+     "ruling": "rejected",
+     "text": "Al-Azhari named before his section: the source's order (rev4 ruling 2.1); unchanged segment."
+    },
+    {
+     "note": "2.5",
+     "ruling": "rejected",
+     "text": "急流 renders Lorimer's 'torrent' (Arabic سيل) inside his quotation; softening it would change the quoted word."
+    },
+    {
+     "note": "2.6",
+     "ruling": "rejected",
+     "text": "Heading before definition and the plural sabkhas called Birkat al-Asfar are the source's (Tracy's wording)."
+    },
+    {
+     "note": "2.7",
+     "ruling": "rejected",
+     "text": "'two miles square' stays Latin by the brief; both readings are stated."
+    },
+    {
+     "note": "2.8",
+     "ruling": "rejected",
+     "text": "murr zu'aq stays in Latin with its gloss by the brief."
+    },
+    {
+     "note": "2.9",
+     "ruling": "rejected",
+     "text": "印度海 is Yaqut's wording inside quotation marks, literal by owner ruling 3; no gloss may be added. Reader reaction recorded for the owner."
+    },
+    {
+     "note": "2.10",
+     "ruling": "rejected",
+     "text": "《纯洁语言词典》 is the attested form and 《夜盲者的晨曦》 the bound literal title (termbase)."
+    },
+    {
+     "note": "2.11",
+     "ruling": "applied",
+     "text": "K2."
+    },
+    {
+     "note": "2.12",
+     "ruling": "applied",
+     "text": "K4."
+    },
+    {
+     "note": "2.13",
+     "ruling": "rejected",
+     "text": "Arabic titles in the source list are required by the brief, with the Latin beside them."
+    },
+    {
+     "note": "3, 4(c)",
+     "ruling": "source_defect",
+     "text": "Present size and water of the lake, distance and access, Al-Uyun Lake, reserve status, the 1908 pool against today's lake, the bare title 《地名志》 and who Lorimer was: none is in the source, and the title is the owner's ruling. New items in source_defects_for_owner."
+    }
+   ]
+  },
+  "termbase_ruling": "Not edited. «Bahrain (historic sense — the eastern coastlands)» glosses Yaqut-type mentions on pages whose source gives no definition (Tarafa, the Shaban attraction); it does not contradict ruling 2, whose ground is that this article's source now defines the region itself. «al-Bahrayn (the ancient region)» was entered from this article, but its form remains correct for any page without a source definition; the article-specific exception is the rev5 entry in termbase-additions.stage4.json, which the publisher appends (new en key). Condition for later use: the gloss applies only where the source carries no definition of its own. The only termbase.json edit of the round remains the authorised Gazetteer entry.",
+  "checks": "final.md after K1-K4: 12 ## headings; 23 sources numbered 1-23; 47 external links identical to the English in target and order; 5 internal links under /zh/; no U+00A0; no Arabic-Indic digits; old title 0; removed gloss 0; 湾 without 阿拉伯 0; 《地名志》（Gazetteer） 3; 其余水 0; no Latin punctuation beside Chinese characters; break test on a copy caught all five planted faults. tm-additions.json: 11 removals (all verbatim in tm.json) and 11 pairs (all verbatim in final.md). 13 lines changed against final.pre-rev5.md, line count unchanged.",
+  "note": "rev5 carry judged 93 as received; four wording edits K1-K4; 94 >= 90: APPROVE; no correction loop used (2 of 3 used before). The K edits have not been read by a fifth blind reader."
+ },
+ "source_defects_resolved_in_rev5": [
+  "Sulaisil (now defined by Lorimer's words)",
+  "Ancient al-Bahrayn and the modern state of Bahrain (the source now says it is not today's Kingdom of Bahrain and quotes Yaqut's definition)",
+  "Salt or fresh (the disagreement between BirdLife and al-Azhari/Al-Ansari is now stated and left unreconciled)",
+  "Location wording (the source now states that the wordings differ and gives each in its author's words)",
+  "Chronology of Yaqut and al-Qalqashandi (Yaqut now placed before al-Qalqashandi)",
+  "Title of Lorimer's book (owner ruling: Gazetteer alone, no Gulf name)"
+ ],
+ "rev6": {
+  "date": "2026-12-03",
+  "on": "asfar-lake-history.final.md after the rev6 carry (input: final.pre-rev6.md, approved at 94 with K1-K4; 6 changed segments in rev6-changes.md)",
+  "judged": "The six segments whose source changed in round 6 (FAQ 1 answer, body[8], body[21], summary bullet 1, source lines 3 and 10), read against the new English with the new Arabic as arbiter and checked against brief.rev6.md; then the page re-read with the fifth blind reader report (blind-reader.round5.md).",
+  "accuracy_of_rev6_segments": "A branch of the Sulaisil in all four places (FAQ 1 with 这股急流 for 'torrent', body[8], summary bullet 1, source 3); the name keeps 苏莱西勒河. Yaqut's sentence: 'it' written as 巴林, the region, never 巴林王国; qasaba kept Latin as the English prints it and explained as 中心城镇 per the binding entry «principal town (qasaba)» (Arabic قصبة), not 首府, which the termbase reserves for qa'ida, and no 首都/省会; 有人说……也有人说…… unattributed as قيل… وقيل. Source 10 description matches the English. Nothing added or dropped.",
+  "score_as_received": 93,
+  "breakdown_as_received": {
+   "accuracy": 29,
+   "nativeness": 26,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "note_as_received": "One point off nativeness: the carry made the FAQ 1 attributive a five-的 chain and body[8] a 的……的 chain, and the rev5 time phrase for Yaqut still misled the reader.",
+  "edits": [
+   {
+    "id": "L1",
+    "where": "faq[0].a",
+    "old": "指苏莱西勒河这股急流的一条支流的余水最终流入的地方；",
+    "new": "书中说苏莱西勒河这股急流分出的一条支流，余水最终流入这里；",
+    "why": "Blind note 2.6."
+   },
+   {
+    "id": "L2",
+    "where": "body[8]",
+    "old": "苏莱西勒河一条支流的余水的归宿",
+    "new": "苏莱西勒河一条支流余水的归宿",
+    "why": "Blind note 2.10."
+   },
+   {
+    "id": "L3",
+    "where": "body[21]",
+    "old": "雅库特早于盖勒盖尚迪，又晚于艾兹哈里几个世纪；",
+    "new": "雅库特生活的年代比艾兹哈里晚几个世纪，又早于盖勒盖尚迪；",
+    "why": "Blind note 2.4: time order; 'centuries' attaches to al-Azhari only."
+   },
+   {
+    "id": "L4",
+    "where": "bullet[1]",
+    "old": "本站[阿斯法湖页面](/zh/attractions/asfar/)上是这样写的，",
+    "new": "这是本站[阿斯法湖页面](/zh/attractions/asfar/)上的说明，",
+    "why": "Blind note 2.17."
+   }
+  ],
+  "score": 94,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 27,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "decision": "APPROVE",
+  "blind_reader_round5": {
+   "file": "blind-reader.round5.md",
+   "summary": "No severe note; the reader answered both targeted questions correctly (the branch's surplus ends in the pool; Hajar and al-Bahrayn, qasaba = 中心城镇).",
+   "tally": "17 notes: 4 applied (2.4, 2.6, 2.10, 2.17) as L1-L4; 12 rejected; 1 source defect (2.2).",
+   "rulings": [
+    {
+     "note": "2.1",
+     "ruling": "rejected",
+     "text": "Sulaisil / Salaisil and the unglossed Nahr are Lorimer's and the owner's ruling 4; the reader still answered 3(a) correctly."
+    },
+    {
+     "note": "2.2",
+     "ruling": "source_defect",
+     "text": "The English renders al-Azhari's زعاق as 'briny' («راكدة زعاق» in the Arabic), so the claim that the word zu'aq is in al-Azhari's description cannot be checked in the English or in the translations made from it. Raised."
+    },
+    {
+     "note": "2.3",
+     "ruling": "rejected",
+     "text": "Hajar and al-Bahrayn: the owner resolved it in round 6 (the two views on the qasaba); the reader understood it (3b)."
+    },
+    {
+     "note": "2.4",
+     "ruling": "applied",
+     "text": "L3."
+    },
+    {
+     "note": "2.5",
+     "ruling": "rejected",
+     "text": "The paragraph is one paragraph in the source; splitting it would change the segment structure."
+    },
+    {
+     "note": "2.6",
+     "ruling": "applied",
+     "text": "L1."
+    },
+    {
+     "note": "2.7",
+     "ruling": "rejected",
+     "text": "在哈萨城门前 renders 'at the gate of Al-Ahsa'; the relation of the old Al-Ahsa to Hofuf is already a source item."
+    },
+    {
+     "note": "2.8",
+     "ruling": "rejected",
+     "text": "印度海: owner ruling 3, no gloss."
+    },
+    {
+     "note": "2.9",
+     "ruling": "rejected",
+     "text": "Al-Azhari named before his section: the source's order."
+    },
+    {
+     "note": "2.10",
+     "ruling": "applied",
+     "text": "L2."
+    },
+    {
+     "note": "2.11",
+     "ruling": "rejected",
+     "text": "Heading before definition: the source's order."
+    },
+    {
+     "note": "2.12",
+     "ruling": "rejected",
+     "text": "Figure then the unstated dimension: the source's order."
+    },
+    {
+     "note": "2.13",
+     "ruling": "rejected",
+     "text": "出自记者笔下 renders 'journalistic' (earlier rulings)."
+    },
+    {
+     "note": "2.14",
+     "ruling": "rejected",
+     "text": "河 and 形同河流 are Lorimer's name and his own definition."
+    },
+    {
+     "note": "2.15",
+     "ruling": "rejected",
+     "text": "The hedges are the source's and bound."
+    },
+    {
+     "note": "2.16",
+     "ruling": "rejected",
+     "text": "The rhetorical close is the source's (earlier rulings)."
+    },
+    {
+     "note": "2.17",
+     "ruling": "applied",
+     "text": "L4."
+    }
+   ]
+  },
+  "checks": "final.md after L1-L4: 12 ## headings; 23 sources 1-23; 48 external links identical to the English in target and order; 5 internal links under /zh/; no U+00A0; no 湾 without 阿拉伯; 巴林王国 1; no 首都/首府/省会, 其余水, old title or old gloss; break test on a copy caught the three planted faults. tm-additions.json: 7 removals (verbatim in tm.json) and 7 pairs (verbatim in final.md). 7 lines changed against final.pre-rev6.md, line count unchanged.",
+  "note": "rev6 carry judged 93 as received; four wording edits L1-L4; 94 >= 90: APPROVE; no correction loop used (2 of 3 used before). L1-L4 not yet read by a sixth blind reader."
+ },
+ "previous_decision_rev5": {
+  "batch_score": 94,
+  "decision": "APPROVE",
+  "judged_file": "asfar-lake-history.final.md (rev5 carry + K1-K4)"
+ },
+ "source_defects_resolved_in_rev6": [
+  "Sulaisil river or branch: the surplus is now that of a branch in all four places",
+  "Hajar town or region: Yaqut's two views on which is the qasaba of the other now given",
+  "Tracy's lake against al-Azhari's lake: settled by the owner, stays as it is",
+  "Arabic «دليل الخليج»: settled by the owner, the ruling of 2026-12-03 binds the target languages only"
+ ],
+ "previous_decision_rev6": {
+  "date": "2026-12-03",
+  "batch_score": 94,
+  "decision": "APPROVE",
+  "judged_file": "asfar-lake-history.final.md (rev6 carry + L1-L4)"
+ },
+ "rev7": {
+  "date": "2026-12-04",
+  "on": "asfar-lake-history.final.md after the rev7 carry (input: final.pre-rev7.md, approved at 94 with L1-L4; 3 changed segments in rev7-changes.md)",
+  "judged": "body[14], body[21] and source[10] against the new English with the Arabic as arbiter and the owner rulings of brief.rev7.md; then the page re-read with the sixth blind reader report (blind-reader.round6.md).",
+  "accuracy_of_rev7_segments": "特雷西和贾卜尔的描述都提到 names the two authors in their existing forms; the rest of the paragraph untouched. 雅库特转述了一种说法：“哈杰尔是巴林的 qasaba” renders «وينقل ياقوت قولاً بأن هجر قصبة البحرين» as one relayed, unattributed view, neither Yaqut's own claim nor a statement of fact; the first view is gone; qasaba 指中心城镇 and 巴林 (the region) are in their existing forms; same link. The description of source line 10 matches the English. Nothing added or dropped.",
+  "score": 94,
+  "breakdown": {
+   "accuracy": 29,
+   "nativeness": 27,
+   "termbase_style": 19,
+   "cultural_fit": 9,
+   "structure": 10
+  },
+  "decision": "APPROVE",
+  "edits": [],
+  "blind_reader_round6": {
+   "file": "blind-reader.round6.md",
+   "reader_scores": "understanding 8/10, naturalness 8/10; no severe note; both targeted questions answered correctly (who wrote the two descriptions and where they place it; what the article says of Hajar and al-Bahrayn and who says it).",
+   "tally": "13 notes: 0 applied, 9 rejected, 4 source matters (1, 2, 7 recorded; 8 already listed). No edit: no note is caused by the translation.",
+   "rulings": [
+    {
+     "note": "1",
+     "ruling": "source_defect",
+     "text": "Hajar first named in Al-Janbi's statement and explained only in the next section: the source's order. Recorded, nothing added."
+    },
+    {
+     "note": "2",
+     "ruling": "source_defect",
+     "text": "Hajar a town of the region, the relayed view that it is the qasaba of al-Bahrayn, then al-Qalqashandi's 'Hajar was called al-Bahrayn': al-Qalqashandi's wording stays in the source's words by the owner's instruction; the article does not say that the town's name was used for the region. Recorded, nothing added."
+    },
+    {
+     "note": "3",
+     "ruling": "rejected",
+     "text": "Al-Azhari cited before his section: the source's order (earlier rulings)."
+    },
+    {
+     "note": "4",
+     "ruling": "rejected",
+     "text": "Heading before definition: the source's order."
+    },
+    {
+     "note": "5",
+     "ruling": "rejected",
+     "text": "Lake, outlet and sabkha are the three authors' own objects, given each in its author's words as the source says."
+    },
+    {
+     "note": "6",
+     "ruling": "rejected",
+     "text": "Sulaisil / Salaisil: Lorimer's spellings; settled by the owner, no gloss."
+    },
+    {
+     "note": "7",
+     "ruling": "source_defect",
+     "text": "Jabal Al-Qarah named in the 1908 section and explained only by the closing link: the source's order. Recorded."
+    },
+    {
+     "note": "8",
+     "ruling": "rejected",
+     "text": "在哈萨城门前 renders 'at the gate of Al-Ahsa'; the relation of the old Al-Ahsa to the oasis and Hofuf is already a source item."
+    },
+    {
+     "note": "9",
+     "ruling": "rejected",
+     "text": "Al-Azhari's reason names one lake: already a source item; the source then states the second sea through al-Qalqashandi."
+    },
+    {
+     "note": "10",
+     "ruling": "rejected",
+     "text": "The Yaqut sentence closes the paragraph in the source too; its wording was set in rev6 (L3) and the reader understood the order."
+    },
+    {
+     "note": "11",
+     "ruling": "rejected",
+     "text": "印度海 is Yaqut's quoted wording (owner ruling); 盖提夫 is the bound termbase form and the source does not explain Qatif."
+    },
+    {
+     "note": "12",
+     "ruling": "rejected",
+     "text": "The rhetorical close is the source's (earlier rulings)."
+    },
+    {
+     "note": "13",
+     "ruling": "rejected",
+     "text": "Arabic titles in the source list are required by the brief."
+    }
+   ]
+  },
+  "checks": "final.md: 12 ## headings; 23 sources 1-23; 48 external links identical to the English in target and order; 5 internal links under /zh/; no U+00A0; no Arabic-Indic digits; no 湾 without 阿拉伯; 两份描述, 有人说 and the two-view sentence 0; 雅库特转述了一种说法 1; break test on a copy caught the three planted faults. tm-additions.json: 3 removals verbatim in tm.json, 3 pairs verbatim in final.md. 3 lines changed against final.pre-rev7.md, line count unchanged.",
+  "note": "rev7 carry judged 94; no judge edit; APPROVE; no correction loop used (2 of 3 used before).",
+  "term_alignment": "Aramco World (2026-12-04, no source change): the four occurrences (body[11], body[16], source[5], source[7]) follow the binding entry «Aramco World (magazine)»: 《Aramco World》杂志 at first mention, then 《Aramco World》, link texts as in the published ahsa-irrigation-project source list; 阿美世界 0. The same entry keeps magazine article titles English inside “”, so the judge changed 《The Restless Sands》 and 《The Twice-Used Water》 in source lines 5 and 7 to “The Restless Sands” and “The Twice-Used Water”. The title marks are the only change. Links stay 48, identical to the English in target and order. Al-Jabr's thesis keeps 《》 because it is a standalone work. tm-additions: 4 removals verbatim in tm.json and 4 pairs verbatim in final.md. Score and decision unchanged: 94, APPROVE."
+ },
+ "source_defects_resolved_in_rev7": [
+  "The qasaba views: settled by deleting the first view; one view relayed from Yaqut remains",
+  "'Both descriptions': settled by naming their authors (Tracy and Al-Jabr)",
+  "Lorimer's identity: settled by the owner, stays without a description"
+ ]
+}

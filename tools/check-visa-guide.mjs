@@ -6,7 +6,8 @@
 //   (أ) لا عبارة شك أو تعليم («لم يُتحقَّق» وأخواتها) في متن الصفحة.
 //   (ب) لا رسوم ولا عملات: لا «ريال» ولا «دولار» ولا SAR/USD ولا رمز عملة، ولا رقم ملاصق لكلمة رسم.
 //   (ج) كل رابط خارجي في المتن من الروابط الرسمية (VISA_OFFICIAL_LINKS) حرفياً، وكل الروابط
-//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener.
+//       الرسمية حاضرة، وكلها بـtarget="_blank" وrel يحوي noopener. ولصفحة لغةٍ روابطها الرسمية الخاصة
+//       (VISA_EXTRA_OFFICIAL_LINKS، الروسية: صفحة القنصلية الروسية) مسموحة ومُلزمة فيها وحدها.
 //   (د) الأسئلة الشائعة بين 5 و7، وكتلة FAQPage في JSON-LD تطابقها سؤالاً وجواباً وترتيباً.
 //   (هـ) 5 روابط داخلية مميزة على الأقل، كلها بشرطة ختامية قبل أي مرساة.
 //   (و) سطر «تاريخ آخر تحديث» وسطر الرسوم العام حاضران حرفياً.
@@ -15,7 +16,7 @@
 //   (ط) العنوان (قبل اسم الموقع) ≤ 60 حرفاً، والوصف 140–160 حرفاً، ولا رقم عربي-هندي.
 import {
   VISA_GUIDE_ALT, VISA_GUIDE_PATH, VISA_LANGS, VISA_UPDATED_LINE, VISA_FEES_LINE, VISA_PREVIEW_NOTE,
-  VISA_OFFICIAL_LINKS, VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits,
+  VISA_FORBIDDEN_PHRASES, VISA_LIMITS, visaLimits, visaOfficialLinks, VISA_HOME_CARD_IDS,
 } from '../src/lib/visa-guide.mjs';
 import { cutBlocks } from './check-visit-card.mjs';
 
@@ -57,6 +58,15 @@ function jsonLd(page) {
   return out;
 }
 
+/** de money guard (C28 (b)): German currency names/codes (Euro, EUR, CHF, Franken, Rappen, Riyal/Rial), and a fee
+ *  word (Gebühr, Kosten, Preis, inflected, also as the last part of a compound such as «Visumgebühr» or
+ *  «Gesamtkosten», and the verb «kostet») with a figure up to two words later, after an optional colon or dash.
+ *  Explicit letter classes instead of \b (ASCII-only in JS) so ä/ö/ü/ß count as letters: currency names keep a
+ *  left and right boundary («Europa» stays out); fee words keep only the right one («Kostenlos», «Preisgabe»
+ *  stay out). Cases: tools/test-visa-money-de.mjs. Returns the match or null. */
+export const moneyDeMatch = (text) =>
+  text.match(/(?:^|[^a-zäöüß])(?:euro|eur|chf|franken|rappen|riy?al)(?![a-zäöüß])|(?:gebühr(?:en)?|kosten|kostet|preis(?:e|es)?)(?![a-zäöüß])(?:\s+[a-zäöüß]+){0,2}\s*[:—–-]?\s*\d/i);
+
 /** فحص صفحة واحدة بلغتها. */
 function checkPage(lang, page, context) {
   const problems = [];
@@ -73,10 +83,19 @@ function checkPage(lang, page, context) {
   // (ب) رسوم وعملات
   const money = text.match(/ريال|دولار|\bSAR\b|\bUSD\b|[$€£]|\d\s*(?:رسم|رسوم)|(?:رسم|رسوم|fee|fees)\s*(?:of|:)?\s*\d/i);
   if (money) problems.push(`[${lang}] رسم أو عملة في المتن: «${money[0]}»`);
+  // ru: Russian currency words or sign, and a fee word (сбор/пошлина/плата, inflected) with a figure up to two words
+  // later, after an optional colon or dash. No \b (ASCII-only in JS); the inflection lists keep «Сборник», «сборе»,
+  // «платформе» and «Рублевка» out.
+  const moneyRu = lang === 'ru' && text.match(/рубл(?![её]в)|₽|ри[ая]л|(?:^|[^а-яё])(?:сбор(?:а|у|ом|ы|ов|ам|ами|ах)?|пошлин(?:а|ы|е|у|ой|ам|ами|ах)?|плат(?:а|ы|е|у|ой|н[а-яё]+|ить|ят|ит))(?![а-яё])(?:\s+[а-яё]+){0,2}\s*[:—–-]?\s*\d/i);
+  if (moneyRu) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyRu[0].trim()}»`);
+  const moneyDe = lang === 'de' && moneyDeMatch(text);
+  if (moneyDe) problems.push(`[${lang}] رسم أو عملة في المتن: «${moneyDe[0].trim()}»`);
   if (/[٠-٩]/.test(text)) problems.push(`[${lang}] رقم عربي-هندي في المتن`);
 
   // (ج) الروابط الخارجية
-  const official = new Set(Object.values(VISA_OFFICIAL_LINKS));
+  // shared links on every page, plus the page language's own (VISA_EXTRA_OFFICIAL_LINKS): each set is both
+  // the only external links allowed and links that must all be present
+  const official = new Set(visaOfficialLinks(lang));
   const links = anchors(main);
   const ext = links.filter((a) => /^https?:\/\//.test(a.href));
   const strangers = ext.filter((a) => !official.has(a.href));
@@ -86,6 +105,16 @@ function checkPage(lang, page, context) {
   const noTab = ext.filter((a) => a.target !== '_blank' || !a.rel.split(/\s+/).includes('noopener'));
   if (noTab.length) problems.push(`[${lang}] ${noTab.length} رابطاً خارجياً بلا target="_blank" وrel="noopener" — أولها ${noTab[0].href}`);
   stats.external = ext.length;
+  // traveller-country cards (VISA_HOME_CARD_IDS, de: Germany/Austria/Switzerland): all of them or none, and
+  // each card's source line links an official page (the (c) rule above already limits which ones)
+  const cardIds = VISA_HOME_CARD_IDS[lang];
+  if (cardIds) {
+    const cards = cardIds.map((id) => [id, main.match(new RegExp(`<section\\b[^>]*\\baria-labelledby="vg-${id}"[^>]*>[\\s\\S]*?</section>`))?.[0]]);
+    const present = cards.filter(([, sec]) => sec);
+    if (present.length && present.length !== cardIds.length) problems.push(`[${lang}] بطاقات بلد الزائر ${present.length} من ${cardIds.length} — كلها أو لا شيء (الغائبة: ${cards.filter(([, sec]) => !sec).map(([id]) => id).join('، ')})`);
+    for (const [id, sec] of present) if (!anchors(sec).some((a) => /^https?:\/\//.test(a.href))) problems.push(`[${lang}] بطاقة vg-${id} بلا رابط مصدر رسمي`);
+    stats.homeCards = present.length;
+  }
 
   // (د) الأسئلة الشائعة وFAQPage
   const faqHtml = main.match(/<section[^>]*data-vg-faq[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
@@ -149,6 +178,39 @@ function checkPage(lang, page, context) {
  * @param {{ pages: Record<string, string>, sitemap: string, context?: string }} input
  * @returns {{ problems: string[], stats: Record<string, object> }}
  */
+/** /ru/emergency/ (batch seo-geo-ru-2026-12/russian-traveller): the embassy section with the Russian consular
+ *  offices page. The section has no generator in tools/, so a hand regeneration of emergency.ru.ts that drops it fails here. */
+export const RU_EMBASSY = { id: 'russia-embassy', href: 'https://www.kdmid.ru/docs/saudi-arabia/russian-consular-offices/' };
+/** Embassy sections each /<lang>/emergency/ must carry, with the official page that sources each one.
+ *  de: empty until the traveller batch delivers the sections (ids germany-embassy, austria-embassy,
+ *  switzerland-embassy and their Auswärtiges Amt / BMEIA / EDA hrefs are registered here with the data). */
+export const EMBASSIES = {
+  ru: [RU_EMBASSY],
+  de: [
+    { id: 'germany-embassy', href: 'https://saudiarabien.diplo.de/ksa-de/ueber-uns/botschaft' },
+    { id: 'austria-embassy', href: 'https://www.bmeia.gv.at/oeb-riyadh' },
+    { id: 'switzerland-embassy', href: 'https://www.schweiz-saudiarabien.eda.admin.ch/de/kontakte-schweizer-vertretungen' },
+  ],
+};
+/** The registered embassy sections of one language page are present with their source link, and the page
+ *  carries no other «…-embassy» section (an unregistered one would publish contacts no check holds). */
+export function checkEmbassies(lang, html) {
+  const where = `/${lang}/emergency/`;
+  if (!html) return [`${where}: الصفحة مفقودة`];
+  const out = [];
+  const spec = EMBASSIES[lang] ?? [];
+  for (const e of spec) {
+    const sec = html.match(new RegExp(`<section\\b[^>]*\\bid="${e.id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+    if (!sec) out.push(`${where}: قسم ${e.id} غائب`);
+    else if (!sec.includes(`href="${e.href}"`)) out.push(`${where}: قسم ${e.id} بلا رابط ${e.href}`);
+  }
+  for (const m of html.matchAll(/<section\b[^>]*\bid="([a-z-]+-embassy)"/g)) if (!spec.some((e) => e.id === m[1])) out.push(`${where}: قسم ${m[1]} غير مسجّل في EMBASSIES`);
+  return out;
+}
+export function checkRuEmbassy(html) {
+  return checkEmbassies('ru', html);
+}
+
 export function checkVisaGuide({ pages, sitemap, context }) {
   const problems = [];
   const stats = {};

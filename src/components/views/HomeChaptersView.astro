@@ -76,8 +76,12 @@ const jsonLd = [
   { '@context': 'https://schema.org', ...websiteNode(lang), inLanguage: lang },
   {
     '@context': 'https://schema.org', '@type': 'TouristDestination',
-    name: H.seo.place, url: absUrl(altHref(alt, lang), siteUrl), image: siteUrl + ogDefault(lang),
-    description: t('home.hero.lead'),
+    name: H.seo.place,
+    // ar: the English name stated in the visible hero definition (gate.lead)
+    ...(lang === 'ar' ? { alternateName: 'Al-Ahsa' } : {}),
+    url: absUrl(altHref(alt, lang), siteUrl), image: siteUrl + ogDefault(lang),
+    // ar/en/ru/de describe the destination with the visible hero definition; other languages keep their approved lead
+    description: isHybrid(lang) || lang === 'ru' || lang === 'de' ? H.gate.lead : t('home.hero.lead'),
     geo: { '@type': 'GeoCoordinates', latitude: 25.4, longitude: 49.62 },
     containedInPlace: { '@type': 'Country', name: H.seo.country },
     sameAs: OASIS_SAMEAS,

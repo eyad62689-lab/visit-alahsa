@@ -1,0 +1,36 @@
+# stay-dining — notes (seo-geo-de-2026-12, audit gaps #5, #6, #18)
+
+## Procedure
+- Stage 1 by the batch executor (EN source + AR authority side by side); stages 2+3 by one fresh sub-agent (opus), stages 4+5 by another fresh sub-agent (opus) that had not seen the drafting. Stage outputs: de-01 … de-05 (each with a change log). Stages 6 (blind reader on the built page) and 7 (judge, 90) are NOT run here — they belong to the independent reviewer.
+- 89 strings (88 pack items + `stay.de.heroSum.rendered`). `de-final.json` = de-05 without the log fields.
+
+## Decisions by precedent
+- Chalet names stay Latin exactly as `name_en` (as en and ru; ru drift-b precedent). No AI/photo disclosure line (owner ruling 2026-11-08); `methodP1` states the photo source (official accounts) like en/ar/ru.
+- „Chalet“ (das, Pl. Chalets): already used on /de/plan-your-trip/ („Chalets und Mietfarmen“); Duden headword. The termbase entry for Zaki Al-Salem Farm only concerns the farm's huts, not this word.
+- „حي السلام“: termbase entry „das Al-Salam-Viertel“ (not „as-Salam al-Awwal“); it occurs only in the existing 7st body and is not repeated in any new string.
+- Districts/roads follow termbase/districts.ts forms; new roads follow Prinz-Nawwaf-Straße / König-Abdullah-Straße / Katar-Straße; „Viertel“ only where Arabic has «حي» (Al-Quds-Viertel); Al-Shira'-Süd follows Al-Rifaa-Nord/Süd (no «حي» → no -Viertel). Tension with the Al-Qou' apostrophe note is logged for the judge.
+- `la-vallee-chalet`: «مواقف سيارات داخلية» → „Parkplätze auf dem Gelände“ (Arabic arbiter; en „indoor parking“ could read as a garage; ru chose the same).
+- Hero: code template like `stayAnswerRu`; German count rule for the integrator: n===1 → „ein Chalet“ / „ein Kulturerbe-Gasthaus“ / „ein Hotel“ (place count: „eine Unterkunft“), else „${n} Chalets“ / „${n} Kulturerbe-Gasthäuser“ / „${n} Hotels“ / „${n} Unterkünfte“; join „a, b und c“ (no serial comma). Rendered 242 vs old 222 (+9 %).
+- Stay meta description gets its own string (was = heroSum, 222 chars); static „11 Chalets“ like ru — must be updated if the list changes.
+- Title cores: hand-written per page (not a mechanical facilityTitleCore), because the German index name „Restaurants und Cafés“ makes almost every short form ≥ 30 so the en/ru composition would never fire. Pattern: `Name: Art in/im Ort` (kind = page eyebrow or a kind the body states: Frühstücksrestaurant, Burger-Restaurant, Meeresfrüchte-Restaurant, Café und Handwerksladen); where the name already carries the kind (Al-Sayed Café, Dot Bakery & Café, Sharq Restaurant, Ratio Al-Koot) → `Name im/in Ort`. Every core 30–44 (total ≤ 60) and contains Hofuf or Al-Mubarraz. „im alten Hofuf“ = body „im alten Hofuf“ (Baithana) / „im historischen Herzen/Zentrum von Hofuf“ (Bait Al-Koot, Dar Basma).
+- Descriptions: composed from the page's own body_de/area_de facts (not literal sentences, except alhawi/lava which are literal body sentences); no hours/prices/ratings; brand names as name_en.
+
+## Fact fence (per string; every fact traced)
+- Stay hero/description/FAQ: 13 places = 11 chalet + 1 heritage-inn + 1 hotel (stay collection, all 13 show once each has blurb_de); inn in Al-Koot (area_de alkoot-heritage), hotel on the Al-Uqair coast (continent-uqayr area_de), chalets' area lines all „Hofuf“. „die meisten mit eigenem Pool“ from en/ar (10 of 11 blurbs mention a pool; Lilas none).
+- Chalet fields: 1:1 from blurb_en/area_en/alt_en checked against Arabic; stage 4 removed „Hollywoodschaukel“ (source: swing with cushions → „Schaukel“) and replaced „Wasserspiele“ (fountains) with „Wasserspielgeräte“ («ألعاب مائية»).
+- Dining descriptions — sources (body_de of the page): 7st (Al-Rifaa-Nord-Viertel, neben Qasr Ibrahim, 2025, Spezialitätenkaffee/Espresso); alhawi (Frühstücksrestaurant, Al-Khalidiyah, König-Faisal-Universität, 2018); alkoot-hotel (Al-Koot-Viertel, gegenüber Qasr Ibrahim, Hasawi-Reis/Harees/Marqooq/Mufallaq); alsayed (Qaisariyah-Souk, alter Stil, Volksgerichte, Tee, arabischer Kaffee); ammo (König-Abdullah-Straße, Al-Mazrou', 2024, internationale Küche); bait-alkoot (historisches Zentrum, unweit Qasr Ibrahim + Qaisariyah-Souk, Spezialitätenkaffee/Tee/Süßspeisen); baithana (lehmverputztes Haus = photo line in body, altes Hofuf, „nach eigenen Angaben neben Qasr Ibrahim“, Frühstück); dar-basma (2018 gegründet, altes Haus, Qasr-Ibrahim-Park, Küche Al-Ahsas, zeitgenössische Marke — stage 4 removed „seit 2018 in diesem Haus“); dar-huwaija (Qaisariyah-Souk, Café + Handwerksladen, Stickereien/Lederwaren/Töpferwaren/Erzeugnisse der Oase); dot-bakery (Ain-Najm-Straße, Al-Mubarraz, Sauerteig/Brioche/Croissants/Kuchen); greasy-fingers (Burger-Restaurant, Al-Khalidiyah, Prinz-Nawwaf-Straße, 2024); karak-raslan (Kaffeehaus, Al-Khaleej-Straße = Katar-Straße, Name von einer Form der Dallah); lava (literal body sentence); ratio-alkoot (Qaisariyah-Souk, Marke 2018 in Al-Ahsa gegründet, Spezialitätenkaffee, Süßspeisen; Hofuf from area_de); sharq (Al-Hamidiyah-Souk-Gebäude, Küche Al-Ahsas zeitgenössisch, Hasawi-Reis, Dattelkuchen); sinyar (Al-Khaleej-Straße, Al-Uwaimriyah-Viertel, Meeresfrüchte, Motto quoted from body); soulaf (Kaffeehaus, Al-Rawdah, König-Abdullah-Straße, Name = erste Pressung).
+- Titles: kind and place words all from eyebrow/area_de/body_de as listed above.
+
+## Source defects (logged, not fixed)
+1. Stay FAQ (ar/en/ru, now de): „each card has … another [button] for its booking page or official account“ — Cove Chalet 2 has no `book` field, so its card has only the call button.
+2. Stay FAQ: „most with a private pool“ — only Bloom and Cove blurbs say private; 10/11 mention a pool. Kept as source.
+3. `koud` (Code) current de description = blurb, 162 chars (> 160) — outside this batch's 17; not changed.
+
+## Gaps
+- None of the new local names (Bani Ma'an, Suwaidrah, alte Al-Jafr-Straße, Al-Shira'-Süd, Al-Quds-Viertel, Prinz-Sultan-Straße) has a German-language source; forms are derived from termbase precedents (see termbase-additions.json). Whether „Old Al-Jafr Road“ is an official name („Alte …“) is unknown → lower-case „alte“.
+
+## Code changes needed (integrator)
+1. `StayView.astro` de block: `heroSum: stayAnswerDe` (template above + German count helper), `listH`, `kindLabels.chalet`, FAQ item inserted 3rd, `methodP1`; `pageTitle` de branch (`${core} – Visit Al-Ahsa`); `description` de branch (own string); `ACT` de branch (call/booking/instagram/site/callFor).
+2. `src/content/stay/*.md` (11 chalets): `blurb_de`, `area_de`, `alt_de` — blurb_de opens the de gate in `shown`.
+3. `ui.ts` de block (CRLF): the five `det.nearDining.*` keys; `src/lib/nearby.ts`: add 'de' to NearLang, de filter = `hasDiningPage(e,'en') && body_de` (gate of de/restaurants-cafes/[slug]), area `area_de ?? area_en`, alt `alt_de ?? alt_en`; `diningNear` accept 'de'; C25 nearLangs add de (block slice `\n  de: {` … `\n  ru: {`).
+4. New frontmatter fields `seoTitle_de` (dining + stay) and `description_de` (dining) in `content.config.ts` (bounds: seoTitle_de 30–60 code points like seoTitle_ru; description_de 120–160 / DESC bounds); `DiningDetailView.astro`: de title core = `d.seoTitle_de ?? current`, seoDescription de = `d.description_de ?? blurb`; shareTitle for de keep `Name – Restaurants und Cafés` (as ru). `StayDetailView.astro` L152: de core = `d.seoTitle_de ?? current`.

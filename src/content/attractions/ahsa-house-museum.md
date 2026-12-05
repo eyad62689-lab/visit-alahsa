@@ -51,7 +51,7 @@ description_en: "The 'Naathel' museum — an old Hasawi house with its majlis ro
 featured: false
 order: 52
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:00 م", label_en: "Hours", value_en: "Daily 4:00–10:00 pm", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.00", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/ahsa_house", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:00 م", label_en: "Hours", value_en: "Daily 4:00–10:00 pm", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–22:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.00", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/ahsa_house", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.341541, lng: 49.611248 }
 mapUrl: "https://goo.gl/maps/AheTCeTPrZybFnZU8"
 ---

@@ -47,12 +47,13 @@ seo:
   benefit: hours-fees
 description: "عند سفح جبل القارة في قرية القارة تقع دوغة الغراش، بيت فخار تراثي ما تزال الأواني تُشكَّل فيه من الطين بالطريقة اليدوية القديمة ثم تُحرق في أفرانه."
 description_en: "A heritage pottery house by Al-Qarah Mountain, handed down through the Al-Gharash family — one of the Kingdom's best-known homes of the craft."
+description_de: "Ein traditionelles Töpferhaus am Jabal al-Qarah. Die Familie Al-Gharash hat ihr Handwerk über Generationen weitergegeben."
 featured: false
 order: 60
 district: qarah
 practical:
-  - { label: "المواعيد", value: "يومياً: 8:00 ص - 12:00 ظهراً | 3:00 م - 7:30 م", label_en: "Hours", value_en: "Daily 8:00 am – 12:00 noon and 3:00–7:30 pm", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے دوپہر 12 بجے تک اور سہ پہر 3 بجے سے شام 7:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–12.00 ve 15.00–19.30", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 8:00 ص - 12:00 ظهراً | 3:00 م - 7:30 م", label_en: "Hours", value_en: "Daily 8:00 am – 12:00 noon and 3:00–7:30 pm", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–12:00 und 15:00–19:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے دوپہر 12 بجے تک اور سہ پہر 3 بجے سے شام 7:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–12.00 ve 15.00–19.30", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.412022, lng: 49.6836 }
 sameAs:
   - https://www.wikidata.org/wiki/Q99941895

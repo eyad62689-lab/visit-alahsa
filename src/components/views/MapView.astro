@@ -6,7 +6,11 @@ import PalmMotif from '../PalmMotif.astro';
 import ShareButton from '../ShareButton.astro';
 import { getCollection } from 'astro:content';
 import { catLabel, CATEGORY_ORDER } from '../../lib/categories';
-import { attractionHref, staticHref } from '../../lib/routes';
+import { attractionHref, staticHref, TRANSPORT_ALL } from '../../lib/routes';
+import { arPlaces } from '../../lib/seo-title';
+import { fillCount, ruPlural } from '../../lib/ru-count';
+import { RU_NOUNS } from '../../data/ru-nouns';
+import { DE_HUB_NOUNS } from '../../data/de-nouns';
 import { srcsetFor } from '../../lib/images';
 import { DIST_LABELS } from '../../lib/distance';
 import { altHref, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -82,11 +86,25 @@ const viewBounds = [[pct(lats, 0.05), pct(lngs, 0.05)], [pct(lats, 0.95), pct(ln
 const leadRaw = t('map.lead.a');
 const leadParts = leadRaw.includes('{n}') ? leadRaw.split('{n}') : null;
 const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.length} ${leadRaw}`;
+// ar/en: the H1 names the place, and the lead (count first) says where Al-Ahsa is, in the home page's
+// wording, with a link to the transport page.
+const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
+// the map also plots souqs, parks and farms, so it counts places, not sights (the attractions index's noun)
+const arPlacesN = arPlaces(points.length);
+const loc = ar
+  ? { word: /^\d/.test(arPlacesN) ? arPlacesN.replace(/^\d+ /, '') : null, phrase: arPlacesN, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
+  : lang === 'en'
+    ? { word: points.length === 1 ? 'place' : 'places', phrase: '', pre: ' in Al-Ahsa, in Saudi Arabia’s Eastern Province: search or pick a category, then tap a place. See ', link: 'how to get there', post: '.', href: TRANSPORT_ALL.en }
+    : ru
+      ? { head: 'Аль-Ахса (или Эль-Хаса) — в Восточной провинции Саудовской Аравии. На карте — ', word: ruPlural(points.length, RU_NOUNS.place), phrase: '', pre: ': воспользуйтесь поиском или выберите категорию, затем нажмите на нужное место. Смотрите также: ', link: 'как добраться до Аль-Ахсы', post: '.', href: TRANSPORT_ALL.ru }
+      : de
+        ? { head: 'Al-Ahsa (auch: Al-Hasa) liegt in der Ostprovinz Saudi-Arabiens. Die Karte zeigt ', word: points.length === 1 ? DE_HUB_NOUNS.place[0] : DE_HUB_NOUNS.place[1], phrase: '', pre: ': Suchen Sie nach einem Namen oder wählen Sie eine Kategorie und klicken oder tippen Sie dann auf einen Ort. Siehe auch: ', link: 'Anreise und Mobilität in Al-Ahsa', post: '.', href: TRANSPORT_ALL.de }
+        : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.map.title');
 const headTitle = hasMeta ? t('meta.map.title') : t('map.title');
-const headDesc = hasMeta ? t('meta.map.desc').replace('{n}', String(points.length)) : leadText;
+const headDesc = hasMeta ? fillCount(t('meta.map.desc'), points.length) : leadText;
 
 const siteUrl = 'https://visit-alahsa.com';
 const jsonLd = [
@@ -103,10 +121,12 @@ const jsonLd = [
   <main class="map-page" id="main">
     <div class="container map-head">
       <span class="eyebrow">{t('map.eyebrow')}</span>
-      <h1 class="map-title">{t('map.title')}</h1>
-      <p class="map-sum">{leadParts
-        ? <>{leadParts[0]}<bdi>{num(points.length)}</bdi>{leadParts.slice(1).join(num(points.length))}</>
-        : <><bdi>{num(points.length)}</bdi> {leadRaw}</>}</p>
+      <h1 class="map-title">{mapH1}</h1>
+      <p class="map-sum">{loc
+        ? <>{'head' in loc ? loc.head : null}{loc.word != null ? <><bdi>{num(points.length)}</bdi> {loc.word}</> : loc.phrase}{loc.pre}<a href={loc.href}>{loc.link}</a>{loc.post}</>
+        : leadParts
+          ? <>{leadParts[0]}<bdi>{num(points.length)}</bdi>{leadParts.slice(1).join(num(points.length))}</>
+          : <><bdi>{num(points.length)}</bdi> {leadRaw}</>}</p>
       <div class="map-tools">
         <input id="map-search" class="map-search" type="search" placeholder={t('map.search.ph')} aria-label={t('map.search.ph')} autocomplete="off" />
         <div class="chips" id="map-chips" role="group" aria-label={t('map.filter.aria')}>

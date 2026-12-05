@@ -4,7 +4,7 @@ import { defineCollection } from 'astro:content';
 import { DISTRICTS, DISTRICT_MENTION } from './data/districts';
 import { GUIDE_SPECIALTIES, GUIDE_LANGUAGES } from './data/guides';
 import { SEO_BENEFIT_KEYS, SEO_BENEFITS } from './data/seo-benefits';
-import { titleLen, SEO_LIMITS } from './lib/seo-len.mjs';
+import { titleLen, SEO_LIMITS, ANSWER_WORDS_RU, ANSWER_WORDS_DE } from './lib/seo-len.mjs';
 // z من astro/zod لا astro:content: التصدير القديم مهمل في Astro 7 (38 تحذيراً في astro check)
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
@@ -34,6 +34,23 @@ const descriptionSourceOk = (
   if (answer) return sentencesOf(d).every((x) => answer.includes(x));
   if (lang === 'ar') return true; // خارج الملخص يتحقق منه C24 على dist (متن عربي ليس في المخطط)
   const src = [a.summary_en, a.body_en].filter((t): t is string => Boolean(t));
+  return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
+};
+// Russian (scaffold, ru-translation-pipeline only): the same rule as English, on the ru fields. Every
+// sentence of description_ru is a literal part of answer_ru if present, else of summary_ru or body_ru.
+const descriptionSourceOkRu = (a: { description_ru?: string; answer_ru?: string; summary_ru?: string; body_ru?: string }): boolean => {
+  const d = a.description_ru;
+  if (!d) return true;
+  if (a.answer_ru) return sentencesOf(d).every((x) => a.answer_ru!.includes(x));
+  const src = [a.summary_ru, a.body_ru].filter((t): t is string => Boolean(t));
+  return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
+};
+// German (scaffold, de-translation-pipeline only): the same rule on the de fields.
+const descriptionSourceOkDe = (a: { description_de?: string; answer_de?: string; summary_de?: string; body_de?: string }): boolean => {
+  const d = a.description_de;
+  if (!d) return true;
+  if (a.answer_de) return sentencesOf(d).every((x) => a.answer_de!.includes(x));
+  const src = [a.summary_de, a.body_de].filter((t): t is string => Boolean(t));
   return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
 };
 
@@ -216,6 +233,14 @@ const attractions = defineCollection({
     // لا شيء؛ zh/de/ru لا تُكتب إلا عبر خطوط الترجمة فلا فقرة لها حتى تمرّ بها.
     answer: z.string().optional(),
     answer_en: z.string().optional(),
+    // answer_ru: the Russian answer paragraph (ru-translation-pipeline only); only beside answer/answer_en,
+    // ANSWER_WORDS_RU words, rendered first in the ru body and as the ru meta description; C24 guards its
+    // numbers against the ru page body and visit card, as for ar/en.
+    answer_ru: z.string().optional(),
+    // answer_de: the German answer paragraph (de-translation-pipeline only), on the answer_ru precedent:
+    // only beside answer/answer_en and title_de, ANSWER_WORDS_DE words, rendered first in the de body; C24
+    // guards its numbers against the de page body and visit card.
+    answer_de: z.string().optional(),
     // ── بنية العنوان والوصف لـSEO (ar/en فقط) ──
     // seo: «[العنوان] في [المكان]: [الفائدة]» يُركَّب في src/lib/seo-title.ts. المكان وارد حرفياً في
     // area/title (أو «الأحساء») والفائدة من معجم src/data/seo-benefits.ts بشرط دليلها على المدخل نفسه —
@@ -223,6 +248,11 @@ const attractions = defineCollection({
     seo: z.object({
       place: z.string().optional(),
       place_en: z.string().optional(),
+      // place_ru: Russian locative phrase with its preposition (declined per the termbase), only beside place_en
+      place_ru: z.string().optional(),
+      // place_de: German place name after «in» (termbase form), only beside place_en; without it the
+      // termbase form for place_en applies (PLACE_DE in src/lib/seo-title.ts)
+      place_de: z.string().optional(),
       benefit: z.enum(SEO_BENEFIT_KEYS).optional(),
     }).optional(),
     // seoTitle/seoTitle_en: نواة <title> مكتوبة يدوياً (ar/en فقط) تحلّ محل المركَّب أعلاه حين يلزم الجمع بين أكثر من فائدة
@@ -230,11 +260,29 @@ const attractions = defineCollection({
     // وطولها بين حدّي العنوان (30–60 نقطة ترميز).
     seoTitle: z.string().optional(),
     seoTitle_en: z.string().optional(),
+    // seoTitle_ru: hand-written ru <title> core (ru-translation-pipeline), same 30–60 bounds; dropped like
+    // seoTitle_en once a dated edition held here ends.
+    seoTitle_ru: z.string().optional(),
+    // seoTitle_de: hand-written de <title> core (de-translation-pipeline), same rules as seoTitle_ru.
+    seoTitle_de: z.string().optional(),
     // description: وصف الصفحة (120–158 نقطة ترميز)، جمل حرفية من answer إن وُجد وإلا من summary ومتن الصفحة
     // (descriptionSourceOk أدناه؛ المتن العربي يحرسه C24 على dist). عربي وإنجليزي معاً أو لا شيء.
     // بدونه يبقى الوصف = answer ثم summary كما كان.
     description: z.string().optional(),
     description_en: z.string().optional(),
+    // description_ru: ru meta description (ru-translation-pipeline), only beside description_en, same 120–158
+    // bounds, sentences literal from answer_ru or else summary_ru/body_ru (descriptionSourceOkRu); not used
+    // after a dated edition held here ends (the ru page then falls back to its summary).
+    description_ru: z.string().optional(),
+    // description_de: de meta description (de-translation-pipeline), same rules as description_ru
+    // (descriptionSourceOkDe); without it the de page keeps its summary as the description.
+    description_de: z.string().optional(),
+    // offSeasonDescription: the page description once the dated event edition held at this attraction has
+    // ended (EVENT_META venue = this file, endISO passed). Same length bounds as description; its sentences
+    // come from summary or the page body only (never from answer, which is withdrawn with the edition).
+    // Both languages or neither; C24 requires it exactly where a dated edition is linked.
+    offSeasonDescription: z.string().optional(),
+    offSeasonDescription_en: z.string().optional(),
     hoursSpec: z.array(z.object({
       days: z.string().regex(/^(Mo|Tu|We|Th|Fr|Sa|Su)( (Mo|Tu|We|Th|Fr|Sa|Su))*$/),
       opens: z.string().regex(/^\d{2}:\d{2}$/),
@@ -273,6 +321,45 @@ const attractions = defineCollection({
     message: `وصف الصفحة بين ${DESC_MIN} و${DESC_MAX} نقطة ترميز`,
   }).refine((a) => descriptionSourceOk(a, 'ar') && descriptionSourceOk(a, 'en'), {
     message: 'كل جملة من الوصف جزء حرفي من answer إن وُجد، وإلا من summary أو متن الصفحة بلغتها — لا جملة مضافة من خارج الصفحة',
+  }).refine((a) => Boolean(a.offSeasonDescription) === Boolean(a.offSeasonDescription_en), {
+    message: 'offSeasonDescription and offSeasonDescription_en together or neither',
+  }).refine((a) => [a.offSeasonDescription, a.offSeasonDescription_en].every((s) => !s || (cp(s) >= DESC_MIN && cp(s) <= DESC_MAX)), {
+    message: `offSeasonDescription between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => (['ar', 'en'] as const).every((l) => descriptionSourceOk({
+    summary: a.summary, summary_en: a.summary_en, body_en: a.body_en,
+    description: a.offSeasonDescription, description_en: a.offSeasonDescription_en,
+  }, l)), {
+    message: 'every offSeasonDescription sentence is a literal part of summary or the page body in its language (not of answer)',
+  // ── Russian SEO fields (scaffold): each only beside its English counterpart and a Russian page ──
+  }).refine((a) => !a.answer_ru || (Boolean(a.answer_en) && Boolean(a.title_ru)), {
+    message: 'answer_ru only beside answer/answer_en and title_ru',
+  }).refine((a) => !a.answer_ru || (wc(a.answer_ru) >= ANSWER_WORDS_RU.min && wc(a.answer_ru) <= ANSWER_WORDS_RU.max), {
+    message: `answer_ru between ${ANSWER_WORDS_RU.min} and ${ANSWER_WORDS_RU.max} words`,
+  }).refine((a) => !a.description_ru || (Boolean(a.description_en) && Boolean(a.title_ru)), {
+    message: 'description_ru only beside description/description_en and title_ru',
+  }).refine((a) => !a.description_ru || (cp(a.description_ru) >= DESC_MIN && cp(a.description_ru) <= DESC_MAX), {
+    message: `description_ru between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => descriptionSourceOkRu(a), {
+    message: 'every description_ru sentence is a literal part of answer_ru if present, else of summary_ru or body_ru',
+  }).refine((a) => !a.seoTitle_ru || (Boolean(a.title_ru) && titleLen(a.seoTitle_ru) >= SEO_LIMITS.titleMin && titleLen(a.seoTitle_ru) <= SEO_LIMITS.titleMax), {
+    message: 'seoTitle_ru only with title_ru, between 30 and 60 code points (C72 bounds)',
+  }).refine((a) => !a.seo?.place_ru || (Boolean(a.seo.place_en) && /^(в|во|на) \S/.test(a.seo.place_ru)), {
+    message: 'seo.place_ru only beside seo.place_en, as a locative phrase starting with «в», «во» or «на»',
+  // ── German SEO fields (scaffold): the same rules as the Russian ones, on the de fields ──
+  }).refine((a) => !a.answer_de || (Boolean(a.answer_en) && Boolean(a.title_de)), {
+    message: 'answer_de only beside answer/answer_en and title_de',
+  }).refine((a) => !a.answer_de || (wc(a.answer_de) >= ANSWER_WORDS_DE.min && wc(a.answer_de) <= ANSWER_WORDS_DE.max), {
+    message: `answer_de between ${ANSWER_WORDS_DE.min} and ${ANSWER_WORDS_DE.max} words`,
+  }).refine((a) => !a.description_de || (Boolean(a.description_en) && Boolean(a.title_de)), {
+    message: 'description_de only beside description/description_en and title_de',
+  }).refine((a) => !a.description_de || (cp(a.description_de) >= DESC_MIN && cp(a.description_de) <= DESC_MAX), {
+    message: `description_de between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => descriptionSourceOkDe(a), {
+    message: 'every description_de sentence is a literal part of answer_de if present, else of summary_de or body_de',
+  }).refine((a) => !a.seoTitle_de || (Boolean(a.title_de) && titleLen(a.seoTitle_de) >= SEO_LIMITS.titleMin && titleLen(a.seoTitle_de) <= SEO_LIMITS.titleMax), {
+    message: 'seoTitle_de only with title_de, between 30 and 60 code points (C72 bounds)',
+  }).refine((a) => !a.seo?.place_de || (Boolean(a.seo.place_en) && (a.seo.place_de === 'Al-Ahsa' || `${a.area_de ?? ''} ${a.title_de ?? ''}`.includes(a.seo.place_de))), {
+    message: 'seo.place_de only beside seo.place_en, literally in area_de or title_de, or equal to "Al-Ahsa"',
   }),
 });
 
@@ -360,6 +447,11 @@ const dining = defineCollection({
     blurb_de: z.string().optional(),
     area_de: z.string().optional(),
     alt_de: z.string().optional(),
+    // de <title> core and meta description (de-translation-pipeline), written per venue: the core within the C72
+    // bounds (30–60), the description within 120–160 (C72 ceiling). Without them the de page keeps the composed
+    // title and the card blurb as its description.
+    seoTitle_de: z.string().refine((s) => titleLen(s) >= SEO_LIMITS.titleMin && titleLen(s) <= SEO_LIMITS.titleMax, { message: 'seoTitle_de between 30 and 60 code points (C72 bounds)' }).optional(),
+    description_de: z.string().refine((s) => cp(s) >= DESC_MIN && cp(s) <= SEO_LIMITS.descMax, { message: `description_de between ${DESC_MIN} and ${SEO_LIMITS.descMax} code points` }).optional(),
     // الأوردو: الحقول نفسها بوابةً لدفعتها من خط ur-translation-pipeline حصراً.
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),
@@ -367,6 +459,8 @@ const dining = defineCollection({
     area_tr: z.string().optional(),
     alt_ur: z.string().optional(),
     alt_tr: z.string().optional(),
+    // the venue's name as an Urdu sentence writes it; not a card title
+    name_ur: z.string().optional(),
     img: z.string(),                           // المسار الأساسي بلا امتداد
     maps: z.url(),
     // حسابات المنشأة كما سلّمتها هي نفسها — بلا معاملات تتبّع. تُصيَّر أيقوناتٍ بلا نص
@@ -429,6 +523,8 @@ const stay = defineCollection({
     blurb_de: z.string().optional(),
     area_de: z.string().optional(),
     alt_de: z.string().optional(),
+    // de <title> core of the detail page (de-translation-pipeline), within the C72 bounds; without it as before
+    seoTitle_de: z.string().refine((s) => titleLen(s) >= SEO_LIMITS.titleMin && titleLen(s) <= SEO_LIMITS.titleMax, { message: 'seoTitle_de between 30 and 60 code points (C72 bounds)' }).optional(),
     // الأوردو من خط ur-translation-pipeline حصراً — الفرع نفسه بحرفه
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),

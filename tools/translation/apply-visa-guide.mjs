@@ -108,13 +108,54 @@ const C = {
   links: { h: S['links.h'], head: idx('links.head.').map((i) => S[`links.head.${i}`]), rows: LINK_ROWS.map((id, i) => ({ route: S[`links.rows.${i}.route`], href: VISA_OFFICIAL_LINKS[id], org: S[`links.rows.${i}.org`] })) },
 };
 if (C.table.rows.length !== 8 || C.faq.items.length !== 7 || C.next.items.length !== 5 || C.links.rows.length !== 9) throw new Error('بنية pack.json غير متوقعة');
+// ru: the round seo-geo-ru-2026-12 (russian-traveller) adds the visa-free card for citizens of Russia (first in the
+// body), puts its question first in the FAQ in place of the work-on-a-tourist-visa item (the FAQ stays at 7) and
+// amends the last intro part. A regeneration without it would silently drop the card, so it is merged here.
+let ruRound = null;
+if (lang === 'ru') {
+  const RT_PATH = path.join(ROOT, 'ru-translation/output/seo-geo-ru-2026-12/russian-traveller/ru-final.json');
+  let RT;
+  try { RT = readJson(RT_PATH); } catch { console.error(`ru: ${path.relative(ROOT, RT_PATH)} missing — the Russia card would be dropped`); process.exit(1); }
+  const need = ['vg.russia.h', 'vg.russia.p1', 'vg.russia.p2', 'vg.russia.p3', 'vg.russia.src', 'vg.faq.ru1', 'vg.intro.last'];
+  const gone = need.filter((k) => !RT[k]);
+  if (gone.length) { console.error(`ru: russian-traveller ru-final.json lacks ${gone.join(', ')}`); process.exit(1); }
+  const last = C.intro.parts.length - 1;
+  if (typeof C.intro.parts[last] !== 'string' || !RT['vg.intro.last'].startsWith(C.intro.parts[last].replace(/[.\s]+$/, ''))) { console.error('ru: the last intro part changed in the judge; re-run the russian-traveller batch'); process.exit(1); }
+  C.intro.parts[last] = RT['vg.intro.last'];
+  const work = idx('faq.items.').filter((i) => /\bwork\b/i.test(pack.strings[`faq.items.${i}.q`].en));
+  if (work.length !== 1) { console.error('ru: the work FAQ item not found once in pack.json'); process.exit(1); }
+  C.faq.items.splice(idx('faq.items.').indexOf(work[0]), 1);
+  C.faq.items.unshift({ q: RT['vg.faq.ru1'].q, a: RT['vg.faq.ru1'].a });
+  const { visaOfficialLinks } = await import(pathToFileURL(path.join(ROOT, 'src/lib/visa-guide.mjs')).href);
+  const ruOfficial = new Set(visaOfficialLinks('ru'));
+  for (const p of RT['vg.russia.src']) if (typeof p !== 'string' && !ruOfficial.has(p.href)) { console.error(`ru: card source link not official: ${p.href}`); process.exit(1); }
+  const strs = [RT['vg.russia.h'], RT['vg.russia.p1'], RT['vg.russia.p2'], RT['vg.russia.p3'], RT['vg.faq.ru1'].q, RT['vg.faq.ru1'].a, RT['vg.intro.last'], ...RT['vg.russia.src'].map((p) => (typeof p === 'string' ? p : p.t))];
+  for (const v of strs) if (/[٠-٩]|риал|риял|рубл|\bSAR\b/i.test(v)) { console.error(`ru: digit or currency in a russian-traveller string: ${v.slice(0, 60)}`); process.exit(1); }
+  ruRound = { russia: { h: RT['vg.russia.h'], parts: [RT['vg.russia.p1'], RT['vg.russia.p2'], RT['vg.russia.p3']], src: RT['vg.russia.src'] } };
+}
 // الروابط الرسمية داخل النصوص الغنية يجب أن تبقى هي نفسها
 for (const p of [...C.arrive.land]) if (typeof p !== 'string' && /^https?:/.test(p.href) && !official.has(p.href)) throw new Error('رابط رسمي محرَّف');
 
 const UP = lang.toUpperCase();
 const today = new Date().toISOString().slice(0, 10);
-const tsOut = `// مولَّد بـtools/translation/apply-visa-guide.mjs من ${path.relative(ROOT, path.join(OUT, judgeFile)).split(path.sep).join('/')} (${today}، الدرجة ${judge.score}) — لا يُحرَّر يدوياً؛\n// أي تعديل يمرّ بخط ${lang}-translation-pipeline ثم يُعاد التطبيق.\nimport type { VisaGuideContent } from './visa-guide';\n\nexport const VISA_${UP}: VisaGuideContent = ${JSON.stringify(C, null, 2)};\n`;
+// key order is render order: the ru card goes before intro
+const OUTC = ruRound ? Object.fromEntries(Object.entries(C).flatMap(([k, v]) => (k === 'intro' ? [['russia', ruRound.russia], [k, v]] : [[k, v]]))) : C;
+const ruSrcLine = ruRound ? '// and ru-translation/output/seo-geo-ru-2026-12/russian-traveller/ru-final.json (Russia card, first FAQ item, last intro part).\n' : '';
+const tsOut = `// مولَّد بـtools/translation/apply-visa-guide.mjs من ${path.relative(ROOT, path.join(OUT, judgeFile)).split(path.sep).join('/')} (${today}، الدرجة ${judge.score}) — لا يُحرَّر يدوياً؛\n${ruSrcLine}// أي تعديل يمرّ بخط ${lang}-translation-pipeline ثم يُعاد التطبيق.\nimport type { VisaGuideContent } from './visa-guide';\n\nexport const VISA_${UP}: VisaGuideContent = ${JSON.stringify(OUTC, null, 2)};\n`;
 const dataPath = path.join(ROOT, `src/data/visa-guide.${lang}.ts`);
+try { if (read(dataPath).includes('"russia": {') && !tsOut.includes('"russia": {')) { console.error(`${lang}: the current file carries the Russia card and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
+// the same for the traveller-country cards (de: homeCountries, merged by hand until a de round step exists here)
+try { if ((read(dataPath).includes('"homeCountries": [') && !tsOut.includes('"homeCountries": [')) || (read(dataPath).includes('"homeAdvice": [') && !tsOut.includes('"homeAdvice": ['))) { console.error(`${lang}: the current file carries homeCountries cards and the new one would not; stopping`); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
+// and for FAQ items merged by hand outside this step (de: the D-A-CH visa question, which replaced «Darf ich mit
+// einem Touristenvisum arbeiten?»; batch seo-geo-de-2026-12/dach-traveller): a re-run would restore the old list
+const HAND_FAQ = { de: ['Brauchen Deutsche, Österreicher und Schweizer ein Visum für Saudi-Arabien?'] };
+try {
+  const cur = read(dataPath);
+  for (const q of HAND_FAQ[lang] ?? []) {
+    const key = `"q": ${JSON.stringify(q)}`;
+    if (cur.includes(key) && !tsOut.includes(key)) { console.error(`${lang}: the current file carries the hand-merged FAQ item «${q}» and the new one would not; stopping`); process.exit(1); }
+  }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 writeFileSync(dataPath, tsOut);
 
 // ── التسجيل في visa-guide.ts ──

@@ -11,6 +11,8 @@ blurb: "جلسات خارجية بين النخيل وواجهة زجاجية ع
 blurb_en: "Outdoor seating among the palms and a glass façade on the edge of the Qasr Ibrahim park."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.
 description: "في وسط الهفوف التاريخي، على طرف حديقة قصر إبراهيم، يشغل مطعم دار بسمة منزلاً قديماً يُعرف بـ«منزل العفسة» يعود تاريخه لأكثر من مئة عام."
+seoTitle_de: "Dar Basma: Restaurant im alten Hofuf"
+description_de: "Dar Basma, 2018 gegründet, liegt in einem alten Haus am Qasr-Ibrahim-Park in Hofuf und präsentiert die Küche Al-Ahsas unter einer zeitgenössischen Marke."
 alt: "واجهة دار بسمة الزجاجية وجلساتها الخارجية بين النخيل مساءً"
 alt_en: "Dar Basma’s glass façade and outdoor seating among the palms at night"
 blurb_zh: "椰枣树间的户外座位与玻璃门面，就在易卜拉欣宫公园边上。"

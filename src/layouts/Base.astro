@@ -33,6 +33,7 @@ import Advisor from '../components/Advisor.astro';
 import LangSuggest from '../components/LangSuggest.astro';
 import { srcsetFor } from '../lib/images';
 import { orgNode, websiteNode, brandName } from '../lib/schema';
+import { pageDateModified } from '../lib/page-dates';
 import { AI_REFERRER_HOSTS } from '../lib/ai-referrers.mjs';
 import { dir, htmlLang, titleSep, useTranslations, type AltLinks } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -83,6 +84,22 @@ const t = useTranslations(lang);
 // Google Analytics 4 (GA4). معرّف القياس ثابت للموقع كله.
 const GA_ID = 'G-QB084SK5XJ';
 
+// Yandex Webmaster ownership (meta-tag method): Yandex reads the tag only in the <head> of the site's
+// home page, which is the Arabic root "/". The code is issued per Webmaster account, so it comes from the
+// build environment (Netlify: YANDEX_VERIFICATION), never from the repository. Unset or empty → no tag on
+// any page. A set value must be 8–32 lowercase hex characters, else the build stops (a mistyped code
+// would fail verification silently). Static attributes only, so the CSP (scripts) is not affected.
+const yandexCode = (process.env.YANDEX_VERIFICATION ?? '').trim();
+if (yandexCode && !/^[0-9a-f]{8,32}$/.test(yandexCode)) throw new Error('YANDEX_VERIFICATION must be 8-32 lowercase hex characters');
+const yandexVerification = yandexCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? yandexCode : undefined;
+// Bing Webmaster Tools ownership (meta-tag method, the same mechanism): <meta name="msvalidate.01"> in the
+// <head> of the default page "/", its content the 32-character code Bing issues per account (Netlify:
+// BING_VERIFICATION). Unset or empty → no tag. A set value must be exactly 32 uppercase hex characters, else
+// the build stops.
+const bingCode = (process.env.BING_VERIFICATION ?? '').trim();
+if (bingCode && !/^[0-9A-F]{32}$/.test(bingCode)) throw new Error('BING_VERIFICATION must be 32 uppercase hex characters');
+const bingVerification = bingCode && lang === 'ar' && !notFound && Astro.url.pathname === '/' ? bingCode : undefined;
+
 // بصمة الملكية (حماية المحتوى — طبقة ٢): ميتا + JSON-LD + تعليق HTML بمعرّف
 // الصفحة. المعرّف مشتق من المسار بنفس اشتقاق scripts/fingerprint.mjs فيطابق
 // content-fingerprints.json — يُستعمل دليلَ أسبقية عند التقدم ببلاغ سرقة.
@@ -95,6 +112,8 @@ const pageId = createHash('sha256')
   .update(`visit-alahsa:${decodeURI(pageUrl).replace(/\/$/, '')}`)
   .digest('hex')
   .slice(0, 12);
+// The page's real last-modified date (same source as its sitemap lastmod); absent when unknown or shared.
+const dateModified = notFound || noindex ? undefined : await pageDateModified(Astro.url.pathname);
 const copyrightYear = new Date().getFullYear();
 // سطر الحقوق نفسه المعروض في التذييل: اسم العلامة بلغة الصفحة والنطاق، والفاصل titleSep.
 const copyrightNotice = `© ${copyrightYear} ${brandName(lang)} ${titleSep(lang)} visit-alahsa.com`;
@@ -104,6 +123,7 @@ const ownershipLd = {
   ...(notFound ? {} : { url: pageUrl }),
   name: title,
   inLanguage: htmlLang(lang),
+  ...(dateModified ? { dateModified } : {}),
   // العقدتان من lib/schema.ts بمعرّفَي @id ثابتين — هما نفس Organization/WebSite
   // المعلنتين في الرئيسية وناشر المدونة، فتلتقي كل الصفحات على كيان واحد.
   isPartOf: websiteNode(lang),
@@ -134,6 +154,7 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#006E61" />
+    {yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}{bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -149,10 +170,10 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
 
     {/* preload لخطّ المتن الحرج المستضاف ذاتياً حسب اللغة (يحمي LCP).
         الصينية بلا preload: خطوطها خطوط نظام (tokens.css) فلا ملف يُحمَّل.
-        والروسية بلا preload كذلك، بقياسٍ لا بإهمال: الملف المحمَّل مسبقاً هنا
-        هو plex-lat-400 ومداه U+0000-00FF (لاتيني) فلا يحمل سيريلياً أصلاً،
-        ومتن /ru/ يُصيَّر من Lora cyrillic — أصلٌ ببصمة يولّدها fontsource وقت
-        البناء، فلا يُحمَّل مسبقاً بلا قياس LCP على /ru/ يبرّره.
+        والروسية تحمّل مسبقاً Lora cyrillic 400 (‏/fonts/lora-cyrillic-400-normal.woff2، الملف
+        العام نفسه في src/styles/fonts.css بلا بصمة): بدونه يلتفّ مسار التنقّل (dh-crumbs) سطرين
+        ما دام اللاتيني وحده محمَّلاً ثم يعود سطراً حين يصل السيريلي — CLS 0.434 على
+        /ru/attractions/jabal-al-qarah/ في الجوال المخنوق، و0.0001 معه (ثلاثة تشغيلات).
         والأوردو بلا preload كذلك (الشرط هنا على العربية تحديداً لا على اتجاه RTL)، بقياس:
         وجه النستعليق المشذَّب 118 كيلوبايت، وتحميله مسبقاً يُدخله مخطط محاكاة LCP مع صورة
         الهيرو في كل تشغيل (LCP المحاكى على الرئيسية الأوردية 4660–4740 مللي ثانية في خمسة
@@ -161,6 +182,8 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
       <link rel="preload" href="/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />
     ) : lang === 'en' ? (
       <link rel="preload" href="/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin />
+    ) : lang === 'ru' ? (
+      <link rel="preload" href="/fonts/lora-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     ) : null}
 
     {preconnect?.map((href) => <link rel="preconnect" href={href} crossorigin />)}

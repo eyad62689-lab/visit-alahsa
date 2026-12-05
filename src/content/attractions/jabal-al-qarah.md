@@ -13,16 +13,16 @@ bestTime_zh: 白天前往。
 # دورة واحدة — صفحة المعايرة؛ السجل في de-translation/memory/scores.csv).
 title_de: Jabal al-Qarah
 kicker_de: Geologisches Wunder
-summary_de: "Höhlen im Herzen der Oase, von der Zeit gemeißelt: im Sommer kühl, im Winter warm."
-body_de: "Jabal al-Qarah (der Qarah-Berg) ragt mitten aus der Oase auf wie ein uralter Wächter, doch sein Geheimnis liegt nicht in der Höhe, sondern im Inneren. Höhlen und Gänge durchziehen sein Gestein: Im Hochsommer bewahren sie sanfte Kühle, und im tiefsten Winter halten sie stille Wärme – ein Naturphänomen, das den Einheimischen seit jeher Zuflucht vor der Sommerhitze bietet. Gehen Sie durch die engen Gänge, in denen der Fels beinahe Ihre Schultern streift. Dann weitet sich der Weg plötzlich zu einer hohen Halle, in die ein schmaler Lichtstrahl dringt. Vom Gipfel aus entfaltet sich die Oase wie ein Meer aus Dattelpalmen – ein Anblick, der begreiflich macht, warum Al-Ahsa zur größten Oase der Welt wurde."
+summary_de: "Höhlen des Jabal al-Qarah in der Oase, von der Zeit geformt: sommers kühl, winters warm."
+body_de: "Jabal al-Qarah (der Qarah-Berg) erhebt sich östlich von Hofuf inmitten einer grünen, palmenreichen Oase, doch sein Geheimnis liegt nicht in der Höhe, sondern in seinen Höhlen. Geformt hat ihn die Erosion: ein Tafelberg aus Sedimentgestein, durchzogen von Höhlen und Gängen, die im Hochsommer angenehme Kühle bewahren und im Winter stille Wärme. Der Berg liegt innerhalb des Bestandteils 01 der Stätte „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“, die 2018 in die Welterbeliste der UNESCO aufgenommen wurde. Al-Ahsa ist die größte Oase der Welt.\n\n## Geschichte\n\nFrüher hieß der Qarah-Berg „Al-Shaban“. Vier historische Dörfer umgeben ihn – Al-Tuwaither, Al-Dalwah, Al-Tahimiyah und Al-Qarah –, und nach dem letzten von ihnen ist der Berg benannt. Bevor sich Klimaanlagen verbreiteten, suchten die Bewohner der umliegenden Dörfer in seinen Höhlen Zuflucht vor der Sommerhitze, vor allem tagsüber im Ramadan. Im Jahr 2016 wurde das Kultur- und Tourismusprojekt „Land of Civilisations“ teilweise eröffnet; die offizielle Eröffnung folgte im Januar 2018, mit einem touristischen Pfad, einem Freizeitpfad und einer Informationshalle. Berichten aus dem Jahr 2020 zufolge nimmt das Projekt etwa 10 Prozent der Fläche des Berges ein.\n\n## Was Sie erwartet\n\nLaut Saudipedia, der saudischen Online-Enzyklopädie, birgt der Qarah-Berg 12 Höhlen von unterschiedlicher Form und Länge, darunter die Höhlen Nashab, Naqa, Eid, Mahyoub und Bu Saleh. Nach Angaben der Saudi-Arabischen Tourismusbehörde verlaufen in diesen Höhlen 28 Längsgänge, die sich über 1,5 Kilometer erstrecken. In der Nashab-Höhle kreuzen sich lange, schmale und hohe Gänge im rechten Winkel, und ihre Galerien steigen durch Öffnungen, die Tageslicht einlassen, bis an die Oberfläche des Berges. Hier stehen Sie zwischen zwei Wänden, die beinahe Ihre Schultern streifen; dann öffnet sich der Fels zu einer hohen Halle, in die ein Lichtstrahl dringt. Saudipedia zufolge bleibt die Temperatur in den Höhlen bei rund 20 °C, auch wenn draußen mehr als 40 °C herrschen. Die Verwitterung hat im Gestein des Berges pilzartige Gebilde geschaffen, und vom Gipfel blicken Sie über die Palmen des Gouvernorats Al-Ahsa und die umliegenden Ortschaften.\n\nNach Angaben der Saudi-Arabischen Tourismusbehörde nutzen traditionelle Töpfer einige Höhlen als Werkstätten. Wie die Zeitung Al-Yaum 2023 berichtete, verfügt der Bergpark über eine Moschee, ein Café und einen Geschenkladen; zudem wurden am Berg eine Beleuchtung und eine Fußgängerbrücke installiert.\n\n## Die beste Zeit für einen Besuch\n\nDie Zeitung Al-Yaum (2023) beschreibt den Jabal al-Qarah dank der Atmosphäre seiner Höhlen als ganzjähriges Reiseziel und als guten Ort, um zur Zeit des Vogelzugs Vögel wie Wiedehopf, Bienenfresser und Bülbül zu beobachten.\n\n## Anfahrt\n\nDer Berg liegt im Dorf Al-Qarah, in dem sich auch das Töpferhaus Dougha Al-Gharash befindet. Den Berg finden Sie auf der Karte der Sehenswürdigkeiten.\n\n## Öffnungszeiten und Eintritt am Jabal al-Qarah\n\nDer Berg ist täglich 8:00–23:00 Uhr geöffnet (an Feiertagen möglicherweise länger). Der Eintritt kostet für Erwachsene 50 Saudi-Riyal (SAR); ein Ticket gilt für den Qarah-Berg sowie das Kulturerbe-Dorf „Land of Civilisations“ und wird über das Dorf verkauft. Die Einzelheiten stehen bei „Besuchsinformationen“ auf dieser Seite.\n\n## Tipps für Ihren Besuch\n\nDie Saudi-Arabische Tourismusbehörde weist darauf hin, dass Führungen angeboten werden, die Ihnen die Geschichte des Jabal al-Qarah näherbringen. Ein Höhlenforscher warnt, dass einige Höhlenrouten schwierig sind und Fachleute oder Ortskundige aus der Umgebung erfordern. Die Zeitung Al-Yaum rät allen, die den Berg besteigen, zur Vorsicht und zur Begleitung durch einen Führer. Lesen Sie vor dem Besuch unseren Reiseführer zu den Höhlen des Jabal al-Qarah, und wenn Sie den Berg in eine längere Reise einbinden möchten, sehen Sie sich die Route „48 Stunden in Al-Ahsa“ an."
 area_de: "Östlich von Hofuf, Al-Ahsa"
 bestTime_de: "Tagsüber."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline بدرجة 91/100 (2026-09-05،
 # دورة واحدة — صفحة المعايرة؛ السجل في ru-translation/memory/scores.csv).
 title_ru: Джабаль-эль-Кара
 kicker_ru: Геологическое чудо
-summary_ru: "Пещеры, высеченные временем в сердце оазиса: летом в них прохладно, зимой — тепло."
-body_ru: "Джабаль-эль-Кара (в переводе — гора Эль-Кара) поднимается посреди оазиса, словно древний страж, но тайна горы не в высоте, а в недрах. Скала пронизана пещерами и ходами: в самый зной в них держится мягкая прохлада, а в разгар зимы — спокойное тепло. Это природное явление с древности привлекало сюда жителей Аль-Ахсы — здесь они находили укрытие от летнего зноя. Пройдите по узким коридорам, где камень почти касается плеч, и вдруг перед вами откроется высокий зал, куда пробивается тонкий луч света. С вершины оазис расстилается морем пальм — и отсюда понятно, почему Аль-Ахса стала крупнейшим оазисом в мире."
+summary_ru: "Время высекло пещеры Джабаль-эль-Кара в сердце оазиса: летом в них прохладно, зимой — тепло."
+body_ru: "Джабаль-эль-Кара (в переводе — гора Эль-Кара) поднимается к востоку от Эль-Хуфуфа посреди зеленого оазиса, полного пальм, и тайна горы не в высоте, а в пещерах. Это холм с плоской вершиной, сложенный осадочными породами, которые выточила эрозия. Скалу пронизывают пещеры и ходы: в самый зной в них держится мягкая прохлада, а зимой — тепло. Гора находится в пределах компонента 01 объекта «Оазис Аль-Ахса, меняющийся культурный ландшафт», который в 2018 году включили в Список всемирного наследия ЮНЕСКО. А сама Аль-Ахса — крупнейший оазис в мире.\n\n## История\n\nКогда-то Джабаль-эль-Кара называли «Джабаль-эш-Шабаан». Гору окружают четыре исторические деревни — Эт-Тувайсир, Эд-Дальва, Эт-Тахимия и Эль-Кара; по последней она и получила свое имя. Пока не распространились кондиционеры, жители соседних деревень спасались в ее пещерах от летней жары, особенно в дневные часы Рамадана. В 2016 году частично открылся культурно-туристический проект «Земля цивилизаций» (Land of Civilisations), а в январе 2018 года его открыли официально — с туристическим и развлекательным маршрутами и информационным залом. По данным публикаций 2020 года, проект занимает около 10 % площади горы.\n\n## Что вы увидите\n\nПо данным энциклопедии Saudipedia, в Джабаль-эль-Кара 12 пещер разной формы и длины, среди них — пещеры Эн-Нашшаб, Эн-Нака, Эль-Ид, Эль-Махьюб и Бу-Салих. По данным Управления по туризму Саудовской Аравии, в этих пещерах 28 продольных ходов, которые тянутся на 1,5 км. В пещере Эн-Нашшаб длинные, узкие и высокие коридоры пересекаются под прямым углом, а галереи выходят к поверхности горы через отверстия, сквозь которые проникает дневной свет. Сначала вы оказываетесь между двумя стенами, которые почти касаются плеч, а потом скала расступается — и открывается высокий зал, куда пробивается луч света. По данным Saudipedia, температура в пещерах держится около 20 °C, даже когда снаружи выше 40 °C. Выветривание придало камню горы формы, похожие на грибы, а с вершины видны пальмы мухафазы (административного округа) и окрестные поселки.\n\nПо данным Управления по туризму Саудовской Аравии, в некоторых пещерах работают мастерские традиционных гончаров. Как писала газета «аль-Яум» в 2023 году, в парке у горы есть мечеть, кафе и сувенирный магазин, а в районе горы установили освещение и пешеходный мост.\n\n## Когда лучше приезжать\n\nГазета «аль-Яум» (2023) пишет, что благодаря атмосфере пещер на Джабаль-эль-Кара можно приезжать круглый год, а в сезон перелетов здесь удобно наблюдать за птицами — например, за удодом, щуркой и бюльбюлем.\n\n## Как добраться\n\nГора находится в поселке Эль-Кара, где расположена и гончарная мастерская Дуга-эль-Гараш. Гору можно найти на карте достопримечательностей.\n\n## Часы работы и стоимость входа на Джабаль-эль-Кара\n\nГора открыта ежедневно 8:00–23:00 (в праздники часы работы могут продлевать). Вход для взрослых стоит 50 саудовских риялов (SAR); один билет действует и на Джабаль-эль-Кара, и на этнографическую деревню «Земля цивилизаций», а продает его сама деревня. Подробности — в карточке «Практическая информация» на этой странице.\n\n## Советы посетителям\n\nУправление по туризму Саудовской Аравии сообщает, что здесь проводят экскурсии с гидами, которые познакомят вас с историей Джабаль-эль-Кара. Исследователь пещер предупреждает, что некоторые пещерные маршруты сложны и проходить их нужно со специалистами или с жителями окрестных мест. Газета «аль-Яум» советует всем, кто поднимается на гору, быть осторожными и идти с гидом. Перед поездкой прочитайте путеводитель по пещерам Джабаль-эль-Кара, а если хотите включить гору в более долгую поездку, загляните в маршрут «48 часов в Аль-Ахсе»."
 area_ru: "К востоку от Эль-Хуфуфа, Аль-Ахса"
 bestTime_ru: "В светлое время суток."
 # الحقول الأوردية: معتمدة من خط ur-translation-pipeline بدرجة 92/100 (2026-10-12،
@@ -57,6 +57,8 @@ hoursSpec:
 fee: { amount: 50, currency: SAR }
 answer: "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء، ضمن موقع التراث العالمي لليونسكو. في مغاراته الـ12 تبقى الحرارة قريبة من 20°م حين يتجاوز الخارج 40°م. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات»."
 answer_en: "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis, within the UNESCO World Heritage site. Its 12 caves stay close to 20°C even when it is over 40°C outside. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50."
+answer_ru: "Джабаль-эль-Кара — холм с плоской вершиной к востоку от Эль-Хуфуфа, в оазисе Аль-Ахса, в границах объекта Всемирного наследия ЮНЕСКО. В 12 пещерах температура держится около 20 °C, даже когда снаружи выше 40 °C. Гора открыта ежедневно 8:00–23:00; билет для взрослых стоит 50 саудовских риялов (SAR)."
+answer_de: "Jabal al-Qarah ist ein Tafelberg östlich von Hofuf, mitten in der Al-Ahsa-Oase, und gehört zur UNESCO-Welterbestätte Oase Al-Ahsa. In seinen 12 Höhlen bleibt es um 20 °C kühl, auch bei über 40 °C draußen. Geöffnet ist täglich 8:00–23:00 Uhr; Erwachsene zahlen 50 Saudi-Riyal (SAR)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة لها بندا practical موثّقان (المواعيد والرسوم) بترجمتيهما.
 # الوصف جمل حرفية من answer أعلاه (يفرضه المخطط، ويحرسه C24 على dist).
 seo:
@@ -65,6 +67,8 @@ seo:
   benefit: hours-fees
 description: "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات»."
 description_en: "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50."
+description_ru: "Джабаль-эль-Кара — холм с плоской вершиной к востоку от Эль-Хуфуфа, в оазисе Аль-Ахса, в границах объекта Всемирного наследия ЮНЕСКО."
+description_de: "Jabal al-Qarah ist ein Tafelberg östlich von Hofuf, mitten in der Al-Ahsa-Oase, und gehört zur UNESCO-Welterbestätte Oase Al-Ahsa."
 district: qarah
 location: { lat: 25.411483, lng: 49.692814 }
 sameAs:
@@ -93,6 +97,8 @@ faq:
     a_en: "Daily from 8:00 am to 11:00 pm, and they may be extended on holidays."
     q_zh: "卡拉山的开放时间是几点到几点？"
     a_zh: "每日 8:00 至 23:00，节假日可能延长。"
+    q_de: "Welche Öffnungszeiten hat der Jabal al-Qarah?"
+    a_de: "Der Jabal al-Qarah ist täglich 8:00–23:00 Uhr geöffnet, an Feiertagen möglicherweise länger."
     q_ru: "В какие часы открыт вход на Джабаль-эль-Кара?"
     a_ru: "Ежедневно 8:00–23:00; в праздники может быть открыто дольше."
     q_ur: "جبل القارہ کب سے کب تک کھلا رہتا ہے؟"
@@ -105,6 +111,8 @@ faq:
     a_en: "SAR 50 for adults; tickets are sold via the “Land of Civilisations” heritage village."
     q_zh: "卡拉山门票多少钱？"
     a_zh: "成人每位 50 沙特里亚尔，在“文明之地”遗产村落购票。"
+    q_de: "Was kostet der Eintritt zum Jabal al-Qarah?"
+    a_de: "Der Eintritt zum Jabal al-Qarah kostet für Erwachsene 50 Saudi-Riyal (SAR); die Tickets werden über das Kulturerbe-Dorf „Land of Civilisations“ verkauft."
     q_ru: "Сколько стоит вход на Джабаль-эль-Кара?"
     a_ru: "50 саудовских риялов для взрослых; билеты — через этнографическую деревню «Земля цивилизаций»."
     q_ur: "جبل القارہ میں داخلے کی فیس کتنی ہے؟"
@@ -117,6 +125,8 @@ faq:
     a_en: "The caves keep a mild temperature all year round: a gentle coolness at the peak of summer and a quiet warmth in the depth of winter."
     q_zh: "卡拉山的洞穴为什么以冬暖夏凉著称？"
     a_zh: "洞内温度全年宜人：盛夏时节凉爽，隆冬之际温暖。正因如此，当地居民自古便在此栖身。"
+    q_de: "Warum sind die Höhlen des Jabal al-Qarah für ihre milde Temperatur bekannt?"
+    a_de: "Die Höhlen des Jabal al-Qarah halten das ganze Jahr über eine milde Temperatur von rund 20 °C: Im Hochsommer bewahren sie sanfte Kühle, im tiefsten Winter stille Wärme."
     q_ru: "Чем славятся пещеры Джабаль-эль-Кара?"
     a_ru: "Умеренной температурой круглый год: в самый зной в них держится мягкая прохлада, а в разгар зимы — спокойное тепло."
     q_ur: "جبل القارہ کے غار کس وجہ سے مشہور ہیں؟"
@@ -131,6 +141,8 @@ faq:
     a_en: "During the daytime."
     q_zh: "什么时候去卡拉山最好？"
     a_zh: "白天前往。"
+    q_de: "Wann besuche ich den Jabal al-Qarah am besten?"
+    a_de: "Tagsüber."
     q_ru: "Когда лучше посетить Джабаль-эль-Кара?"
     a_ru: "В светлое время суток."
     q_ur: "جبل القارہ کی سیر کے لیے بہترین وقت کون سا ہے؟"
@@ -141,6 +153,10 @@ faq:
     a: "نعم، يقع جبل القارة ضمن المكوّن الأول (الواحة الشرقية) لموقع «واحة الأحساء، منظر ثقافي آخذ بالتغير» المسجّل في قائمة التراث العالمي عام 2018."
     q_en: "Is Jabal Al-Qarah part of the Al-Ahsa Oasis UNESCO site?"
     a_en: "Yes. Jabal Al-Qarah lies within Component 01 (the Eastern Oasis) of “Al-Ahsa Oasis, an Evolving Cultural Landscape”, inscribed on the World Heritage List in 2018."
+    q_de: "Gehört der Jabal al-Qarah zur UNESCO-Welterbestätte Oase Al-Ahsa?"
+    a_de: "Ja. Der Jabal al-Qarah liegt innerhalb des Bestandteils 01 (die Östliche Oase) der Stätte „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“, die 2018 in die Welterbeliste aufgenommen wurde."
+    q_ru: "Входит ли Джабаль-эль-Кара в объект всемирного наследия ЮНЕСКО в оазисе Аль-Ахса?"
+    a_ru: "Да. Джабаль-эль-Кара находится в пределах компонента 01 (Восточный оазис) объекта «Оазис Аль-Ахса, меняющийся культурный ландшафт», включенного в Список всемирного наследия в 2018 году."
     q_tr: "Cebel el-Kare, El-Ahsa Vahası UNESCO alanının bir parçası mı?"
     a_tr: "Evet. Cebel el-Kare, Doğu Vahası'nda yer alır; Doğu Vahası, 2018'de Dünya Mirası Listesi'ne yazılan “El-Ahsa Vahası, Gelişen Kültürel Peyzaj” alanının 01 numaralı bileşenidir."
 ---

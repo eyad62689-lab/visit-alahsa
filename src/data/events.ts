@@ -103,7 +103,7 @@ export type Ev = {
 };
 
 /** انقضت النسخة المؤكدة؟ — بنهاية اليوم الأخير بتوقيت السعودية (UTC+3، بلا توقيت صيفي) */
-export const editionOver = (ev: Ev, now: Date = new Date()): boolean =>
+export const editionOver = (ev: Pick<Ev, 'endISO'>, now: Date = new Date()): boolean =>
   !!ev.endISO && now.getTime() > Date.parse(`${ev.endISO}T23:59:59+03:00`);
 
 /** العرض الفعّال للفعالية في لحظةٍ ما: النسخة المؤكدة ما دامت قائمة، وبعد انقضائها
@@ -272,6 +272,23 @@ const EVENT_META = {
 } as const satisfies Record<string, EventMeta>;
 
 export type EventId = keyof typeof EVENT_META;
+
+/** The dated edition held at an attraction: the one EVENT_META entry whose venue is the attraction's
+ *  file id and which carries endISO. It is the single date source for the attraction page's
+ *  edition-specific head text (answer, description, seoTitle). More than one dated edition at the
+ *  same venue is ambiguous and fails the build rather than picking one. */
+export function venueEdition(attractionId: string): { id: EventId; endISO: string } | undefined {
+  const hits = (Object.keys(EVENT_META) as EventId[])
+    .filter((id) => (EVENT_META[id] as EventMeta).venue === attractionId && (EVENT_META[id] as EventMeta).endISO);
+  if (hits.length > 1) throw new Error(`events.ts: ${hits.length} dated editions share venue "${attractionId}" (${hits.join(', ')})`);
+  return hits.length ? { id: hits[0], endISO: (EVENT_META[hits[0]] as EventMeta).endISO! } : undefined;
+}
+
+/** Has the dated edition held at this attraction ended (editionOver, Saudi time)? false when none is linked. */
+export const venueEditionOver = (attractionId: string, now: Date = new Date()): boolean => {
+  const ed = venueEdition(attractionId);
+  return !!ed && editionOver(ed, now);
+};
 /** الفعاليات المؤقتة — عربية وإنجليزية فقط (انظر oneOff في Ev). */
 type OneOffId = { [K in EventId]: (typeof EVENT_META)[K] extends { oneOff: true } ? K : never }[EventId];
 /** المواسم المتكرّرة — وحدها لها نصوص zh/de/ru من خطوط الترجمة. */
@@ -338,17 +355,19 @@ const TEXT_AR: EventTexts = {
   'palm-village': {
     slug: 'قرية-النخيل',
     name: 'قرية النخيل', place: 'حي محيرس، المبرز',
-    seoDesc: 'قرية النخيل — حي محيرس، المبرز. من 11 نوفمبر 2026م إلى 28 فبراير 2027م، والتذاكر من 10 ريالات. متاجر التمور، مطاعم ومقاهٍ محلية، أجنحة الحرفيين.',
-    // عنوان الصفحة يميّزها عن صفحة المعلم «قرية النخيل» (C72: عنوان فريد عبر الصفحات)
-    seoTitle: 'فعالية قرية النخيل بالأحساء: الموسم والموقع',
+    // عنوان صفحة الفعالية ووصفها عن نسختها الجارية (تواريخها وساعاتها وتذاكرها) فيفترقان عن صفحة المعلم
+    // «قرية النخيل» (المكان والحجز ودليل الزيارة)؛ بعد انقضاء النسخة يعودان إلى نصّ after (C72: عنوان فريد عبر الصفحات)
+    seoDesc: 'موسم قرية النخيل الجديد في حي محيرس بالمبرز من 11 نوفمبر 2026م إلى 28 فبراير 2027م، يومياً 4 م – 12 منتصف الليل، واحجز تذكرتك من رابط الحجز في الصفحة.',
+    seoTitle: 'فعالية قرية النخيل 2026–2027: من 11 نوفمبر إلى 28 فبراير',
     season: 'الشتاء', time: '11 نوفمبر 2026م – 28 فبراير 2027م', span: 'نحو أربعة أشهر',
     after: {
       time: 'نوفمبر – فبراير تقريباً', span: 'عدة أشهر',
+      seoTitle: 'فعالية قرية النخيل بالأحساء: الموسم والموقع',
       seoDesc: 'قرية النخيل — حي محيرس، المبرز. الشتاء. متاجر التمور، مطاعم ومقاهٍ محلية، أجنحة الحرفيين (الخوصيات)، تسويق المنتجات الريفية.',
     },
     org: 'هيئة تطوير الأحساء، أمانة الأحساء',
     hours: 'يومياً 4 م – 12 منتصف الليل',
-    related: [{ label: 'قرية النخيل', href: '/معالم/قرية-النخيل/' }],
+    related: [{ label: 'دليل زيارة قرية النخيل في المبرز', href: '/معالم/قرية-النخيل/' }],
     acts: ['متاجر التمور', 'مطاعم ومقاهٍ محلية', 'أجنحة الحرفيين (الخوصيات)', 'تسويق المنتجات الريفية'],
   },
   lomi: {
@@ -576,17 +595,19 @@ const TEXT_EN: EventTexts = {
   'palm-village': {
     slug: 'palm-village',
     name: 'Palm Village', place: 'Muhairis district, Al-Mubarraz',
-    seoDesc: 'Palm Village — Muhairis district, Al-Mubarraz. 11 November 2026 – 28 February 2027, tickets from SAR 10. Date shops, local restaurants & cafés, craft pavilions.',
-    // Distinguishes the event page title from the "Palm Village" attraction page (C72: unique titles)
-    seoTitle: 'Palm Village Event in Al-Ahsa: Season & Location',
+    // Event title and description cover the running edition (dates, hours, tickets), apart from the
+    // "Palm Village" attraction page (place, booking, visitor guide); after the edition they fall back to `after` (C72: unique titles)
+    seoDesc: 'The new Palm Village season in Muhairis, Al-Mubarraz: 11 November 2026 – 28 February 2027, daily 4 pm – 12 midnight. Book your ticket on this page.',
+    seoTitle: 'Palm Village 2026–2027 Season: 11 November – 28 February',
     season: 'Winter', time: '11 November 2026 – 28 February 2027', span: 'About four months',
     after: {
       time: 'Around November – February', span: 'Several months',
+      seoTitle: 'Palm Village Event in Al-Ahsa: Season & Location',
       seoDesc: 'Palm Village — Muhairis district, Al-Mubarraz. Winter. Date shops, Local restaurants & cafés, Artisan pavilions (palm-frond crafts).',
     },
     org: 'Al-Ahsa Development Authority, Al-Ahsa Municipality',
     hours: 'Daily 4 pm – 12 midnight',
-    related: [{ label: 'Palm Village', href: '/en/attractions/palm-village/' }],
+    related: [{ label: 'Palm Village visitor guide, Al-Mubarraz', href: '/en/attractions/palm-village/' }],
     acts: ['Date shops', 'Local restaurants & cafés', 'Artisan pavilions (palm-frond crafts)', 'Rural products market'],
   },
   lomi: {
@@ -923,9 +944,15 @@ const TEXT_RU: TranslatedTexts = {
     slug: 'palm-village',
     name: 'Пальмовая деревня', place: 'Район Мухайрис, Эль-Мубарраз',
     season: 'Зима', time: '11 ноября 2026 года – 28 февраля 2027 года', span: 'Около четырёх месяцев',
-    after: { time: 'Примерно в ноябре–феврале', span: 'Несколько месяцев' },
+    after: {
+      time: 'Примерно в ноябре–феврале', span: 'Несколько месяцев',
+      seoTitle: '«Пальмовая деревня» в Аль-Ахсе: сезон и место проведения',
+      seoDesc: '«Пальмовая деревня» в районе Мухайрис (Эль-Мубарраз) работает зимой: финиковые лавки, местные рестораны и кафе, ремесленники с изделиями из пальмовых листьев.',
+    },
     org: 'Управление по развитию Аль-Ахсы, муниципалитет Аль-Ахсы',
     hours: 'Ежедневно 16:00–24:00',
+    seoTitle: 'Сезон «Пальмовой деревни» 2026–2027: 11 ноября — 28 февраля',
+    seoDesc: 'Новый сезон «Пальмовой деревни» в районе Мухайрис (Эль-Мубарраз): с 11 ноября 2026 года по 28 февраля 2027 года, ежедневно 16:00–24:00. Билеты — по ссылке.',
     related: [{ label: 'Пальмовая деревня', href: '/ru/attractions/palm-village/' }],
     acts: ['Финиковые лавки', 'Местные рестораны и кафе', 'Павильоны ремесленников (изделия из пальмовых листьев)', 'Продажа сельской продукции'],
   },
@@ -1024,15 +1051,22 @@ const TEXT_DE: TranslatedTexts = {
     name: 'Festival der verarbeiteten Datteln', place: 'Festung der Kommunalverwaltung von Al-Ahsa, Hofuf',
     season: 'Winter', time: 'Januar–Februar', span: 'Mehrere Wochen',
     org: 'Kommunalverwaltung von Al-Ahsa, Al-Ahsa-Entwicklungsbehörde',
+    seoDesc: 'Festival der verarbeiteten Datteln – Festung der Kommunalverwaltung von Al-Ahsa, Hofuf. Winter · Januar–Februar. Verkostungs- und Einkaufspavillon, Wettbewerbe.',
     acts: ['Verkostungs- und Einkaufspavillon', 'Pavillons für verarbeitete Dattelerzeugnisse', 'Kulturelle Workshops', 'Wettbewerbe'],
   },
   'palm-village': {
     slug: 'palm-village',
     name: 'Palmendorf', place: 'Muhairis-Viertel, Al-Mubarraz',
     season: 'Winter', time: '11. November 2026 – 28. Februar 2027', span: 'Etwa vier Monate',
-    after: { time: 'Etwa November–Februar', span: 'Mehrere Monate' },
+    after: {
+      time: 'Etwa November–Februar', span: 'Mehrere Monate',
+      seoTitle: 'Palmendorf-Veranstaltung in Al-Ahsa: Saison & Ort',
+      seoDesc: 'Palmendorf – Muhairis-Viertel, Al-Mubarraz. Winter. Dattelläden, lokale Restaurants und Cafés sowie Handwerker-Pavillons (Palmwedel-Flechtwaren).',
+    },
     org: 'Al-Ahsa-Entwicklungsbehörde, Kommunalverwaltung von Al-Ahsa',
     hours: 'Täglich 16:00–24:00 Uhr',
+    seoTitle: 'Palmendorf-Saison 2026–2027: 11. November – 28. Februar',
+    seoDesc: 'Die neue Palmendorf-Saison im Muhairis-Viertel, Al-Mubarraz: 11. November 2026 – 28. Februar 2027, täglich 16:00–24:00 Uhr. Tickets über den Link auf der Seite.',
     related: [{ label: 'Palmendorf', href: '/de/attractions/palm-village/' }],
     acts: ['Dattelläden', 'Lokale Restaurants und Cafés', 'Handwerker-Pavillons (Palmwedel-Flechtwaren)', 'Vermarktung ländlicher Erzeugnisse'],
   },
@@ -1087,6 +1121,8 @@ const TEXT_DE: TranslatedTexts = {
     name: 'Pferderennsaison', place: 'Reitsportanlage, Al-Taraf',
     season: 'Winter', time: 'November–Februar', span: 'Verlängerte Saison',
     org: 'Al-Ahsa-Reitsportanlage',
+    seoTitle: 'Pferderennen in Al-Ahsa: Saison & Ort',
+    seoDesc: 'Pferderennsaison – Reitsportanlage, Al-Taraf. Winter · November–Februar. Pferderennen, Reitsportveranstaltungen. Veranstalter: Al-Ahsa-Reitsportanlage.',
     acts: ['Pferderennen', 'Reitsportveranstaltungen'],
   },
   'creative-ahsa': {
@@ -1094,6 +1130,7 @@ const TEXT_DE: TranslatedTexts = {
     name: 'Kreativ-Al-Ahsa-Festival', place: 'Traditioneller Freej innerhalb der Festung der Kommunalverwaltung von Al-Ahsa',
     season: 'Frühling', time: 'März–April', span: 'Etwa eine Woche',
     org: 'Kommunalverwaltung von Al-Ahsa',
+    seoDesc: 'Kreativ-Al-Ahsa-Festival – Traditioneller Freej in der Festung der Kommunalverwaltung von Al-Ahsa. Frühling · März–April. Töpferei, Palmwedel-Flechtwaren.',
     acts: ['Töpferei', 'Palmwedel-Flechtwaren', 'Traditionelles Tischlerhandwerk', 'Bildende Kunst', 'Volksdarbietungen'],
   },
 };

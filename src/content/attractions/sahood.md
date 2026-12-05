@@ -12,7 +12,7 @@ title_de: "Sahood-Palast"
 kicker_de: "Historische Stätte"
 summary_de: "Eine mächtige Wehranlage mit sieben Türmen im Herzen von Al-Mubarraz und Bestandteil der UNESCO-Welterbestätte Oase Al-Ahsa."
 area_de: "Zentrum von Al-Mubarraz – Al-Ahsa"
-body_de: "Der Sahood-Palast (Qasr Sahood) erhebt sich im Herzen von Al-Mubarraz: eine mächtige Festung von rund 10.000 Quadratmetern, deren sechs Meter hohe Mauern von sieben Wachtürmen gesichert werden und einst von einem Wehrgraben umgeben waren. Errichtet im späten 12. Jahrhundert nach der Hidschra, erlebte sie Kapitel des Widerstands Al-Ahsas gegen den Feldzug Ali Paschas. Innerhalb ihrer Mauern vereinte die Anlage eine Moschee, einen Brunnen, Lagerräume, Unterkünfte für Soldaten und Ställe und bot der Stadtbevölkerung in Zeiten der Belagerung Schutz. Von der Heritage Commission restauriert, ist sie heute einer der zwölf Bestandteile der Stätte Oase Al-Ahsa, die 2018 in die Welterbeliste der UNESCO aufgenommen wurde."
+body_de: "Der Sahood-Palast (Qasr Sahood) erhebt sich im Herzen von Al-Mubarraz: eine mächtige Festung von rund 10.000 Quadratmetern, deren sechs Meter hohe Mauern von sieben Wachtürmen gesichert werden und einst von einem Wehrgraben umgeben waren. Errichtet im späten 12. Jahrhundert nach der Hidschra, erlebte sie Kapitel des Widerstands Al-Ahsas gegen den Feldzug Ali Paschas. Innerhalb ihrer Mauern vereinte die Anlage eine Moschee, einen Brunnen, Lagerräume, Unterkünfte für Soldaten und Ställe und bot der Stadtbevölkerung in Zeiten der Belagerung Schutz. Die Kommission für Kulturerbe hat sie restauriert; heute ist sie einer der zwölf Bestandteile der Stätte Oase Al-Ahsa, die 2018 in die Welterbeliste der UNESCO aufgenommen wurde."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 1 بدرجة 91/100 (2026-09-05، السجل في ru-translation/memory/scores.csv)
 title_ru: "Дворец Сахуд"
 kicker_ru: "Историческая достопримечательность"
@@ -45,6 +45,8 @@ featured: false
 order: 11
 answer: "قصر صاهود قلعة حربية ضخمة تتوسط مدينة المبرز، بأسوار ترتفع ستة أمتار تحرسها سبعة أبراج مراقبة، ويعود بناؤها إلى أواخر القرن الثاني عشر الهجري. رمّمتها هيئة التراث، وهي أحد المكونات الاثني عشر لموقع واحة الأحساء المسجل في قائمة اليونسكو للتراث العالمي عام 2018."
 answer_en: "Sahood Palace is a fortress at the heart of Al-Mubarraz, built in the late twelfth century AH, its six-metre walls guarded by seven watchtowers. Restored by the Heritage Commission, it is one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site (2018)."
+answer_ru: "Дворец Сахуд — крепость в центре Эль-Мубарраза, построенная в конце XII века хиджры; ее шестиметровые стены охраняют семь сторожевых башен. Крепость отреставрировала Комиссия по наследию, и сегодня это один из двенадцати компонентов объекта «Оазис Аль-Ахса», который в 2018 году внесли в Список всемирного наследия ЮНЕСКО."
+answer_de: "Der Sahood-Palast in Al-Mubarraz ist eine Festung aus dem späten 12. Jahrhundert nach der Hidschra, mit sechs Meter hohen Mauern und sieben Wachtürmen. Die Kommission für Kulturerbe hat die Festung restauriert. Heute ist sie einer der zwölf Bestandteile der UNESCO-Welterbestätte Oase Al-Ahsa (2018)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة حقل unesco (مكوّن في موقع اليونسكو).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
 seo:
@@ -53,6 +55,8 @@ seo:
   benefit: unesco
 description: "قصر صاهود قلعة حربية ضخمة تتوسط مدينة المبرز، بأسوار ترتفع ستة أمتار تحرسها سبعة أبراج مراقبة، ويعود بناؤها إلى أواخر القرن الثاني عشر الهجري."
 description_en: "Sahood Palace is a fortress at the heart of Al-Mubarraz, built in the late twelfth century AH, its six-metre walls guarded by seven watchtowers."
+description_ru: "Дворец Сахуд — крепость в центре Эль-Мубарраза, построенная в конце XII века хиджры; ее шестиметровые стены охраняют семь сторожевых башен."
+description_de: "Der Sahood-Palast in Al-Mubarraz ist eine Festung aus dem späten 12. Jahrhundert nach der Hidschra, mit sechs Meter hohen Mauern und sieben Wachtürmen."
 district: mubarraz
 location: { lat: 25.413828, lng: 49.58326 }
 sameAs:

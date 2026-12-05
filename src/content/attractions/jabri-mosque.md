@@ -50,6 +50,7 @@ seo:
   benefit: free
 description: "جامع من عهد دولة الجبور في حي الكوت. بُني من الطين والأحجار الجيرية، ويتميز بتقاطع أقبيته وتعدد أروقته وقبابه، وله مئذنة أسطوانية."
 description_en: "A Jabrid-era mosque in the Al-Koot district, alive with worshippers since the fifteenth century. Raised in mud and limestone."
+description_de: "Im Al-Koot-Viertel, dem ältesten Teil des historischen Hofuf, steht unweit von Qasr Ibrahim (dem Ibrahim-Palast) die Al-Jabri-Moschee."
 featured: false
 order: 20
 practical:

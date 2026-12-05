@@ -1,5 +1,8 @@
-// مولَّد من ru-translation/output/emergency/judge-amend.json (92، APPROVE) — لا يُحرَّر يدوياً؛
-// أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
+// Sources (no generator in tools/; a regeneration must merge all three, or C28 fails on the embassy section):
+//   ru-translation/output/emergency/judge-amend.json (92، APPROVE) — the page;
+//   ru-translation/output/seo-geo-ru-2026-12/hub-answers/ru-final.json — coreH and the what-to-say heading;
+//   ru-translation/output/seo-geo-ru-2026-12/russian-traveller/ru-final.json — the russia-embassy section.
+// لا يُحرَّر يدوياً؛ أي تعديل يمرّ بخط ru-translation-pipeline ثم يُعاد التطبيق.
 import type { EmergencyPage } from './emergency';
 
 export const EMERGENCY_RU: EmergencyPage = {
@@ -15,7 +18,7 @@ export const EMERGENCY_RU: EmergencyPage = {
     "Visit Al-Ahsa — независимый туристический путеводитель. Электронная почта сайта, его WhatsApp и консультант Бюльбюль не предназначены для сообщений об экстренных ситуациях."
   ],
   "call": "Позвонить",
-  "coreH": "Основные номера экстренных служб",
+  "coreH": "Какие номера экстренных служб действуют в Аль-Ахсе?",
   "coreHead": [
     "Ситуация",
     "Номер",
@@ -72,7 +75,7 @@ export const EMERGENCY_RU: EmergencyPage = {
   "sections": [
     {
       "id": "what-to-say",
-      "h": "Что сказать, когда вы звоните",
+      "h": "Что сказать, когда вы звоните в экстренную службу?",
       "steps": [
         {
           "lead": "Сначала местоположение",
@@ -270,6 +273,33 @@ export const EMERGENCY_RU: EmergencyPage = {
         {
           "lead": "Потерялись вещи, но опасности нет:",
           "text": "начните со стойки регистрации отеля, охраны или транспортной компании и дайте четкое описание, время потери и способ связаться с вами."
+        }
+      ]
+    },
+    {
+      "id": "russia-embassy",
+      "h": "Гражданам России: посольство в Эр-Рияде",
+      "paras": [
+        {
+          "lead": "Посольство Российской Федерации в Королевстве Саудовская Аравия",
+          "text": "находится в Эр-Рияде; в его консульский округ входит Восточная провинция, где расположена Аль-Ахса. Адрес: 11693, Эр-Рияд, Рахмания, ул. аль-Васити, д. 13."
+        },
+        {
+          "lead": "Телефон экстренной связи:",
+          "text": "+966 59 282 73 65."
+        },
+        {
+          "lead": "Телефоны посольства:",
+          "text": "+966-11-481-18-75, +966-11-481-14-32. Консульский отдел: +966-11-481-18-44, consulksa@mail.ru; прием по воскресеньям, вторникам и четвергам, 10:00–13:00."
+        },
+        {
+          "text": "По данным Консульского департамента МИД России на 2 декабря 2026 года. Контакты могут измениться, поэтому перед обращением сверьтесь с официальной страницей."
+        }
+      ],
+      "src": [
+        {
+          "label": "Консульский департамент МИД России: консульские учреждения России в Саудовской Аравии",
+          "href": "https://www.kdmid.ru/docs/saudi-arabia/russian-consular-offices/"
         }
       ]
     }

@@ -24,7 +24,7 @@ galleryTitle_de: "Fotos früherer Ausgaben"
 # الحقول الروسية: دفعة palm-village-page (معتمدة 93/100، 2026-10-20)
 title_ru: "Пальмовая деревня"
 kicker_ru: "Сезонные впечатления"
-summary_ru: "Сезонная площадка среди пальмовых рощ оазиса, которую организуют Управление по развитию Аль-Ахсы и муниципалитет Аль-Ахсы: финиковые лавки, рестораны и кафе, павильоны ремёсел и Музей пальмы."
+summary_ru: "Сезонная площадка среди пальмовых рощ оазиса, которую организуют Управление по развитию Аль-Ахсы и муниципалитет Аль-Ахсы: финиковые лавки, рестораны и кафе, павильоны ремесел и Музей пальмы."
 body_ru: "«Пальмовая деревня» — сезонная площадка среди пальмовых рощ оазиса Аль-Ахса, которую организуют Управление по развитию Аль-Ахсы и муниципалитет Аль-Ахсы. Деревня посвящена пальме и всему, что с ней связано: финикам и множеству продуктов из них, фермерам, которые ухаживают за пальмами, и изделиям, которые плетут из пальмовых листьев. Здесь в одном месте можно и купить, и попробовать, и познакомиться с местным наследием. Посещение складывается в маршрут из нескольких остановок, и каждый выбирает то, что ему интересно и на что хватает времени.\n\nСтарт проекту в декабре 2024 года дал принц Сауд ибн Наиф ибн Абдул-Азиз, эмир Восточной провинции: проект задуман как постоянная инфраструктура для продукции из пальм и фиников и сопутствующих мероприятий. Принц Сауд ибн Талал ибн Бадр, губернатор мухафазы (административного округа) Аль-Ахса, открыл деревню вечером во вторник, 22 апреля 2025 года; её площадь тогда превышала 50 000 квадратных метров. Первый выпуск совпал с Годом народных ремёсел 2025, и на площадке работала зона для ремесленников и мастер-классов. Организаторы ожидали около 5 000 посетителей в день — это оценка, названная на открытии, а не данные о реальной посещаемости.\n\nВторой выпуск открылся 27 января 2026 года под патронажем эмира Восточной провинции; открытие провёл его заместитель принц Сауд ибн Бандар ибн Абдул-Азиз в присутствии губернатора мухафазы Аль-Ахса. Выпуск продлился два месяца. На 90 000 квадратных метров разместились 21 лавка с финиками и продуктами из них, 19 ресторанов и кафе, 5 лавок с сельской продукцией Аль-Ахсы и 7 павильонов с ремесленными изделиями из пальмы. В программу вошли Музей пальмы, посвящённый сортам пальм и фиников и их истории, интерактивный театр, народное творчество и занятия для детей, а также дома культуры, где были представлены искусство, литература, ремёсла и народное наследие. Эти цифры относятся ко второму выпуску; от выпуска к выпуску состав объектов может меняться.\n\nНовый выпуск пройдёт со среды 11 ноября 2026 года по воскресенье 28 февраля 2027 года. Деревня открыта ежедневно с 16:00 до 24:00. Место у деревни постоянное — район Мухайрис в Эль-Мубарразе; ссылка на карту — в карточке «Практическая информация». На неспешную прогулку заложите два-три часа, а в финиковых лавках перед покупкой расспросите продавцов о сорте, происхождении и способе хранения.\n\nВход по билету. Забронируйте его заранее на день визита на официальной странице бронирования (ссылка на этой странице): от 10 саудовских риялов (SAR) с воскресенья по среду и от 15 SAR с четверга по субботу."
 area_ru: "Район Мухайрис, Эль-Мубарраз"
 galleryTitle_ru: "Фото прошлых выпусков"
@@ -84,20 +84,28 @@ practical:
   - { label: "ساعات الزيارة", value: "يومياً 4 م – 12 منتصف الليل", label_en: "Hours", value_en: "Daily 4 pm – 12 midnight", label_zh: "开放时间", value_zh: "每日 16:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr", label_ru: "Часы работы", value_ru: "Ежедневно 16:00–24:00", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00", source: "صفحة حجز التذاكر الرسمية (واحة للفعاليات)", source_en: "Official ticket booking page (Waha Events)", verifiedAt: "2026-11-26", nextReview: "2027-03-01", verified: true }
   - { label: "المنظّمون", value: "هيئة تطوير الأحساء وأمانة الأحساء", label_en: "Organisers", value_en: "Al-Ahsa Development Authority and Al-Ahsa Municipality", label_zh: "主办单位", value_zh: "哈萨发展管理局、哈萨市政局", label_de: "Veranstalter", value_de: "Al-Ahsa-Entwicklungsbehörde und Kommunalverwaltung von Al-Ahsa", label_ru: "Организаторы", value_ru: "Управление по развитию Аль-Ахсы, муниципалитет Аль-Ахсы", label_ur: "منتظمین", value_ur: "الاحساء کی ترقی کا ادارہ، الاحساء کی بلدیہ", label_tr: "Düzenleyenler", value_tr: "El-Ahsa Geliştirme Kurumu ve El-Ahsa Belediyesi", source: "تأكيد فريق زوروا الأحساء", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-10-19", verified: true }
   - { label: "الرسوم", value: "من 10 ريالات (الأحد – الأربعاء) ومن 15 ريالاً (الخميس – السبت)، بحجز مسبق", label_en: "Fees", value_en: "From SAR 10 (Sunday – Wednesday) and from SAR 15 (Thursday – Saturday), booked in advance", label_zh: "费用", value_zh: "周日至周三 10 沙特里亚尔起，周四至周六 15 沙特里亚尔起，需提前预订", label_de: "Eintritt", value_de: "Ab 10 SAR (Sonntag – Mittwoch) und ab 15 SAR (Donnerstag – Samstag), mit Vorabbuchung", label_ru: "Стоимость входа", value_ru: "От 10 SAR (с воскресенья по среду) и от 15 SAR (с четверга по субботу), билет нужно бронировать заранее", label_ur: "فیس", value_ur: "اتوار سے بدھ تک 10 سعودی ریال سے اور جمعرات سے ہفتہ تک 15 ریال سے، پہلے سے محفوظ کرانے پر", label_tr: "Ücretler", value_tr: "Pazar–çarşamba günleri 10 Suudi riyalinden (SAR), perşembe–cumartesi günleri 15 SAR'dan başlayan fiyatlarla; biletler önceden alınır", source: "صفحة حجز التذاكر الرسمية (واحة للفعاليات)", source_en: "Official ticket booking page (Waha Events)", verifiedAt: "2026-11-07", nextReview: "2027-03-01", verified: true }
-answer: "قرية النخيل وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة، تجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، والدخول بتذاكر تُحجز مسبقاً."
-answer_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the oasis palms, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. Its new edition runs 11 November 2026 – 28 February 2027, with advance tickets."
+answer: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز، تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وتجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
+answer_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa, organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
+answer_ru: "«Пальмовая деревня» в Эль-Мубарразе — сезонная площадка с финиковыми лавками, ресторанами и кафе, павильонами ремесел и Музеем пальмы; ее организуют Управление по развитию Аль-Ахсы и муниципалитет Аль-Ахсы. Сезон: с 11 ноября по 28 февраля 2027 года; билеты от 10 саудовских риялов (SAR) бронируют заранее."
+answer_de: "Das Palmendorf in Al-Mubarraz (Al-Ahsa) ist ein saisonales Ausflugsziel mit Dattelläden, Restaurants, Cafés, Handwerker-Pavillons und dem Palmenmuseum. Die neue Ausgabe läuft vom 11. November 2026 bis zum 28. Februar 2027; geöffnet ist täglich 16:00–24:00 Uhr. Buchen Sie Tickets ab 10 Saudi-Riyal (SAR) im Voraus."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة دليل الزيارة (لا بند مواعيد أو رسوم يصلح دليلاً للفائدة).
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
-# <title> يدوي (ar/en): أبرز استعلام عضوي «قرية النخيل الأحساء» وأسئلة التذاكر والمواعيد والموقع، وكلها في الصفحة: زر الحجز وبند الرسوم، وبند المواعيد، ورابط الموقع؛
-# والصفحة تسمّي الدورة «النسخة» / "edition". بلا أسعار في العنوان.
-seoTitle: "قرية النخيل في الأحساء: التذاكر ومواعيد النسخة والموقع"
-seoTitle_en: "Palm Village in Al-Ahsa: Tickets, Edition Dates & Location"
+# <title> يدوي (ar/en): أبرز الاستعلامات العضوية «قرية النخيل الأحساء» و«قرية النخيل المبرز» و«حجز/تذاكر قرية النخيل» ومواعيدها،
+# وكلها في الصفحة: المكان في area والمتن، وزر الحجز وبند الرسوم، وبندا المواعيد وساعات الزيارة. بلا أسعار في العنوان.
+seoTitle: "قرية النخيل في المبرز بالأحساء: حجز التذاكر والمواعيد"
+seoTitle_en: "Palm Village in Al-Mubarraz, Al-Ahsa: Tickets, Dates & Hours"
 seo:
   place: "المبرز"
   place_en: "Al-Mubarraz"
   benefit: guide
-description: "قرية النخيل وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة، تجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية."
-description_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the oasis palms."
+description: "قرية النخيل وجهة موسمية في حي محيرس بالمبرز. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات."
+description_en: "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10."
+description_de: "Das Palmendorf in Al-Mubarraz (Al-Ahsa) ist ein saisonales Ausflugsziel mit Dattelläden, Restaurants, Cafés, Handwerker-Pavillons und dem Palmenmuseum."
+# After the palm-village event edition ends (events.ts endISO), answer/description/seoTitle above are
+# withdrawn: the description becomes the pair below (summary, and the first sentence of body_en) and the
+# title the composed one from seo.
+offSeasonDescription: "وجهة موسمية تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وسط نخيل الواحة: متاجر تمور ومطاعم ومقاهٍ وأجنحة حرف ومتحف النخلة."
+offSeasonDescription_en: "Palm Village is a seasonal destination organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality amid the palm groves of the Al-Ahsa Oasis."
 faq:
   - q: "متى تقام النسخة الجديدة من قرية النخيل؟"
     a: "من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027، والتذاكر تُحجز مسبقاً عبر صفحة الحجز الرسمية. وتستقبل الزوار يومياً من 4 عصراً حتى منتصف الليل."
@@ -207,7 +215,7 @@ faq:
 
 ## النسخة الجديدة: 11 نوفمبر 2026 – 28 فبراير 2027
 
-**تقام النسخة الجديدة من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027**، وتستقبل
+**تقام [النسخة الجديدة من الأربعاء 11 نوفمبر 2026 إلى الأحد 28 فبراير 2027](/فعاليات/قرية-النخيل/)**، وتستقبل
 زوارها يومياً من 4 عصراً حتى منتصف الليل. تقام القرية في موقع ثابت
 بحي محيرس في المبرز، ورابطه على الخريطة في بطاقة الزيارة.
 

@@ -22,8 +22,11 @@ const ORG_DESC: Record<Lang, string> = {
   ar: 'مبادرة مستقلة: دليل سياحي رقمي عن محافظة الأحساء في السعودية — ليست جهة حكومية ولا تمثل أي هيئة رسمية.',
   en: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
   zh: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
-  de: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
-  ru: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
+  // German: the footer line every de page already shows (ui foot.independence), reused verbatim as for ru.
+  de: useTranslations('de')('foot.independence'),
+  // Russian: the independence line every ru page already shows in its footer (ui foot.independence),
+  // reused verbatim so the Organization description matches the visible text.
+  ru: useTranslations('ru')('foot.independence'),
   ur: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
   tr: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
 };
@@ -42,11 +45,14 @@ export const ORG_SOCIAL: readonly OrgSocial[] = [
 ];
 /** المعبّأ رابطه فقط، بالترتيب نفسه. */
 export const orgSocialLinks = (): OrgSocial[] => ORG_SOCIAL.filter((p) => p.url.trim() !== '');
+/** The brand's other-language name plus the domain: shared by Organization and WebSite. */
+const brandAltNames = (lang: Lang): string[] =>
+  lang === 'ar' ? ['Visit Al-Ahsa', 'visit-alahsa.com'] : ['زوروا الأحساء', 'visit-alahsa.com'];
 export const orgNode = (lang: Lang) => ({
   '@type': 'Organization',
   '@id': ORG_ID,
   name: brandName(lang),
-  alternateName: lang === 'ar' ? ['Visit Al-Ahsa', 'visit-alahsa.com'] : ['زوروا الأحساء', 'visit-alahsa.com'],
+  alternateName: brandAltNames(lang),
   description: ORG_DESC[lang],
   url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`,
@@ -60,6 +66,7 @@ export const websiteNode = (lang: Lang) => ({
   '@type': 'WebSite',
   '@id': `${SITE}/#website`,
   name: brandName(lang),
+  alternateName: brandAltNames(lang),
   url: `${SITE}/`,
   publisher: { '@id': ORG_ID },
 });

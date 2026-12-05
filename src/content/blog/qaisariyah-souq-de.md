@@ -1,6 +1,7 @@
 ---
 title: "Der Qaisariyah-Souk in Al-Ahsa: Geschichte, Brand und Name"
 description: "Die Geschichte des Qaisariyah-Souks in Hofuf (Al-Ahsa), wie die Quellen sie erzählen: wann er erbaut und wann er erneuert wurde, wie er 2001 brannte und neu entstand, was ihn mit der Welterbeliste verbindet und woher sein Name kommt."
+seoDescription: "Die Geschichte des Qaisariyah-Souks in Hofuf (Al-Ahsa) nach den Quellen: Bau und Erneuerung, der Brand von 2001, die Welterbeliste und die Herkunft des Namens."
 lang: de
 key: qaisariyah-souq
 slug: "qaisariyah-souq-history"
@@ -12,9 +13,9 @@ faq:
   - q: "Wann wurde der Qaisariyah-Souk in Hofuf erbaut?"
     a: "Die Saudi Press Agency (SPA) gibt an, der Bau des Qaisariyah-Souks gehe auf das Jahr 1238 nach der Hidschra (1822 n. Chr.) zurück, „nach dem, was einige Quellen überliefern“; den Gouverneur von Al-Ahsa zitiert sie mit der Aussage, die Geschichte des Souks reiche mehr als 200 Jahre zurück. Die älteste Beschreibung des Souks, die wir gefunden haben, stammt von dem Reisenden Palgrave, der über seine Reise von 1862 bis 1863 schrieb; laut der ICOMOS-Evaluierung wurde der Souk dann zwischen 1917 und 1923 erneuert."
   - q: "Wo liegt der Qaisariyah-Souk, und wie viele Geschäfte hat er?"
-    a: "Der Qaisariyah-Souk liegt im Al-Rifaa-Viertel im Zentrum der Stadt Hofuf in Al-Ahsa. Nach Angaben der Saudi Press Agency (SPA) hat er 14 Eingangstore und beherbergt mehr als 422 Geschäfte."
+    a: "Der Qaisariyah-Souk liegt im Al-Rifaa-Viertel im Zentrum der Stadt Hofuf in Al-Ahsa. Nach Angaben der Saudi Press Agency (SPA) hat er 14 Eingangstore und beherbergt rund 422 Geschäfte."
   - q: "Steht der Qaisariyah-Souk auf der Welterbeliste?"
-    a: "In die Welterbeliste aufgenommen ist die Al-Ahsa-Oase als Ganzes. Ihre Aufnahme wurde am 29. Juni 2018 bekannt gegeben; die Oase besteht aus zwölf Bestandteilen. Der Qaisariyah-Souk ist eine ihrer Sehenswürdigkeiten: Der Beschluss des Welterbekomitees nennt ihn namentlich als Beispiel für die traditionellen historischen Souks der Oase."
+    a: "In die Welterbeliste aufgenommen ist die Al-Ahsa-Oase als Ganzes. Ihre Aufnahme wurde am 29. Juni 2018 bekannt gegeben; die Oase besteht aus zwölf Bestandteilen. Der Qaisariyah-Souk ist einer dieser zwölf Bestandteile, und der Beschluss des Welterbekomitees nennt ihn namentlich als Beispiel für die traditionellen historischen Souks der Oase."
   - q: "Was bedeutet der Name „Qaisariyah“?"
     a: "Laut der Encyclopaedia of Islam ist das Wort „Qaisariyah“ griechischen Ursprungs; es ist die Kurzform einer Wendung mit der Bedeutung „der kaiserliche Markt“ und bezeichnet öffentliche Gebäude, die als Arkaden mit Läden, Werkstätten und Lagerräumen angelegt sind. Denselben Namen trugen Souks in Kairo, Fès und Granada."
 ---
@@ -25,7 +26,7 @@ Doch der Souk, durch den Sie heute gehen, wurde neu erbaut – nach einem Brand,
 
 ## Wo liegt der Qaisariyah-Souk?
 
-Der [Qaisariyah-Souk](/de/attractions/qaisariyah/) liegt im [Al-Rifaa-Viertel von Hofuf](https://www.spa.gov.sa/1880556); die SPA verortet ihn im Zentrum der Stadt, auf der Westseite des Viertels. Die Agentur gibt an, der Souk habe [14 Eingangstore und beherberge mehr als 422 Geschäfte](https://www.spa.gov.sa/N2238945).
+Der [Qaisariyah-Souk](/de/attractions/qaisariyah/) liegt im [Al-Rifaa-Viertel von Hofuf](https://www.spa.gov.sa/1880556); die SPA verortet ihn im Zentrum der Stadt, auf der Westseite des Viertels. Die Agentur gibt an, der Souk habe [14 Eingangstore](https://www.spa.gov.sa/N2238945) und [beherberge rund 422 Geschäfte](https://www.spa.gov.sa/1880556).
 
 ## Wann wurde der Qaisariyah-Souk erbaut?
 
@@ -47,13 +48,15 @@ In einem 1926 erschienenen Buch beschrieb R. E. Cheesman in Hofuf [eine lange ne
 
 ## Was sind die „Kabank“-Türen der Läden im Qaisariyah-Souk?
 
-Wie die SPA berichtet, erwähnen Historiker ein kleines Detail. Es lohnt sich, im Qaisariyah-Souk mit eigenen Augen danach zu suchen. Die Türen der Läden heißen „Kabank“ (كبنك), und jede Tür besteht aus drei Teilen. Auf zwei davon sitzt der Händler, und in sie stellt er einen Korb aus Palmwedeln, „Quffa“ genannt, um Reis und Kaffee aufzubewahren; der dritte Teil wird nach oben gehoben.
+Wie die SPA berichtet, erwähnen Historiker ein kleines Detail der Läden im Qaisariyah-Souk: Die Ladentüren heißen „Kabank“ (كبنك), und jede Tür besteht aus drei Teilen. Auf zwei davon sitzt der Händler, und in sie stellt er einen Korb aus Palmwedeln, „Quffa“ genannt, um Reis und Kaffee aufzubewahren; der dritte Teil wird nach oben gehoben.
 
 ## Der Brand im Qaisariyah-Souk 2001 und der Wiederaufbau
 
-Die Zeitung Al-Jazirah berichtete in ihrer Ausgabe vom Freitag, dem 19. Oktober 2001, [am Donnerstagmorgen sei in der Qaisariyah ein Brand ausgebrochen](https://www.al-jazirah.com/2001/20011019/ln31.htm), der mehr als 80 % ihrer Geschäfte vernichtet habe. Der Zeitung zufolge begann der Brand gegen 5:40 Uhr auf der Südseite des Souks und breitete sich dann bis zur Nordseite aus.
+Die saudische Zeitung Al-Jazirah berichtete in ihrer Ausgabe vom Freitag, dem 19. Oktober 2001, [am Donnerstagmorgen sei in der Qaisariyah ein Brand ausgebrochen](https://www.al-jazirah.com/2001/20011019/ln31.htm), der mehr als 80 % ihrer Geschäfte vernichtet habe. Der Zeitung zufolge begann der Brand gegen 5:40 Uhr auf der Südseite des Souks und breitete sich dann bis zur Nordseite aus.
 
-Im selben Bericht beschrieb Al-Jazirah die Qaisariyah, die gebrannt hatte, als einen Bau aus Lehm mit Dächern aus Palmstämmen.
+Im selben Bericht beschrieb die Zeitung die Qaisariyah, die gebrannt hatte, als einen Bau aus Lehm mit Dächern aus Palmstämmen.
+
+Diese Beschreibungen stammen aus verschiedenen Zeiten: Palgrave schrieb vor der Erneuerung, Cheesman beschrieb danach die Kolonnade des „neuen Basars“, und die Zeitung beschrieb den Souk, der 2001 brannte. Eine Quelle, die die beiden letzten Beschreibungen miteinander verbindet, haben wir nicht gefunden.
 
 Dann entstand der Souk neu. Saudipedia hält fest, der Qaisariyah-Souk sei „in seinem traditionellen Baustil“ [neu erbaut](https://saudipedia.com/ar/سوق-القيصرية-التاريخي) worden, und seine Gestaltung habe man bewahrt.
 
@@ -63,7 +66,7 @@ Im Februar 2026 wurde im Qaisariyah-Souk das Festival „Layali Al-Qaisariyah 20
 
 ## Steht der Qaisariyah-Souk auf der Welterbeliste?
 
-In die Liste aufgenommen ist die Al-Ahsa-Oase als Ganzes, nicht der Souk allein. Am 29. Juni 2018 wurde [in Manama die Aufnahme der Al-Ahsa-Oase](https://www.spa.gov.sa/w712214) in die Welterbeliste bekannt gegeben; die Oase kam als fünfte saudische Stätte auf diese Liste. [Der Beschluss des Welterbekomitees](https://whc.unesco.org/en/decisions/7129) nimmt die „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“ auf und hält fest, dass sie aus zwölf Bestandteilen besteht.
+In die Liste aufgenommen ist die Al-Ahsa-Oase als Ganzes, nicht der Souk allein. Am 29. Juni 2018 wurde [in Manama die Aufnahme der Al-Ahsa-Oase](https://www.spa.gov.sa/w712214) in die Welterbeliste bekannt gegeben; die Oase kam als fünfte saudische Stätte auf diese Liste. [Der Beschluss des Welterbekomitees](https://whc.unesco.org/en/decisions/7129) nimmt die „Oase Al-Ahsa, eine sich entwickelnde Kulturlandschaft“ auf und hält fest, dass sie aus zwölf Bestandteilen besteht. Laut der ICOMOS-Evaluierung ist [der Qaisariyah-Souk einer dieser Bestandteile](https://whc.unesco.org/document/168727).
 
 Der Beschluss erwähnt den Souk namentlich: Wo der Beschluss aufzählt, worauf die Integrität der Stätte beruht, nennt er die traditionellen historischen Souks und führt als Beispiel die Qaisariyah in Hofuf an. Die SPA zählt den Souk zu den Sehenswürdigkeiten, mit denen sich die Oase für die Liste qualifizierte, neben der [Amiriah-Schule](/de/attractions/ameeriah/), der [Jawatha-Moschee](/de/attractions/jawatha-mosque/), [Qasr Ibrahim](/de/attractions/qasr-ibrahim/) (dem Ibrahim-Palast) und [Bayt Al-Bay'ah](/de/attractions/baiah/).
 
@@ -98,30 +101,29 @@ Beide Souks brannten und wurden wiederaufgebaut. Gemeinsam sind ihnen der Name u
 ## Vor Ihrem Besuch im Qaisariyah-Souk
 
 - **Die Öffnungszeiten ändern sich.** Den aktuellen Stand finden Sie auf der [Seite des Qaisariyah-Souks](/de/attractions/qaisariyah/). Sehen Sie dort nach, bevor Sie aufbrechen, vor allem freitags: Dann gelten andere Zeiten als an den übrigen Wochentagen.
-- **Suchen Sie die „Kabank“-Türen.** Stellen Sie sich vor die Tür eines Ladens, betrachten Sie ihre drei Teile und denken Sie daran, dass zwei davon der Sitz des Händlers sind.
 - **Lassen Sie Ihren Tag im Souk ausklingen.** Die Route „[Ein Tag in Al-Ahsa](/de/blog/one-day-in-al-ahsa/)“ legt den Qaisariyah-Souk auf den Abend, und die Route „[48 Stunden in Al-Ahsa](/de/blog/48-hours-in-al-ahsa/)“ beschließt dort ihren ersten Tag.
 - **Wenn Sie zum Einkaufen kommen**, lesen Sie vor Ihrem Besuch unseren Artikel „[Was kauft man in Al-Ahsa?](/de/blog/al-ahsa-souvenirs-guide/)“ und öffnen Sie die [Karte der Sehenswürdigkeiten](/de/map/), um zu sehen, was in der Nähe des Souks liegt.
 
 ## Fazit
 
-- Der Qaisariyah-Souk liegt im Al-Rifaa-Viertel im Zentrum von Hofuf in Al-Ahsa; er hat 14 Tore und beherbergt mehr als 422 Geschäfte.
+- Der Qaisariyah-Souk liegt im Al-Rifaa-Viertel im Zentrum von Hofuf in Al-Ahsa; er hat 14 Tore und beherbergt rund 422 Geschäfte.
 - Sein Bau geht auf das Jahr 1238 n. H. (1822 n. Chr.) zurück, „nach dem, was einige Quellen überliefern“, wie die SPA schreibt; die älteste Beschreibung, die wir gefunden haben, stammt von Palgrave, der über seine Reise von 1862 bis 1863 schrieb.
-- Laut der ICOMOS-Evaluierung wurde er zwischen 1917 und 1923 erneuert; 2001 brannte er und wurde dann in seinem traditionellen Stil neu erbaut.
-- Er ist eine der Sehenswürdigkeiten der Al-Ahsa-Oase, die seit 2018 auf der Welterbeliste steht; aufgenommen ist die Oase, nicht der Souk allein.
+- Laut der ICOMOS-Evaluierung wurde er zwischen 1917 und 1923 erneuert; 2001 vernichtete ein Brand den größten Teil des Souks, und danach wurde er in seinem traditionellen Stil neu erbaut.
+- Er ist einer der zwölf Bestandteile der Al-Ahsa-Oase, die seit 2018 auf der Welterbeliste steht; aufgenommen ist die Oase, nicht der Souk allein.
 - Sein Name ist laut der Encyclopaedia of Islam griechischen Ursprungs, und Souks in Kairo, Fès und Granada trugen ihn.
 
-Ein Souk, der brannte, dann neu entstand und in dem bis heute gehandelt wird.
+Ein Souk, größtenteils vom Brand vernichtet und dann neu entstanden, in dem bis heute gehandelt wird.
 
 ## Quellen
 
 1. Die Aussage des Gouverneurs von Al-Ahsa, die Geschichte des Souks reiche mehr als 200 Jahre zurück, wie die SPA sie zitiert, sowie das Festival „Layali Al-Qaisariyah 2026“ und seine Veranstalter (Meldung vom 4. Februar 2026). [Saudi Press Agency](https://www.spa.gov.sa/N2504544)
-2. Die Lage des Souks im Al-Rifaa-Viertel, die Aussage der Historiker, er habe im 19. Jahrhundert bestanden, und die „Kabank“-Türen. [Saudi Press Agency](https://www.spa.gov.sa/1880556)
-3. Die Lage des Souks im Zentrum von Hofuf, die Zahl seiner Tore und Geschäfte und das Jahr seiner Erbauung „nach dem, was einige Quellen überliefern“ (Meldung vom 7. Januar 2025). [Saudi Press Agency](https://www.spa.gov.sa/N2238945)
+2. Die Lage des Souks im Al-Rifaa-Viertel, die Zahl seiner Geschäfte (rund 422), die Aussage der Historiker, er habe im 19. Jahrhundert bestanden, und die „Kabank“-Türen. [Saudi Press Agency](https://www.spa.gov.sa/1880556)
+3. Die Lage des Souks im Zentrum von Hofuf, die Zahl seiner Tore und das Jahr seiner Erbauung „nach dem, was einige Quellen überliefern“ (Meldung vom 7. Januar 2025). [Saudi Press Agency](https://www.spa.gov.sa/N2238945)
 4. Palgraves Beschreibung der Qaisariyah, ihrer Waren und ihrer Umgebung sowie seine Verwunderung über den Namen. W. G. Palgrave, „Narrative of a Year's Journey through Central and Eastern Arabia (1862-63)“, Macmillan, 1865, Bd. 2, S. 150. [Internet Archive](https://archive.org/download/narrativeofyears02palg/narrativeofyears02palg_djvu.txt)
 5. Zwemers Beschreibung von „Kaisariyeh oder Basar von Hofhoof“ und den Waren dort. S. M. Zwemer, „Arabia: The Cradle of Islam“, Fleming H. Revell, 1900, S. 114. [Internet Archive](https://archive.org/download/arabiacradleofis00zwem/arabiacradleofis00zwem_djvu.txt)
-6. Die Erneuerung der Qaisariyah zwischen 1917 und 1923. ICOMOS-Evaluierung der Nominierung der Al-Ahsa-Oase, 2018 (PDF-Datei). [UNESCO-Welterbezentrum](https://whc.unesco.org/document/168727)
+6. Die Erneuerung der Qaisariyah zwischen 1917 und 1923 sowie der Souk als einer der Bestandteile der Oase. ICOMOS-Evaluierung der Nominierung der Al-Ahsa-Oase, 2018 (PDF-Datei). [UNESCO-Welterbezentrum](https://whc.unesco.org/document/168727)
 7. Cheesmans Beschreibung der neuen Kolonnade und des „neuen Basars“. R. E. Cheesman, „In Unknown Arabia“, Macmillan, 1926, S. 73. [Internet Archive](https://archive.org/download/in.ernet.dli.2015.498934/2015.498934.in-unknown_djvu.txt)
-8. Die Baustoffe des alten Baus und der Bericht über den Brand in der Ausgabe vom Freitag, dem 19. Oktober 2001. [Zeitung Al-Jazirah](https://www.al-jazirah.com/2001/20011019/ln31.htm)
+8. Die Baustoffe des alten Baus und der Bericht über den Brand in der Ausgabe vom Freitag, dem 19. Oktober 2001. [Saudische Zeitung Al-Jazirah](https://www.al-jazirah.com/2001/20011019/ln31.htm)
 9. Der Wiederaufbau des Souks in seinem Stil, nachdem er 1422 n. H. (2001 n. Chr.) gebrannt hatte, und das Kunsthandwerk des Souks. [Saudipedia](https://saudipedia.com/ar/سوق-القيصرية-التاريخي)
 10. Der Preis für architektonisches Erbe der Organisation Arabischer Städte (Meldung vom 16. Mai 2017). [Saudi Press Agency](https://www.spa.gov.sa/w404462?lang=ar&newsid=1630351)
 11. Die Bekanntgabe der Aufnahme der Al-Ahsa-Oase in Manama am 29. Juni 2018 und die Sehenswürdigkeiten der Oase. [Saudi Press Agency](https://www.spa.gov.sa/w712214)

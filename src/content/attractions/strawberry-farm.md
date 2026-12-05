@@ -35,7 +35,7 @@ body_en: "A strawberry farm on the Al-Uqair road offering seasonal picking."
 featured: false
 order: 63
 practical:
-  - { label: "المواعيد", value: "الموسم الشتوي والربيعي: 3:30 م - 9:30 م", label_en: "Hours", value_en: "Winter and spring season, 3:30–9:30 pm", label_ur: "اوقات", value_ur: "سردیوں اور بہار کے موسم میں سہ پہر 3:30 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Kış ve ilkbahar mevsimlerinde 15.30–21.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الموسم الشتوي والربيعي: 3:30 م - 9:30 م", label_en: "Hours", value_en: "Winter and spring season, 3:30–9:30 pm", label_de: "Öffnungszeiten", value_de: "Im Winter und Frühling 15:30–21:30 Uhr", label_ur: "اوقات", value_ur: "سردیوں اور بہار کے موسم میں سہ پہر 3:30 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Kış ve ilkbahar mevsimlerinde 15.30–21.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.356864, lng: 49.685624 }
 mapUrl: "https://maps.app.goo.gl/qZwEquXBiyLu1y6X7"
 heroImage: /img/strawberry-farm

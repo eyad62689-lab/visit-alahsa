@@ -1,0 +1,22 @@
+{
+  "stage": 5,
+  "strings": {
+    "mubarraz.a": "فہرست کے اوپر “{menu}” والے مینو میں “{option}” چنیں تو آپ {count} دیکھیں گے: {names}۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے مقام کا لنک ہے۔",
+    "where.a": "یہ جگہیں ہفوف، المبرز اور القارہ میں ہیں۔ ہفوف میں یہ تاریخی محلہ الکوت، ہفوف کے تاریخی مرکز، شمالی الرفعہ، الخالدیہ، الروضہ، المزروع، العلیا، العویمریہ اور محلہ الخدود میں ہیں۔ المبرز میں یہ عین النجم سڑک پر اور محلہ السلام میں ہیں، اور القارہ الاحساء کے نخلستان کے مشرق میں ہے۔ فہرست میں ہر جگہ کے ساتھ گوگل میپس پر اس کے ٹھیک مقام کا لنک ہے۔"
+  },
+  "count_forms": { "one": "{n} جگہ", "other": "{n} جگہیں" },
+  "list": { "sep": "، ", "last": " اور ", "pair": " اور " },
+  "notes": [
+    "1 حروف — PASS. Regex [يكةهىأإۃ] run over both strings, both count forms and the list joiners: none. (FIXED earlier in the run, not a letterform: stages 1–4 had dropped «ٹھیک» from the last sentence of where.a; restored, and where.a was then compared byte for byte with the published line 509 of DiningView.astro: identical except the one replaced clause.)",
+    "2 نقل حرفی — PASS. «المبرز», «عین النجم سڑک», «محلہ السلام», «گوگل میپس», «القارہ», «ہفوف» byte-identical with the termbase / published cards. No Latin name in the template text itself; the Latin names enter only through {names} at build time (N660 (1) conflict logged at stage 4). No pleonasm.",
+    "3 قواعد — PASS. «دیکھیں گے» agrees with «آپ»; {count} is a direct object in the direct case, so «1 جگہ» and «4 جگہیں» both stand; «جگہ» feminine, no agreeing word outside the placeholder. where.a: «یہ … عین النجم سڑک پر اور محلہ السلام میں ہیں» (plural subject «یہ [جگہیں]», plural verb); «محلہ السلام میں» uninflected as the published «محلہ الخدود میں».",
+    "4 خطاب — PASS. «آپ … چنیں … دیکھیں گے»: honorific forms; no «تم», no pronoun «تو» (the «تو» after «چنیں» is the conditional particle, not address).",
+    "5 عنوانات — PASS (no heading in this batch; the questions are untouched).",
+    "6 Termbase compliance — PASS, 100 %. No addition needed.",
+    "7 رموز — PASS. «۔» U+06D4 closes every sentence (including after {names}); «،» U+060C; quotes U+201C/U+201D around {menu} and {option}; colon before the list as the published faqs.1.a/4.a do; no space before «۔» or «،»; no U+00A0; no bidi control character (N196) — the isolation of the Latin names is asked of the template (stage 4).",
+    "8 اعداد — PASS. The only number is {n}, filled with Latin digits by the build; no Persian or Arabic-Indic digits.",
+    "9 انگریزیت / دفتری اردو — PASS. «مینو» is admitted (N6), «گوگل میپس» is the P16 brand; «لنک» is the published page's own word (faqs.1.a, 5.a, tm). No «کارڈ», no «لوکیشن»; no verbal-noun + passive chain (stage 2 removed «کا انتخاب … دکھاتا ہے»).",
+    "10 گلوس — PASS. No gloss owed or given.",
+    "11 ساخت — PASS. Placeholders {option}, {menu}, {count}, {names} each exactly once in mubarraz.a; {n} once in each count form; where.a plain text, no markdown, no link."
+  ]
+}

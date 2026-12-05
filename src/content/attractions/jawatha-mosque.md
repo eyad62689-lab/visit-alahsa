@@ -11,14 +11,14 @@ area_zh: 基拉比亚村——胡富夫东北方向
 # الحقول الألمانية: معتمدة من خط de-translation-pipeline — دفعة المعالم 1 (2026-09-04)
 title_de: "Jawatha-Moschee"
 kicker_de: "Seltenes Erbe"
-summary_de: "Eine der ältesten Moscheen des Islams und der Überlieferung nach der erste Ort nach der Moschee in Medina, an dem ein Freitagsgebet abgehalten wurde."
+summary_de: "Eine der ältesten Moscheen Al-Ahsas und des Islams – der Überlieferung nach der erste Ort nach der Moschee in Medina, an dem ein Freitagsgebet abgehalten wurde."
 area_de: "Dorf Al-Kilabiyah – nordöstlich von Hofuf"
-body_de: "Die Jawatha-Moschee nimmt einen Rang ein, den nur wenige Stätten erreichen: Sie zählt zu den ältesten Moscheen des Islams, und der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde – von den Banu Abd al-Qais, die dieses Land besiedelten. Was von ihrem schlichten Lehmbau erhalten ist, trägt eine Würde, die weit über seine Größe hinausgeht. Treten Sie vor ihre Bögen und Mauern, und Sie rufen Jahrhunderte des Gebets und der Zusammenkunft in einer Oase herauf, deren Menschen zu den Ersten gehörten, die den Islam annahmen. Die Moschee wurde im Rahmen des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen restauriert, gemeinsam mit den Moscheen Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla und Hubaish in Al-Ahsa. Ein Besuch ist mehr eine Reise durch die Zeit als der Besuch eines Bauwerks – ein Augenblick, der Sie mit einer tiefen Wurzel der Geschichte dieses Ortes verbindet."
+body_de: "Die Jawatha-Moschee nimmt einen Rang ein, den nur wenige Stätten erreichen: Sie zählt zu den ältesten Moscheen des Islams, und der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde – von den Banu Abd al-Qais, die dieses Land besiedelten. Was von ihrem schlichten Lehmbau erhalten ist, trägt eine Würde, die weit über seine Größe hinausgeht. Treten Sie vor ihre Bögen und Mauern, und Sie rufen Jahrhunderte des Gebets und der Zusammenkunft in einer Oase herauf, deren Menschen zu den Ersten gehörten, die den Islam annahmen. Die historische Jawatha-Moschee wurde im Rahmen des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen restauriert, gemeinsam mit den Moscheen Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla und Hubaish in Al-Ahsa. Neben der Moschee liegt der Jawatha-Park, eine grüne Anlage und ein Ziel für Familienausflüge. Ein Besuch der Moschee ist mehr eine Reise durch die Zeit als die Besichtigung eines Bauwerks – ein Augenblick, der Sie mit einer tiefen Wurzel der Geschichte dieses Ortes verbindet."
 # الحقول الروسية: معتمدة من خط ru-translation-pipeline — دفعة المعالم 1 بدرجة 91/100 (2026-09-05، السجل في ru-translation/memory/scores.csv)
 title_ru: "Мечеть Джавата"
 kicker_ru: "Редкое наследие"
-summary_ru: "Одна из старейших мечетей ислама и первое место после Медины, где совершили пятничную молитву."
-body_ru: "Мало какой памятник сравнится с мечетью Джавата: это одна из старейших мечетей ислама, и, по преданию, именно здесь племя Абд аль-Кайс, заселившее эти земли, совершило пятничную молитву — первую после той, что прошла в мечети Пророка в Медине. В том, что уцелело от скромной глинобитной постройки, больше достоинства, чем размера. Постойте перед ее арками и стенами — и за ними проступят столетия молитв и собраний в оазисе, жители которого одними из первых приняли ислам. Мечеть отреставрировали в рамках Проекта принца Мухаммеда ибн Салмана по развитию исторических мечетей — вместе с другими мечетями Аль-Ахсы: Эль-Джаалания, Эль-Хубайш и мечетью шейха Мухаммеда ибн Абу Бакра аль-Муллы. Побывать здесь — скорее путешествие во времени, чем осмотр здания: мгновение, которое связывает вас с глубокими корнями истории этого места."
+summary_ru: "Одна из старейших мечетей Аль-Ахсы и всего исламского мира; первое после Медины место, где совершили пятничную молитву."
+body_ru: "Мало какой памятник сравнится с мечетью Джавата: это одна из старейших мечетей ислама, и, по преданию, именно здесь племя Абд аль-Кайс, заселившее эти земли, совершило пятничную молитву — первую после той, что прошла в мечети Пророка в Медине. В том, что уцелело от скромной глинобитной постройки, больше достоинства, чем размера. Постойте перед ее арками и стенами — и за ними проступят столетия молитв и собраний в оазисе, жители которого одними из первых приняли ислам. Историческую мечеть Джавата отреставрировали в рамках Проекта принца Мухаммеда ибн Салмана по развитию исторических мечетей — вместе с мечетями Эль-Джаалания и Эль-Хубайш и мечетью шейха Мухаммеда ибн Абу Бакра аль-Муллы. Рядом с мечетью находится парк Джавата — зеленый уголок, куда приезжают на семейные прогулки. Побывать в мечети — скорее путешествие во времени, чем осмотр здания: мгновение, которое связывает вас с глубокими корнями истории этого места."
 area_ru: "Деревня Эль-Килабия, к северо-востоку от Эль-Хуфуфа"
 # الحقول الأوردية: معتمدة من خط ur-translation-pipeline بدرجة 91/100 (2026-10-15، الدفعة b15 — السجل في ur-translation/memory/scores.csv).
 title_ur: "مسجد جواثا"
@@ -45,17 +45,21 @@ area_en: "Al-Kilabiyah village — northeast of Hofuf"
 fee: { free: true }
 answer: "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس. الدخول مجاني، والمنتزه المجاور من 8 ص إلى 12 منتصف الليل بـ10–15 ريالاً للفرد."
 answer_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam, said to be the first place Friday prayer was held after the Prophet's Mosque. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person."
+answer_ru: "Мечеть Джавата в Эль-Килабии, к северо-востоку от Эль-Хуфуфа, — одна из старейших мечетей ислама: по преданию, это первое место после мечети Пророка, где совершили пятничную молитву. Вход бесплатный; приходите в скромной одежде. Соседний парк открыт 8:00–24:00, вход — 10–15 саудовских риялов (SAR)."
+answer_de: "Die Jawatha-Moschee in Al-Kilabiyah nordöstlich von Hofuf zählt zu den ältesten Moscheen des Islams. Der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde. Der Eintritt ist frei. Jawatha-Park nebenan: 8–24 Uhr, 10–15 Saudi-Riyal (SAR)."
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من answer أعلاه؛ يفرضه المخطط ويحرسه C24 على dist.
-# <title> يدوي (ar/en): «من أقدم مساجد الإسلام» في الإجابة، والدخول المجاني في بند الرسوم والإجابة.
-seoTitle: "مسجد جواثا في الأحساء: من أقدم مساجد الإسلام، والدخول مجاني"
+# <title> يدوي (ar/en) يسبق المركَّب: «من أقدم مساجد الإسلام» في الإجابة — الصيغة نفسها باللغتين، وبلا «الدخول مجاني»
+# الذي كان يجاوز بالعنوان العربي حدّ العرض (بقي في الوصف الإنجليزي والإجابة وبند الرسوم).
+seoTitle: "مسجد جواثا في الأحساء: من أقدم مساجد الإسلام"
 seoTitle_en: "Jawatha Mosque in Al-Ahsa: Among the Oldest Mosques in Islam"
 seo:
   place: "الأحساء"
   place_en: "Al-Ahsa"
   benefit: free
 description: "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس."
-description_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person."
+description_en: "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam. Entry is free; the park beside it opens 8 am to midnight."
+description_de: "Die Jawatha-Moschee in Al-Kilabiyah nordöstlich von Hofuf zählt zu den ältesten Moscheen des Islams. Der Eintritt ist frei."
 location: { lat: 25.469801, lng: 49.678502 }
 sameAs:
   - https://www.wikidata.org/wiki/Q4022355
@@ -82,6 +86,8 @@ faq:
     a_en: "No. Visiting the mosque is free; entry to the adjacent park is SAR 10–15 per person."
     q_zh: "去贾瓦塔清真寺要门票吗？"
     a_zh: "不需要。参观贾瓦塔清真寺免费；旁边的公园入场 10–15 沙特里亚尔。"
+    q_de: "Muss ich für die Jawatha-Moschee Eintritt zahlen?"
+    a_de: "Nein. Der Besuch der Moschee ist kostenlos; der Eintritt in den benachbarten Jawatha-Park kostet 10 bis 15 Saudi-Riyal (SAR) pro Person."
     q_ru: "Сколько стоит вход в мечеть Джавата?"
     a_ru: "Вход в мечеть свободный, а в соседний парк — 10–15 саудовских риялов."
     q_ur: "کیا مسجد جواثا کی زیارت کی کوئی فیس ہے؟"
@@ -94,6 +100,8 @@ faq:
     a_en: "The park beside the mosque is open from 8 am to 12 midnight."
     q_zh: "贾瓦塔清真寺旁边的公园开放时间是几点到几点？"
     a_zh: "清真寺旁边的公园开放时间为 8:00–24:00。"
+    q_de: "Wann ist der Park neben der Jawatha-Moschee geöffnet?"
+    a_de: "Der Jawatha-Park neben der Moschee ist von 8 bis 24 Uhr geöffnet."
     q_ru: "В какие часы открыт парк рядом с мечетью Джавата?"
     a_ru: "Парк рядом с мечетью открыт с 8:00 до 24:00."
     q_ur: "مسجد جواثا کے ساتھ والا پارک کب سے کب تک کھلا رہتا ہے؟"
@@ -106,6 +114,8 @@ faq:
     a_en: "It is among the oldest mosques in Islam, and is said to be the first place where Friday prayer was held after the Prophet's Mosque in Medina, by the Banu Abd al-Qais."
     q_zh: "贾瓦塔清真寺为什么重要？"
     a_zh: "贾瓦塔清真寺是伊斯兰历史上最古老的清真寺之一；相传继麦地那的先知清真寺之后，最早的主麻日聚礼就是阿卜杜·盖斯部落在这里举行的。"
+    q_de: "Warum ist die Jawatha-Moschee so bedeutend?"
+    a_de: "Die Jawatha-Moschee zählt zu den ältesten Moscheen des Islams. Der Überlieferung zufolge ist sie der erste Ort nach der Prophetenmoschee in Medina, an dem ein Freitagsgebet abgehalten wurde – von den Banu Abd al-Qais."
     q_ru: "Почему мечеть Джавата так важна?"
     a_ru: "Это одна из старейших мечетей ислама; по преданию, именно здесь племя Абд аль-Кайс совершило пятничную молитву — первую после той, что прошла в мечети Пророка в Медине."
     q_ur: "مسجد جواثا کیوں اہم ہے؟"
@@ -118,6 +128,8 @@ faq:
     a_en: "In Al-Kilabiyah village, northeast of Hofuf."
     q_zh: "贾瓦塔清真寺在哪里？"
     a_zh: "在胡富夫东北方向的基拉比亚村。"
+    q_de: "Wo liegt die Jawatha-Moschee?"
+    a_de: "Im Dorf Al-Kilabiyah, nordöstlich von Hofuf."
     q_ru: "Где находится мечеть Джавата?"
     a_ru: "В деревне Эль-Килабия, к северо-востоку от Эль-Хуфуфа."
     q_ur: "مسجد جواثا کہاں ہے؟"
@@ -130,6 +142,8 @@ faq:
     a_en: "Yes, under the Prince Mohammed bin Salman Project for the Development of Historic Mosques, together with the Jalaniyah, Sheikh Muhammad bin Abi Bakr Al-Mulla and Hubaish mosques in Al-Ahsa."
     q_zh: "贾瓦塔清真寺修复过吗？"
     a_zh: "是的。贾瓦塔清真寺已在“穆罕默德·本·萨勒曼王子历史清真寺发展项目”中修复完成，同批修复的还有哈萨的贾拉尼亚清真寺、谢赫穆罕默德·本·阿比·伯克尔·穆拉清真寺与胡拜什清真寺。"
+    q_de: "Wurde die Jawatha-Moschee restauriert?"
+    a_de: "Ja. Die Jawatha-Moschee wurde im Rahmen des Projekts von Prinz Mohammed bin Salman zur Entwicklung historischer Moscheen restauriert, gemeinsam mit den Moscheen Al-Jalaniyah, Scheich Muhammad bin Abi Bakr Al-Mulla und Hubaish in Al-Ahsa."
     q_ru: "Была ли отреставрирована мечеть Джавата?"
     a_ru: "Да, в рамках Проекта принца Мухаммеда ибн Салмана по развитию исторических мечетей — вместе с другими мечетями Аль-Ахсы: Эль-Джаалания, Эль-Хубайш и мечетью шейха Мухаммеда ибн Абу Бакра аль-Муллы."
     q_ur: "کیا مسجد جواثا کی مرمت ہو چکی ہے؟"

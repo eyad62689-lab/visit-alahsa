@@ -10,6 +10,12 @@ blurb: "فيه مسبح مقسوم بجزءٍ مخصص للأطفال، وألع
 blurb_en: "With a divided pool that has a section for children, play equipment in the outdoor yard, and an indoor lounge."
 alt: "الجلسة الداخلية في شاليهات ديامونتا"
 alt_en: "The indoor lounge at Diamanté Chalets"
+blurb_ru: "Бассейн с отдельной зоной для детей, игровые конструкции во дворе и зона отдыха в помещении."
+blurb_de: "Ein Pool mit abgetrenntem Kinderbereich, Spielgeräte im Außenhof und ein Aufenthaltsraum im Inneren."
+area_ru: "Район Эль-Кудс, Эль-Хуфуф"
+area_de: "Al-Quds-Viertel, Hofuf"
+alt_ru: "Зона отдыха в помещении Diamanté Chalets"
+alt_de: "Der Aufenthaltsraum im Inneren von Diamanté Chalets"
 img: /img/stay/chalets/diamante-chalets
 maps: "https://maps.google.com/?cid=2524566734024747609"
 phone: "+966549008997"

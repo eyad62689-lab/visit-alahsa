@@ -1,0 +1,211 @@
+{
+  "lang": "ru",
+  "batch": "seo-geo-ru-2026-12/attraction-answers",
+  "part": "A: answer_ru on the 16 attractions with answer_en · B: Russian SEO-title parts (benefit strings, place phrases; the 54 composed titles are derived, see notes.md) · C: alternative-name glosses on 4 attraction pages",
+  "source": "src/content/attractions/*.md (en = source, ar = authority); src/data/seo-benefits.ts; src/lib/seo-title.ts",
+  "page_facts": "_page-facts.txt (RU body+visit card as published in dist-base, EN body/card, for the fact fence)",
+  "count": 28,
+  "strings": {
+    "answer_ru.ahsa-museum": {
+      "en": "The Al-Ahsa Museum in Hofuf is the oasis’s official government museum, opened in the early 1980s (1404 AH). Its archaeological and heritage pieces tell the region’s story in sequence, from Stone Age finds through Dilmun and Gerrha to the Islamic eras and the Saudi States.",
+      "ar": "متحف الأحساء للآثار والتراث الشعبي في الهفوف هو المتحف الحكومي الرسمي للواحة، افتُتح أوائل الثمانينيات الميلادية (1404هـ). يعرض قطعاً أثرية وتراثية في تسلسل زمني من العصور الحجرية وحضارات دلمون والجرهاء إلى العصور الإسلامية والدولتين السعوديتين، وهو نقطة انطلاق مثالية قبل جولتك على المعالم.",
+      "target": "src/content/attractions/ahsa-museum.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.al-uqair": {
+      "en": "Al-Uqair is Al-Ahsa’s old port on the Arabian Gulf coast, where vessels moored with dates and goods before the roads were paved. Today white sands meet the clear blue sea beside remains of mud buildings and the old fort; the site is open and free.",
+      "ar": "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. اليوم تلتقي فيه رمال بيضاء ناعمة بزرقة الخليج الصافية، وتحرسه بقايا المباني الطينية والحصن القديم. موقع عام مفتوح بلا رسوم دخول.",
+      "target": "src/content/attractions/al-uqair.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)».",
+      "drift": "body_ru is older than body_en and is being re-translated by the drift batch; the answer follows answer_en + current body_en; its number check depends on the refreshed body_ru."
+    },
+    "answer_ru.ardh-alhadarat": {
+      "en": "Land of Civilisations is a heritage village and exhibition at the foot of Al-Qarah Mountain, tracing the region’s stages of civilisation, with trails and viewpoints linking it to the mountain’s caves. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50 include the caves.",
+      "ar": "أرض الحضارات قرية تراثية ومعرض عند سفح جبل القارة في مدينة العمران شرق الهفوف، تستعرض مراحل الحضارة في المنطقة وتتكامل معها تجربة زيارة الجبل وكهوفه بمسارات ومرافق ومطلّات. تفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين وتشمل تجربة كهوف جبل القارة.",
+      "target": "src/content/attractions/ardh-alhadarat.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.asfar": {
+      "en": "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water and one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site: a desert lake and stopover for migratory birds. Finest at sunset; no fee.",
+      "ar": "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي، وأحد المكوّنات الاثني عشر المدرجة ضمن موقع الواحة على قائمة اليونسكو للتراث العالمي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة، وأجمل أوقاتها عند الغروب. موقع طبيعي عام بلا رسوم.",
+      "target": "src/content/attractions/asfar.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.craftsmen-souq": {
+      "en": "The Craftsmen Souq in Hofuf opened in March 2020 to support handicrafts: more than 12,000 square metres with 112 artisan shops and an academy where craftspeople teach their trades, run by Al-Ahsa Municipality. Open daily until midnight, from 7:30 am except Sunday, Monday and Friday.",
+      "ar": "سوق الحرفيين في قلب الهفوف التاريخية افتُتح في مارس 2020م دعماً للحرف اليدوية، ويمتد على أكثر من 12 ألف متر مربع بـ112 متجراً للحرفيين وفناء وأكاديمية لتعليم الحرف، بإشراف أمانة الأحساء. يفتح يومياً حتى 12 منتصف الليل، والافتتاح من 7:30 ص عدا الأحد والاثنين والجمعة.",
+      "target": "src/content/attractions/craftsmen-souq.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.hamidiyah-souq": {
+      "en": "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road, restored as part of the historic downtown development alongside Qaisariyah Souq and Craftsmen Souq. Today it is a landmark rather than a working souq: Sharq Restaurant occupies the building.",
+      "ar": "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز، رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي إلى جانب سوق القيصرية وسوق الحرفيين. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً، والنشاط القائم في مبناه مطعم شرق.",
+      "target": "src/content/attractions/hamidiyah-souq.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.jabal-al-qarah": {
+      "en": "Jabal Al-Qarah is a flat-topped hill east of Hofuf in the Al-Ahsa oasis, within the UNESCO World Heritage site. Its 12 caves stay close to 20°C even when it is over 40°C outside. Open daily 8:00 am to 11:00 pm; adult tickets SAR 50.",
+      "ar": "جبل القارة تلّ مسطّح القمة شرق الهفوف وسط واحة الأحساء، ضمن موقع التراث العالمي لليونسكو. في مغاراته الـ12 تبقى الحرارة قريبة من 20°م حين يتجاوز الخارج 40°م. يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات».",
+      "target": "src/content/attractions/jabal-al-qarah.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)».",
+      "drift": "body_ru is older than body_en and is being re-translated by the drift batch; the answer follows answer_en + current body_en; its number check depends on the refreshed body_ru."
+    },
+    "answer_ru.jawatha-mosque": {
+      "en": "Jawatha Mosque in Al-Kilabiyah, northeast of Hofuf, is among the oldest mosques in Islam, said to be the first place Friday prayer was held after the Prophet's Mosque. Entry is free; the park beside it opens 8 am to midnight for SAR 10–15 per person.",
+      "ar": "مسجد جواثا في الكلابية شمال شرق الهفوف من أقدم مساجد الإسلام، ويُذكر أنه أول موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس. الدخول مجاني، والمنتزه المجاور من 8 ص إلى 12 منتصف الليل بـ10–15 ريالاً للفرد.",
+      "target": "src/content/attractions/jawatha-mosque.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)».",
+      "drift": "body_ru is older than body_en and is being re-translated by the drift batch; the answer follows answer_en + current body_en; its number check depends on the refreshed body_ru."
+    },
+    "answer_ru.jawatha-park": {
+      "en": "Jawatha Park, a green park in Al-Kilabiyah, joins nature to history: beside it stand Jawatha Mosque, the first place Friday prayer was held after the Prophet's Mosque, and the Jawatha archaeological site. Open daily 8 am to midnight; entry SAR 10–15 per person, mosque free.",
+      "ar": "منتزه جواثا السياحي منتزه أخضر في قرية الكلابية، يجمع الطبيعة بالتاريخ: فبجواره مسجد جواثا الأثري، أول موضع أُقيمت فيه الجمعة بعد المسجد النبوي، وموقع جواثا الأثري. وجهة للنزهات العائلية تفتح يومياً من 8 ص إلى 12 منتصف الليل، والدخول 10–15 ريالاً للفرد والمسجد مجاناً.",
+      "target": "src/content/attractions/jawatha-park.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.palm-village": {
+      "en": "Palm Village is a seasonal destination in Al-Mubarraz, Al-Ahsa, organised by the Al-Ahsa Development Authority and Al-Ahsa Municipality, with date shops, restaurants, cafés, craft pavilions and a Palm Museum. This edition runs 11 November 2026 – 28 February 2027; book tickets ahead, from SAR 10.",
+      "ar": "قرية النخيل وجهة موسمية في حي محيرس بالمبرز، تنظّمها هيئة تطوير الأحساء وأمانة الأحساء وتجمع متاجر التمور ومنتجاتها والمطاعم والمقاهي وأجنحة الحرف اليدوية ومتحف النخلة. تقام نسختها الجديدة من 11 نوفمبر 2026 إلى 28 فبراير 2027، وتُحجز تذاكرها مسبقاً من 10 ريالات.",
+      "target": "src/content/attractions/palm-village.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.qaisariyah": {
+      "en": "Qaisariyah Souq in Hofuf’s Al-Rifaa district is among the Arabian Gulf’s oldest souqs, over two centuries old. Its close-packed shops sell the Hasawi bisht, palm-frond and pottery crafts, dates, coffee and spices. Open Sat–Thu 8–11:30 am and 4–11 pm, Fri 4–11 pm only, free entry.",
+      "ar": "سوق القيصرية في حي الرفعة بالهفوف من أقدم أسواق الخليج وأعرقها، يعود لأكثر من قرنين. متاجره المتراصّة تبيع البشت الحساوي والحِرف من الخوص والفخار والتمور والقهوة والبهارات. يفتح السبت–الخميس 8–11:30 ص و4–11 م، والجمعة 4–11 م فقط، والدخول مجاني.",
+      "target": "src/content/attractions/qaisariyah.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.qasr-ibrahim": {
+      "en": "Qasr Ibrahim is a fortress in central Hofuf gathering a domed mosque, barracks, watchtowers, stables and stores, with mud-and-straw walls and palm-trunk roofs. Part of the Al-Ahsa Oasis site inscribed by UNESCO in 2018, it is free to enter; allow one to two hours.",
+      "ar": "قصر إبراهيم حصنٌ تاريخي في قلب الهفوف يجمع تحت سوره مسجداً بقبّة وثكنات وأبراج مراقبة وإسطبلات ومخازن، بُنيت جدرانه من الطين المخلوط بالقش وأسقفه من جذوع النخل، وهو جزء من موقع واحة الأحساء المسجّل في اليونسكو عام 2018. الدخول مجاني، والزيارة تستغرق ساعة إلى ساعتين.",
+      "target": "src/content/attractions/qasr-ibrahim.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)».",
+      "drift": "body_ru is older than body_en and is being re-translated by the drift batch; the answer follows answer_en + current body_en; its number check depends on the refreshed body_ru."
+    },
+    "answer_ru.sahood": {
+      "en": "Sahood Palace is a fortress at the heart of Al-Mubarraz, built in the late twelfth century AH, its six-metre walls guarded by seven watchtowers. Restored by the Heritage Commission, it is one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site (2018).",
+      "ar": "قصر صاهود قلعة حربية ضخمة تتوسط مدينة المبرز، بأسوار ترتفع ستة أمتار تحرسها سبعة أبراج مراقبة، ويعود بناؤها إلى أواخر القرن الثاني عشر الهجري. رمّمتها هيئة التراث، وهي أحد المكونات الاثني عشر لموقع واحة الأحساء المسجل في قائمة اليونسكو للتراث العالمي عام 2018.",
+      "target": "src/content/attractions/sahood.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.uqair-beach": {
+      "en": "Al-Uqair Beach stretches along the Arabian Gulf coast with calm shallow waters, white sand and dunes, one of the oldest summer destinations on this coast, beside the historic Al-Uqair port. It suits families and photographers, with shades, facilities and a caravan site booked online.",
+      "ar": "شاطئ العقير التاريخي على ساحل الخليج العربي في شرق الأحساء، بمياهه الهادئة الضحلة ورماله البيضاء وكثبانه، من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير التاريخي الذي كان بوّابة الأحساء البحرية. مناسب للعائلات وهواة التصوير، ويجاور مظلّات ومرافق للزوّار وموقعاً مخصّصاً لعربات الكرفان يُحجز إلكترونياً.",
+      "target": "src/content/attractions/uqair-beach.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)».",
+      "drift": "body_ru is older than body_en and is being re-translated by the drift batch; the answer follows answer_en + current body_en; its number check depends on the refreshed body_ru."
+    },
+    "answer_ru.uqair-castle": {
+      "en": "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa, the first seaport on Saudi Arabia’s eastern coast and once Najd’s gateway to the sea. The castle, khan, emirate, customs house and mosque survive; the Uqair Protocol was signed here in 1922.",
+      "ar": "قلعة العقير شرقي الأحساء ضمن مباني ميناء العقير التاريخي، أول ميناء بحري شرق المملكة وبوابة نجد إلى البحر قديماً. تشمل المباني القائمة القلعة والخان ومبنى الإمارة والجمارك والمسجد، وعلى أرض الميناء وُقّع بروتوكول العقير عام 1341هـ/1922م. يشهد الموقع أعمال ترميم، وقد تكون بعض أجزائه مغلقة.",
+      "target": "src/content/attractions/uqair-castle.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "answer_ru.women-souq": {
+      "en": "The Women's Folk Souq is a traditional market in the South Al-Rifaa district of Hofuf, at the heart of the old Suwaiq market area and one of the city's living folk-trade scenes, selling clothes and everyday household goods. Open daily 8:00 am to 11:00 pm.",
+      "ar": "سوق النساء الشعبي سوق تراثي في حي الرفعة الجنوبية بالهفوف، وسط منطقة سوق السويق القديمة، وأحد مشاهد التجارة الشعبية الحيّة في المدينة، تُباع فيه الملابس وحاجات البيت اليومية، وقد نفّذت أمانة الأحساء أعمال تطوير له. يفتح يومياً من 8 ص إلى 11 م.",
+      "target": "src/content/attractions/women-souq.md — new frontmatter field answer_ru (next to answer_en)",
+      "renders": "p.answer: first paragraph of the article body (above body_ru) AND the page meta description while the page has no description_ru (DetailView: description = customDescription ?? answer ?? summary).",
+      "constraints": "35–45 words counted as C24 counts them (whitespace tokens, a spaced em dash counts); every number must occur in the RU page body (body_ru, answer paragraph excluded) or the RU visit card (practical items with value_ru); built only from facts the page shows; plain text, no markdown; names from termbase; first-mention currency form «N саудовских риялов (SAR)»."
+    },
+    "benefit.hours-fees": {
+      "en": "Hours & Fees",
+      "ar": "المواعيد والرسوم",
+      "target": "src/data/seo-benefits.ts — SEO_BENEFITS['hours-fees'].ru (new key; BenefitLang gains 'ru')",
+      "renders": "<title> of attraction pages, after the colon: «[title_ru] в [place]: [benefit]» → «[title_ru]: [benefit]» → «[title_ru]», first form ≤ 60 code points (C72 limit), then « — Visit Al-Ahsa» appended by code.",
+      "constraints": "Lowercase (it follows a colon inside a Russian title; no Title Case); as short as possible (titles ≤ 60); must not promise what the RU page does not show (the requires() test must read label_ru/value_ru for ru); query wording Russians type (research Part 1)."
+    },
+    "benefit.hours": {
+      "en": "Visiting Hours",
+      "ar": "مواعيد الزيارة",
+      "target": "src/data/seo-benefits.ts — SEO_BENEFITS['hours'].ru (new key; BenefitLang gains 'ru')",
+      "renders": "<title> of attraction pages, after the colon: «[title_ru] в [place]: [benefit]» → «[title_ru]: [benefit]» → «[title_ru]», first form ≤ 60 code points (C72 limit), then « — Visit Al-Ahsa» appended by code.",
+      "constraints": "Lowercase (it follows a colon inside a Russian title; no Title Case); as short as possible (titles ≤ 60); must not promise what the RU page does not show (the requires() test must read label_ru/value_ru for ru); query wording Russians type (research Part 1)."
+    },
+    "benefit.free": {
+      "en": "Free Entry",
+      "ar": "الدخول مجاني",
+      "target": "src/data/seo-benefits.ts — SEO_BENEFITS['free'].ru (new key; BenefitLang gains 'ru')",
+      "renders": "<title> of attraction pages, after the colon: «[title_ru] в [place]: [benefit]» → «[title_ru]: [benefit]» → «[title_ru]», first form ≤ 60 code points (C72 limit), then « — Visit Al-Ahsa» appended by code.",
+      "constraints": "Lowercase (it follows a colon inside a Russian title; no Title Case); as short as possible (titles ≤ 60); must not promise what the RU page does not show (the requires() test must read label_ru/value_ru for ru); query wording Russians type (research Part 1)."
+    },
+    "benefit.unesco": {
+      "en": "Part of UNESCO’s Al-Ahsa Oasis",
+      "ar": "ضمن واحة الأحساء في اليونسكو",
+      "target": "src/data/seo-benefits.ts — SEO_BENEFITS['unesco'].ru (new key; BenefitLang gains 'ru')",
+      "renders": "<title> of attraction pages, after the colon: «[title_ru] в [place]: [benefit]» → «[title_ru]: [benefit]» → «[title_ru]», first form ≤ 60 code points (C72 limit), then « — Visit Al-Ahsa» appended by code.",
+      "constraints": "Lowercase (it follows a colon inside a Russian title; no Title Case); as short as possible (titles ≤ 60); must not promise what the RU page does not show (the requires() test must read label_ru/value_ru for ru); query wording Russians type (research Part 1)."
+    },
+    "benefit.guide": {
+      "en": "Visitor Guide",
+      "ar": "دليل الزيارة",
+      "target": "src/data/seo-benefits.ts — SEO_BENEFITS['guide'].ru (new key; BenefitLang gains 'ru')",
+      "renders": "<title> of attraction pages, after the colon: «[title_ru] в [place]: [benefit]» → «[title_ru]: [benefit]» → «[title_ru]», first form ≤ 60 code points (C72 limit), then « — Visit Al-Ahsa» appended by code.",
+      "constraints": "Lowercase (it follows a colon inside a Russian title; no Title Case); as short as possible (titles ≤ 60); must not promise what the RU page does not show (the requires() test must read label_ru/value_ru for ru); query wording Russians type (research Part 1)."
+    },
+    "place.Al-Ahsa": {
+      "en": "in Al-Ahsa",
+      "ar": "في الأحساء",
+      "target": "seo.place_ru in each attraction file, or one map place_en → ru phrase in src/lib/seo-title.ts (the integrator chooses; the phrase is the same everywhere)",
+      "renders": "<title> between title_ru and the colon",
+      "constraints": "Prepositional case per termbase sklonenie; no gloss in titles."
+    },
+    "place.Hofuf": {
+      "en": "in Hofuf",
+      "ar": "في الهفوف",
+      "target": "seo.place_ru in each attraction file, or one map place_en → ru phrase in src/lib/seo-title.ts (the integrator chooses; the phrase is the same everywhere)",
+      "renders": "<title> between title_ru and the colon",
+      "constraints": "Prepositional case per termbase sklonenie; no gloss in titles."
+    },
+    "place.Al-Mubarraz": {
+      "en": "in Al-Mubarraz",
+      "ar": "في المبرز",
+      "target": "seo.place_ru in each attraction file, or one map place_en → ru phrase in src/lib/seo-title.ts (the integrator chooses; the phrase is the same everywhere)",
+      "renders": "<title> between title_ru and the colon",
+      "constraints": "Prepositional case per termbase sklonenie; no gloss in titles."
+    },
+    "gloss.qaisariyah": {
+      "en": "Qaisariyah Souq in Hofuf is one of the oldest and most storied souqs in the Arabian Gulf region, going back more than two centuries.",
+      "ar": "سوق القيصرية في الهفوف من أقدم أسواق منطقة الخليج العربي وأعرقها، يعود تاريخه لأكثر من قرنين.",
+      "target": "src/content/attractions/qaisariyah.md body_ru, first sentence (replace)",
+      "renders": "body text (article.prose), once per page, at the first mention in body_ru; never in title/H1/meta",
+      "constraints": "Second-name gloss «(или …)» (termbase B8-5 / entry «Аль-Ахса (или Эль-Хаса)»); translation gloss «(в переводе — …)» (precedent on these same pages). C20: «Аль-» only before «Ахс»."
+    },
+    "gloss.asfar": {
+      "en": "Al-Asfar Lake is one of the twelve components inscribed as part of the Al-Ahsa Oasis site on the UNESCO World Heritage List",
+      "ar": "بحيرة الأصفر",
+      "target": "src/content/attractions/asfar.md body_ru, first sentence (replace)",
+      "renders": "body text (article.prose), once per page, at the first mention in body_ru; never in title/H1/meta",
+      "constraints": "Second-name gloss «(или …)» (termbase B8-5 / entry «Аль-Ахса (или Эль-Хаса)»); translation gloss «(в переводе — …)» (precedent on these same pages). C20: «Аль-» only before «Ахс»."
+    },
+    "gloss.qasr-ibrahim": {
+      "en": "In the heart of Hofuf, Qasr Ibrahim (Ibrahim Palace) stands witness to centuries of change.",
+      "ar": "قصر إبراهيم",
+      "target": "DRIFT page: the drift batch rewrites body_ru; this is the wording of the parenthesis at the first body mention of Каср-Ибрахим",
+      "renders": "body text (article.prose), once per page, at the first mention in body_ru; never in title/H1/meta",
+      "constraints": "Second-name gloss «(или …)» (termbase B8-5 / entry «Аль-Ахса (или Эль-Хаса)»); translation gloss «(в переводе — …)» (precedent on these same pages). C20: «Аль-» only before «Ахс»."
+    },
+    "gloss.jabal-al-qarah": {
+      "en": "Jabal Al-Qarah rises east of Hofuf in the middle of a green oasis filled with palms",
+      "ar": "جبل القارة",
+      "target": "DRIFT page: the drift batch rewrites body_ru; this is the wording of the parenthesis at the first body mention of Джабаль-эль-Кара",
+      "renders": "body text (article.prose), once per page, at the first mention in body_ru; never in title/H1/meta",
+      "constraints": "Second-name gloss «(или …)» (termbase B8-5 / entry «Аль-Ахса (или Эль-Хаса)»); translation gloss «(в переводе — …)» (precedent on these same pages). C20: «Аль-» only before «Ахс»."
+    }
+  }
+}

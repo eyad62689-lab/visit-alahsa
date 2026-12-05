@@ -2,7 +2,7 @@
 // وقسم «ضمن المسارات» في صفحة المعلم وsitemap وllms.txt.
 import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
-import { TRAILS, trailText, stopText, type Trail, type TrailLang, type TrailStop } from '../data/trails';
+import { TRAILS, trailText, stopText, trailL10nSeoDesc, type Trail, type TrailLang, type TrailStop } from '../data/trails';
 import { useTranslations } from '../i18n/utils';
 import { descLen, titleLen, SEO_LIMITS } from './seo-len.mjs';
 
@@ -78,7 +78,11 @@ const joinNames = (names: string[], lang: 'ar' | 'en'): string => {
 };
 
 export function trailSeo(trail: Trail, lang: TrailLang): { title: string; description: string } | undefined {
-  if (lang !== 'ar' && lang !== 'en') return undefined;
+  if (lang !== 'ar' && lang !== 'en') {
+    // translated languages: only a hand-written description from the trail file (the title stays the trail title)
+    const description = trailL10nSeoDesc(trail, lang);
+    return description ? { title: trailText(trail, lang).title, description } : undefined;
+  }
   const t = useTranslations(lang);
   const tx = trailText(trail, lang);
   const en = lang === 'en';

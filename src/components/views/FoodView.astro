@@ -12,6 +12,7 @@ import PageHero from '../PageHero.astro';
 import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_DE, DISH_GROUPS_RU, DISH_GROUPS_UR, DISH_GROUPS_TR } from '../../data/dishes';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
+import { DINING_INDEX_ALL } from '../../lib/routes';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -42,21 +43,20 @@ const ZH = {
 };
 
 // الكتلة الروسية — خط ru-translation-pipeline (دفعة ru-food 2026-09-09).
-// dineHref يقصد فهرس المطاعم الإنجليزي: لا نظير روسيّ له بعد، وهو تراجع
-// القاموس نفسه — تسمية إنجليزية لصفحة إنجليزية لا وعدٌ مكسور.
+// dineHref يقصد فهرس المطاعم الروسي (مبنيّ منذ 2026-09-18) من routes.ts.
 const RU = {
   heroEyebrow: 'Стол оазиса',
   title: 'Кухня Аль-Ахсы',
   heroSum: 'Кухня Аль-Ахсы держится на дарах оазиса: местный рис Аль-Ахсы, финиковая патока, сушёный лайм и дроблёная пшеница. Из них и рождаются домашние блюда, которые переходят от поколения к поколению.',
   listEyebrow: 'Путешествие по вкусам',
-  listH: 'Восемь блюд из сердца оазиса',
+  listH: 'Какими традиционными блюдами славится Аль-Ахса?',
   more: 'Подробнее',
   less: 'Свернуть',
   methodH: 'Об этой странице',
   methodP1: 'Эти описания знакомят с традиционными блюдами и их хорошо известными ингредиентами, а не дают точных рецептов: и пропорции, и названия меняются от дома к дому и от одной местности к другой.',
   methodP2: 'В ресторанах Аль-Ахсы описанные на этой странице блюда подают круглый год. Четыре карточки упоминают Рамадан, зимние ночи, свадебные пиры или приём гостей: такие поводы и времена года говорят о месте этих блюд в застольных традициях Аль-Ахсы, а не о том, когда их подают туристам.',
   dineCta: 'Ищете, где это попробовать? Посмотрите список ресторанов и кафе →',
-  dineHref: '/en/restaurants-cafes/',
+  dineHref: DINING_INDEX_ALL.ru,
   groups: DISH_GROUPS_RU,
 };
 // @de-food:start
@@ -68,7 +68,7 @@ const DE = {
   title: 'Küche aus Al-Ahsa',
   heroSum: 'Die Küche Al-Ahsas schöpft aus den Gaben der Oase: einheimischem Hasawi-Reis (dem Reis aus Al-Ahsa), Dattelsirup, getrockneter Limette (Lomi) und geschrotetem Weizen – so entstehen warme Gerichte, die von Generation zu Generation an den Tischen weitergegeben werden.',
   listEyebrow: 'Eine Geschmackstour',
-  listH: 'Acht Gerichte aus dem Herzen der Oase',
+  listH: 'Für welche traditionellen Gerichte ist Al-Ahsa bekannt?',
   more: 'Mehr anzeigen',
   less: 'Weniger anzeigen',
   methodH: 'Über diese Seite',
@@ -120,7 +120,7 @@ const C = localize(lang, {
     title: 'المطبخ الأحسائي',
     heroSum: 'يقوم المطبخ الأحسائي على خيرات الواحة: الأرز الأحسائي المحلي، ودبس التمر، واللومي، والقمح المجروش — فتولد أطباقٌ دافئة توارثتها الموائد جيلاً بعد جيل، من أكلات شعبية في الأحساء كالهريس والمفلق إلى خبز التمر الأحسائي.',
     listEyebrow: 'جولة المذاق',
-    listH: 'ثمانية أطباق من قلب الواحة',
+    listH: 'ما أشهر أكلات الأحساء الشعبية؟',
     more: 'اقرأ النبذة',
     less: 'إخفاء النبذة',
     methodH: 'حول هذه الصفحة',
@@ -135,7 +135,7 @@ const C = localize(lang, {
     title: 'Al-Ahsa Cuisine',
     heroSum: 'Al-Ahsa’s kitchen rests on the bounty of the oasis: local Hasawi rice, date syrup, dried lime and cracked wheat — giving rise to warm dishes handed down the tables generation after generation.',
     listEyebrow: 'A taste tour',
-    listH: 'Eight dishes from the heart of the oasis',
+    listH: 'Which traditional dishes is Al-Ahsa known for?',
     more: 'Read more',
     less: 'Hide description',
     methodH: 'About this page',

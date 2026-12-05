@@ -11,6 +11,8 @@ blurb: "مجلس عربي بوسائد وسجاد تحت سقف من جذوع ا
 blurb_en: "An Arabian majlis of cushions and rugs beneath a palm-trunk ceiling."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.
 description: "ريشيو علامة قهوة أحسائية المنشأ، انطلقت عام 2018 من وسط الأحساء ثم امتدّت إلى مدن المملكة. وفرعها في الكوت يقع داخل سوق القيصرية."
+seoTitle_de: "Ratio Al-Koot im Qaisariyah-Souk, Hofuf"
+description_de: "Ratio Al-Koot liegt im Qaisariyah-Souk von Hofuf: eine Filiale der 2018 in Al-Ahsa gegründeten Kaffeemarke Ratio, mit Spezialitätenkaffee und Süßspeisen."
 alt: "مجلس تراثي بوسائد وسجاد تحت سقف من جذوع النخل في ريشيو الكوت"
 alt_en: "A traditional majlis with cushions and rugs beneath a palm-trunk ceiling at Ratio Al-Koot"
 blurb_zh: "椰枣树干顶棚下的阿拉伯式会客厅，铺着坐垫与地毯。"

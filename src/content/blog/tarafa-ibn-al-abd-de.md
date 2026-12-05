@@ -1,6 +1,8 @@
 ---
 title: "Tarafa ibn al-Abd und Al-Ahsa: Was die klassischen arabischen Quellen über den Dichter der Mu'allaqa und über Hajar berichten"
+seoTitle: "Tarafa ibn al-Abd und Al-Ahsa: Was die Quellen berichten"
 description: "Was verbindet Tarafa ibn al-Abd mit Hajar und Al-Ahsa? Sein Ende und sein Grab, wie Ibn Qutaiba und Ibn al-Anbari sie überliefern, die Bedeutung von Hajar und al-Bahrain (den historischen Ostküstenlanden) bei Yaqut al-Hamawi und was Besucher heute vorfinden."
+seoDescription: "Was verbindet Tarafa ibn al-Abd mit Hajar und Al-Ahsa? Sein Ende und Grab, wie Ibn Qutaiba und Ibn al-Anbari sie überliefern, und was Besucher heute vorfinden."
 lang: de
 key: tarafa-ibn-al-abd
 slug: "tarafa-ibn-al-abd-and-al-ahsa"
