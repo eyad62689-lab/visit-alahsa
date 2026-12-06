@@ -38,7 +38,8 @@ export async function practicalTable(lang: Lang): Promise<Table | null> {
     if (!h && !f) continue;
     if (h && !hoursHead && /^(المواعيد|Hours|开放时间|Öffnungszeiten|Часы работы|اوقات|Ziyaret saatleri)$/.test(pickL(h) ?? '')) hoursHead = pickL(h);
     if (f && !feesHead) feesHead = pickL(f);
-    const hasOwn = lang === 'ar' || lang === 'en' || (lang === 'zh' && e.data.title_zh) || (lang === 'de' && e.data.title_de) || (lang === 'ru' && e.data.title_ru) || (lang === 'ur' && e.data.title_ur) || (lang === 'tr' && e.data.title_tr) || (lang === 'fr' && e.data.title_fr);
+    // fr: its page gate is body_fr (title_fr alone means a translated card, not a built page)
+    const hasOwn = lang === 'ar' || lang === 'en' || (lang === 'zh' && e.data.title_zh) || (lang === 'de' && e.data.title_de) || (lang === 'ru' && e.data.title_ru) || (lang === 'ur' && e.data.title_ur) || (lang === 'tr' && e.data.title_tr) || (lang === 'fr' && e.data.body_fr);
     // الفعالية الموسمية (category: experience — قرية النخيل) تُوسَم في خانة الاسم بوسم plan.tableEvent المعتمد
     // بلغة الصفحة (قرار 2026-10-23)؛ ولغةٌ بلا وسم تعرض الاسم عارياً كما كان.
     const eventTag = e.data.category === 'experience' ? (ui[lang] as Record<string, string>)['plan.tableEvent'] : undefined;

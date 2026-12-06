@@ -112,8 +112,8 @@ try {
   // فآخر صفحاتها — التضاريسية — صارت حالةً موجبة. وحالة «لغة غير مدعومة» تحت تغطّي غياب الشريط.
   p = await fresh(['ru-RU', 'ru']); await p.goto2('/en/terrain-map/'); bar = await p.bar();
   ok(bar && bar.to === 'ru' && bar.href === '/ru/terrain-map/', 'روسي على /en/terrain-map/ → اقتراح /ru/terrain-map/ (المرحلة هـ)', bar && bar.href); await p.done();
-  p = await fresh(['fr-FR', 'fr', 'de']); await p.goto2('/'); bar = await p.bar();
-  ok(bar && bar.to === 'de', 'فرنسي ثم ألماني على الجذر → تُتخطّى اللغة غير المدعومة إلى التالية', bar && bar.to); await p.done();
+  p = await fresh(['it-IT', 'it', 'de']); await p.goto2('/'); bar = await p.bar();
+  ok(bar && bar.to === 'de', 'إيطالي ثم ألماني على الجذر → تُتخطّى اللغة غير المدعومة إلى التالية', bar && bar.to); await p.done();
   // الأوردو (ur · ur-PK · ur-IN): تُقترح بجملتها ودعوتها من ui.ur (دفعة واجهتها 2026-10-12) حين
   // تحمل الصفحة نظيراً أوردياً معلَناً؛ وصفحةٌ نظيرها الأوردي في src/i18n/unlisted.ts بلا خيار
   // أوردي في الشريط فتُتخطّى إلى اللغة التالية. الحالة تُقرأ من الصفحة نفسها لا تُفترض.

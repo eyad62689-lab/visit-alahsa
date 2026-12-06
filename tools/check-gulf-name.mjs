@@ -3,16 +3,19 @@
 // دالة نقية بلا قراءة ملفات: يستدعيها check-consistency.mjs بصفحات dist، ويستدعيها اختبار
 // الكسر بنسخ معدَّلة في الذاكرة. الأوردية يحرسها C59 في tools/check-ur-text.mjs بالقرار نفسه.
 //
-// يحرس في صفحات en وzh وde وru وtr (الإنجليزية بإقرار إياد «حسب السياق»، 2026-10-27):
+// يحرس في صفحات en وzh وde وru وtr وfr (الإنجليزية بإقرار إياد «حسب السياق»، 2026-10-27):
 //   (أ) كل ورود لكلمة الخليج يحمل الوصف «العربي» بصيغة اللغة، إلا علم الشارع (طريق الخليج)
 //       والاسم الرسمي لمجلس التعاون.
 //   (ب) لا «الخليج الفارسي» بأي صيغة.
 //   (ج) إيجاباً: الاسم الموصوف وارد في EXPECT[lang] صفحة على الأقل من كل لغة مبنية — فلا يصير
-//       الحارس فارغاً. والتركية بلا صفحات بعد، فحدّها صفر حتى تُبنى.
+//       الحارس فارغاً. والتركية بلا صفحات بعد، فحدّها صفر حتى تُبنى. والفرنسية كذلك (le golfe Arabique،
+//       المعجم fr-translation/glossary/termbase.json)، فحدّها صفر حتى تُبنى أول صفحة تحمل الاسم.
+//
+// الأنماط الفرنسية بـ\s+ لا بمسافة حرفية: الطباعة الفرنسية قد تضع U+00A0 بين الكلمات.
 //
 // الأنماط الروسية بـ[а-яё] وراية u لا \w ولا \b: آسكيّان في JS فلا يطابقان السيريلية.
 
-export const EXPECT = { en: 23, zh: 23, de: 23, ru: 24, tr: 0 }; // المقيس عند الدفعة 2026-10-27؛ en 23 منذ 2026-11-08 وzh/de/ru بعدها بواحد: صفحة unesco صارت تعريفاً بالمكوّنات من ملف الترشيح بلا نبذ المعالم (نبذة الأصفر كانت تحمل الاسم)
+export const EXPECT = { en: 23, zh: 23, de: 23, ru: 24, tr: 0, fr: 0 }; // المقيس عند الدفعة 2026-10-27؛ en 23 منذ 2026-11-08 وzh/de/ru بعدها بواحد: صفحة unesco صارت تعريفاً بالمكوّنات من ملف الترشيح بلا نبذ المعالم (نبذة الأصفر كانت تحمل الاسم)
 
 // كلمة الخليج في كل لغة. الروسية بلا «заливает(ся)» (فعل «يغمر»: «вода заливается золотым светом»)
 export const GULF_WORD = {
@@ -21,6 +24,7 @@ export const GULF_WORD = {
   de: /Golf/g,
   ru: /[Зз]алив(?!ает)/gu,
   tr: /Körfez/g,
+  fr: /[Gg]olfe/g,
 };
 // ما يسبق الكلمة أو يحيط بها فيجعل الورود سليماً
 export const QUALIFIED = {
@@ -30,6 +34,8 @@ export const QUALIFIED = {
   // وسمة البحث في دليل المتاجر بأحرف صغيرة («арабского залива»)
   ru: (t, i) => /[Аа]рабск[а-яё]{1,4}\s+$/u.test(t.slice(Math.max(0, i - 14), i)),
   tr: (t, i) => t.slice(i - 5, i) === 'Arap ',
+  // الصفة بعد الاسم: «golfe Arabique»
+  fr: (t, i) => /^[Gg]olfe\s+Arabique/.test(t.slice(i, i + 24)),
 };
 // المستثنى: علم الشارع والاسم الرسمي لمجلس التعاون
 export const KEEP = {
@@ -38,6 +44,8 @@ export const KEEP = {
   de: (t, i) => t.startsWith('Golf-Kooperationsrat', i),
   ru: () => false,
   tr: (t, i) => t.startsWith('Körfez İşbirliği Konseyi', i),
+  // الاسم الرسمي «Conseil de coopération des États arabes du Golfe» ومختصره «Conseil de coopération du Golfe»
+  fr: (t, i) => /Conseil\s+de\s+coopération\s+(?:des\s+États\s+arabes\s+)?du\s+$/.test(t.slice(Math.max(0, i - 60), i)),
 };
 export const PERSIAN = {
   en: /Persian Gulf/,
@@ -45,6 +53,7 @@ export const PERSIAN = {
   de: /[Pp]ersische[nmrs]?\s+Golf/,
   ru: /[Пп]ерсидск[а-яё]*\s+залив/u,
   tr: /Basra Körfez/,
+  fr: /[Gg]olfe\s+(?:[Pp]ersique|[Aa]rabo-[Pp]ersique)/,
 };
 export const ARABIAN = {
   en: /Arabian Gulf/,
@@ -52,6 +61,7 @@ export const ARABIAN = {
   de: /[Aa]rabische[nmrs]?\s+Golf/,
   ru: /Арабск[а-яё]*\s+залив/u,
   tr: /Arap Körfez/,
+  fr: /[Gg]olfe\s+Arabique/,
 };
 
 const decode = (s) => s

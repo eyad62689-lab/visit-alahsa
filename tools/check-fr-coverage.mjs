@@ -27,7 +27,16 @@ const sha = (s) => createHash('sha256').update(String(s).replace(/\r\n/g, '\n').
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 const hasArabic = (s) => /[؀-ۿ]/u.test(s);
 
-/** كتل اللغات في ui.ts: { ar: {key: value}, fr: {...} } — بتحليل نصي (الملف TS، CRLF). */
+// فكّ تهريب قيمة نصية JS (\n، \'، \\، \uXXXX …) كي تطابق القيمة المحلَّلة قيمة الوحدة الفعلية
+const JS_ESC = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', 0: '\0' };
+const unescapeJs = (s) => s.replace(/\\(u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x[\da-fA-F]{2}|[\s\S])/g, (_, e) => {
+  if (e.length > 1 && e[0] === 'u') return String.fromCodePoint(parseInt(e[1] === '{' ? e.slice(2, -1) : e.slice(1), 16));
+  if (e.length === 3 && e[0] === 'x') return String.fromCharCode(parseInt(e.slice(1), 16));
+  return JS_ESC[e] ?? e;
+});
+
+/** كتل اللغات في ui.ts: { ar: {key: value}, fr: {...} } — بتحليل نصي (الملف TS، CRLF).
+ *  المدخل يبدأ أول السطر أو بعد فاصلة: بعض الأسطر تحمل مفتاحين ('cat.x.t': …, 'cat.x.d': …). */
 export function uiBlocks(src) {
   const out = {};
   const starts = [...src.matchAll(/\r?\n {2}([a-z]{2}): \{/g)];
@@ -36,12 +45,22 @@ export function uiBlocks(src) {
     const to = i + 1 < starts.length ? starts[i + 1].index : src.length;
     const body = src.slice(from, to);
     const map = {};
-    for (const m of body.matchAll(/^\s*'([^'\r\n]+)':\s*((?:'(?:[^'\\\r\n]|\\.)*'|"(?:[^"\\\r\n]|\\.)*"|`(?:[^`\\]|\\.)*`))\s*,?/gm)) {
-      map[m[1]] = m[2].slice(1, -1);
+    for (const m of body.matchAll(/(?:^|,)[ \t]*'([^'\r\n]+)':\s*('(?:[^'\\\r\n]|\\.)*'|"(?:[^"\\\r\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/gm)) {
+      map[m[1]] = unescapeJs(m[2].slice(1, -1));
     }
     out[starts[i][1]] = map;
   }
   return out;
+}
+
+// حضور الفرنسية في وحدة بيانات/واجهة: سطر يطابق frPattern وليس تراجعاً مؤقتاً إلى الإنجليزية.
+// التراجع: السطر أو الذي قبله يحمل وسم «falls back to English»، أو القيمة معرّف إنجليزي (fr: EVENTS_EN)،
+// أو فرع يعيد 'en'، أو مسار تحت /en/.
+const FALLBACK_LINE = /falls back to English|\b[A-Z][A-Z\d_]*_EN\b|\?\s*['"]en['"]|['"]\/en\//;
+export function frPresentIn(src, pattern) {
+  const re = new RegExp(pattern, 'u');
+  const lines = src.split(/\r?\n/);
+  return lines.some((l, i) => re.test(l) && !FALLBACK_LINE.test(l) && !(i > 0 && FALLBACK_LINE.test(lines[i - 1])));
 }
 
 function frontmatter(rel) {
@@ -122,14 +141,27 @@ export function collect() {
     else arText = src.split(/\r?\n/).filter(hasArabic).join('\n'); // الأسطر العربية وحدها: تعديل لغة أخرى لا يُقادِم الفرنسية
     let present = false;
     if (mod.frFile) present = existsSync(path.join(ROOT, mod.frFile));
-    if (mod.frPattern) present = new RegExp(mod.frPattern, 'u').test(mod.frIn ? read(mod.frIn) : src);
+    if (mod.frPattern) present = frPresentIn(mod.frIn ? read(mod.frIn) : src, mod.frPattern);
     units.push({ id: `module:${mod.id}`, ar: arText, fr: present ? 'x' : undefined, kind: 'module' });
   }
 
-  // 5) الصفحات: كل ملف تحت src/pages/en له نظير تحت src/pages/fr
+  // 5) الصفحات: كل ملف تحت src/pages/en له نظير تحت src/pages/fr.
+  //    صفحة المعلم الفرنسية تُبنى بشرط body_fr (attractionPagesBy('body_fr'))، فوحدتها لكل معلم على حدة:
+  //    حاضرة متى حمل المعلم body_fr، لا متى وُجد ملف المسار.
   const enPages = walk(path.join(ROOT, 'src/pages/en'));
   const frRoot = path.join(ROOT, 'src/pages/fr');
+  const ATTRACTION_ROUTE = 'attractions/[slug].astro';
   for (const p of enPages.sort()) {
+    if (p === ATTRACTION_ROUTE) {
+      const routed = existsSync(path.join(frRoot, p));
+      const dir = path.join(ROOT, 'src/content/attractions');
+      for (const f of readdirSync(dir).filter((n) => n.endsWith('.md')).sort()) {
+        const { data } = frontmatter(`src/content/attractions/${f}`);
+        const gate = routed && typeof data.body_fr === 'string' && data.body_fr.trim() !== '';
+        units.push({ id: `page:attractions/${data.slug_en ?? f.replace(/\.md$/, '')}/`, ar: '', fr: gate ? 'x' : undefined, kind: 'page', noStale: true });
+      }
+      continue;
+    }
     units.push({ id: `page:${p}`, ar: '', fr: existsSync(path.join(frRoot, p)) ? 'x' : undefined, kind: 'page', noStale: true });
   }
 

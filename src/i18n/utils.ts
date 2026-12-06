@@ -72,5 +72,6 @@ export const altHref = (alt: AltLinks, lang: Lang): string => alt[lang] ?? alt.e
  *  **الروسية تبقى على U+2014** (тире — حكم مثبَّت في معجم ru-translation)، فلا
  *  فرع لها هنا ولا يُوسَّع C17 إلى /ru/.
  */
-const TITLE_SEP: Partial<Record<Lang, string>> = { ar: '|', de: '\u2013' };
+// fr: \u00ab|\u00bb (its style guide rules out U+2014); guarded by C79 and C88
+const TITLE_SEP: Partial<Record<Lang, string>> = { ar: '|', de: '\u2013', fr: '|' };
 export const titleSep = (lang: Lang): string => TITLE_SEP[lang] ?? '\u2014';

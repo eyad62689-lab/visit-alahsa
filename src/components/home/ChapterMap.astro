@@ -8,10 +8,16 @@ import Photo from '../Photo.astro';
 import { attractionHref } from '../../lib/routes';
 import { useTranslations } from '../../i18n/utils';
 import { HOME_COPY, chapterEyebrow, type HomeLang } from '../../data/home-copy';
+import type { Lang } from '../../i18n/ui';
 
-type Pt = { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string; lat: number; lng: number };
+// hrefLang: language of the attraction page the panel links to (English while a card is translated before its page)
+type Pt = { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string; lat: number; lng: number; hrefLang?: Lang };
 interface Props { lang: HomeLang; points: Pt[] }
 const { lang, points } = Astro.props;
+// Leaflet's zoom buttons ship with English titles ("Zoom in"/"Zoom out"); a language listed here gets a small
+// inline script that relabels them at runtime. Others keep Leaflet's defaults (nothing rendered).
+const ZOOM_TITLES: Partial<Record<Lang, { in: string; out: string }>> = { fr: { in: 'Zoom avant', out: 'Zoom arrière' } };
+const zoom = ZOOM_TITLES[lang];
 const eb = chapterEyebrow(lang, 3, 'The Living Map');
 const t = useTranslations(lang);
 const HC = HOME_COPY[lang];
@@ -83,7 +89,7 @@ const sb = r1(10 * sc), sbX = W - PAD - sb, sbY = H - 18;
                 <button class="fav-btn mp-save" type="button" data-fav={p.slug_ar} data-tx-on={t('fav.added')} data-tx-off={t('fav.add')} aria-pressed="false">
                   <span class="fav-ic">+</span><span data-fav-tx>{t('fav.add')}</span>
                 </button>
-                <a class="mp-more" href={attractionHref(p, lang)}>{C.more} <span aria-hidden="true">{HC.arrow}</span></a>
+                <a class="mp-more" href={attractionHref(p, p.hrefLang ?? lang)}>{C.more} <span aria-hidden="true">{HC.arrow}</span></a>
               </div>
             </div>
           </article>
@@ -92,6 +98,29 @@ const sb = r1(10 * sc), sbX = W - PAD - sb, sbY = H - 18;
     </div>
     <a class="ch-link" href={HC.paths.map}>{C.link} <span aria-hidden="true">{HC.arrow}</span></a>
   </div>
+  {zoom && (
+    <script is:inline data-zoom-in={zoom.in} data-zoom-out={zoom.out}>
+      // relabel Leaflet's zoom buttons (title + aria-label) once the live map builds them; rendered only for
+      // languages listed in ZOOM_TITLES, so the shared module script and other languages stay untouched
+      (function () {
+        var s = document.currentScript;
+        var host = document.querySelector('[data-map-live]');
+        if (!s || !host) return;
+        var labels = [['.leaflet-control-zoom-in', s.dataset.zoomIn], ['.leaflet-control-zoom-out', s.dataset.zoomOut]];
+        var apply = function () {
+          var done = 0;
+          labels.forEach(function (p) {
+            var b = host.querySelector(p[0]);
+            if (b && p[1]) { b.setAttribute('title', p[1]); b.setAttribute('aria-label', p[1]); done++; }
+          });
+          return done === labels.length;
+        };
+        if (apply()) return;
+        var mo = new MutationObserver(function () { if (apply()) mo.disconnect(); });
+        mo.observe(host, { childList: true, subtree: true });
+      })();
+    </script>
+  )}
 </section>
 
 <script>

@@ -4,8 +4,10 @@
 import Photo from '../Photo.astro';
 import { attractionHref } from '../../lib/routes';
 import { HOME_COPY, chapterEyebrow, type HomeLang } from '../../data/home-copy';
+import type { Lang } from '../../i18n/ui';
 
-type Card = { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string; date?: string };
+// hrefLang: language of the attraction page the card targets (English while a card is translated before its page)
+type Card = { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string; date?: string; hrefLang?: Lang };
 interface Props { lang: HomeLang; cards: Card[] }
 const { lang, cards } = Astro.props;
 const eb = chapterEyebrow(lang, 4, 'Memory of Clay and Souq');
@@ -22,7 +24,7 @@ const C = H.memory;
   </div>
   <div class="mem-track" tabindex="0" role="region" aria-label={C.track}>
     {cards.map((c) => (
-      <a class="mem-card" href={attractionHref(c, lang)}>
+      <a class="mem-card" href={attractionHref(c, c.hrefLang ?? lang)}>
         <div class="mem-ph">
           <Photo src={c.heroImage} label={c.title} class="mem-photo" sizes="300px" />
           {c.date && <span class="mem-date">{c.date}</span>}

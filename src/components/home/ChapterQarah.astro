@@ -5,8 +5,10 @@
 import Photo from '../Photo.astro';
 import { attractionHref } from '../../lib/routes';
 import { HOME_COPY, chapterEyebrow, type HomeLang } from '../../data/home-copy';
+import type { Lang } from '../../i18n/ui';
 
-interface Props { lang: HomeLang; qarah: { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string } }
+// hrefLang: language of the attraction page the link targets (English while a card is translated before its page)
+interface Props { lang: HomeLang; qarah: { slug_ar: string; slug_en: string; title: string; summary: string; heroImage: string; hrefLang?: Lang } }
 const { lang, qarah } = Astro.props;
 const eb = chapterEyebrow(lang, 2, 'Jabal Al-Qarah');
 const H = HOME_COPY[lang];
@@ -32,7 +34,7 @@ const times = C.times;
       <input id="qarah-range" class="qs-range" type="range" min="0" max="3" step="1" value="2" aria-valuetext={times[2]} data-labels={times.join('|')} />
       <div class="qs-ticks" aria-hidden="true">{times.map((x) => <span>{x}</span>)}</div>
     </div>
-    <a class="ch-link" href={attractionHref(qarah, lang)}>{C.link} <span aria-hidden="true">{H.arrow}</span></a>
+    <a class="ch-link" href={attractionHref(qarah, qarah.hrefLang ?? lang)}>{C.link} <span aria-hidden="true">{H.arrow}</span></a>
   </div>
 </section>
 

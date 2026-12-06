@@ -6,7 +6,7 @@
 // الأمر بنيوياً: من يبني رابط معلم يستدعيها ولا يركّب المسار بنفسه.
 import type { Lang } from '../i18n/ui';
 
-type AttractionSlugs = { slug_ar: string; slug_en: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string };
+type AttractionSlugs = { slug_ar: string; slug_en: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string; body_fr?: string };
 
 /** لغة المسار لما لم يُبنَ بالأوردو بعد: تحت /ur/ اليوم الرئيسية وفهرس المعالم وصفحات
  *  المعالم الحاملة title_ur وحدها، وكل ما عداها (الصفحات الثابتة، دليل المتاجر، وأقسام
@@ -31,7 +31,8 @@ export const attractionAlt = (d: AttractionSlugs): { ar: string; en: string; zh?
   ...(d.title_ru ? { ru: attractionHref(d, 'ru') } : {}),
   ...(d.title_ur ? { ur: attractionHref(d, 'ur') } : {}),
   ...(d.title_tr ? { tr: attractionHref(d, 'tr') } : {}),
-  ...(d.title_fr ? { fr: attractionHref(d, 'fr') } : {}),
+  // fr: the page gate is body_fr (attractionPagesBy('body_fr')); title_fr/summary_fr feed the cards only
+  ...(d.body_fr ? { fr: attractionHref(d, 'fr') } : {}),
 });
 
 type DiningSlugs = { slug_ar: string; slug_en: string; body_zh?: string; body_ru?: string; body_de?: string; body_ur?: string; body_tr?: string; body_fr?: string };

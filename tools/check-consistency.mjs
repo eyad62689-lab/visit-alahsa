@@ -18,6 +18,7 @@ import { checkJawathaFriday, EXPECT as JAWATHA_EXPECT } from './check-jawatha-fr
 import { checkAsfarWording, EXPECT as ASFAR_EXPECT } from './check-asfar-wording.mjs';
 import { checkGulfName, EXPECT as GULF_EXPECT } from './check-gulf-name.mjs';
 import { checkTrText, collectTrFields, MIN_FIELDS as TR_MIN_FIELDS } from './check-tr-text.mjs';
+import { checkFrText, loadFrContext, MIN_FR_PAGES as FR_MIN_PAGES } from './check-fr-text.mjs';
 import { checkHeaders } from './check-headers.mjs';
 import { checkBaiahYear, EXPECT as BAIAH_EXPECT } from './check-baiah-year.mjs';
 import { checkQarahPassages, EXPECT as QARAH_EXPECT } from './check-qarah-passages.mjs';
@@ -83,6 +84,9 @@ const ROOT = process.cwd();
 // DIST من البيئة لاختبار الكسر على نسخة dist مؤقتة؛ الافتراضي dist الجذر بلا تغيير.
 const DIST = process.env.DIST ? path.resolve(process.env.DIST) : path.join(ROOT, 'dist');
 const SRC_ATTRACTIONS = path.join(ROOT, 'src/content/attractions');
+// الرئيسية الفرنسية تدخل حرّاس الرئيسيات (C19، C79) متى وُجدت صفحتها في المصدر: من يومها يُخفق غيابها من dist
+// أو خلوّها من هوية الواحة أو من اسم الموقع، ولا تُشترط قبل أن تُكتب.
+const FR_HOME_SRC = existsSync(path.join(ROOT, 'src/pages/fr/index.astro'));
 
 const results = [];
 const pass = (id, msg) => results.push({ id, level: 'ok', msg });
@@ -419,14 +423,14 @@ async function main() {
     const per = Object.entries(stats.perLang).map(([l, n]) => `${l} ${n}`).join(' · ');
     if (problems.length) fail('C31', `صياغة بحيرة الأصفر: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
     else pass('C31', `بحيرة الأصفر بصياغة واس في صفحتها بكل لغة (${per}؛ الحدّ الأدنى ${ASFAR_EXPECT.minPages})، ولا دعوى «أكبر البحيرات الطبيعية» في ${stats.scanned} صفحة`);
-    // ── C76: الخليج «الخليج العربي» في en/zh/de/ru/tr (قرار إياد 2026-10-27). المنطق في tools/check-gulf-name.mjs؛
+    // ── C76: الخليج «الخليج العربي» في en/zh/de/ru/tr/fr (قرار إياد 2026-10-27). المنطق في tools/check-gulf-name.mjs؛
     // والأوردية في C59.
     {
       const g = checkGulfName(pages);
       const gper = Object.entries(g.stats.perLang).map(([l, n]) => `${l} ${n}`).join(' · ');
       const gmin = Object.entries(GULF_EXPECT).map(([l, n]) => `${l} ${n}`).join(' · ');
       if (g.problems.length) fail('C76', `الخليج العربي: ${g.problems.length} مشكلة — ${g.problems.slice(0, 4).join(' · ')}`);
-      else pass('C76', `الخليج «العربي» في كل ورود (${g.stats.mentions}) بصفحات en/zh/de/ru/tr إلا علم الشارع واسم مجلس التعاون، ولا «الفارسي»؛ الاسم الموصوف في صفحات ${gper} (الحدّ الأدنى ${gmin})`);
+      else pass('C76', `الخليج «العربي» في كل ورود (${g.stats.mentions}) بصفحات en/zh/de/ru/tr/fr إلا علم الشارع واسم مجلس التعاون، ولا «الفارسي»؛ الاسم الموصوف في صفحات ${gper} (الحدّ الأدنى ${gmin})`);
     }
     // ── C77: أحكام المعايرة التركية الملزمة (P8 علامة الفصل، P2 El-Ahsa، P5، P10 الأوقات، i/İ) على كل حقل
     // تركي منشور، بحارسين إيجابيين. المنطق في tools/check-tr-text.mjs، وحلقة كسره tools/test-tr-text.mjs.
@@ -434,6 +438,16 @@ async function main() {
       const tr = checkTrText(collectTrFields(ROOT));
       if (tr.problems.length) fail('C77', `النص التركي: ${tr.problems.length} مشكلة — ${tr.problems.slice(0, 4).join(' · ')}`);
       else pass('C77', `أحكام المعايرة التركية في ${tr.stats.fields} حقلاً تركياً (الحدّ الأدنى ${TR_MIN_FIELDS}): ${tr.stats.suffixes} لاحقة بعلامة U+0027 وحدها، و«El-Ahsa» و«Arap Körfezi» والأوقات «08.00»، ولا i بنقطة مركّبة`);
+    }
+    // ── C88: نصّ الصفحات الفرنسية المبنية — لا عربي خارج عنصر موسوم، ولا كتلة إنجليزية في صفحة /fr/ معلَنة،
+    // ولا U+2014 في العنوان والأوصاف وسطر الحقوق ولا U+202F في أي نص، بحرّاس إيجابية. المنطق في
+    // tools/check-fr-text.mjs، وحلقة كسره tools/test-fr-text.mjs.
+    {
+      const fr = checkFrText(loadFrContext(ROOT, DIST));
+      const s = fr.stats;
+      for (const w of fr.warnings.slice(0, 3)) warn('C88', `فاصلة عليا ASCII في نصّ فرنسي (الطباعة ’): ${w}`);
+      if (fr.problems.length) fail('C88', `النص الفرنسي: ${fr.problems.length} مشكلة — ${fr.problems.slice(0, 4).join(' · ')}`);
+      else pass('C88', `${s.pages} صفحة /fr/ وكتلة fr في 404 بلا حرف عربي خارج ${s.foreign} عنصراً موسوماً، ولا U+2014 في العناوين والأوصاف وسطر الحقوق (${s.footers})، ولا U+202F؛ و${s.listed} صفحة معلَنة بلا كتلة إنجليزية (الحدّ الأدنى ${FR_MIN_PAGES} صفحة)`);
     }
     // ── C78: رؤوس HTTP مصدرها public/_headers وحده — لا [[headers]] في netlify.toml، وdist/_headers
     // يحمل رؤوس التخزين والأمان وCSP كاملةً بلا تكرار. المنطق في tools/check-headers.mjs (دالة نقية
@@ -720,13 +734,17 @@ async function main() {
       // الروسية أُضيفت مع دفعة ui.ru (2026-09-05): رصدت المرحلة 4 أن /ru/ كانت بلا حارس
       // (‏\w لا تطابق السيريلية في JS بلا علم u، فالمقاطع بـ[а-яё] صراحةً)
       { lang: 'ru', re: /крупнейш[а-яё]+\s+(?:пальмов[а-яё]+|фиников[а-яё]+|природн[а-яё]+)\s+оазис/i },
+      // الفرنسية: «palmeraie» واحة نخيل بلفظ واحد، و«oasis naturelle/de palmiers» بعد صيغة التفضيل.
+      // \s+ لا مسافة حرفية: الطباعة الفرنسية قد تضع U+00A0 بين الكلمات.
+      { lang: 'fr', re: /plus\s+(?:grande|vaste)\s+palmeraie/i },
+      { lang: 'fr', re: /plus\s+(?:grande|vaste)\s+oasis\s+(?:naturelle|de\s+palmiers)/i },
       // الواحة واحدة: شعار الرئيسية والتذييل «بين الواحات والنخيل» صار «بين البساتين والنخيل» (قرار إياد 2026-10-03)
       { lang: 'ar', re: /بين\s+الواحات\s+والنخيل/ },
       { lang: 'en', re: /among\s+(?:the|its)\s+oases\s+and\s+palms/i },
       { lang: 'de', re: /zwischen\s+Oasen\s+und\s+Dattelpalmen/ },
       { lang: 'ru', re: /среди\s+оазисов\s+и\s+пальм/i },
     ];
-    const OK_CLAIM = /أكبر واحة[ٍ]? (?:في العالم|على وجه الأرض)|largest oasis (?:on earth|in the world)|最大的绿洲|größten Oase der Welt|крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)/i;
+    const OK_CLAIM = /أكبر واحة[ٍ]? (?:في العالم|على وجه الأرض)|largest oasis (?:on earth|in the world)|最大的绿洲|größten Oase der Welt|крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)|la\s+plus\s+grande\s+oasis\s+du\s+monde/i;
     const offenders = [];
     let carriers = 0;
     for (const f of htmlFiles) {
@@ -847,13 +865,14 @@ async function main() {
   // بقية الصفحات عناوينها، فبقيت أربع لغات بلا اسم الموقع في <title> دون أن يمسكها فحص.
   // الفحص على <title> المبني: ينتهي بـ« <فاصل اللغة> <الاسم>» ويحمل الاسم مرة واحدة.
   {
-    const HOME = [['ar', 'index.html', 'زوروا الأحساء'], ...['en', 'zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, path.join(l, 'index.html'), 'Visit Al-Ahsa'])];
+    const HOME = [['ar', 'index.html', 'زوروا الأحساء'], ...['en', 'zh', 'de', 'ru', 'ur', 'tr', ...(FR_HOME_SRC ? ['fr'] : [])].map((l) => [l, path.join(l, 'index.html'), 'Visit Al-Ahsa'])];
     const bad = [];
     for (const [l, rel, brand] of HOME) {
       const file = path.join(DIST, rel);
       const m = existsSync(file) ? (await readText(file)).match(/<title>([^<]*)<\/title>/) : null;
       if (!m) { bad.push(`${l}: بلا <title>`); continue; }
-      const sep = { de: '\u2013', ar: '|' }[l] ?? '\u2014';
+      // ASCII spaces around the separator: a U+00A0 before «|» (French typography) fails here on purpose
+      const sep = { de: '\u2013', ar: '|', fr: '|' }[l] ?? '\u2014';
       if (!m[1].endsWith(` ${sep} ${brand}`)) bad.push(`${l}: «${m[1]}»`);
       else if (m[1].split(brand).length !== 2) bad.push(`${l}: الاسم مكرّر «${m[1]}»`);
     }
@@ -942,7 +961,8 @@ async function main() {
         }
       }
     }
-    for (const home of ['', 'en', 'zh', 'de', 'ru', 'ur', 'tr']) {
+    const homes = ['', 'en', 'zh', 'de', 'ru', 'ur', 'tr', ...(FR_HOME_SRC ? ['fr'] : [])];
+    for (const home of homes) {
       const p = path.join(DIST, home, 'index.html');
       let html;
       try { html = await readText(p); } catch { problems.push(`الرئيسية /${home} مفقودة`); continue; }
@@ -958,7 +978,7 @@ async function main() {
     const withU = expected.filter((e) => e.unesco).length;
     if (withQ < 10 || withU < 6) fail('C19', `الحارس صار فارغاً: ${withQ} معلماً بـsameAs و${withU} بمكوّن يونسكو — المتوقع ≥10 و≥6`);
     else if (problems.length) fail('C19', `sameAs/اليونسكو: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C19', `sameAs في ${withQ} معلماً (${pagesChecked} صفحة) ومكوّنات اليونسكو ${withU} — المنشور يطابق المصدر، ولا كيان مشترك، والرئيسيات السبع تحمل هوية الواحة`);
+    else pass('C19', `sameAs في ${withQ} معلماً (${pagesChecked} صفحة) ومكوّنات اليونسكو ${withU} — المنشور يطابق المصدر، ولا كيان مشترك، والرئيسيات (${homes.length}) تحمل هوية الواحة`);
   }
 
   // ── C20: انقسام أداة التعريف في الروسية (حكم المعايرة P1 — 2026-09-05) ────
@@ -1096,7 +1116,8 @@ async function main() {
     const THRESHOLD = 20;
     const unlistedSrc = await readText(path.join(ROOT, 'src/i18n/unlisted.ts'));
     const unlisted = [...unlistedSrc.matchAll(/\{\s*path:\s*'([^']+)',\s*noindex:\s*(true|false)/g)].map((m) => ({ path: m[1], noindex: m[2] === 'true' }));
-    const COPYRIGHT_LINE = /^© \d{4} Visit Al-Ahsa [–—] visit-alahsa\.com$/;
+    // الفاصل بلغة الصفحة (titleSep): «–» للألمانية و«|» للفرنسية و«—» لغيرهما
+    const COPYRIGHT_LINE = /^© \d{4} Visit Al-Ahsa [–—|] visit-alahsa\.com$/;
     const names = new Set(['Visit Al-Ahsa', 'Al-Ahsa', 'VISIT AL-AHSA', 'visit-alahsa.com', 'Ctrl K', 'Esc']);
     for (const dir of ['src/content/attractions', 'src/content/dining', 'src/content/stay']) {
       for (const f of (await readdir(path.join(ROOT, dir))).filter((n) => n.endsWith('.md'))) {

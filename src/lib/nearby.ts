@@ -36,11 +36,13 @@ export async function nearbyAttractions(entry: CollectionEntry<'attractions'>, l
       // العنوان المتراجع للإنجليزية يُوسم lang="en" فيقرؤه قارئ الشاشة بلغته،
       // ويستثنيه الحارس C18 (تهجئة Souk الألمانية) من نصّ الصفحة الألماني.
       const fallback = (zh && !e.data.title_zh) || (de && !e.data.title_de) || (ru && !e.data.title_ru) || (ur && !e.data.title_ur) || (tr && !e.data.title_tr) || (fr && !e.data.title_fr);
+      // fr: the page gate is body_fr, so a French card title can still link to the English page
+      const linkEn = fallback || (fr && !e.data.body_fr);
       return {
         // البطاقة القريبة بلغة الصفحة، وعنوانها يتراجع للإنجليزية إن غابت
         // ترجمته — لكن رابطها يقصد صفحة اللغة الحالية إن وُجدت،
         // وإلا فالإنجليزية (لا رابط لصفحة /zh/ غير مولّدة).
-        href: attractionHref(e.data, fallback ? 'en' : lang),
+        href: attractionHref(e.data, linkEn ? 'en' : lang),
         title: ar ? e.data.title
           : zh ? (e.data.title_zh ?? e.data.title_en ?? e.data.title)
           : de ? (e.data.title_de ?? e.data.title_en ?? e.data.title)

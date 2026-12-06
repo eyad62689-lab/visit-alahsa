@@ -38,8 +38,9 @@ const pickTitle = (d: { title: string; title_en?: string; title_zh?: string; tit
   ar ? d.title : zh ? (d.title_zh ?? d.title_en ?? d.title) : de ? (d.title_de ?? d.title_en ?? d.title) : ru ? (d.title_ru ?? d.title_en ?? d.title) : ur ? (d.title_ur ?? d.title_en ?? d.title) : tr ? (d.title_tr ?? d.title_en ?? d.title) : fr ? (d.title_fr ?? d.title_en ?? d.title) : (d.title_en ?? d.title);
 const pickSummary = (d: { summary: string; summary_en?: string; summary_zh?: string; summary_de?: string; summary_ru?: string; summary_ur?: string; summary_tr?: string; summary_fr?: string }) =>
   ar ? d.summary : zh ? (d.summary_zh ?? d.summary_en ?? d.summary) : de ? (d.summary_de ?? d.summary_en ?? d.summary) : ru ? (d.summary_ru ?? d.summary_en ?? d.summary) : ur ? (d.summary_ur ?? d.summary_en ?? d.summary) : tr ? (d.summary_tr ?? d.summary_en ?? d.summary) : fr ? (d.summary_fr ?? d.summary_en ?? d.summary) : (d.summary_en ?? d.summary);
-const hrefLang = (d: { title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string }) =>
-  zh && !d.title_zh ? 'en' : de && !d.title_de ? 'en' : ru && !d.title_ru ? 'en' : ur && !d.title_ur ? 'en' : tr && !d.title_tr ? 'en' : fr && !d.title_fr ? 'en' : lang;
+// fr: the page gate is body_fr, so a card already carrying title_fr still links to English until its page lands
+const hrefLang = (d: { title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; body_fr?: string }) =>
+  zh && !d.title_zh ? 'en' : de && !d.title_de ? 'en' : ru && !d.title_ru ? 'en' : ur && !d.title_ur ? 'en' : tr && !d.title_tr ? 'en' : fr && !d.body_fr ? 'en' : lang;
 
 // أرقام العدّادات بالأرقام العربية‑الهندية في النسخة العربية اتّساقاً مع سائر الموقع.
 // الأرقام لاتينية (0-9) في اللغتين — قرار إياد 2026-07-21
