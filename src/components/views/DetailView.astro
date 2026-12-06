@@ -366,7 +366,7 @@ const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTa
         <h2 class="gal-h">{galleryH}</h2>
         <div class:list={['gal-grid', { 'gal-grid--arch': galArch }]} data-tail-d={galTailD || undefined} data-tail-m={galTailM || undefined} data-tall-d={galTallD || undefined}>
           {a.gallery.map((g, i) => (
-            <Photo src={g} label={`${title} — ${t('det.photo')} ${i + 1}`} class={i === 0 && galArch ? 'gal-item gal-item--arch' : 'gal-item'} sizes={i === 0 && galArch ? '(max-width: 760px) 50vw, calc(min(100vw - 2rem, 1120px) * .84)' : i === galN - 1 && galN > 1 ? galTailSizes : '(max-width: 760px) 50vw, 33vw'} />
+            <Photo src={g} label={`${title}${ar ? '،' : ' —'} ${t('det.photo')} ${i + 1}`} class={i === 0 && galArch ? 'gal-item gal-item--arch' : 'gal-item'} sizes={i === 0 && galArch ? '(max-width: 760px) 50vw, calc(min(100vw - 2rem, 1120px) * .84)' : i === galN - 1 && galN > 1 ? galTailSizes : '(max-width: 760px) 50vw, 33vw'} />
           ))}
         </div>
       </section>

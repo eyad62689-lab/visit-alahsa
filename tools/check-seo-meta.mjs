@@ -33,10 +33,10 @@ const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&
 
 const BRANDS = ['زوروا الأحساء', 'Visit Al-Ahsa'];
 
-/** نواة العنوان: ما قبل آخر فاصل « — » أو « – » حين يكون ما بعده اسم العلامة. عنوان بلا
+/** نواة العنوان: ما قبل آخر فاصل « — » أو « – » أو « | » حين يكون ما بعده اسم العلامة. عنوان بلا
  *  علامة في آخره (الرئيسية: «العلامة — الشعار») يُقاس كله، فلا يُبتر شعاره من النواة. */
 export function titleCore(title) {
-  const i = Math.max(title.lastIndexOf(' — '), title.lastIndexOf(' – '));
+  const i = Math.max(title.lastIndexOf(' — '), title.lastIndexOf(' – '), title.lastIndexOf(' | '));
   return i > 0 && BRANDS.includes(title.slice(i + 3)) ? title.slice(0, i) : title;
 }
 

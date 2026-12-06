@@ -5,7 +5,7 @@ slug_ar: "سلاف"
 slug_en: "soulaf"
 kind: cafe
 district: rawdah
-area: "حي الروضة — طريق الملك عبدالله"
+area: "حي الروضة، طريق الملك عبدالله"
 area_en: "Al-Rawdah — King Abdullah Road"
 blurb: "داخلية عصرية هادئة تتوسطها شجرة زيتون تحت فتحة سماوية."
 blurb_en: "A calm, modern interior centred on an olive tree beneath a skylight."

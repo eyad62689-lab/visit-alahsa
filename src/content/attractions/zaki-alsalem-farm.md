@@ -34,12 +34,12 @@ slug_ar: "مزرعة-زكي-السالم"
 slug_en: "zaki-alsalem-farm"
 category: farm
 kicker: "مزرعة"
-summary: "من أكبر مزارع الأرز الأحسائي في الأحساء — تشتهر باحتفالات موسم الحصاد، وفيها نبع مياه كبريتية وأكواخ تراثية من السعف."
+summary: "من أكبر مزارع الأرز الأحسائي في الأحساء. تشتهر باحتفالات موسم الحصاد، وفيها نبع مياه كبريتية وأكواخ تراثية من السعف."
 summary_en: "One of the largest Hasawi rice farms in Al-Ahsa — famed for its harvest-season celebrations, with a sulphur-water spring and traditional palm-frond huts."
 body_en: "On Al-Khaleej Road east of the oasis lies Zaki Al-Salem Farm, one of the largest farms growing Hasawi red rice in Al-Ahsa, alongside other crops of the oasis. Each year the harvest season is marked with celebrations that draw visitors to the farm with festival-like experiences around the Hasawi rice crop. The farm also has a natural sulphur-water spring rising from the ground, around which traditional palm-frond huts known as 'Aryaf Zaki' have been built, letting guests bathe in the mineral-rich warm water amid the greenery."
 featured: false
 order: 68
-area: "طريق الخليج — الأحساء"
+area: "طريق الخليج، الأحساء"
 area_en: "Al-Khaleej Road — Al-Ahsa"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة بند «المواعيد» الموثّق بترجمته. لا بند رسوم: المصادر متعارضة (مجاني في الصحافة، 25 ريالاً من الإدارة) فحُذف بقرار المالك 2026-11-20.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -47,7 +47,7 @@ seo:
   place: "الأحساء"
   place_en: "Al-Ahsa"
   benefit: hours
-description: "على طريق الخليج تقع مزرعة زكي السالم. من أكبر مزارع الأرز الأحسائي في الأحساء — تشتهر باحتفالات موسم الحصاد، وفيها نبع مياه كبريتية وأكواخ تراثية من السعف."
+description: "على طريق الخليج تقع مزرعة زكي السالم. من أكبر مزارع الأرز الأحسائي في الأحساء. تشتهر باحتفالات موسم الحصاد، وفيها نبع مياه كبريتية وأكواخ تراثية من السعف."
 description_en: "One of the largest Hasawi rice farms in Al-Ahsa — famed for its harvest-season celebrations, with a sulphur-water spring and traditional palm-frond huts."
 practical:
   - { label: "المواعيد", value: "الخميس والجمعة والسبت: 3:30 م - 10:00 م", label_en: "Hours", value_en: "Thursday, Friday and Saturday 3:30–10:00 pm", label_zh: "开放时间", value_zh: "周四–周六 15:30–22:00", label_de: "Öffnungszeiten", value_de: "Donnerstag, Freitag und Samstag 15:30–22:00 Uhr", label_ur: "اوقات", value_ur: "جمعرات، جمعہ اور ہفتہ سہ پہر 3:30 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Perşembe, Cuma ve Cumartesi 15.30–22.00", source: "تحقق مباشر من إدارة المزرعة", source_en: "Verified directly with the farm’s management", sourceUrl: "https://instagram.com/zaki_farm", verifiedAt: "2026-09-08", verified: true }

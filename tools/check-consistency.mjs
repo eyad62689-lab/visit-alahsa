@@ -853,7 +853,7 @@ async function main() {
       const file = path.join(DIST, rel);
       const m = existsSync(file) ? (await readText(file)).match(/<title>([^<]*)<\/title>/) : null;
       if (!m) { bad.push(`${l}: بلا <title>`); continue; }
-      const sep = l === 'de' ? '\u2013' : '\u2014';
+      const sep = l === 'de' ? '\u2013' : l === 'ar' ? '|' : '\u2014';
       if (!m[1].endsWith(` ${sep} ${brand}`)) bad.push(`${l}: «${m[1]}»`);
       else if (m[1].split(brand).length !== 2) bad.push(`${l}: الاسم مكرّر «${m[1]}»`);
     }

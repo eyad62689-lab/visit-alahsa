@@ -5,7 +5,7 @@ slug_ar: "مقهى-السيد"
 slug_en: "alsayed"
 kind: cafe
 district: rafah-north
-area: "حي الرفعة الشمالية — الهفوف"
+area: "حي الرفعة الشمالية، الهفوف"
 area_en: "North Al-Rifaa — Hofuf"
 blurb: "جلسة تراثية بسقف خشبي تحفظ ملامح المقاهي الشعبية."
 blurb_en: "A heritage interior with a wooden ceiling that keeps the feel of the old coffeehouses."

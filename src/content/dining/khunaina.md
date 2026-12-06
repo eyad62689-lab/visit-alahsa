@@ -5,7 +5,7 @@ slug_ar: "مطعم-خنينة"
 slug_en: "khunaina"
 kind: restaurant
 district: khalidiyah
-area: "حي الخالدية — الهفوف"
+area: "حي الخالدية، الهفوف"
 area_en: "Al-Khalidiyah — Hofuf"
 blurb: "أطباق تراثية تُقدَّم في سلال الخوص وسط جلسات مخملية داكنة الخضرة."
 blurb_en: "Heritage dishes served in wicker baskets amid deep-green velvet seating."

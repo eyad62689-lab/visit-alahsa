@@ -5,9 +5,9 @@ slug_ar: "مطعم-فندق-الكوت-التراثي"
 slug_en: "alkoot-hotel"
 kind: restaurant
 district: alkoot
-area: "حي الكوت — مقابل قصر إبراهيم"
+area: "حي الكوت، مقابل قصر إبراهيم"
 area_en: "Al-Koot district — opposite Qasr Ibrahim"
-blurb: "مطعم الفندق التراثي — موائد تحت سقف زجاجي في فناءٍ تحيط به الأروقة."
+blurb: "مطعم الفندق التراثي: موائد تحت سقف زجاجي في فناءٍ تحيط به الأروقة."
 blurb_en: "The heritage hotel’s restaurant — tables beneath a glass roof in an arcaded courtyard."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body) بلا أسعار ولا أحكام جودة.
 description: "في قلب حي الكوت بالهفوف، مقابل قصر إبراهيم مباشرةً، يقوم فندق ومطعم الكوت التراثي. ويقدّم مطعمه الرز الحساوي والهريسة والمرقوق والمفلق."

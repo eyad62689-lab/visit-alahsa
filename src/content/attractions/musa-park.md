@@ -39,7 +39,7 @@ summary_en: "A family park in the Faisal district of Al-Mubarraz, part of the 'W
 body_en: "In the Faisal district of Al-Mubarraz lies Al-Moosa Park, opened in late November 2019 as the second park of the 'We Play Together' (Nalaab Ma'an) initiative — a community partnership between Al-Muhaidib for Community Service and Almoosa Specialist Hospital. The park was conceived around a simple idea rare in the Kingdom at the time: play equipment specially designed so that children with disabilities and their peers play side by side, making inclusion something children live rather than are taught. Spread over some 2,200 square metres, it holds more than twelve specialised inclusive play units, following the initiative's first park in Khobar."
 featured: false
 order: 49
-area: "حي الفيصل — المبرز"
+area: "حي الفيصل، المبرز"
 area_en: "Al-Faisal district — Al-Mubarraz"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان وارد حرفياً في area، والفائدة بند المواعيد موثّق بترجمته.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -61,7 +61,7 @@ heroImage: /img/al-mousa-garden
 ---
 
 في حي الفيصل بالمبرز تقع حديقة الموسى، التي افتُتحت أواخر نوفمبر 2019م
-ثانيةَ حدائق مبادرة **«نلعب معاً»** — شراكة مجتمعية بين المهيدب لخدمة
+ثانيةَ حدائق مبادرة **«نلعب معاً»**، وهي شراكة مجتمعية بين المهيدب لخدمة
 المجتمع ومستشفى الموسى التخصصي.
 
 قامت الحديقة على فكرة كانت نادرة في المملكة حينها: ألعاب مصممة خصيصاً

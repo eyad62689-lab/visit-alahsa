@@ -6,7 +6,7 @@ slug_ar: "إيت-أوز-كوفي"
 slug_en: "8oz-coffee"
 kind: cafe
 district: mubarraz
-area: "طريق عين نجم — المبرز"
+area: "طريق عين نجم، المبرز"
 area_en: "Ain Najm Road — Al-Mubarraz"
 blurb: "شعار المقهى على جدارٍ من الرخام الرمادي، وأمامه ركنُ القهوة المقطّرة."
 blurb_en: "The café’s logo on a grey marble wall, with the pour-over station in front of it."

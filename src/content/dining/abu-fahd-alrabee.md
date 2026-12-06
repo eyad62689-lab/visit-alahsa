@@ -8,7 +8,7 @@ kind: bakery
 # ويؤيّدها أن مخابز الخبز الأحمر المعروفة تتجمّع في الخدود. يُستبدل بعنوان
 # خرائط قوقل حين يُتحقَّق منه.
 district: khudud
-area: "حي الخدود — قرب عين الخدود"
+area: "حي الخدود، قرب عين الخدود"
 area_en: "Al-Khudud — near Ain Al-Khudud"
 blurb: "خبّازٌ يجلس إلى فوهة تنّورٍ في الأرض، والأرغفة مبسوطة حوله على البلاط."
 blurb_en: "A baker seated at the mouth of a floor tannour, loaves spread around him on the tiles."

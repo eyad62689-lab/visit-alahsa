@@ -5,7 +5,7 @@ slug_ar: "مقهى-بيذانه"
 slug_en: "baithana"
 kind: cafe
 district: rafah-north
-area: "حي الرفعة الشمالية — الهفوف"
+area: "حي الرفعة الشمالية، الهفوف"
 area_en: "North Al-Rifaa — Hofuf"
 blurb: "بيت طيني بباب خشبي في حارة من حارات الهفوف القديمة."
 blurb_en: "A mud-plastered house with a wooden door in one of Hofuf’s old lanes."

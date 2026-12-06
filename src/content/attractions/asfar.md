@@ -51,7 +51,7 @@ bestTime: "عند الغروب، حين يتوهّج سطح الماء وتعو�
 bestTime_en: "At sunset, when the water glows and the flocks of birds return."
 openSite: true
 practical:
-  - { label: "الرسوم", value: "بلا رسوم — موقع طبيعي عام", label_en: "Fees", value_en: "No fee — open natural site", label_ru: "Стоимость входа", value_ru: "Вход свободный — открытая природная территория", label_zh: "门票", value_zh: "免收门票，开放的公共自然景点", label_de: "Eintritt", value_de: "Kostenlos – frei zugängliches Naturgelände", label_ur: "فیس", value_ur: "کوئی فیس نہیں، کھلا قدرتی مقام", label_tr: "Ücretler", value_tr: "Ücretsiz — herkese açık doğal alan", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-03", verified: true }
+  - { label: "الرسوم", value: "بلا رسوم، موقع طبيعي عام", label_en: "Fees", value_en: "No fee — open natural site", label_ru: "Стоимость входа", value_ru: "Вход свободный — открытая природная территория", label_zh: "门票", value_zh: "免收门票，开放的公共自然景点", label_de: "Eintritt", value_de: "Kostenlos – frei zugängliches Naturgelände", label_ur: "فیس", value_ur: "کوئی فیس نہیں، کھلا قدرتی مقام", label_tr: "Ücretler", value_tr: "Ücretsiz — herkese açık doğal alan", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-03", verified: true }
   - { label: "الوصول", value: "بسيارات الدفع الرباعي فقط", label_en: "Access", label_de: "Zufahrt", value_de: "Nur mit Allradfahrzeug", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", label_zh: "交通", value_zh: "只能乘坐四驱车前往", source_zh: "本站编辑团队确认", value_en: "Four-wheel-drive vehicles only", label_ru: "Подъезд к озеру", value_ru: "Только на полноприводных автомобилях", source_ru: "Подтверждено редакцией этого сайта", label_ur: "رسائی", value_ur: "صرف فور وہیل ڈرائیو گاڑی سے", label_tr: "Ulaşım", value_tr: "Yalnızca dört çekerli araçlarla", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-10-01", verified: true }
 fee: { free: true }
 answer: "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي، وأحد المكوّنات الاثني عشر المدرجة ضمن موقع الواحة على قائمة اليونسكو للتراث العالمي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة، وأجمل أوقاتها عند الغروب. موقع طبيعي عام بلا رسوم."
@@ -146,4 +146,4 @@ faq:
 وأعلنت وزارة البيئة والمياه والزراعة عام 2019 تحويلها إلى محمية طبيعية.
 
 تقع البحيرة شمال شرق نخيل الواحة، وأجمل أوقاتها عند الغروب،
-حين يتلوّن سطح الماء بالضوء الذهبي — وهو وقت المصوّرين وهواة الطبيعة المفضّل.
+حين يتلوّن سطح الماء بالضوء الذهبي، وهو وقت المصوّرين وهواة الطبيعة المفضّل.

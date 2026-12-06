@@ -5,7 +5,7 @@ slug_ar: "ريشيو-الكوت"
 slug_en: "ratio-alkoot"
 kind: cafe
 district: downtown
-area: "طريق الملك عبدالعزيز — وسط الهفوف التاريخي"
+area: "طريق الملك عبدالعزيز، وسط الهفوف التاريخي"
 area_en: "King Abdulaziz Road — historic centre of Hofuf"
 blurb: "مجلس عربي بوسائد وسجاد تحت سقف من جذوع النخل."
 blurb_en: "An Arabian majlis of cushions and rugs beneath a palm-trunk ceiling."

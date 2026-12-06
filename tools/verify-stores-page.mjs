@@ -137,7 +137,7 @@ export function verify(html, X) {
     ok(label === (s.instagram ? X.ui.visitAccount : X.ui.visit), `البطاقة ${i + 1}: نص الزر «${label}»`);
     ok(card.includes(X.ui.directOrder) === s.instagram, `البطاقة ${i + 1}: سطر الطلب المباشر ${s.instagram ? 'غائب' : 'حاضر خطأً'}`);
     ok(card.includes(s.description), `البطاقة ${i + 1}: الوصف ليس كاملاً`);
-    ok(card.includes(`alt="${fill(X.ui.shotAlt, { name: s.name })}"`), `البطاقة ${i + 1}: alt اللقطة`);
+    ok(card.includes(`alt="${fill(X.ui.shotAlt, { name: X.lang === 'ar' ? s.name.replace(/^متجر\s+/, '') : s.name })}"`), `البطاقة ${i + 1}: alt اللقطة`);
     ok(card.includes(`alt="${fill(X.ui.logoAlt, { name: s.name })}"`), `البطاقة ${i + 1}: alt الشعار`);
     ok(card.includes('loading="lazy"') && /<img class="store-logo"[^>]*width="\d+"[^>]*height="\d+"/.test(card), `البطاقة ${i + 1}: lazy/width/height`);
     ok(card.includes(s.platform), `البطاقة ${i + 1}: شارة المنصة`);

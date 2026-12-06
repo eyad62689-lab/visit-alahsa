@@ -7,7 +7,7 @@ kind: cafe
 # القارة: منشوراتٌ عامة متعدّدة تضعه عند سفح جبل القارة في نطاق الدالوة،
 # والصورة نفسها تُظهر واجهة الجبل الصخرية خلف الجلسات.
 district: qarah
-area: "القارة — عند سفح جبل القارة"
+area: "القارة، عند سفح جبل القارة"
 area_en: "Al-Qarah — at the foot of Jabal Al-Qarah"
 blurb: "طاولاتٌ في العراء تحت واجهة جبل القارة الصخرية، ومنوَرٌ زجاجيٌّ في أرض التراس."
 blurb_en: "Open-air tables beneath the rock face of Jabal Al-Qarah, with a glass skylight set into the terrace floor."
