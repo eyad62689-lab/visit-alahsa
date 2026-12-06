@@ -70,7 +70,9 @@ const HEADING = /^(#{2,6})\s+/;
 /** Markdown body to blocks [{ tag: 'p'|'h'|'l', text }]; soft line breaks become spaces. */
 export function bodyBlocks(body) {
   const out = [];
-  const text = body.replace(/<!--[\s\S]*?-->/g, '').trim();
+  let text = body;
+  for (let prev; prev !== text;) { prev = text; text = text.replace(/<!--[\s\S]*?-->/g, ''); }
+  text = text.trim();
   if (!text) return out;
   for (const block of text.split(/\n[ \t]*\n/)) {
     let para = [];
@@ -219,7 +221,8 @@ function constraintsMd(batch, list, words, keys) {
 // ───────────── write ─────────────
 let changed = 0;
 const put = (file, text) => {
-  const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+  let cur = null;
+  try { cur = fs.readFileSync(file, 'utf8'); } catch { /* new file */ }
   if (cur === text) return;
   changed++;
   if (CHECK) { console.log(`would change: ${path.relative(REPO, file)}`); return; }

@@ -19,7 +19,7 @@ import './_extract/ts-loader.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readQuoted, readTemplate, readValue } from './_extract/lib.mjs';
+import { readQuoted, readTemplate } from './_extract/lib.mjs';
 import { viewEntries } from './_extract/views.mjs';
 import { parse as parseYaml } from 'yaml';
 
@@ -1044,7 +1044,7 @@ const chain = (rel, f, end) => edit(rel, `tr ? (d.${f}_tr ?? d.${f}_en) : d.${f}
   const dv = 'StayDetailView';
   const drel = viewRel(dv);
   edit(drel, "const zh = lang === 'zh';\nconst d = entry.data;", "const zh = lang === 'zh';\nconst fr = lang === 'fr';\nconst d = entry.data;");
-  edit(drel, "import ShareButton from '../ShareButton.astro';\n", "import ShareButton from '../ShareButton.astro';\nimport { frDecimal1, frInt } from '../../lib/fr-count';\n");
+  edit(drel, "import ShareButton from '../ShareButton.astro';\n", "// kept before ShareButton: Astro orders a page's CSS by import position, and an import after it would move\n// ShareButton's rules ahead of this view's rules on every language\nimport { frDecimal1, frInt } from '../../lib/fr-count';\nimport ShareButton from '../ShareButton.astro';\n");
   for (const f of ['area', 'blurb', 'alt']) chain(drel, f, ';');
   edit(drel, 'tr ? d.body_tr : undefined) ?? d.body_en)', 'tr ? d.body_tr : fr ? d.body_fr : undefined) ?? d.body_en)');
   localizeFr(dv, 'C');

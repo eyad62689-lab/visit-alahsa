@@ -8,10 +8,9 @@
 // A template literal is given with its ${…} parts replaced by {x1}, {x2} … (the expressions are listed per key);
 // one whose ${…} parts themselves carry Arabic is kept raw and marked composite.
 import {
-  readRepo, readValue, readQuoted, readTemplate, leaves, at, hasAr, isUrdu,
+  readRepo, readValue, readQuoted, readTemplate, at, hasAr, isUrdu,
 } from './lib.mjs';
 
-const AR_ANY = /[،؛؟ء-ي]/;
 const LATIN_ONLY = (s) => !/[^\u0000-ɏ -⁯ ←-⇿↗·]/.test(s) && /[A-Za-z]/.test(s);
 
 /** `{ tpl }` → text with {xN}; returns { text, exprs, composite } */
@@ -201,7 +200,7 @@ export function viewEntries(view, opts = {}) {
   // ── markup: quoted Arabic literals in {…} expressions (comments skipped) ──
   const markup = src.slice(fmEnd + 4).replace(/<!--[\s\S]*?-->/g, (m) => ' '.repeat(m.length)).replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) => ' '.repeat(m.length));
   let mk = 0;
-  const scriptRanges = [...markup.matchAll(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g)].map((m) => [m.index, m.index + m[0].length]);
+  const scriptRanges = [...markup.matchAll(/<script\b[\s\S]*?<\/script\b[^>]*>|<style\b[\s\S]*?<\/style\b[^>]*>/gi)].map((m) => [m.index, m.index + m[0].length]);
   for (const m of markup.matchAll(/'([^'\n]*)'|"([^"\n]*)"/g)) {
     const t = m[1] ?? m[2];
     if (!hasAr(t) || isUrdu(t) || t.startsWith('/')) continue;

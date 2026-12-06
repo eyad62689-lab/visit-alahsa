@@ -99,7 +99,7 @@ for (const e of EDITS) {
   target[k] = normalizeFr(editOnce(target[k], e.from, e.to, e.key));
   editLog.push(e);
 }
-for (const [b, fin] of finals) for (const [k, v] of Object.entries(fin)) { V.set(k, v); order.push(k); }
+for (const [, fin] of finals) for (const [k, v] of Object.entries(fin)) { V.set(k, v); order.push(k); }
 for (const [k, v] of Object.entries(qarah)) {
   if (k === 'fm.title' || k === 'fm.summary') continue; // phase 2
   V.set(`${QARAH}::${k}`, v);
@@ -144,7 +144,6 @@ const splitFm = (s) => {
 
 // ───────────── attractions ─────────────
 const PAGE_FIELDS = ['area', 'bestTime', 'galleryTitle', 'answer', 'description', 'seoTitle', 'offSeasonDescription'];
-const STR = /"(?:[^"\\\n]|\\.)*"/.source; // a JSON string literal on one line
 const FR_PAIR_PRACTICAL = /, (?:label|value)_fr: "(?:[^"\\\n]|\\.)*"/g;
 const FR_LINE_FAQ = /^ {4}[qa]_fr: .*\n/gm;
 const FR_LINE_CTA = /^ {2}(?:label|note)_fr: .*\n/gm;
@@ -374,7 +373,8 @@ for (const [rel, o] of files) {
   else fs.writeFileSync(path.join(REPO, rel), next);
 }
 for (const [file, text] of outputs) {
-  const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+  let cur = null;
+  try { cur = fs.readFileSync(file, 'utf8'); } catch { /* new file */ }
   if (cur === text) continue;
   changed++;
   if (CHECK) console.log(`would change: ${path.relative(REPO, file)}`);
