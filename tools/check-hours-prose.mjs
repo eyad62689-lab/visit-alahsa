@@ -44,10 +44,10 @@ export function collectAttractionFiles(root) {
   return files;
 }
 
-export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'];
+export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'];
 export const EXPECT = { minRows: 30, minRowLangs: 150, minSpecFiles: 5, minProseFields: 50, minDayFields: 40 };
 
-const SUFFIX = { ar: '', en: '_en', zh: '_zh', de: '_de', ru: '_ru', ur: '_ur', tr: '_tr' };
+const SUFFIX = { ar: '', en: '_en', zh: '_zh', de: '_de', ru: '_ru', ur: '_ur', tr: '_tr', fr: '_fr' };
 const WEEK = ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'];
 const MIDNIGHT = 1440;
 const DASHES = ['–', '—', '-', '−'];
@@ -102,6 +102,13 @@ function numberTokens(text, lang) {
     }
     const h = Number(parts[0]);
     if (isGlued(text, start) || parts[0].length > 2 || h > 24) continue;
+    // French clock (STYLE §4): «8 h», «11 h 30», the hour mark after the number; «24 h/24» and «24 h sur 24»
+    // say "around the clock" and are no time
+    if (lang === 'fr' && parts.length === 1) {
+      const fr = frClock(text, i);
+      if (fr === 'skip') continue;
+      if (fr) { out.push({ h, m: fr.m, hasMin: fr.hasMin, hMark: true, start, end: fr.end }); i = fr.end; continue; }
+    }
     if (parts.length === 1) out.push({ h, m: 0, hasMin: false, start, end: i });
     else if (parts.length === 2 && parts[1].length === 2 && Number(parts[1]) <= 59 && (seps[0] === ':' || (seps[0] === '.' && lang === 'tr'))) {
       out.push({ h, m: Number(parts[1]), hasMin: true, start, end: i });
@@ -110,9 +117,24 @@ function numberTokens(text, lang) {
   return out;
 }
 
+/** After a French hour number ending at i: { m, hasMin, end } for «h» (with two-digit minutes after it), 'skip' for
+ *  «h/24» or «h sur 24», or undefined when no «h» follows. */
+function frClock(text, i) {
+  let j = i;
+  while (j < text.length && isSpace(text[j]) && text[j] !== '\n') j++;
+  if (text[j] !== 'h' || isLetter(text[j + 1])) return undefined;
+  j++;
+  if (text[j] === '/') return 'skip';
+  let k = j;
+  while (k < text.length && isSpace(text[k]) && text[k] !== '\n') k++;
+  if (text.startsWith('sur', k) && !isLetter(text[k + 3])) return 'skip';
+  if (isDigit(text[k]) && isDigit(text[k + 1]) && !isDigit(text[k + 2]) && Number(text.slice(k, k + 2)) <= 59) return { m: Number(text.slice(k, k + 2)), hasMin: true, end: k + 2 };
+  return { m: 0, hasMin: false, end: j };
+}
+
 const PERIOD_AFTER = ['ar', 'en'];   // «8 ص»، «8 am»
 const PERIOD_BEFORE = ['ur', 'zh'];  // «صبح 8 بجے»، «上午 8 点»
-const CLOCK_24 = ['zh', 'de', 'ru', 'tr'];
+const CLOCK_24 = ['zh', 'de', 'ru', 'tr', 'fr'];
 const AFTER = {
   en: [['a.m.', 'am'], ['am', 'am'], ['p.m.', 'pm'], ['pm', 'pm'], ['noon', 'noon'], ['midnight', 'mid']],
   ar: [['منتصف الليل', 'mid'], ['صباحا', 'am'], ['فجرا', 'am'], ['ص', 'am'], ['مساء', 'pm'], ['عصرا', 'pm'], ['ليلا', 'night'], ['ظهرا', 'noon'], ['ظ', 'noon'], ['ع', 'pm'], ['م', 'pm']],
@@ -121,8 +143,8 @@ const BEFORE = {
   ur: [['سہ پہر', 'pm'], ['دوپہر', 'noon'], ['صبح', 'am'], ['شام', 'pm'], ['رات', 'night']],
   zh: [['上午', 'am'], ['早上', 'am'], ['凌晨', 'am'], ['中午', 'noon'], ['下午', 'pm'], ['傍晚', 'pm'], ['晚上', 'pm']],
 };
-const RANGE_WORDS = { ar: ['إلى', 'الى', 'حتى'], en: ['to', 'until'], de: ['bis'], ru: [], zh: ['至', '到'], ur: ['سے', 'بجے سے'], tr: [] };
-const BARE_MIDNIGHT = { ar: ['منتصف الليل'], en: ['midnight'], zh: ['午夜'], de: ['mitternacht'], ru: ['полночь', 'полуночи'], ur: ['آدھی رات'], tr: ['gece yarısı'] };
+const RANGE_WORDS = { ar: ['إلى', 'الى', 'حتى'], en: ['to', 'until'], de: ['bis'], ru: [], zh: ['至', '到'], ur: ['سے', 'بجے سے'], tr: [], fr: ['à'] };
+const BARE_MIDNIGHT = { ar: ['منتصف الليل'], en: ['midnight'], zh: ['午夜'], de: ['mitternacht'], ru: ['полночь', 'полуночи'], ur: ['آدھی رات'], tr: ['gece yarısı'], fr: ['minuit'] };
 
 function toMinutes(h, m, period) {
   if (period === 'mid') return MIDNIGHT;
@@ -152,6 +174,7 @@ function isMarked(text, t, lang) {
   if (lang === 'ur') return wordAt(text, a, 'بجے');
   if (lang === 'zh') return t.hasMin || ['点', '點', '时', '時'].includes(text[a]);
   if (lang === 'de') return t.hasMin || wordAt(text, a, 'uhr');
+  if (lang === 'fr') return t.hMark === true || t.hasMin;
   return CLOCK_24.includes(lang) && t.hasMin;
 }
 
@@ -242,6 +265,10 @@ const DAY_WORDS = {
   ru: { сб: 'Sa', вс: 'Su', пн: 'Mo', вт: 'Tu', ср: 'We', чт: 'Th', пт: 'Fr', среда: 'We', среду: 'We', среды: 'We', среде: 'We', средам: 'We' },
   ur: { ہفتہ: 'Sa', ہفتے: 'Sa', اتوار: 'Su', پیر: 'Mo', منگل: 'Tu', بدھ: 'We', جمعرات: 'Th', جمعہ: 'Fr', جمعے: 'Fr' },
   tr: { cumartesi: 'Sa', pazar: 'Su', pazartesi: 'Mo', salı: 'Tu', çarşamba: 'We', perşembe: 'Th', cuma: 'Fr' },
+  fr: {
+    samedi: 'Sa', samedis: 'Sa', dimanche: 'Su', dimanches: 'Su', lundi: 'Mo', lundis: 'Mo', mardi: 'Tu', mardis: 'Tu',
+    mercredi: 'We', mercredis: 'We', jeudi: 'Th', jeudis: 'Th', vendredi: 'Fr', vendredis: 'Fr',
+  },
 };
 // اختصارات ألمانية لا تُقرأ يوماً إلا متبوعةً بنقطة («So.» لا «so»)
 const DE_ABBR = { sa: 'Sa', so: 'Su', mo: 'Mo', di: 'Tu', mi: 'We', do: 'Th', fr: 'Fr' };
@@ -249,10 +276,11 @@ const RU_STEMS = [['суббот', 'Sa'], ['воскресень', 'Su'], ['по
 const ZH_DAYS = { 一: 'Mo', 二: 'Tu', 三: 'We', 四: 'Th', 五: 'Fr', 六: 'Sa', 日: 'Su', 天: 'Su' };
 const ZH_PREFIX = ['星期', '礼拜', '周'];
 const AR_PREFIX = ['و', 'ف', 'ب', 'ك'];
-const DAY_RANGE = { ar: ['إلى', 'الى', 'حتى'], en: ['to', 'through'], de: ['bis'], ru: ['по', 'до'], zh: ['至', '到'], ur: ['تا', 'سے'], tr: ["'den", "'dan", "'ten", "'tan"] };
+const DAY_RANGE = { ar: ['إلى', 'الى', 'حتى'], en: ['to', 'through'], de: ['bis'], ru: ['по', 'до'], zh: ['至', '到'], ur: ['تا', 'سے'], tr: ["'den", "'dan", "'ten", "'tan"], fr: ['au', 'à'] };
 const DAILY = {
   ar: ['يوميا', 'كل يوم', 'طوال الأسبوع'], en: ['daily', 'every day'], zh: ['每日', '每天'], de: ['täglich'],
   ru: ['ежедневно', 'каждый день'], ur: ['روزانہ', 'ہر روز'], tr: ['her gün'],
+  fr: ['tous les jours', 'chaque jour', 'quotidiennement'],
 };
 
 function dayOfWord(word, lang, nextChar) {

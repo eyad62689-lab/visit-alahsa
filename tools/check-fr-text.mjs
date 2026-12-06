@@ -21,17 +21,32 @@ import { cutBlocks } from './check-visit-card.mjs';
 import { stripLangElements } from './check-ur-text.mjs';
 
 /** الحدّ الأدنى لصفحات /fr/ المبنية — يرتفع مع كل دفعة ولا ينزل (حارس فارغ يمرّ بصمت). */
-export const MIN_FR_PAGES = 6;
+export const MIN_FR_PAGES = 113; // phase 3 (2026-12-06): 113 built
 /** الحدّ الأدنى لصفحات /fr/ المعلَنة المفحوصة في (ب) — يمنع أن يمرّ الفحص لأن كل الصفحات صارت غير معلَنة. */
-export const MIN_FR_LISTED = 4;
+export const MIN_FR_LISTED = 106; // phase 3 (2026-12-06): 106 advertised
 
 /** أعلام لاتينية مشتركة بين الفرنسية والإنجليزية بالتصميم (تُضاف إليها أسماء المصدر وقت التحميل). */
-export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-alahsa.com', 'Ctrl K', 'Esc', 'OpenStreetMap'];
+export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-alahsa.com', 'Ctrl K', 'Esc', 'OpenStreetMap',
+  // phase 3 (getting-around, visa guide): the Latin names these bodies and companies use, kept as such in the
+  // French text (glossary entries of the data-transport and data-visa batches)
+  'Saudi Arabia Railways (SAR)', 'King Fahd Causeway Authority', 'Budget Saudi',
+  // phase 3 (travel tools): city names whose French exonym is the English one (data-markets-tools exonym list)
+  'Kuala Lumpur', 'Los Angeles', 'New Delhi', 'New York', 'São Paulo',
+  // phase 3 (Al-Asfar wildlife credits, UNESCO photo credits): the name of the photo source site, with and without its link arrow
+  'Wikimedia Commons', 'Wikimedia Commons ↗',
+  // phase 3 (Al-Asfar wildlife): a short citation, the press agency's acronym and the year (sources.spa.label)
+  'SPA, 2021'];
 /** مقادير بوحدة دولية تُكتب بالفرنسية والإنجليزية حرفاً واحداً (مقياس الخريطة في الرئيسية): نصّ متطابق بالتصميم لا متراجَع إليه. */
-export const FR_INVARIANT = ['10 km'];
+export const FR_INVARIANT = ['10 km',
+  // phase 3: the area of Al-Asfar (wildlife facts), the Saudi socket type and its rating (travel tools)
+  '326 km²', 'Type G', '50/60 Hz', '220 V · 60 Hz'];
 // رقم الفصل وعَلَم مستثنى («03 · Jabal Al-Qarah»): الرقم والفاصل ليسا نصّاً، والباقي عَلَم من المجموعة نفسها
 const NUMBERED_NAME = /^\d{1,2} · (.+)$/;
-const isNumberedName = (t, names) => { const m = NUMBERED_NAME.exec(t); return m !== null && names.has(m[1]); };
+// a district in the dining filter with its count («Al-Khalidiyah (3)»): the count is not text, the rest a name
+const COUNTED_NAME = /^(.+) \(\d+\)$/;
+// a venue's social link label: the platform name, the separator and the venue name (DiningView `${label} — ${name}`)
+const SOCIAL_NAME = /^(?:Instagram|TikTok|Snapchat|X|Facebook|YouTube|WhatsApp) — (.+)$/;
+const isNumberedName = (t, names) => [NUMBERED_NAME, COUNTED_NAME, SOCIAL_NAME].some((re) => { const m = re.exec(t); return m !== null && names.has(m[1]); });
 
 export const ARABIC_CHAR = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
 // لغات تُكتب بالحرف العربي: عنصر موسوم بإحداها يحمل العربي بالتصميم
@@ -222,6 +237,26 @@ export function loadFrContext(root, dist) {
       }
     }
   }
+  // the categories C22 already takes as names (tools/check-consistency.mjs): UNESCO photo credits and the
+  // satellite source, and the scientific names, photo credits, licences and citations of the Al-Asfar wildlife
+  // section; a credit holder is drawn followed by « ·» in the same node
+  for (const m of readLf(path.join(root, 'src/data/unesco-components.ts')).matchAll(/\b(?:holder|license): '([^']+)'/g)) names.add(m[1]);
+  names.add('EOX Sentinel-2 cloudless ↗');
+  for (const m of readLf(path.join(root, 'src/data/asfar-wildlife.ts')).matchAll(/\b(sci|holder|license|cite): '([^']+)'/g)) {
+    names.add(m[2]);
+    if (m[1] === 'holder') names.add(`${m[2]} ·`);
+  }
+  // phase 3: the scientific names of the fruits page
+  for (const m of readLf(path.join(root, 'src/data/fruits.ts')).matchAll(/\bsci: '([^']+)'/g)) names.add(m[1]);
+  // phase 3: the emergency phrases, shown in Arabic and English on every language page by design (lang="en";
+  // the French page adds its own gloss beside each)
+  for (const m of readLf(path.join(root, 'src/data/emergency.ts')).matchAll(/^ {2}\["[^"]+", "([^"]+)"\],$/gm)) names.add(m[1]);
+  // phase 3: online store names, the Latin name each store uses (rulings: kept as shown in every language)
+  for (const m of readLf(path.join(root, 'src/data/stores-directory.fr.json')).matchAll(/^ {6}"name": "([^"]+)",$/gm)) names.add(m[1]);
+  // phase 3: the French district names of the dining filter (DISTRICT_NAMES.fr), names as in the other languages
+  const districts = readLf(path.join(root, 'src/data/districts.ts'));
+  const frDistricts = districts.slice(districts.indexOf('\n  fr: {'), districts.indexOf('// @fr-apply:end districts'));
+  for (const m of frDistricts.matchAll(/^ {4}"[\w-]+": "([^"]+)",?$/gm)) names.add(m[1]);
   const smPath = path.join(dist, 'sitemap.xml');
   const sitemapFr = existsSync(smPath) ? [...readLf(smPath).matchAll(/<loc>https:\/\/visit-alahsa\.com\/fr\//g)].length : 0;
   const enHtml = (href) => {

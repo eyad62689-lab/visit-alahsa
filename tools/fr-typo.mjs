@@ -65,6 +65,64 @@ export function loadMarkers() {
   return JSON.parse(readFileSync(MARKERS_FILE, 'utf8'));
 }
 
+// markers.json patterns as literal regexes, keyed by their exact JSON text (no pattern is compiled at run time).
+// A marker added to markers.json needs its literal here: markerRe() throws on an unknown one, and the
+// source check below throws on a literal that drifts from its text.
+const MARKER_RE = new Map([
+  ["nich[ée]e?s?\\s+(?:au\\s+c(?:œ|oe)ur|dans|au\\s+creux|au\\s+pied)", /nich[ée]e?s?\s+(?:au\s+c(?:œ|oe)ur|dans|au\s+creux|au\s+pied)/giu],
+  ["v[ée]ritables?\\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?|perles?|bijoux?|invitations?|voyages?)", /v[ée]ritables?\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?|perles?|bijoux?|invitations?|voyages?)/giu],
+  ["joyaux?\\s+cach[ée]s?|tr[ée]sors?\\s+cach[ée]s?|perles?\\s+(?:rares?|cach[ée]es?)|secrets?\\s+(?:les\\s+)?mieux\\s+gard[ée]s?", /joyaux?\s+cach[ée]s?|tr[ée]sors?\s+cach[ée]s?|perles?\s+(?:rares?|cach[ée]es?)|secrets?\s+(?:les\s+)?mieux\s+gard[ée]s?/giu],
+  ["plonge[zr]\\s+(?:dans|au\\s+c(?:œ|oe)ur|en\\s+plein)", /plonge[zr]\s+(?:dans|au\s+c(?:œ|oe)ur|en\s+plein)/giu],
+  ["laissez-vous\\s+(?:s[ée]duire|envo[uû]ter|surprendre|tenter|porter|charmer|transporter|guider|bercer|emporter)", /laissez-vous\s+(?:s[ée]duire|envo[uû]ter|surprendre|tenter|porter|charmer|transporter|guider|bercer|emporter)/giu],
+  ["que\\s+vous\\s+soyez\\b", /que\s+vous\s+soyez\b/giu],
+  ["[àa]\\s+couper\\s+le\\s+souffle", /[àa]\s+couper\s+le\s+souffle/giu],
+  ["hors\\s+du\\s+temps|voyage\\s+dans\\s+le\\s+temps|remonte[zr]\\s+le\\s+temps|le\\s+temps\\s+semble\\s+s’[êe]tre\\s+arr[êe]t[ée]", /hors\s+du\s+temps|voyage\s+dans\s+le\s+temps|remonte[zr]\s+le\s+temps|le\s+temps\s+semble\s+s’[êe]tre\s+arr[êe]t[ée]/giu],
+  ["havres?\\s+de\\s+paix|[ée]crins?\\s+de\\s+verdure|oasis\\s+de\\s+(?:paix|s[ée]r[ée]nit[ée]|calme)", /havres?\s+de\s+paix|[ée]crins?\s+de\s+verdure|oasis\s+de\s+(?:paix|s[ée]r[ée]nit[ée]|calme)/giu],
+  ["entre\\s+tradition\\s+et\\s+modernit[ée]|o[uù]\\s+(?:le\\s+pass[ée]|l’histoire)\\s+(?:rencontre|c[ôo]toie)|alliant\\s+tradition", /entre\s+tradition\s+et\s+modernit[ée]|o[uù]\s+(?:le\s+pass[ée]|l’histoire)\s+(?:rencontre|c[ôo]toie)|alliant\s+tradition/giu],
+  ["ne\\s+manquez\\s+(?:pas|surtout\\s+pas|sous\\s+aucun)|sous\\s+aucun\\s+pr[ée]texte|[àa]\\s+ne\\s+(?:pas|surtout\\s+pas)\\s+manquer", /ne\s+manquez\s+(?:pas|surtout\s+pas|sous\s+aucun)|sous\s+aucun\s+pr[ée]texte|[àa]\s+ne\s+(?:pas|surtout\s+pas)\s+manquer/giu],
+  ["exp[ée]riences?\\s+(?:inoubliables?|uniques?|authentiques?|immersives?|hors\\s+du\\s+commun|in[ée]dites?)", /exp[ée]riences?\s+(?:inoubliables?|uniques?|authentiques?|immersives?|hors\s+du\s+commun|in[ée]dites?)/giu],
+  ["souvenirs?\\s+(?:inoubliables?|imp[ée]rissables?)|moments?\\s+(?:inoubliables?|magiques?|d’exception)", /souvenirs?\s+(?:inoubliables?|imp[ée]rissables?)|moments?\s+(?:inoubliables?|magiques?|d’exception)/giu],
+  ["riche\\s+(?:patrimoine|histoire|h[ée]ritage)|patrimoine\\s+(?:riche|d’une\\s+richesse)", /riche\s+(?:patrimoine|histoire|h[ée]ritage)|patrimoine\s+(?:riche|d’une\s+richesse)/giu],
+  ["pr[êe]t(?:e|s|es|\\(e\\)s?)?\\s+[àa]\\s+[^.?!]{0,60}\\?", /pr[êe]t(?:e|s|es|\(e\)s?)?\s+[àa]\s+[^.?!]{0,60}\?/giu],
+  ["n’attendez\\s+plus|sans\\s+plus\\s+attendre|alors,?\\s+qu’attendez-vous", /n’attendez\s+plus|sans\s+plus\s+attendre|alors,?\s+qu’attendez-vous/giu],
+  ["il\\s+convient\\s+de\\s+noter|il\\s+est\\s+important\\s+de\\s+(?:noter|souligner)|il\\s+va\\s+sans\\s+dire|force\\s+est\\s+de\\s+constater", /il\s+convient\s+de\s+noter|il\s+est\s+important\s+de\s+(?:noter|souligner)|il\s+va\s+sans\s+dire|force\s+est\s+de\s+constater/giu],
+  ["(?:^|[.!?]\\s)(?:en\\s+somme|en\\s+conclusion|en\\s+d[ée]finitive|pour\\s+conclure|en\\s+r[ée]sum[ée]),", /(?:^|[.!?]\s)(?:en\s+somme|en\s+conclusion|en\s+d[ée]finitive|pour\s+conclure|en\s+r[ée]sum[ée]),/giu],
+  ["non\\s+seulement[^.]{0,120}mais\\s+(?:aussi|[ée]galement|encore)", /non\s+seulement[^.]{0,120}mais\s+(?:aussi|[ée]galement|encore)/giu],
+  ["(?:ce\\s+n’est|n’est)\\s+pas\\s+(?:seulement|qu’un|qu’une|simplement)[^.]{0,80},?\\s+(?:c’est|mais)", /(?:ce\s+n’est|n’est)\s+pas\s+(?:seulement|qu’un|qu’une|simplement)[^.]{0,80},?\s+(?:c’est|mais)/giu],
+  ["(?:bien\\s+)?plus\\s+qu’une?\\s+(?:simple\\s+)?[^,.]{2,40},", /(?:bien\s+)?plus\s+qu’une?\s+(?:simple\s+)?[^,.]{2,40},/giu],
+  ["imaginez(?:-vous)?\\b", /imaginez(?:-vous)?\b/giu],
+  ["vous\\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\\s+ses\\s+secrets)|(?:murmure|chuchote)nt?\\s+(?:leurs?|ses|son)\\s+histoires?", /vous\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\s+ses\s+secrets)|(?:murmure|chuchote)nt?\s+(?:leurs?|ses|son)\s+histoires?/giu],
+  ["(?:un|le)\\s+must(?:-see)?\\b|must-have|\\bspot\\b|instagrammable|\\bbucket\\s+list", /(?:un|le)\s+must(?:-see)?\b|must-have|\bspot\b|instagrammable|\bbucket\s+list/giu],
+  ["pour\\s+les\\s+(?:petits|grands)\\s+(?:et|comme\\s+pour)\\s+les\\s+(?:grands|petits)|pour\\s+le\\s+plus\\s+grand\\s+(?:plaisir|bonheur)", /pour\s+les\s+(?:petits|grands)\s+(?:et|comme\s+pour)\s+les\s+(?:grands|petits)|pour\s+le\s+plus\s+grand\s+(?:plaisir|bonheur)/giu],
+  ["(?:saura|sauront)\\s+(?:vous\\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)|ravira\\s+les|comblera\\s+les", /(?:saura|sauront)\s+(?:vous\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)|ravira\s+les|comblera\s+les/giu],
+  ["invitation\\s+(?:au\\s+voyage|[àa]\\s+la\\s+(?:d[ée]couverte|fl[âa]nerie|contemplation|d[ée]tente))", /invitation\s+(?:au\s+voyage|[àa]\s+la\s+(?:d[ée]couverte|fl[âa]nerie|contemplation|d[ée]tente))/giu],
+  ["tapisserie|kal[ée]idoscope|symphonie\\s+de|mosa[ïi]que\\s+de\\s+(?:cultures|saveurs|couleurs)|ballet\\s+de", /tapisserie|kal[ée]idoscope|symphonie\s+de|mosa[ïi]que\s+de\s+(?:cultures|saveurs|couleurs)|ballet\s+de/giu],
+  ["incontournables?", /incontournables?/giu],
+  ["authentiques?|authenticit[ée]", /authentiques?|authenticit[ée]/giu],
+  ["embl[ée]matiques?", /embl[ée]matiques?/giu],
+  ["v[ée]ritables?", /v[ée]ritables?/giu],
+  ["(?<![\\p{L}])uniques?(?![\\p{L}])", /(?<![\p{L}])uniques?(?![\p{L}])/giu],
+  ["magiques?|f[ée]eriques?|enchanteu(?:r|rs|se|ses)|fascinante?s?|envo[uû]tante?s?|majestueu(?:x|se|ses)", /magiques?|f[ée]eriques?|enchanteu(?:r|rs|se|ses)|fascinante?s?|envo[uû]tante?s?|majestueu(?:x|se|ses)/giu],
+  ["immersi(?:on|ons|f|fs|ve|ves)", /immersi(?:on|ons|f|fs|ve|ves)/giu],
+  ["au\\s+c(?:œ|oe)ur\\s+d", /au\s+c(?:œ|oe)ur\s+d/giu],
+  ["d[ée]couvr(?:ez|ir)", /d[ée]couvr(?:ez|ir)/giu],
+  ["(?:vous\\s+)?(?:offre|offrent|propose|proposent)(?![\\p{L}])", /(?:vous\s+)?(?:offre|offrent|propose|proposent)(?![\p{L}])/giu],
+  ["invitent?\\s+[àa]|t[ée]moignent?\\s+d|au\\s+fil\\s+d", /invitent?\s+[àa]|t[ée]moignent?\s+d|au\s+fil\s+d/giu],
+  ["(?:^|[.!?…]\\s)[^.!?…]{2,60}\\s:\\s[^.!?…]{2,80}[.!?…]", /(?:^|[.!?…]\s)[^.!?…]{2,60}\s:\s[^.!?…]{2,80}[.!?…]/giu],
+  ["\\p{L}+,\\s\\p{L}+(?:\\s\\p{L}+)?\\set\\s\\p{L}+", /\p{L}+,\s\p{L}+(?:\s\p{L}+)?\set\s\p{L}+/giu],
+  ["\\([^)]{3,}\\)", /\([^)]{3,}\)/giu],
+]);
+for (const [text, re] of MARKER_RE) {
+  if (re.source !== text) throw new Error(`fr-typo: MARKER_RE literal differs from its text: ${text}`);
+}
+/** @param {string} text */
+function markerRe(text) {
+  const re = MARKER_RE.get(text);
+  if (!re) throw new Error(`fr-typo: marker without a literal in MARKER_RE (tools/fr-typo.mjs): ${text}`);
+  re.lastIndex = 0;
+  return re;
+}
+
 const HARD_RULES = [
   { id: 'AR', re: /[؀-ۿ]/u, msg: 'حرف عربي في نص فرنسي' },
   { id: 'DIGIT', re: /[٠-٩۰-۹]/u, msg: 'رقم عربي-هندي' },
@@ -94,11 +152,11 @@ export function lintFr(text, opt = {}) {
     if (m) out.push({ id: r.id, level: 'error', msg: r.msg, at: ctx(m.index) });
   }
   for (const b of markers.banned) {
-    const m = new RegExp(b.re, 'iu').exec(clean);
+    const m = markerRe(b.re).exec(clean);
     if (m) out.push({ id: 'MARK', level: 'error', msg: `عبارة ممنوعة: ${b.why}`, at: ctx(m.index) });
   }
   for (const l of markers.limited) {
-    const n = (clean.match(new RegExp(l.re, 'giu')) ?? []).length;
+    const n = (clean.match(markerRe(l.re)) ?? []).length;
     if (n > l.max) out.push({ id: 'MARK', level: 'warn', msg: `عبارة مقيَّدة وردت ${n} (الحد ${l.max}): ${l.why}`, at: '' });
   }
   return out;

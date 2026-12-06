@@ -18,11 +18,20 @@ const base = path.join(here, '..', 'fr-translation');
 const dir = path.join(base, 'output', path.basename(batch), '_eval', path.basename(round));
 const num = (s) => Number(s.replace(',', '.'));
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+// one literal per criterion C1..C6 (the first «Cn <name>: x / 10» line of each)
+const CRITERIA = [
+  /C1 [^:\n]+: *([\d.,]+) *\/ *10/,
+  /C2 [^:\n]+: *([\d.,]+) *\/ *10/,
+  /C3 [^:\n]+: *([\d.,]+) *\/ *10/,
+  /C4 [^:\n]+: *([\d.,]+) *\/ *10/,
+  /C5 [^:\n]+: *([\d.,]+) *\/ *10/,
+  /C6 [^:\n]+: *([\d.,]+) *\/ *10/,
+];
 const rows = new Map(); // evaluator|page -> [parts]
 for (const f of readdirSync(dir).filter((n) => /^[a-z]+-[a-z0-9-]+(\.part\d+)?\.txt$/.test(n)).sort((a, b) => a.localeCompare(b))) {
   const [, evaluator, page] = f.match(/^([a-z]+)-([a-z0-9-]+?)(?:\.part\d+)?\.txt$/);
   const t = readFileSync(path.join(dir, f), 'utf8');
-  const c = [1, 2, 3, 4, 5, 6].map((i) => t.match(new RegExp(`C${i} [^:\\n]+: *([\\d.,]+) *\\/ *10`))?.[1]);
+  const c = CRITERIA.map((re) => t.match(re)?.[1]);
   const fin = t.match(/NOTE FINALE *: *([\d.,]+) *\/ *10/)?.[1];
   if (c.some((x) => !x) || !fin) { console.error(`! ${f}: درجات ناقصة`); continue; }
   const key = `${evaluator}|${page}`;

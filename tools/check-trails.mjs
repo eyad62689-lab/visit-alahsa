@@ -47,6 +47,9 @@ const FORBIDDEN_L10N = {
   ru: [/официальн/i, /утвержд/i, /одобренн/i],
   ur: ['سرکاری', 'منظور شدہ', 'مستند', 'باضابطہ'],
   tr: [/\bresm[iî]\b/i, /\bonayl[ıi]\b/i, /\bonaylanm[ıi]ş\b/i],
+  // the adjectives only (the adverb «officiellement», an inauguration date in a stop text, is not a descriptor);
+  // (?!\p{L}) and not \b after «é» (ASCII \b)
+  fr: [/\bofficiel(?:le)?s?(?!\p{L})/iu, /\bapprouvée?s?(?!\p{L})/iu, /\bagréée?s?(?!\p{L})/iu],
 };
 const hasForbidden = (s, l) => FORBIDDEN_AR.filter((w) => s.includes(w))
   .concat(FORBIDDEN_EN.filter((re) => re.test(s)).map(String))
@@ -59,9 +62,10 @@ const ROMAN_L10N = {
   ru: [/Римск[а-яё]* театр/, 'не памятник римской эпохи'],
   ur: [/المسرح الرومانی/, 'رومی دور کے آثار میں سے نہیں'],
   tr: [/Roma Tiyatrosu/, 'Roma dönemine ait bir eser değildir'],
+  fr: [/théâtre romain/, 'non un vestige romain'],
 };
 
-export const L10N_LANGS = ['zh', 'de', 'ru', 'ur', 'tr'];
+export const L10N_LANGS = ['zh', 'de', 'ru', 'ur', 'tr', 'fr'];
 const same = (a, b) => [...a].sort((a, b) => a.localeCompare(b)).join('\n') === [...b].sort((a, b) => a.localeCompare(b)).join('\n');
 // قارئات النص بلغة الصفحة: ar/en من trails.json، وغيرهما من ملف لغته
 const isBase = (l) => l === 'ar' || l === 'en';
@@ -180,7 +184,7 @@ export function checkTrails(data, pages, l10n) {
     const checkHead = (rel, html) => {
       for (const [k, v] of headTexts(html)) { const bad = hasForbidden(v, l); if (bad.length) problems.push(`${rel}: ${k} يحمل وصفاً رسمياً (${bad.join('، ')})`); }
       const langs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b)).join(',');
-      if (langs !== 'ar,de,en,ru,tr,ur,x-default,zh') problems.push(`${rel}: hreflang [${langs}] — المتوقع اللغات السبع وx-default`);
+      if (langs !== 'ar,de,en,fr,ru,tr,ur,x-default,zh') problems.push(`${rel}: hreflang [${langs}] — المتوقع اللغات الثماني وx-default`);
       const notes = count(html, 'data-unesco-note');
       if (notes !== 1) problems.push(`${rel}: ملاحظة اليونسكو ${notes} مرة — المطلوب مرة واحدة`);
       else if (!decode(html).includes(note)) problems.push(`${rel}: نص ملاحظة اليونسكو لا يطابق المصدر`);

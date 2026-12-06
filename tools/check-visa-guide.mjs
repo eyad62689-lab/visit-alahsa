@@ -144,10 +144,11 @@ function checkPage(lang, page, context) {
   if (noSlash.length) problems.push(`[${lang}] رابط داخلي بلا شرطة ختامية: ${noSlash[0]}`);
 
   // (و) سطرا التحديث والرسوم
+  // both sides through norm: the French line keeps U+00A0 before «:» in the source, and norm folds it on the page side
   const updated = page.match(/data-vg-updated[^>]*>([^<]*)</)?.[1];
-  if (updated === undefined || norm(updated) !== VISA_UPDATED_LINE[lang]) problems.push(`[${lang}] سطر «${VISA_UPDATED_LINE[lang]}» غائب أو محرَّف`);
+  if (updated === undefined || norm(updated) !== norm(VISA_UPDATED_LINE[lang])) problems.push(`[${lang}] سطر «${VISA_UPDATED_LINE[lang]}» غائب أو محرَّف`);
   const fees = page.match(/data-vg-fees[^>]*>([^<]*)</)?.[1];
-  if (fees === undefined || norm(fees) !== VISA_FEES_LINE[lang]) problems.push(`[${lang}] سطر الرسوم العام «${VISA_FEES_LINE[lang]}» غائب أو محرَّف`);
+  if (fees === undefined || norm(fees) !== norm(VISA_FEES_LINE[lang])) problems.push(`[${lang}] سطر الرسوم العام «${VISA_FEES_LINE[lang]}» غائب أو محرَّف`);
 
   // (ز) ملاحظة المعاينة
   const production = !context || context === 'production';
