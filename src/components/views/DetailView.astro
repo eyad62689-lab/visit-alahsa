@@ -457,10 +457,16 @@ const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTa
 
 <script>
   // Sticky only while the card fits below the header (84px offset) with 24px to spare; class toggle does not change layout
+  // The advisor button is fixed at the bottom corner of the same column: the card must also end above it, or it stays
+  // pinned underneath the button for the whole page
   const STICKY_TOP = 84, STICKY_GAP = 24;
+  const fabClearance = (): number => {
+    const fab = document.querySelector<HTMLElement>('.adv-fab');
+    return fab && fab.offsetHeight ? window.innerHeight - fab.getBoundingClientRect().top : 0;
+  };
   const syncSticky = (): void => {
     const aside = document.querySelector<HTMLElement>('.att-aside');
-    if (aside) aside.classList.toggle('is-sticky', aside.offsetHeight <= window.innerHeight - STICKY_TOP - STICKY_GAP);
+    if (aside) aside.classList.toggle('is-sticky', aside.offsetHeight <= window.innerHeight - STICKY_TOP - Math.max(STICKY_GAP, fabClearance() + 8));
   };
   let stickyRaf = 0;
   const queueSticky = (): void => { cancelAnimationFrame(stickyRaf); stickyRaf = requestAnimationFrame(syncSticky); };

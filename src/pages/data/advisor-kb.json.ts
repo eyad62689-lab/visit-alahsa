@@ -26,13 +26,19 @@ import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_RU, DISH_GR
 import { fruitGroupsFor } from '../../data/fruits';
 import { visaHref } from '../../lib/visa-guide.mjs';
 import { storesPage, storesLangs } from '../../lib/stores';
+import { TRANSPORT_PAGES, TRANSPORT_ALT } from '../../data/transport-i18n';
+import type { Para as TransportPara } from '../../data/transport';
+import { EMERGENCY_PAGES, EMERGENCY_ALT } from '../../data/emergency-i18n';
+import { VISA_GUIDE, type Rich } from '../../data/visa-guide';
+import { MARKETS, PAGE as MARKETS_PAGE } from '../../data/farmers-markets';
+import { MARKETS_ALT } from '../../lib/routes';
 
 /** نصّ بلغات متعددة — المفاتيح الموجودة وحدها (لا قيمة فارغة ولا تراجع هنا؛ التراجع في الدالة). */
 type L = Partial<Record<Lang, string>>;
 
 export type KbEntry = {
   id: string;
-  kind: 'attraction' | 'dining' | 'stay' | 'post' | 'event' | 'trail' | 'dish' | 'fruit' | 'store' | 'page';
+  kind: 'attraction' | 'dining' | 'stay' | 'post' | 'event' | 'trail' | 'dish' | 'fruit' | 'store' | 'guide' | 'page';
   name: L;
   /** رابط الصفحة بكل لغة لها نسخة مبنية؛ ما يغيب تتراجع له الدالة إلى الإنجليزية */
   href: L;
@@ -303,6 +309,96 @@ function storesPageSummary(n: number): L {
   return out;
 }
 
+// ── الأدلة العملية: الوصول والتنقل، التأشيرات، الطوارئ، أسواق المزارعين ──────────────
+// نصوص هذه الصفحات تُنقل كما تُنشر (بلغة كل نسخة من ملفها المعتمد)، فلا يقول المستشار إن الموقع
+// لم ينشر ما هو منشور فيها. لا رقم هنا من خارج ملفات البيانات نفسها.
+const langsOf = <T,>(rec: Partial<Record<Lang, T>>): Lang[] => L_ALL.filter((l) => rec[l] !== undefined);
+const transportPara = (p: TransportPara): string =>
+  typeof p === 'string' ? p : p.map((x) => (typeof x === 'string' ? x : 'tel' in x ? x.tel : x.t)).join('');
+const rich = (r: Rich): string => r.map((x) => (typeof x === 'string' ? x : x.t)).join('');
+
+function transportEntries(): KbEntry[] {
+  const langs = langsOf(TRANSPORT_PAGES);
+  const flat = (l: Lang) => TRANSPORT_PAGES[l]!.groups.flatMap((g) => g.sections);
+  return flat('ar').map((sec, i) => {
+    const name: L = {}; const href: L = {}; const summary: L = {};
+    const facts: { label: L; value: L }[] = (sec.table?.rows ?? []).map(() => ({ label: {}, value: {} }));
+    for (const l of langs) {
+      const base = (TRANSPORT_ALT as Partial<Record<Lang, string>>)[l];
+      const s = flat(l)[i];
+      if (!base || !s || s.id !== sec.id || isUnlisted(base)) continue;
+      href[l] = `${base}#${s.id}`;
+      name[l] = s.h;
+      summary[l] = [...s.paras.map(transportPara), ...(s.after ?? [])].join(' ');
+      s.table?.rows.forEach((row, r) => {
+        if (!facts[r]) return;
+        facts[r].label[l] = row[0];
+        facts[r].value[l] = row.slice(1).map((cell, c) => `${s.table!.head[c + 1] ?? ''}: ${cell}`).join(' · ');
+      });
+    }
+    return { id: `transport/${sec.id}`, kind: 'guide' as const, name, href, summary, facts, category: 'transport' };
+  }).filter((e) => hasAny(e.href));
+}
+
+function emergencyEntries(): KbEntry[] {
+  const langs = langsOf(EMERGENCY_PAGES);
+  const ar = EMERGENCY_PAGES.ar!;
+  const name: L = {}; const href: L = {}; const summary: L = {};
+  const nums = [...ar.core, ...ar.services];
+  const facts: { label: L; value: L }[] = nums.map(() => ({ label: {}, value: {} }));
+  for (const l of langs) {
+    const base = (EMERGENCY_ALT as Partial<Record<Lang, string>>)[l];
+    const p = EMERGENCY_PAGES[l]!;
+    if (!base || isUnlisted(base)) continue;
+    href[l] = base;
+    name[l] = p.title;
+    summary[l] = [p.alertH, ...p.alertP].join(' ');
+    [...p.core, ...p.services].forEach((n, i) => {
+      if (!facts[i]) return;
+      facts[i].label[l] = n.when;
+      facts[i].value[l] = `${n.n} — ${n.who}`;
+    });
+  }
+  return hasAny(href) ? [{ id: 'emergency/numbers', kind: 'guide', name, href, summary, facts, category: 'emergency' }] : [];
+}
+
+function visaEntries(): KbEntry[] {
+  const langs = langsOf(VISA_GUIDE);
+  const ar = VISA_GUIDE.ar!;
+  const routes: KbEntry = { id: 'visa/routes', kind: 'guide', name: {}, href: {}, summary: {}, category: 'visa',
+    facts: ar.table.rows.map(() => ({ label: {}, value: {} })), faq: ar.faq.items.map(() => ({ q: {}, a: {} })) };
+  const arrive: KbEntry = { id: 'visa/arrival', kind: 'guide', name: {}, href: {}, summary: {}, category: 'visa' };
+  for (const l of langs) {
+    const base = visaHref(l);
+    const g = VISA_GUIDE[l]!;
+    if (!base || isUnlisted(base)) continue;
+    routes.href[l] = base; routes.name[l] = g.h1;
+    routes.summary![l] = [g.lead, g.feesLine, g.verifyLine].join(' ');
+    g.table.rows.forEach((row, r) => {
+      const f = routes.facts![r];
+      if (!f) return;
+      f.label[l] = row[0];
+      f.value[l] = row.slice(1).map((cell, c) => `${g.table.head[c + 1]}: ${cell}`).join(' · ');
+    });
+    g.faq.items.forEach((x, i) => { const f = routes.faq![i]; if (f) { f.q[l] = x.q; f.a[l] = x.a; } });
+    arrive.href[l] = base; arrive.name[l] = g.arrive.h;
+    arrive.summary![l] = [rich(g.arrive.air), rich(g.arrive.land), rich(g.arrive.more)].join(' ');
+  }
+  return [routes, arrive].filter((e) => hasAny(e.href));
+}
+
+function marketEntries(): KbEntry[] {
+  const langs = (['ar', 'en'] as const).filter((l) => !isUnlisted(MARKETS_ALT[l]));
+  return MARKETS.map((m) => {
+    const name: L = {}; const href: L = {}; const summary: L = {}; const area: L = {};
+    for (const l of langs) {
+      href[l] = MARKETS_ALT[l]; name[l] = m.name[l]; area[l] = m.area[l];
+      summary[l] = `${MARKETS_PAGE[l].kinds[m.kind]} — ${m.blurb[l]}`;
+    }
+    return { id: `market/${m.slug}`, kind: 'guide' as const, name, href, summary, area, category: 'farmers-market' };
+  }).filter((e) => hasAny(e.href));
+}
+
 // ── صفحات الأقسام: الروابط كما يبنيها الشريط العلوي (Header.astro) ────────────
 const SECTION = (ar: string, latin: string): Record<Lang, string> => ({
   ar, en: `/en/${latin}`, zh: `/zh/${latin}`, de: `/de/${latin}`, ru: `/ru/${latin}`, ur: `/ur/${latin}`, tr: `/tr/${latin}`,
@@ -358,6 +454,10 @@ export const GET: APIRoute = async () => {
     ...dishEntries(),
     ...fruitEntries(),
     ...stores,
+    ...transportEntries(),
+    ...visaEntries(),
+    ...emergencyEntries(),
+    ...marketEntries(),
     ...pages,
   ];
 

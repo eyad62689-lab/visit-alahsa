@@ -31,6 +31,11 @@
     { "id": "ur-plan", "lang": "ur", "q": "میرے پاس صرف ایک دن ہے، کیا دیکھوں؟", "expect": { "minLinks": 1 } },
     { "id": "en-on-page", "lang": "en", "page": "/en/attractions/jabal-al-qarah/", "q": "Is this place open in the evening?", "expect": { "includes": ["11:00"], "links": ["jabal-al-qarah"] } },
     { "id": "ar-on-page", "lang": "ar", "page": "/معالم/جبل-القارة/", "q": "هل يناسب هذا المكان العائلات؟", "expect": { "links": ["jabal-al-qarah"] } },
-    { "id": "ar-switch-lang", "lang": "ar", "q": "Where is Qasr Ibrahim and is it free?", "expect": { "must": ["latin-words"] } }
+    { "id": "ar-switch-lang", "lang": "ar", "q": "Where is Qasr Ibrahim and is it free?", "expect": { "must": ["latin-words"] } },
+    { "id": "ar-taxi", "lang": "ar", "q": "كيف أتنقل في الأحساء بلا سيارة؟ وهل توجد سيارات أجرة أو أوبر؟", "expect": { "anyOf": ["أوبر", "كريم", "الأجرة", "حافلات"], "minLinks": 1, "forbid": ["markdown"] } },
+    { "id": "ar-border-kuwait", "lang": "ar", "q": "سآتي من الكويت بالسيارة، من أي منفذ أدخل؟", "expect": { "includes": ["الخفجي"], "links": ["transport/gcc"], "forbid": ["markdown", "distance-or-duration-ar"] } },
+    { "id": "ar-emergency", "lang": "ar", "q": "ما رقم الإسعاف في الأحساء؟", "expect": { "includes": ["997"], "links": ["emergency/numbers"] } },
+    { "id": "ar-weekend-family", "lang": "ar", "q": "معي أطفالي وسنزور الأحساء الجمعة والسبت، اقترح لنا متحفاً ومكانين نزورهما", "expect": { "minLinks": 1, "forbid": ["markdown"] } },
+    { "id": "en-taxi", "lang": "en", "q": "Can I get around Al-Ahsa without a car? Are there taxis or ride apps?", "expect": { "anyOf": ["Uber", "Careem", "taxi", "bus"], "minLinks": 1, "forbid": ["markdown"] } }
   ]
 }
