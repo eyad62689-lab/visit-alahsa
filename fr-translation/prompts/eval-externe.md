@@ -14,6 +14,10 @@ Consignes de la commande (à ne pas compter comme des fautes) :
 - « golfe Arabique » est le choix éditorial du site ;
 - typographie française : espace insécable avant : ; ! ? et à l'intérieur des guillemets « », virgule décimale, heures au format « 16 h 30 », dates « 6 décembre 2026 », capitales accentuées ;
 - aucune information ne doit être ajoutée ni supprimée par rapport à l'arabe ; chiffres, dates, noms et horaires sont repris tels quels ;
+- les noms propres consacrés du site restent translittérés selon son glossaire (Qasr Ibrahim, Bayt Al-Bay'ah, souk Al-Qaisariyah, riz Hasawi…), tout comme les marques « Visit Al-Ahsa » et « Guinness World Records », avec une glose à la première occurrence dans le corps du texte ;
+- beaucoup de segments sont des libellés d'interface isolés (boutons, titres, légendes) : jugez-les comme tels ;
+- contraintes techniques : titre SEO de 60 caractères au plus, description de 155 au plus, paragraphe-réponse d'une fiche de 45 mots au plus ; une condensation sans perte de fait y est voulue ;
+- le bandeau de suggestion de langue annonce volontairement « disponible en français » là où l'original arabe dit « disponible en arabe » (adaptation fonctionnelle) ;
 - les liens internes, noms de champs et balises éventuels ne sont pas à évaluer.
 
 Pour CHAQUE page ci-dessous, notez la traduction sur 10 pour chacun des six critères, puis donnez une note finale sur 10 pour la page :
