@@ -37,7 +37,7 @@ import { existsSync } from 'node:fs';
 import YAML from 'yaml';
 import { gitDates } from './git-dates';
 
-export const DATED_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const;
+export const DATED_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const;
 export type DatedLang = (typeof DATED_LANGS)[number];
 export type LangDates = Partial<Record<DatedLang, string>>;
 

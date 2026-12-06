@@ -91,16 +91,22 @@ const attractions = defineCollection({
     // وإدراج hreflang وخيار «اردو» في مبدّل اللغة — على سابقة title_zh.
     title_ur: z.string().optional(),
     title_tr: z.string().optional(),
+    title_fr: z.string().optional(),
     kicker_ur: z.string().optional(),
     kicker_tr: z.string().optional(),
+    kicker_fr: z.string().optional(),
     summary_ur: z.string().optional(),
     summary_tr: z.string().optional(),
+    summary_fr: z.string().optional(),
     body_ur: z.string().optional(),
     body_tr: z.string().optional(),
+    body_fr: z.string().optional(),
     area_ur: z.string().optional(),
     area_tr: z.string().optional(),
+    area_fr: z.string().optional(),
     bestTime_ur: z.string().optional(),
     bestTime_tr: z.string().optional(),
+    bestTime_fr: z.string().optional(),
     slug_ar: z.string(),                       // الرابط العربي (النسخة العربية)
     slug_en: z.string(),                       // الرابط اللاتيني (النسخة الإنجليزية)
     category: z.enum(CATEGORIES),
@@ -148,6 +154,7 @@ const attractions = defineCollection({
       q_ru: z.string().optional(), a_ru: z.string().optional(),
       q_ur: z.string().optional(), a_ur: z.string().optional(),
       q_tr: z.string().optional(), a_tr: z.string().optional(),
+      q_fr: z.string().optional(), a_fr: z.string().optional(),
     })).default([]),
     // معلومات عملية موسومة: verified=false تعني بحاجة لتأكيد قبل النشر.
     // label_en/value_en ترجمة البند للإنجليزية — بدونهما لا يظهر البند في الصفحة الإنجليزية.
@@ -168,8 +175,10 @@ const attractions = defineCollection({
       // label_ur/value_ur ترجمة البند للأوردو — بدونهما لا يظهر البند في صفحة /ur/
       label_ur: z.string().optional(),
       label_tr: z.string().optional(),
+      label_fr: z.string().optional(),
       value_ur: z.string().optional(),
       value_tr: z.string().optional(),
+      value_fr: z.string().optional(),
       verified: z.boolean().default(false),
       // ── التوثيق (2026-08-31) ───────────────────────────────────────────
       // بند دراسة التطوير: «لا معلومة تشغيلية دون مصدر وتاريخ تحقق».
@@ -207,6 +216,7 @@ const attractions = defineCollection({
     galleryTitle_ru: z.string().optional(),
     galleryTitle_ur: z.string().optional(),
     galleryTitle_tr: z.string().optional(),
+    galleryTitle_fr: z.string().optional(),
     // دعوة لإجراء خارجي في بطاقة الزيارة (تسجيل العارضين مثلاً): لا يظهر الزر في لغة بلا نصّه.
     cta: z.object({
       url: z.url(), label: z.string(), note: z.string().optional(),
@@ -217,6 +227,7 @@ const attractions = defineCollection({
       label_ru: z.string().optional(), note_ru: z.string().optional(),
       label_ur: z.string().optional(), note_ur: z.string().optional(),
       label_tr: z.string().optional(), note_tr: z.string().optional(),
+      label_fr: z.string().optional(), note_fr: z.string().optional(),
     }).optional(),
     tags: z.array(z.string()).default([]),
     // ── المواعيد والرسوم المبنيَنة (الخطوة 8 من خطة التفاعل العالمي، بند 3.3 من الدراسة) ──
@@ -378,7 +389,7 @@ const blog = defineCollection({
     seoDescription: z.string().optional(),
     // zh/de/ru منذ الخطوة 10 من خطة التفاعل العالمي — لا يُكتب مقال بها إلا عبر خط ترجمتها (حاكم ≥ 90).
     // وur مقبولة في المخطط بلا مسار /ur/blog/ بعد: مقال أوردي قبل بناء مساره يُفشل C29 (غير منشور).
-    lang: z.enum(['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr']),
+    lang: z.enum(['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr']),
     key: z.string(),                           // معرّف مشترك يقرن الترجمتين
     slug: z.string(),                          // رابط المقال بلغة الملف
     topic: z.string(),                         // التسمية العلوية (eyebrow) بلغة الملف
@@ -455,10 +466,13 @@ const dining = defineCollection({
     // الأوردو: الحقول نفسها بوابةً لدفعتها من خط ur-translation-pipeline حصراً.
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),
+    blurb_fr: z.string().optional(),
     area_ur: z.string().optional(),
     area_tr: z.string().optional(),
+    area_fr: z.string().optional(),
     alt_ur: z.string().optional(),
     alt_tr: z.string().optional(),
+    alt_fr: z.string().optional(),
     // the venue's name as an Urdu sentence writes it; not a card title
     name_ur: z.string().optional(),
     img: z.string(),                           // المسار الأساسي بلا امتداد
@@ -482,6 +496,7 @@ const dining = defineCollection({
     // والأوردي من خط ur-translation-pipeline حصراً — بوابة صفحة /ur/restaurants-cafes/<slug>/ متى بُني مسارها
     body_ur: z.string().optional(),
     body_tr: z.string().optional(),
+    body_fr: z.string().optional(),
   }),
 });
 
@@ -528,10 +543,13 @@ const stay = defineCollection({
     // الأوردو من خط ur-translation-pipeline حصراً — الفرع نفسه بحرفه
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),
+    blurb_fr: z.string().optional(),
     area_ur: z.string().optional(),
     area_tr: z.string().optional(),
+    area_fr: z.string().optional(),
     alt_ur: z.string().optional(),
     alt_tr: z.string().optional(),
+    alt_fr: z.string().optional(),
     img: z.string(),                           // المسار الأساسي بلا امتداد
     maps: z.url(),
     // تواصل المنشأة نفسها (الشاليهات): رقمها كما في خرائط قوقل يُصيَّر زرّ اتصال tel: لا نصاً،
@@ -549,6 +567,7 @@ const stay = defineCollection({
     // والأوردي بوابة صفحة /ur/stay/<slug>/ بالآلية نفسها متى بُني مسارها
     body_ur: z.string().optional(),
     body_tr: z.string().optional(),
+    body_fr: z.string().optional(),
   }),
 });
 

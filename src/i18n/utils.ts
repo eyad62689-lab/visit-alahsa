@@ -3,7 +3,7 @@ import { LANG_META } from './langs';
 
 export function getLangFromUrl(url: URL): Lang {
   const [, seg] = url.pathname.split('/');
-  return (['en', 'zh', 'de', 'ru', 'ur', 'tr'] as const).find((l) => l === seg) ?? 'ar';
+  return (['en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const).find((l) => l === seg) ?? 'ar';
 }
 
 export function useTranslations(lang: Lang) {
@@ -42,7 +42,7 @@ export function useTranslations(lang: Lang) {
  *  كتلة ur اختيارية كذلك، ولا تُكتب إلا من مخرج معتمد لخط الترجمة الأوردي، وكتلة tr كذلك بخطها. */
 export const localize = <T,>(
   lang: Lang,
-  blocks: { ar: T; en: T; zh?: T; de?: T; ru?: T; ur?: T; tr?: T },
+  blocks: { ar: T; en: T; zh?: T; de?: T; ru?: T; ur?: T; tr?: T; fr?: T },
 ): T =>
   lang === 'ar' ? blocks.ar : (blocks[lang] ?? blocks.en);
 
@@ -52,12 +52,12 @@ export const localize = <T,>(
 export const dir = (lang: Lang): 'rtl' | 'ltr' => LANG_META[lang].dir;
 export const isRtl = (lang: Lang): boolean => LANG_META[lang].dir === 'rtl';
 export const htmlLang = (lang: Lang) =>
-  ({ ar: 'ar', en: 'en', zh: 'zh-CN', de: 'de', ru: 'ru', ur: 'ur', tr: 'tr' } as const)[lang];
+  ({ ar: 'ar', en: 'en', zh: 'zh-CN', de: 'de', ru: 'ru', ur: 'ur', tr: 'tr', fr: 'fr' } as const)[lang];
 
 // مسارات النظائر باللغات الأخرى (للمبدّل وhreflang). تمرَّر لكل صفحة.
 // zh وde وru وur وtr اختيارية: لا تُدرج لغة إلا حين توجد نسخة فعلية للصفحة بها
 // — hreflang ومبدّل اللغة يظهرانها عند وجودها فقط، فلا خيار يقود إلى 404.
-export interface AltLinks { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; }
+export interface AltLinks { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string; }
 
 /** رابط الصفحة بلغة الطلب من alt — مع تراجع zh/de/ru/ur/tr للإنجليزية إن غاب نظيرها
  *  (الخمسة اختيارية في AltLinks، وبدون هذا المساعد يصير alt[lang] قابلاً

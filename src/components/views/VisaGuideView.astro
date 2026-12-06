@@ -48,6 +48,8 @@ const isExt = (href: string) => /^https?:\/\//.test(href);
 // ar #82 (2026-09-26); en/zh/de/ru/ur #187 (2026-10-17); tr #275 (2026-11-04).
 const VISA_PUBLISHED: Record<Lang, string> = {
   ar: '2026-09-26', en: '2026-10-17', zh: '2026-10-17', de: '2026-10-17', ru: '2026-10-17', ur: '2026-10-17', tr: '2026-11-04',
+  // fr: falls back to English until its batch lands (no /fr/visa-guide/ yet)
+  fr: '2026-10-17',
 };
 
 const jsonLd = [

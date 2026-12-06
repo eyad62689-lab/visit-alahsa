@@ -13,11 +13,13 @@
 //   ٤. حين يحمل المعلم operatorUrl تصير كلمة المشغّل رابطاً إليه (target=_blank rel=noopener)،
 //      ولا رابط داخل السطر في غيره.
 
+// fr joins LANGS with its first attraction page carrying title_fr: C13 requires the notice line in >0
+// pages of every language listed here, and the fr core builds no attraction page yet.
 export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'];
 // لغاتٌ لم تمرّ دفعة واجهتها بخط ترجمتها بعد: الموقع ينشر فيها السطر بنصّه الإنجليزي (تراجع
 // useTranslations: اللغة ← en)، فالمتوقَّع فيها مفتاح قاموسها إن وُجد وإلا الإنجليزي. بقية
 // اللغات تبقى ملزمة بمفتاحَيها في قاموسها نفسه — غيابهما هناك إخفاق لا تراجع.
-export const EN_FALLBACK_LANGS = ['ur', 'tr'];
+export const EN_FALLBACK_LANGS = ['ur', 'tr', 'fr'];
 // أدنى عدد لمعالم openSite (المفتوحة للعموم بلا رسوم أو على مدار الساعة)
 export const MIN_OPEN_SITES = 10;
 
@@ -74,7 +76,7 @@ export function noticeStrings(uiText) {
   const out = {};
   let cur = null;
   for (const l of lines) {
-    const b = l.match(/^ {2}(ar|en|zh|de|ru|ur|tr): \{$/);
+    const b = l.match(/^ {2}(ar|en|zh|de|ru|ur|tr|fr): \{$/);
     if (b) { cur = b[1]; out[cur] = {}; continue; }
     const m = cur && l.match(/^ {4}'(det\.hoursNotice(?:\.op)?)': '((?:[^'\\]|\\.)*)',$/);
     if (m) out[cur][m[1]] = m[2].replace(/\\(.)/g, '$1');
@@ -102,6 +104,7 @@ export function expectFromSource(raw) {
     ru: hoursFee.some((l) => l.includes('label_ru: "') && l.includes('value_ru: "')),
     ur: hoursFee.some((l) => l.includes('label_ur: "') && l.includes('value_ur: "')),
     tr: hoursFee.some((l) => l.includes('label_tr: "') && l.includes('value_tr: "')),
+    fr: hoursFee.some((l) => l.includes('label_fr: "') && l.includes('value_fr: "')),
   };
   if (openSite) for (const l of LANGS) shows[l] = false;
   const sources = new Set();

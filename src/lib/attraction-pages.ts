@@ -4,7 +4,7 @@
 import { getCollection } from 'astro:content';
 import { attractionAlt } from './routes';
 
-type TitleGate = 'title_zh' | 'title_de' | 'title_ru' | 'title_ur' | 'title_tr';
+type TitleGate = 'title_zh' | 'title_de' | 'title_ru' | 'title_ur' | 'title_tr' | 'title_fr';
 
 export async function attractionPagesBy(gate: TitleGate) {
   const items = await getCollection('attractions', ({ data }) => Boolean(data[gate]));

@@ -37,6 +37,8 @@ export const OASIS_FACTS = {
       ru: 'Более 2,5 млн',
       ur: '25 لاکھ+',
       tr: '2,5 milyondan fazla',
+      // fr: falls back to English until its batch lands
+      fr: '2.5M+',
     } satisfies PerLang,
     /** الصيغة المجرّدة (صفحة الثمار). */
     short: {
@@ -47,6 +49,8 @@ export const OASIS_FACTS = {
       ru: '2,5 млн',
       ur: '25 لاکھ',
       tr: '2,5 milyon',
+      // fr: falls back to English until its batch lands
+      fr: '2.5M',
     } satisfies PerLang,
   },
   fruitTrees: {
@@ -59,6 +63,8 @@ export const OASIS_FACTS = {
       ru: '400 тыс.',
       ur: '4 لاکھ',
       tr: '400 bin',
+      // fr: falls back to English until its batch lands
+      fr: '400K',
     } satisfies PerLang,
   },
   /** للرئيسية الجديدة (الفصل 2)؛ صيغها تُكتب مع نصوص الفصل عبر خطوط الترجمة، فلا تحمل
@@ -85,5 +91,7 @@ export const OASIS_FACTS = {
     ru: 'Источники: запись в Книге рекордов Гиннесса (октябрь 2020 года) и статистика Министерства окружающей среды, водных ресурсов и сельского хозяйства.',
     ur: 'گنیز ورلڈ ریکارڈز کے اندراج (اکتوبر 2020) اور ماحولیات، پانی اور زراعت کی وزارت کے اعداد و شمار کے مطابق۔',
     tr: 'Ekim 2020 tarihli Guinness Dünya Rekorları kaydına ve Suudi Arabistan\'ın Çevre, Su ve Tarım Bakanlığı istatistiklerine göre.',
+    // fr: falls back to English until its batch lands
+    fr: 'Per the Guinness World Records listing (October 2020) and Ministry of Environment, Water and Agriculture statistics.',
   } satisfies PerLang,
 } as const;

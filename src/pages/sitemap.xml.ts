@@ -28,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
       (p.ru ? `\n    <xhtml:link rel="alternate" hreflang="ru" href="${abs(p.ru)}"/>` : '') +
       (p.ur ? `\n    <xhtml:link rel="alternate" hreflang="ur" href="${abs(p.ur)}"/>` : '') +
       (p.tr ? `\n    <xhtml:link rel="alternate" hreflang="tr" href="${abs(p.tr)}"/>` : '') +
+      (p.fr ? `\n    <xhtml:link rel="alternate" hreflang="fr" href="${abs(p.fr)}"/>` : '') +
       `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.ar)}"/>`
     );
   };
@@ -41,6 +42,7 @@ export const GET: APIRoute = async ({ site }) => {
     if (p.ru) urls.push(`  <url><loc>${abs(p.ru)}</loc>${lm(p, p.ru)}${alts(p)}${img(p)}</url>`);
     if (p.ur) urls.push(`  <url><loc>${abs(p.ur)}</loc>${lm(p, p.ur)}${alts(p)}${img(p)}</url>`);
     if (p.tr) urls.push(`  <url><loc>${abs(p.tr)}</loc>${lm(p, p.tr)}${alts(p)}${img(p)}</url>`);
+    if (p.fr) urls.push(`  <url><loc>${abs(p.fr)}</loc>${lm(p, p.fr)}${alts(p)}${img(p)}</url>`);
   }
 
   const xml =

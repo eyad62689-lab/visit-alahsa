@@ -1,0 +1,9 @@
+---
+// French attraction pages (fr-FR): generated only for attractions carrying an approved title_fr
+// from the French translation pipeline; none in the core.
+import DetailView from '../../../components/views/DetailView.astro';
+import { attractionPagesBy } from '../../../lib/attraction-pages';
+export const getStaticPaths = () => attractionPagesBy('title_fr');
+const { entry, alt } = Astro.props;
+---
+<DetailView entry={entry} lang="fr" alt={alt} />

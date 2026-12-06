@@ -30,22 +30,23 @@ const de = lang === 'de';
 const ru = lang === 'ru';
 const ur = lang === 'ur';
 const tr = lang === 'tr';
+const fr = lang === 'fr';
 const leisure = scope === 'leisure';
 
 // اختيار الحقل بلغة الصفحة، ورابط البطاقة يتراجع للإنجليزية لمعلم بلا ترجمة بلغتها
-const pickTitle = (d: { title: string; title_en?: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string }) =>
-  ar ? d.title : zh ? (d.title_zh ?? d.title_en ?? d.title) : de ? (d.title_de ?? d.title_en ?? d.title) : ru ? (d.title_ru ?? d.title_en ?? d.title) : ur ? (d.title_ur ?? d.title_en ?? d.title) : tr ? (d.title_tr ?? d.title_en ?? d.title) : (d.title_en ?? d.title);
-const pickSummary = (d: { summary: string; summary_en?: string; summary_zh?: string; summary_de?: string; summary_ru?: string; summary_ur?: string; summary_tr?: string }) =>
-  ar ? d.summary : zh ? (d.summary_zh ?? d.summary_en ?? d.summary) : de ? (d.summary_de ?? d.summary_en ?? d.summary) : ru ? (d.summary_ru ?? d.summary_en ?? d.summary) : ur ? (d.summary_ur ?? d.summary_en ?? d.summary) : tr ? (d.summary_tr ?? d.summary_en ?? d.summary) : (d.summary_en ?? d.summary);
-const hrefLang = (d: { title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string }) =>
-  zh && !d.title_zh ? 'en' : de && !d.title_de ? 'en' : ru && !d.title_ru ? 'en' : ur && !d.title_ur ? 'en' : tr && !d.title_tr ? 'en' : lang;
+const pickTitle = (d: { title: string; title_en?: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string }) =>
+  ar ? d.title : zh ? (d.title_zh ?? d.title_en ?? d.title) : de ? (d.title_de ?? d.title_en ?? d.title) : ru ? (d.title_ru ?? d.title_en ?? d.title) : ur ? (d.title_ur ?? d.title_en ?? d.title) : tr ? (d.title_tr ?? d.title_en ?? d.title) : fr ? (d.title_fr ?? d.title_en ?? d.title) : (d.title_en ?? d.title);
+const pickSummary = (d: { summary: string; summary_en?: string; summary_zh?: string; summary_de?: string; summary_ru?: string; summary_ur?: string; summary_tr?: string; summary_fr?: string }) =>
+  ar ? d.summary : zh ? (d.summary_zh ?? d.summary_en ?? d.summary) : de ? (d.summary_de ?? d.summary_en ?? d.summary) : ru ? (d.summary_ru ?? d.summary_en ?? d.summary) : ur ? (d.summary_ur ?? d.summary_en ?? d.summary) : tr ? (d.summary_tr ?? d.summary_en ?? d.summary) : fr ? (d.summary_fr ?? d.summary_en ?? d.summary) : (d.summary_en ?? d.summary);
+const hrefLang = (d: { title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string }) =>
+  zh && !d.title_zh ? 'en' : de && !d.title_de ? 'en' : ru && !d.title_ru ? 'en' : ur && !d.title_ur ? 'en' : tr && !d.title_tr ? 'en' : fr && !d.title_fr ? 'en' : lang;
 
 // أرقام العدّادات بالأرقام العربية‑الهندية في النسخة العربية اتّساقاً مع سائر الموقع.
 // الأرقام لاتينية (0-9) في اللغتين — قرار إياد 2026-07-21
 const num = (n: number) => String(n);
 
 // الأوردو: فهرسا المعالم والأسواق والخريطة مبنيّة تحت /ur/ (فرع ur صريح في mapHref)
-const detailBase = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : '/en/attractions/';
+const detailBase = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/';
 const mapHref = ar ? '/خريطة/' : zh ? '/zh/map/' : de ? '/de/map/' : ru ? '/ru/map/' : ur ? '/ur/map/' : lang === 'tr' ? '/tr/map/' : '/en/map/';
 
 // نصوص الصفحة بحسب النطاق (list.* للمعالم، list2.* للأسواق والمنتزهات)
@@ -175,7 +176,7 @@ const jsonLd = [
             </summary>
             <div class="list-grid">
               {g.list.map((i, idx) => (
-                <article class:list={['card', 'card--lift', 'att-card', { 'att-card--feat': idx === 0 }]} data-cat={i.data.category} data-title={`${i.data.title} ${i.data.title_en ?? ''} ${i.data.title_zh ?? ''}${ur && i.data.title_ur ? ` ${i.data.title_ur}` : ''}${tr && i.data.title_tr ? ` ${i.data.title_tr}` : ''}`} data-reveal style={`transition-delay:${(idx % 4) * 60}ms`}>
+                <article class:list={['card', 'card--lift', 'att-card', { 'att-card--feat': idx === 0 }]} data-cat={i.data.category} data-title={`${i.data.title} ${i.data.title_en ?? ''} ${i.data.title_zh ?? ''}${ur && i.data.title_ur ? ` ${i.data.title_ur}` : ''}${tr && i.data.title_tr ? ` ${i.data.title_tr}` : ''}${fr && i.data.title_fr ? ` ${i.data.title_fr}` : ''}`} data-reveal style={`transition-delay:${(idx % 4) * 60}ms`}>
                   <a class="lc-link" href={attractionHref(i.data, hrefLang(i.data))}>
                     <div class="lc-media">
                       <Photo src={i.data.heroImage} label={pickTitle(i.data)} class="att-ph" sizes={cardSizes(idx, g.list.length)} />

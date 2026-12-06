@@ -8,7 +8,8 @@
 // والأوردو (ur-PK) كتلتها فارغة عمداً حتى تمرّ دفعة واجهتها بخط ur-translation-pipeline:
 // كل مفتاح يتراجع للإنجليزية (ur ← en ← ar).
 // والتركية (tr-TR) كتلتها فارغة عمداً حتى تمرّ دفعة واجهتها بخط tr-translation-pipeline.
-export type Lang = 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr';
+// fr (fr-FR): empty block until its UI batch lands; every key falls back to English (fr ← en ← ar).
+export type Lang = 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr' | 'fr';
 
 export const ui = {
   ar: {
@@ -2232,5 +2233,11 @@ export const ui = {
     'advisor.chip3': 'El-Ahsa mutfağını nerede deneyebilirim?',
     'advisor.thinking': 'Bulbul yazıyor…',
     'advisor.reset': 'Yeni sohbet başlatın',
+  } as Record<string, string>,
+
+  // fr (fr-FR): partial block. A key is written here only from an approved batch of the French
+  // translation pipeline; a missing key falls back to English in useTranslations, and inline strings
+  // that have not been through the pipeline carry an explicit fr branch giving English.
+  fr: {
   } as Record<string, string>,
 } as const;

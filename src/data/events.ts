@@ -1440,7 +1440,8 @@ export const EVENTS_TR: Ev[] = RECURRING_IDS.map((id) => merge(id, TEXT_TR[id]))
 
 /** فعاليات لغة الصفحة (الأوردو: المواسم المتكرّرة من خطها، دفعة b22-ui؛ والتركية من خطها، دفعة tr-events-1). */
 export const eventsFor = (lang: Lang): Ev[] =>
-  ({ ar: EVENTS_AR, en: EVENTS_EN, zh: EVENTS_ZH, de: EVENTS_DE, ru: EVENTS_RU, ur: EVENTS_UR, tr: EVENTS_TR } satisfies Record<Lang, Ev[]>)[lang];
+  ({ ar: EVENTS_AR, en: EVENTS_EN, zh: EVENTS_ZH, de: EVENTS_DE, ru: EVENTS_RU, ur: EVENTS_UR, tr: EVENTS_TR, fr: EVENTS_EN } satisfies Record<Lang, Ev[]>)[lang];
+// fr: falls back to English until its batch lands
 
 /** نظير الفعالية باللغة الأخرى — لبناء رابط تبديل اللغة على الصفحة التفصيلية */
 export const counterpart = (id: string, lang: Lang): Ev | undefined =>

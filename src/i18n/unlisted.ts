@@ -18,6 +18,9 @@ type Unlisted = { path: string; noindex: boolean; why: string };
 const registry = (...entries: Unlisted[]): ReadonlyArray<Unlisted> => entries;
 
 export const UNLISTED = registry(
+  // fr core: the attractions index is built on an English fallback frame (no ui.fr keys, no title_fr yet),
+  // so it stays unlisted and noindex until its batches bring it under the C22 threshold.
+  { path: '/fr/attractions/', noindex: true, why: 'fr core: ui.fr not translated yet, English fallback frame' },
   // فهرس المعالم التركي أُخرج 2026-10-31 بدفعة المعالم الأخيرة tr-attr-12 (كل المعالم الـ59 تركية): القياس
   // بمنطق C22 نفسِه 1% (2/243) — والعتبة 20%؛ وكان حين أُدرج 2026-10-28 25% (42/165) من بطاقات لم تُترجم.
   // وصفحة جبل القارة أُخرجت 2026-10-28 (دون العتبة).

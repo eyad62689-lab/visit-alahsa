@@ -18,8 +18,8 @@ import { brandName } from '../lib/schema';
 import type { Lang } from '../i18n/ui';
 
 const alt = { ar: '/', en: '/en/' };
-const HOME: Record<Lang, string> = { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/en/' };
-const LIST: Record<Lang, string> = { ar: '/معالم/', en: '/en/attractions/', zh: '/zh/attractions/', de: '/de/attractions/', ru: '/ru/attractions/', ur: '/ur/attractions/', tr: '/tr/attractions/' };
+const HOME: Record<Lang, string> = { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/en/', fr: '/en/' }; // fr: falls back to English until its batch lands
+const LIST: Record<Lang, string> = { ar: '/معالم/', en: '/en/attractions/', zh: '/zh/attractions/', de: '/de/attractions/', ru: '/ru/attractions/', ur: '/ur/attractions/', tr: '/tr/attractions/', fr: '/fr/attractions/' };
 const EN_LINE = 'This page doesn’t exist or has moved. Try the home page or the attractions below.';
 const blocks = LANGS.map((l) => {
   const t = useTranslations(l);

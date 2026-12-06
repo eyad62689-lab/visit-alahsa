@@ -35,9 +35,11 @@ const ur = lang === 'ur';
 // التركية: الرئيسية /tr/ (tr-home-1) وفهرس المعالم وصفحات المعالم الحاملة title_tr والمسارات، فلها فروع
 // صريحة فيها؛ وبقية الأقسام إلى الإنجليزية حتى تُبنى.
 const tr = lang === 'tr';
+// fr core: only the attractions index is built under /fr/; home and every other section link to English.
+const fr = lang === 'fr';
 const home = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/';
 const routes = {
-  attractions: ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : '/en/attractions/',
+  attractions: ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/',
   leisure: ar ? '/أسواق-ومنتزهات-ومزارع/' : zh ? '/zh/souqs-parks-farms/' : de ? '/de/souqs-parks-farms/' : ru ? '/ru/souqs-parks-farms/' : ur ? '/ur/souqs-parks-farms/' : tr ? '/tr/souqs-parks-farms/' : '/en/souqs-parks-farms/',
   map: ar ? '/خريطة/' : zh ? '/zh/map/' : de ? '/de/map/' : ru ? '/ru/map/' : ur ? '/ur/map/' : tr ? '/tr/map/' : '/en/map/',
   events: ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/',
@@ -62,7 +64,7 @@ const longWord = (s: string) => s.split(/\s+/).some((w) => w.length > 14);
 const groups: { id: string; label: string; flat?: boolean; items: NavItem[] }[] = [
   { id: 'discover', label: t('nav.g.discover'), items: [
     { href: routes.attractions, label: t('nav.attractions') },
-    { href: ar ? '/trails/' : `/${lang}/trails/`, label: t('nav.trails') },
+    { href: ar ? '/trails/' : fr ? '/en/trails/' : `/${lang}/trails/`, label: t('nav.trails') },
     { href: routes.map, label: t('nav.map'), only: 'drawer' },
     { href: routes.events, label: t('nav.events') },
     { href: routes.leisure, label: t('nav.leisure'), wide: true },
@@ -93,7 +95,7 @@ const groups: { id: string; label: string; flat?: boolean; items: NavItem[] }[] 
 // LANG_META من src/i18n/langs.ts (مصدر واحد مع شريط اقتراح اللغة وصفحة 404)
 // الصفحات غير المعلَنة (unlisted.ts) لا تظهر خياراً في المبدّل — كما لا تظهر في hreflang
 const altL = alt ? listedAlt(alt) : undefined;
-const langItems = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as Lang[])
+const langItems = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as Lang[])
   .filter((l) => l === lang || (altL ? Boolean(altL[l]) : l === 'ar' || l === 'en'))
   .map((l) => ({
     current: l === lang,

@@ -20,7 +20,8 @@ interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
 const t = useTranslations(lang);
 const C = TRANSPORT_PAGES[lang] ?? TRANSPORT_PAGES.en!;
-const selfPath = TRANSPORT_ALL[lang];
+// fr: falls back to English until its batch lands (no /fr/getting-around/ yet)
+const selfPath = TRANSPORT_ALL[lang === 'fr' ? 'en' : lang];
 const sep = C.listSep;
 // روابط داخلية في الفقرات تُحَلّ إلى صفحة لغة الصفحة
 const inner = (page: 'visa') => (page === 'visa' ? visaHref(lang) : '/');

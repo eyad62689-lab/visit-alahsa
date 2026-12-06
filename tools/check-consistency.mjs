@@ -359,7 +359,7 @@ async function main() {
     };
     const allPages = [];
     for (const [file, e] of byFile) {
-      for (const l of ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr']) {
+      for (const l of ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr']) {
         const p = l === 'ar'
           ? path.join(DIST, AR_ATTRACTIONS_DIR, e.slugAr ?? '', 'index.html')
           : path.join(DIST, l, 'attractions', e.slugEn ?? '', 'index.html');
@@ -397,7 +397,7 @@ async function main() {
     const pages = [];
     for (const f of htmlFiles) {
       const rel = path.relative(DIST, f).split(path.sep).join('/');
-      const lang = /^(en|zh|de|ru|ur|tr)\//.exec(rel)?.[1] ?? 'ar';
+      const lang = /^(en|zh|de|ru|ur|tr|fr)\//.exec(rel)?.[1] ?? 'ar';
       pages.push({ rel, lang, html: await readText(f) });
     }
     const { problems, stats } = checkJawathaFriday(pages);
@@ -412,7 +412,7 @@ async function main() {
     const pages = [];
     for (const f of htmlFiles) {
       const rel = path.relative(DIST, f).split(path.sep).join('/');
-      const lang = /^(en|zh|de|ru|ur|tr)\//.exec(rel)?.[1] ?? 'ar';
+      const lang = /^(en|zh|de|ru|ur|tr|fr)\//.exec(rel)?.[1] ?? 'ar';
       pages.push({ rel, lang, html: await readText(f) });
     }
     const { problems, stats } = checkAsfarWording(pages);
@@ -1021,7 +1021,7 @@ async function main() {
       const items = [];
       for (const raw of block.split(/\r?\n/)) {
         if (!raw.trim()) continue;
-        const m = raw.match(/^[ \t]+(-[ \t]+)?([qa])(_en|_zh|_de|_ru|_ur|_tr)?:[ \t]*(".*")[ \t]*$/);
+        const m = raw.match(/^[ \t]+(-[ \t]+)?([qa])(_en|_zh|_de|_ru|_ur|_tr|_fr)?:[ \t]*(".*")[ \t]*$/);
         if (!m) { problems.push(`${f}: سطر faq خارج الصيغة المحدَّدة — ${raw.trim().slice(0, 40)}`); continue; }
         if (m[1]) items.push({});
         if (!items.length) { problems.push(`${f}: حقل faq قبل أول بند`); continue; }
@@ -1139,7 +1139,7 @@ async function main() {
     const problems = [];
     const worst = {};
     let advertised = 0;
-    for (const lang of ['zh', 'de', 'ru', 'ur', 'tr']) {
+    for (const lang of ['zh', 'de', 'ru', 'ur', 'tr', 'fr']) {
       worst[lang] = { pct: 0, page: '' };
       for (const fp of await listHtml(path.join(DIST, lang))) {
         const html = await readText(fp);
@@ -1177,10 +1177,10 @@ async function main() {
         if (html.includes(`hreflang="${u.path.split('/')[1]}" href="https://visit-alahsa.com${u.path}"`)) problems.push(`${path.relative(DIST, fp)}: hreflang يشير إلى غير المعلَنة ${u.path}`);
       }
     }
-    const summary = ['zh', 'de', 'ru', 'ur', 'tr'].map((l) => `${l} ≤ ${worst[l].pct}% (${worst[l].page || '—'})`).join(' · ');
+    const summary = ['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => `${l} ≤ ${worst[l].pct}% (${worst[l].page || '—'})`).join(' · ');
     if (advertised < 50) fail('C22', `الحارس صار فارغاً: ${advertised} صفحة معلَنة مفحوصة — المتوقع ≥50`);
     else if (problems.length) fail('C22', `سلامة اللغة: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C22', `${advertised} صفحة zh/de/ru/ur/tr معلَنة كلها دون ${THRESHOLD}% إنجليزية (الأعلى: ${summary})؛ و${unlisted.length} صفحة غير معلَنة بلا hreflang وخارج sitemap`);
+    else pass('C22', `${advertised} صفحة zh/de/ru/ur/tr/fr معلَنة كلها دون ${THRESHOLD}% إنجليزية (الأعلى: ${summary})؛ و${unlisted.length} صفحة غير معلَنة بلا hreflang وخارج sitemap`);
   }
 
   // ── C23: عتبة نشر المعالم وبطاقات المشاركة بلغة الصفحة (الخطوة 4 من خطة التفاعل العالمي) ──
@@ -1323,7 +1323,7 @@ async function main() {
       if (!slugAr || !slugEn) continue; // يبلّغ عنه C23
       const hoursSrc = head.match(/^hoursSpec:\n([\s\S]*?)(?=^\S)/m)?.[1];
       const feeSrc = head.match(/^fee:.*$/m)?.[0];
-      const pages = [`/${AR_ATTRACTIONS_DIR}/${slugAr}/`, `/en/attractions/${slugEn}/`, ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => `/${l}/attractions/${slugEn}/`)]
+      const pages = [`/${AR_ATTRACTIONS_DIR}/${slugAr}/`, `/en/attractions/${slugEn}/`, ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => `/${l}/attractions/${slugEn}/`)]
         .map((p) => [p, path.join(DIST, decodeURIComponent(p), 'index.html')]).filter(([, fp]) => existsSync(fp));
       for (const [p, fp] of pages) {
         attrPages++;
@@ -1454,7 +1454,7 @@ async function main() {
         if (over && pageTitle.includes(tsrc[l])) problems.push(`${p}: انتهت نسخة ${edition[0]} (${edition[1].endISO}) والعنوان ما زال seoTitle الخاص بها`);
         if (!over && !pageTitle.startsWith(`${tsrc[l]} `)) problems.push(`${p}: العنوان المنشور لا يبدأ بـseoTitle في المصدر`);
       }
-      const pages = [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, `/${l}/attractions/${slugEn}/`])]
+      const pages = [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => [l, `/${l}/attractions/${slugEn}/`])]
         .map(([l, p]) => [l, p, path.join(DIST, decodeURIComponent(p), 'index.html')]).filter(([, , fp]) => existsSync(fp));
       for (const [l, p, fp] of pages) {
         const html = await readText(fp);
@@ -1562,7 +1562,7 @@ async function main() {
     const hrefsOf = (block) => new Set(linksIn(block, /href="([^"]+)"/g));
     // (أ) المقالات → المعالم
     const expected = new Map(); // `${lang}:${slug}` → Set(postPath)
-    const blogDirs = [['ar', path.join(DIST, AR_BLOG_DIR)], ['en', path.join(DIST, 'en', 'blog')], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, path.join(DIST, l, 'blog')])];
+    const blogDirs = [['ar', path.join(DIST, AR_BLOG_DIR)], ['en', path.join(DIST, 'en', 'blog')], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => [l, path.join(DIST, l, 'blog')])];
     let posts = 0;
     for (const [l, dir] of blogDirs) {
       let names;
@@ -1589,7 +1589,7 @@ async function main() {
       const slugAr = fmField(head, 'slug_ar');
       const slugEn = fmField(head, 'slug_en');
       if (!slugAr || !slugEn) continue;
-      const pages = [['ar', slugAr, `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', slugEn, `/en/attractions/${slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, slugEn, `/${l}/attractions/${slugEn}/`])]
+      const pages = [['ar', slugAr, `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', slugEn, `/en/attractions/${slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => [l, slugEn, `/${l}/attractions/${slugEn}/`])]
         .map(([l, slug, p]) => [l, slug, p, path.join(DIST, decodeURIComponent(p), 'index.html')]).filter(([, , , fp]) => existsSync(fp));
       for (const [l, slug, p, fp] of pages) {
         const html = await readText(fp);
@@ -1665,7 +1665,7 @@ async function main() {
     const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : []), ...(deBlock.includes("'det.nearDining.h'") ? ['de'] : [])]);
     let nearDiningPages = 0, nearDiningLinks = 0;
     for (const [id, meta] of attrMeta) {
-      const pagesA = [['ar', `/${AR_ATTRACTIONS_DIR}/${meta.slugAr}/`], ['en', `/en/attractions/${meta.slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr'].map((l) => [l, `/${l}/attractions/${meta.slugEn}/`])]
+      const pagesA = [['ar', `/${AR_ATTRACTIONS_DIR}/${meta.slugAr}/`], ['en', `/en/attractions/${meta.slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => [l, `/${l}/attractions/${meta.slugEn}/`])]
         .map(([l, p]) => [l, p, path.join(DIST, p, 'index.html')]).filter(([, , fp]) => existsSync(fp));
       for (const [l, p, fp] of pagesA) {
         const html = await readText(fp);
