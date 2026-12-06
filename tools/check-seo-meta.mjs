@@ -20,6 +20,12 @@ export const BASELINE_PATH = join(dirname(fileURLToPath(import.meta.url)), 'seo-
 // de (German pages under /de/, same rules): its own ratchet file, so the ar/en file and messages stay as they were.
 //   node tools/check-seo-meta.mjs dist --lang de [--write-baseline]
 export const BASELINE_PATH_DE = join(dirname(fileURLToPath(import.meta.url)), 'seo-head-baseline.de.json');
+// fr (French pages under /fr/, same rules, since fr-translation phase 4): its own ratchet file, on the de model.
+//   node tools/check-seo-meta.mjs dist --lang fr [--write-baseline]
+// The blog articles are never tolerated: a /fr/blog/ page outside the limits fails even if listed (FR_STRICT).
+export const BASELINE_PATH_FR = join(dirname(fileURLToPath(import.meta.url)), 'seo-head-baseline.fr.json');
+const FR_STRICT = /^\/fr\/blog\//;
+const BASELINES = { de: BASELINE_PATH_DE, fr: BASELINE_PATH_FR };
 /** أرضية عدد الصفحات المفحوصة: دونها يكون الحارس فارغاً لا ناجحاً. */
 export const MIN_PAGES = 100;
 
@@ -53,7 +59,7 @@ function walk(dir, scope, out) {
 /** يقرأ صفحات ar/en القابلة للفهرسة من dist ويعيد صفاً لكل صفحة؛ و'de' يقرأ صفحات /de/ وحدها. */
 export function auditSeoMeta(dist, lang) {
   const files = [];
-  if (lang === 'de') walk(join(dist, 'de'), 'de', files);
+  if (lang === 'de' || lang === 'fr') walk(join(dist, lang), lang, files);
   else walk(dist, '', files);
   const rows = [];
   for (const f of files) {
@@ -65,7 +71,7 @@ export function auditSeoMeta(dist, lang) {
     const desc = unesc((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
     const core = titleCore(title);
     rows.push({
-      path, lang: path.startsWith('/en/') ? 'en' : path.startsWith('/de/') ? 'de' : 'ar', title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
+      path, lang: path.startsWith('/en/') ? 'en' : path.startsWith('/de/') ? 'de' : path.startsWith('/fr/') ? 'fr' : 'ar', title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
       h1: (html.match(/<h1[\s>]/g) || []).length,
     });
   }
@@ -92,6 +98,7 @@ export function checkSeoMeta(rows, baseline) {
   let tolerated = 0;
   for (const c of cur) {
     const b = base.get(c.path);
+    if (FR_STRICT.test(c.path)) { problems.push(`${c.path}: مقال فرنسي خارج الحدود (عنوان ${c.titleLen}، وصف ${c.descLen}) — لا يُقبل في الأساس`); continue; }
     if (!b) { problems.push(`${c.path}: مخالفة جديدة غير مدرجة في الأساس (عنوان ${c.titleLen}، وصف ${c.descLen})`); continue; }
     if (gap(c.titleLen, L.titleMin, L.titleMax) > gap(b.titleLen, L.titleMin, L.titleMax)) problems.push(`${c.path}: العنوان ازداد سوءاً (${b.titleLen} ← ${c.titleLen})`);
     else if (gap(c.descLen, L.descMin, L.descMax) > gap(b.descLen, L.descMin, L.descMax)) problems.push(`${c.path}: الوصف ازداد سوءاً (${b.descLen} ← ${c.descLen})`);
@@ -99,7 +106,8 @@ export function checkSeoMeta(rows, baseline) {
   }
   // سقّاطة التقلّص: مدرج في الأساس وقد أُصلح (أو اختفت صفحته) → يُحذف من الملف
   const fixed = baseline.filter((b) => !curPaths.has(b.path));
-  const [bFile, bCmd] = rows[0]?.lang === 'de' ? ['seo-head-baseline.de.json', 'node tools/check-seo-meta.mjs dist --lang de --write-baseline'] : ['seo-head-baseline.json', 'node tools/check-seo-meta.mjs dist --write-baseline'];
+  const own = rows[0]?.lang === 'de' || rows[0]?.lang === 'fr' ? rows[0].lang : null;
+  const [bFile, bCmd] = own ? [`seo-head-baseline.${own}.json`, `node tools/check-seo-meta.mjs dist --lang ${own} --write-baseline`] : ['seo-head-baseline.json', 'node tools/check-seo-meta.mjs dist --write-baseline'];
   if (fixed.length) problems.push(`${fixed.length} مخالفة أُصلحت وما زالت في ${bFile} — أعد توليده (${bCmd}): ${fixed.slice(0, 3).map((b) => b.path).join('، ')}`);
 
   const dupGroups = (key) => {
@@ -130,20 +138,21 @@ export function checkSeoMeta(rows, baseline) {
 }
 
 export function loadBaseline(lang) {
-  const p = lang === 'de' ? BASELINE_PATH_DE : BASELINE_PATH;
+  const p = BASELINES[lang] ?? BASELINE_PATH;
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : [];
 }
 
 // ── تشغيل مباشر ──
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const distDir = process.argv[2];
-  if (!distDir) { console.error('usage: node tools/check-seo-meta.mjs <dist> [--lang de] [--write-baseline]'); process.exit(2); }
+  if (!distDir) { console.error('usage: node tools/check-seo-meta.mjs <dist> [--lang de|fr] [--write-baseline]'); process.exit(2); }
   const lang = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : undefined;
-  if (lang !== undefined && lang !== 'de') { console.error('--lang: only de'); process.exit(2); }
+  if (lang !== undefined && lang !== 'de' && lang !== 'fr') { console.error('--lang: de or fr'); process.exit(2); }
   const rows = auditSeoMeta(distDir, lang);
   if (process.argv.includes('--write-baseline')) {
-    const v = violators(rows);
-    const out = lang === 'de' ? BASELINE_PATH_DE : BASELINE_PATH;
+    // a French article is never written into the baseline (FR_STRICT): it must meet the limits
+    const v = violators(rows).filter((x) => !FR_STRICT.test(x.path));
+    const out = BASELINES[lang] ?? BASELINE_PATH;
     writeFileSync(out, '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
     console.log(`baseline: ${v.length} violators of ${rows.length} pages written to ${out}`);
   } else {

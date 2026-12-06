@@ -12,14 +12,15 @@
 //   (ب) لا «ألف متر» ونظائرها في الصفحات المستهدفة.
 //   (ج) إيجاباً: 28 ثم 1.5 (أو 1,5) في كل صفحة مستهدفة، ولا يقلّ عددها عن EXPECT.minPages.
 
-export const EXPECT = { minPages: 6 };
+// 7 since fr-translation phase 4 (the French guide article)
+export const EXPECT = { minPages: 7 };
 
 export const OLD_AREA = /(?<!\d)14\s?(?:كم²|كم2|km²|km2|平方公里|км²|км2|кв\.\s?км)/;
-export const OLD_LENGTH = /ألف متر|thousand met|1000\s?米|tausend Meter|тысяч[иа]? метр/i;
+export const OLD_LENGTH = /ألف متر|thousand met|1000\s?米|tausend Meter|тысяч[иа]? метр|mille\s+m[èe]tres/i;
 export const PAIR_OK = /(?<!\d)28(?!\d)[\s\S]{1,160}?(?<!\d)1[.,]5(?!\d)/;
 
 // صفحة المعلم العربية (وحدها تحمل الجملة؛ الترجمات لا تحملها) ومقال الدليل بكل لغة
-const TARGET = /^(?:معالم\/جبل-القارة|مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
+const TARGET = /^(?:معالم\/جبل-القارة|مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru|fr)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
 
 /**
  * @param {{rel: string, lang: 'ar'|'en'|'zh'|'de'|'ru', html: string}[]} pages كل صفحات dist

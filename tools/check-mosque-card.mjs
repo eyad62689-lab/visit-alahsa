@@ -60,11 +60,14 @@ export const BLOG_CLAUSE = {
     ar: 'وزيارته متاحة، مع اللباس المحتشم واحترام حرمة المكان',
     en: 'it is open to visitors, with modest dress and respect for the sanctity of the place',
     zh: '这里对游客开放，参观时请注意衣着端庄，尊重场所的神圣', de: 'Die Moschee steht Besuchern offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes', ru: 'Мечеть открыта для посетителей — приходите в скромной одежде и уважайте святость места',
+    // fr: rulings.md §7 of fr-translation/output/phase-4 (the same words in both articles)
+    fr: 'visite de la mosquée est possible, en tenue décente et dans le respect du caractère sacré du lieu',
   },
   '48-hours-itinerary': {
     ar: 'زيارة المسجد متاحة، مع اللباس المحتشم واحترام حرمة المكان',
     en: 'The mosque is open to visitors, with modest dress and respect for the sanctity of the place',
     zh: '清真寺向游客开放，入寺请注意衣着端庄，尊重场所的神圣', de: 'Die Moschee steht Besuchern offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes', ru: 'Мечеть открыта для посетителей — приходите в скромной одежде и уважайте святость места',
+    fr: 'visite de la mosquée est possible, en tenue décente et dans le respect du caractère sacré du lieu',
   },
 };
 
@@ -98,7 +101,9 @@ export const RETIRED_IN = {
 };
 
 // عبارات تفرّق بين الزوار بحسب الدين — ممنوعة في صفحات المدونة بكل لغة
-export const BLOG_RETIRED = ['غير المسلمين', 'other faiths', 'non-Muslim', 'Non-Muslim', '非穆斯林', 'Nichtmuslim', 'немусульман'];
+export const BLOG_RETIRED = ['غير المسلمين', 'other faiths', 'non-Muslim', 'Non-Muslim', '非穆斯林', 'Nichtmuslim', 'немусульман',
+  // fr: the phase-4 translation constraints (no wording that tells visitors apart by faith)
+  'non-musulman', 'Non-musulman'];
 
 // خانة مسجد جواثا في «48 ساعة»: كانت الظهيرة (وقت صلاة) فصارت الضحى بعد القارة (2026-10-03)
 export const BLOG_RETIRED_SLOT = [

@@ -185,7 +185,8 @@ function stayEntry(e: CollectionEntry<'stay'>): KbEntry {
 function postEntries(posts: CollectionEntry<'blog'>[]): KbEntry[] {
   const byKey = new Map<string, CollectionEntry<'blog'>[]>();
   for (const p of posts) {
-    if (p.data.draft) continue;
+    // a language outside L_ALL (fr) stays out of the knowledge base with the rest of its pages
+    if (p.data.draft || !L_ALL.includes(p.data.lang as Lang)) continue;
     const list = byKey.get(p.data.key) ?? [];
     list.push(p);
     byKey.set(p.data.key, list);

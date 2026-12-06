@@ -6,9 +6,12 @@
 //
 // التشغيل على دفعة:  node tools/fr-typo.mjs lint|fix <اسم-الدفعة>
 //   يمرّ على fr-translation/output/<الدفعة>/<الصفحة>/ : fix يكتب final.json من fr.rev.json (أو fr.json)، وlint يفحص أحدث ما وُجد. الوسيط اسم دفعة لا مسار.
+//   Flat batch folders: node tools/fr-typo.mjs lint <phase>/<batch> (e.g. phase-4/blog-c) lints that folder alone.
+//   A folder with edits.json is owned by its apply script: fix leaves its final.json untouched.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ARABIC_SCRIPT_LANGS } from './check-fr-text.mjs';
 
 export const NBSP = String.fromCodePoint(0xA0); // قبل : ; ! ? وداخل « » وبين العدد ووحدته وخانات الآلاف
 export const NNBSP = NBSP; // قرار: U+00A0 وحدها (U+202F غائبة عن ملفات الخطوط المحمّلة)
@@ -16,17 +19,49 @@ const APOS = '’';
 
 const UNITS = 'km|m|cm|mm|h|min|s|ha|kg|g|t|l|°C|%|SAR|€|\\$|ans|an|mois|jours|jour|heures|heure|minutes|minute|siècles|siècle|mètres|mètre|kilomètres|kilomètre|hectares|hectare|millions|million|milliards|milliard';
 
-/** يقسّم النص إلى مقاطع: ما يُطبَّع (نثر) وما يُترك كما هو (روابط، وسوم، شيفرة، نوائب القوالب). */
+/**
+ * [start, end) ranges of the elements tagged with an Arabic-script language (`<span lang="ar" dir="rtl">…</span>`):
+ * the same elements C88 drops before its checks (tools/check-fr-text.mjs, stripLangElements of check-ur-text.mjs),
+ * so their content is neither normalised nor linted as French. Outermost element first, as C88 removes it.
+ */
+export function arabicLangRanges(text) {
+  const open = /<(\w+)((?:[\s/][^<>]*)?)>/g;
+  const lower = text.toLowerCase();
+  const out = [];
+  let m;
+  while ((m = open.exec(text))) {
+    const code = /\blang="([^"]*)"/i.exec(m[2])?.[1];
+    if (code === undefined || !ARABIC_SCRIPT_LANGS.has(code.toLowerCase().split('-')[0])) continue;
+    const closeTag = `</${m[1].toLowerCase()}>`;
+    const close = lower.indexOf(closeTag, m.index + m[0].length);
+    if (close < 0) continue;
+    out.push([m.index, close + closeTag.length]);
+    open.lastIndex = close + closeTag.length;
+  }
+  return out;
+}
+
+/** يقسّم النص إلى مقاطع: ما يُطبَّع (نثر) وما يُترك كما هو (روابط، وسوم، شيفرة، نوائب القوالب).
+ *  Elements tagged with an Arabic-script lang are kept whole (arabicLangRanges). */
 function segments(text) {
   const out = [];
   const keep = /https?:\/\/[^\s)>\]]+|\]\([^)]*\)|<[^>]+>|`[^`]*`|\{[^{}]*\}|&[a-zA-Z#0-9]+;/g;
-  let last = 0;
-  for (const m of text.matchAll(keep)) {
-    if (m.index > last) out.push({ prose: true, s: text.slice(last, m.index) });
-    out.push({ prose: false, s: m[0] });
-    last = m.index + m[0].length;
+  const scan = (part) => {
+    let last = 0;
+    for (const m of part.matchAll(keep)) {
+      if (m.index > last) out.push({ prose: true, s: part.slice(last, m.index) });
+      out.push({ prose: false, s: m[0] });
+      last = m.index + m[0].length;
+    }
+    if (last < part.length) out.push({ prose: true, s: part.slice(last) });
+  };
+  let from = 0;
+  for (const [s, e] of arabicLangRanges(text)) {
+    scan(text.slice(from, s));
+    out.push({ prose: false, s: text.slice(s, e) });
+    from = e;
   }
-  if (last < text.length) out.push({ prose: true, s: text.slice(last) });
+  scan(text.slice(from));
   return out;
 }
 
@@ -139,14 +174,22 @@ const HARD_RULES = [
   { id: 'DE_AL', re: /(?<![\p{L}])(?:de|que|le|la|jusque|lorsque|puisque) (?=Al-[A-Z])/u, msg: 'إدغام واجب قبل «Al-» (d’Al-Ahsa)' },
 ];
 
-/** @param {string} text @param {{markers?: ReturnType<typeof loadMarkers>}} [opt] */
+// placeholder for a verbatim source title: a character normalizeFr and the rules leave alone
+const VERBATIM_MARK = '\u0002';
+/**
+ * @param {string} text
+ * @param {{markers?: ReturnType<typeof loadMarkers>, verbatim?: string[]}} [opt]
+ *   verbatim: titles of non-French sources quoted letter for letter (their own punctuation, no French spacing);
+ *   the typography check (TYPO) does not apply inside them. Every other rule still does.
+ */
 export function lintFr(text, opt = {}) {
   const markers = opt.markers ?? loadMarkers();
   const prose = segments(text).filter((g) => g.prose).map((g) => g.s).join('\u0001');
   const clean = prose.replaceAll('Visit Al-Ahsa', 'Visit_Al-Ahsa');
   const out = [];
   const ctx = (i) => clean.slice(Math.max(0, i - 20), i + 30).replaceAll('\u0001', '⟂');
-  if (normalizeFr(text) !== text) out.push({ id: 'TYPO', level: 'error', msg: 'مسافات غير منقسمة أو فاصلة عليا غير مطبَّعة (شغّل fix)', at: '' });
+  const typoText = (opt.verbatim ?? []).reduce((t, v) => (v ? t.replaceAll(v, VERBATIM_MARK) : t), text);
+  if (normalizeFr(typoText) !== typoText) out.push({ id: 'TYPO', level: 'error', msg: 'مسافات غير منقسمة أو فاصلة عليا غير مطبَّعة (شغّل fix)', at: '' });
   for (const r of HARD_RULES) {
     const m = r.re.exec(clean);
     if (m) out.push({ id: r.id, level: 'error', msg: r.msg, at: ctx(m.index) });
@@ -162,34 +205,47 @@ export function lintFr(text, opt = {}) {
   return out;
 }
 
+// A page folder holding edits.json has its final.json written by the batch's apply script (scripted rulings edits,
+// verbatim source titles): `fix` never overwrites it, and `lint` reads the verbatim titles from it.
+const APPLY_OWNED = 'edits.json';
+const readJson = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
+
 function main() {
   const [, , cmd, batch] = process.argv;
-  if (!['lint', 'fix'].includes(cmd) || !/^[a-z0-9-]{1,60}$/.test(batch ?? '')) {
-    console.error('usage: node tools/fr-typo.mjs lint|fix <batch-name>');
+  // a batch name, or <phase>/<batch> for the flat batch folders (one folder = one page set, no page subfolders)
+  if (!['lint', 'fix'].includes(cmd) || !/^[a-z0-9-]{1,60}(?:\/[a-z0-9-]{1,60})?$/.test(batch ?? '')) {
+    console.error('usage: node tools/fr-typo.mjs lint|fix <batch-name>|<phase>/<batch-name>');
     process.exit(2);
   }
-  const root = path.join(here, '..', 'fr-translation', 'output', path.basename(batch));
+  const root = path.join(here, '..', 'fr-translation', 'output', ...batch.split('/').map((s) => path.basename(s)));
   const markers = loadMarkers();
-  let errors = 0, warns = 0, changed = 0, fields = 0;
-  const pages = readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name).sort((a, b) => a.localeCompare(b));
+  let errors = 0, warns = 0, changed = 0, fields = 0, skipped = 0;
+  const has = (dir, n) => existsSync(path.join(dir, n));
+  const flat = ['final.json', 'fr.rev.json', 'fr.json'].some((n) => has(root, n));
+  const pages = flat ? ['.'] : readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name).sort((a, b) => a.localeCompare(b));
   for (const page of pages) {
-    const pick = (names) => names.map((n) => path.join(root, page, n)).find((f) => existsSync(f));
+    const dir = path.join(root, page);
+    const owned = readJson(path.join(dir, APPLY_OWNED));
+    if (cmd === 'fix' && owned) { skipped++; console.log(`- ${page === '.' ? batch : page}: final.json written by its apply script, not by fix`); continue; }
+    const pick = (names) => names.map((n) => path.join(dir, n)).find((f) => existsSync(f));
     // fix: المراجَع (أو المترجَم) ← final.json · lint: أحدث ما وُجد
     const src = cmd === 'fix' ? pick(['fr.rev.json', 'fr.json']) : pick(['final.json', 'fr.rev.json', 'fr.json']);
     if (!src) continue;
     const data = JSON.parse(readFileSync(src, 'utf8'));
+    const verbatim = Array.isArray(owned?.verbatim) ? owned.verbatim : [];
     for (const [k, v] of Object.entries(data)) {
       if (typeof v !== 'string') continue;
       fields++;
       let t = v;
       if (cmd === 'fix') { t = normalizeFr(v); if (t !== v) { data[k] = t; changed++; } }
-      for (const p of lintFr(t, { markers })) {
+      for (const p of lintFr(t, { markers, verbatim })) {
         if (p.level === 'error') errors++; else warns++;
-        console.log(`${p.level === 'error' ? '✗' : '!'} ${page} · ${k}: ${p.id} ${p.msg}${p.at ? ` — «${p.at}»` : ''}`);
+        console.log(`${p.level === 'error' ? '✗' : '!'} ${page === '.' ? batch : page} · ${k}: ${p.id} ${p.msg}${p.at ? ` — «${p.at}»` : ''}`);
       }
     }
-    if (cmd === 'fix') writeFileSync(path.join(root, page, 'final.json'), `${JSON.stringify(data, null, 2)}\n`);
+    if (cmd === 'fix') writeFileSync(path.join(dir, 'final.json'), `${JSON.stringify(data, null, 2)}\n`);
   }
+  if (skipped) console.log(`${skipped} folder(s) left to their apply script`);
   console.log(`fr-typo ${cmd}: ${pages.length} صفحة · ${fields} حقلاً · ${changed} طُبِّع · ${errors} خطأ · ${warns} تنبيه`);
   process.exit(errors ? 1 : 0);
 }

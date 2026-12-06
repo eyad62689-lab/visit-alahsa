@@ -2449,5 +2449,16 @@ export const ui = {
     'meta.leisure.title': "Souks, parcs et fermes à Al-Ahsa : guide achats et balades",
     'meta.leisure.desc': "Guide des souks, parcs et fermes d’Al-Ahsa : du souk Al-Qaisariyah aux jardins et aux fermes de l’oasis. Achetez, promenez-vous et goûtez à ses richesses.",
     // @fr-apply:end attractions-ui
+    // @fr-apply:begin blog-ui
+    'blog.title': "Le blog d’Al-Ahsa",
+    'blog.lead': "Guides pratiques et récits de l’oasis : 24 heures à Al-Ahsa ou 48 heures à Al-Ahsa, que rapporter d’Al-Ahsa, Al-Ahsa vaut-elle la visite, et de quoi vous aider à faire un voyage plus complet.",
+    'meta.blog.title': "Blog d’Al-Ahsa : visite d’un ou deux jours, achats, cadeaux",
+    'meta.blog.desc': "Guides pratiques de l’oasis d’Al-Ahsa : 24 heures à Al-Ahsa, 48 heures à Al-Ahsa, que rapporter d’Al-Ahsa, Al-Ahsa vaut-elle la visite. À lire avant de partir.",
+    'blog.eyebrow': "Guides et articles",
+    'blog.empty': "Les articles sont en préparation : revenez bientôt.",
+    'blog.published': "Publié le",
+    'blog.faq': "Questions fréquentes",
+    'blog.back': "Tous les articles →",
+    // @fr-apply:end blog-ui
   } as Record<string, string>,
 } as const;

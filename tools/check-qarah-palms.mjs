@@ -12,7 +12,8 @@
 //   (أ) لا صياغة المشهد القديمة في أي صفحة بأي لغة.
 //   (ب) إيجاباً: الصياغة المعتمدة في مقال الدليل بكل لغة، ولا يقلّ عددها عن EXPECT.minPages.
 
-export const EXPECT = { minPages: 5 };
+// 6 since fr-translation phase 4 (the French guide article)
+export const EXPECT = { minPages: 6 };
 
 export const OLD = [
   { lang: 'ar', re: /نخلة\s+تمتد\s+تحتك/ },
@@ -20,6 +21,7 @@ export const OLD = [
   { lang: 'zh', re: /脚下便是\s*250/ },
   { lang: 'de', re: /Palmen\s+breiten\s+sich\s+unter\s+Ihnen/ },
   { lang: 'ru', re: /под\s+вами\s+простираются\s+более\s+2,5/i },
+  { lang: 'fr', re: /palmiers\s+qui\s+s[’']étendent\s+sous\s+vos\s+pieds/i },
 ];
 
 export const OK = {
@@ -28,9 +30,10 @@ export const OK = {
   zh: /这还只是绿洲的一角，整片绿洲共有\s*250\s*多万棵椰枣树/,
   de: /nur\s+einen\s+Teil\s+davon\.\s+Die\s+ganze\s+Oase\s+zählt\s+mehr\s+als\s+2,5\s+Millionen\s+Dattelpalmen/,
   ru: /лишь\s+часть\s+оазиса,\s+в\s+котором\s+растёт\s+более\s+2,5\s+млн\s+финиковых\s+пальм/i,
+  fr: /fait\s+partie\s+d[’']une\s+oasis\s+qui\s+compte\s+plus\s+de\s+2,5\s+millions\s+de\s+palmiers/i,
 };
 
-const TARGET = /^(?:مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
+const TARGET = /^(?:مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru|fr)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
 
 /**
  * @param {{rel: string, lang: 'ar'|'en'|'zh'|'de'|'ru', html: string}[]} pages كل صفحات dist
