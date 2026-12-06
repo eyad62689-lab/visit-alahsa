@@ -10,6 +10,21 @@
 | 2026-12-06 | أطباق الأحساء، المقدمة والأوصاف | «الأحسائي» | «Hasawi» | العربية (`d’Al-Ahsa`)، إلا اسم الأرز بحكم المسرد |
 | 2026-12-06 | جبل القارة | «الهفوف» | «Hofuf» | المسرد `Al-Hofuf` (الصيغة الفرنسية لليونسكو) |
 | 2026-12-06 | `lang.suggest.close` | «إغلاق» | «Dismiss» | العربية (`Fermer`) |
+| 2026-12-06 | `ui:list.lead` | تبدأ بـ«من الأماكن التراثية في الأحساء إلى متاحف الأحساء» | غائبة | العربية كاملة |
+| 2026-12-06 | `ui:foot.l.unesco` | «واحة الأحساء في اليونسكو» | «UNESCO World Heritage» | المسرد `foot-unesco` (`Patrimoine mondial de l’UNESCO`) كاللغات الست؛ نقص «الواحة» للمالك |
+| 2026-12-06 | `ui:nav.stores` | «المتاجر» | «Online Stores» | المسرد `Boutiques en ligne` (القسم إلكتروني فعلاً) |
+| 2026-12-06 | `ui:nav.stayShort` | «إقامتك في الأحساء» | «Places to Stay» | المسرد `Où séjourner` (كل اللغات تُسقط «في الأحساء») |
+| 2026-12-06 | `about:sections.1.list.4` | «مبنيٌّ آلياً **في** بيانات الصفحة» | «generated **from** the page’s own data» | العربية (`intégrés automatiquement aux données`) |
+| 2026-12-06 | `about:seoDesc` | جملتان (الثانية: منهج التحقق، الأقسام، اللغات، التواصل) | جملة واحدة | العربية؛ الجملتان في 155 محرفاً بعد r1 |
+| 2026-12-06 | `legal:sec-0.subs.0.list.1` | «المجمعة عبر خدمة Google Analytics» (جُمعت) | «aggregated» | العربية (`collectées`) |
+| 2026-12-06 | `legal:sec-1.subs.3.list.3` | «وكلاء الإجابة والمساعدات الذكية» | «answer engines or AI assistants» | حكم المدير `moteurs de réponse` (يوافق الإنجليزية)، و`assistants intelligents` |
+| 2026-12-06 | `legal:sec-0.subs.2.h` | «ملفات التتبع» | التركية «izleme çerezleri» | العربية (`fichiers de suivi`) |
+| 2026-12-06 | `legal:sec-4.h` | «سياسة حقوق الملكية الفكرية» | بلا «حقوق» (والتركية) | العربية |
+| 2026-12-06 | بند «دليل المرشدين» (legal، القسم 2) | موجود | موجود | ساقط من الفرنسية بأمر الموجز كالتركية؛ «بأقسامها الستة» لا تتأثر |
+| 2026-12-06 | `dhafar-museum.title` | «متحف صالح عبد اللطيف الظفر» | title_en بلا اسم الأب؛ المتن «Saleh bin Abdullatif» | العنوان العربي (بلا «bin») |
+| 2026-12-06 | `kanzan-park.title` | «منتزه جبل كنزان (الشعبة)» | «Kanzan Adventure Park» | العربية (`Parc de la montagne Kanzan`) |
+| 2026-12-06 | `mushaqar.title` | «المشقر» | «Al-Shaibani / Al-Mushaqar Park» | العربية (`Al-Mushaqar`) |
+| 2026-12-06 | `delfoon-lake`، `najm-park` | «الديلفوون»، «عين النجم» بالتعريف | Delfoon، Ain Najm بلا أداة | المسرد (بلا Al-)؛ للمالك |
 
 ## أخطاء أو مواضع ملتبسة في الأصل العربي (تُسجَّل ولا تُصلَح)
 
@@ -22,6 +37,31 @@
 | 2026-12-06 | `jabal-al-qarah.md` | «28 ممراً… تمتد لمسافة 1.5 كيلومتر»: كلية أم لكل ممر؟ |
 | 2026-12-06 | مقال «هل تستحق الزيارة» | جواب السؤال الثاني 47 كلمة (فوق عتبة 45 إن طُبّقت على المقالات) |
 | 2026-12-06 | `404.astro` | السكربت يكشف البادئات `en|zh|de|ru|ur` فقط (تقنية، للتكامل) |
+| 2026-12-06 | `about:sections.2.ps.0` | قسم «اللغات» لا يذكر الفرنسية والصفحة معروضة بها؛ يلزم تعديل العربية وتوأمها الإنجليزي ثم تُضاف «en français» |
+| 2026-12-06 | `about:sections.1.list.4` | «صفحات المعالم تحمل تاريخ آخر تحقق ومصدره» يعارض قاعدة «بطاقة الزيارة بلا إسناد منشور» (C12/C13) |
+| 2026-12-06 | `about:lead` | «أكبر واحة في العالم وموقع تراث عالمي» بدلٌ من «محافظة الأحساء»، والمسجَّل الواحة لا المحافظة (اعترض CG في r1 فرُفض الترقيع) |
+| 2026-12-06 | `about:sections.3.ps.0` | «فهذه الصفحة أهم ما في الموقع»: من نحن أم صفحة الإبلاغ؟ نُقلت `cette page` |
+| 2026-12-06 | `about:sections.1.list.0` | «بانتظار التأكيد» بلا مفتاح واجهة مطابق في `ui.ts` |
+| 2026-12-06 | `ui:list.lead` | تكرار «الأحساء» مرتين (صيغة SEO على الأرجح) |
+| 2026-12-06 | `ui:nav.dining` / `nav.dine` | متطابقان عربياً بمفتاحين (التركية فرّقتهما) |
+| 2026-12-06 | `legal:sec-0.subs.3.list.0` | «حق العلم: أن تعرفوا…» بفعل، وبقية البنود بمصدر |
+| 2026-12-06 | `legal:sec-0.subs.0.list.2` | «نماذج الاتصال» والموقع لا يعرض نموذجاً بهذا الاسم |
+| 2026-12-06 | `legal:sec-2.subs.0.before.0` | «الجهات المشغلة لها» يعود نحوياً على «المعلومات»؛ المقصود مشغّلو المعالم |
+| 2026-12-06 | `legal:sec-2.subs.1.list.2` | «توصية ملزمة» (التوصية لا تُلزم): نُقلت `recommandation contraignante` |
+| 2026-12-06 | `legal:sec-2.subs.1.list.3` | «خارجة عن السيطرة المعقولة»: للبنود الثلاثة أم للأخير؟ وسيطرة من؟ |
+| 2026-12-06 | `legal:sec-5.lead` | «مواقع الفعاليات والمنشآت السياحية» تحتمل الأماكن؛ الفرنسية بعد r1 `sites web` |
+| 2026-12-06 | `legal:sec-4.subs.0.before.0` | «جميع الحقوق محفوظة ©» إعلان داخل متن بند |
+| 2026-12-06 | `ahsa-house-museum` | «أسسه» يحتمل البيت أو المتحف |
+| 2026-12-06 | `arbaa` | «هضاب مخروطية» تناقض لغوي (الهضبة مسطّحة)؛ نُقلت `collines coniques` (المتن «تكوينات مخروطية») |
+| 2026-12-06 | `hubaish` / `women-souq` | «الرفعة الجنوبية» بلا «حي» هنا وبه هناك |
+| 2026-12-06 | `abdulrazaq-museum` | «المناهج الدراسية»: المقررات أم كتبها؟ رُجّحت الكتب (`manuels scolaires`) |
+| 2026-12-06 | `ameeriah` | «بيت للثقافة» نكرة؛ إن كان اسمها الرسمي «بيت الثقافة» فالعربية تحتاج تعريفاً |
+| 2026-12-06 | `kanzan-park.summary` | «تزلج جبلي» لا يحدد النشاط (المتن الإنجليزي «mountain slide arenas»)؛ نُقل `glisse en montagne` |
+| 2026-12-06 | `tahimiyah-s` | «من مساجد قرية التهيمية الأثرية الطينية»: الصفتان للمساجد أم للقرية؟ |
+| 2026-12-06 | `thulaim` | «أول معالم الأحساء عند مدخلها الشمالي»: الفرنسية بعد r1 تأخذ القراءة المكانية (`que l’on rencontre en arrivant par le nord`) |
+| 2026-12-06 | `shaban` | «كان اسمه قديماً يُطلق على جبل القارة»، والمسرد يفصل المرجعين |
+| 2026-12-06 | `palm-village` | «وسط نخيل الواحة» والموضع في المسرد حي محيرس بالمبرز |
+| 2026-12-06 | `zaki-alsalem-farm` | «من أكبر مزارع الأرز الأحسائي في الأحساء» تكرار |
 
 ## صيغ أسماء غير مؤكدة تنتظر قرار المالك
 
@@ -30,6 +70,10 @@
 - أسماء مكوّنات موقع اليونسكو بالفرنسية: صفحة اليونسكو الفرنسية لا تسرد المكوّنات؛ كلها «مرجّح».
 - `le golfe Arabique`: قرار المالك قائم؛ يُنبَّه أن العبارة في الفرنسية تاريخياً قد تعني البحر الأحمر عند بعض القراء.
 - صيغة التصلية بعد اسم النبي غير منقولة في النثر السياحي (`le Prophète`).
+- **phase-2 (للمالك):** `l’Autorité de développement d’Al-Ahsa` (غير مؤكد) · `le ministère du Tourisme` · `la municipalité d’Al-Ahsa` · `le parc touristique de Jawatha` (غير مؤكد) · `Al-Mushaqar` (هل يُذكر «الشيباني» في المتن؟) · `glisse en montagne` لـ«تزلج جبلي» · `Sulaiman Al-Majed` و`le cheikh Abdulaziz Al-Alji` (من summary_en) · `« Humanisation des villes »` · `l’initiative « Jouons ensemble »` · `le projet des mosquées historiques` · `une maison de la culture` (أم `la Maison de la culture` علماً؟) · `école publique d’enseignement formel` (أم `officielle`؟).
+- **أداة التعريف في العناوين** (phase-2): «بحيرة الديلفوون» ← `Lac Delfoon`، «عين النجم» ← `Ain Najm`، «المدرسة الأميرية» ← `École Amiriah`: المسرد بلا Al- من title_en. حكم «العنوان يتبع العربية» يخص عناصر الاسم؛ هل يشمل الأداة؟
+- **`foot.l.unesco`**: العربية «واحة الأحساء في اليونسكو» والمسرد واللغات الست `Patrimoine mondial de l’UNESCO`؛ إن أراد المالك ذكر الواحة فلكل اللغات.
+- **`le Sharq Restaurant`** (cards-a، phase-2 r1): الاسم كما تسمّي المنشأة نفسها (مدخل مؤكد) بأداة فرنسية؛ اعترض المقيّمان بـ`le restaurant Sharq`.
 
 ## صور ومقاطع بنص عربي مدموج
 
@@ -43,8 +87,8 @@
 
 | النمط | أمثلة | سبب الرفض |
 |---|---|---|
-| حذف گلوس المسرد عند أول ورود، أو تغيير صيغته | `, ou montagne Al-Qarah,` ← `(mont Al-Qarah)` أو حذفه؛ `(en arabe, Ardh Al-Hadarat)`؛ گلوس Dougha Al-Gharash وbisht وtannour (`four traditionnel`) وsaj؛ `riz local cultivé à Al-Ahsa` | گلوسات المسرد ملزمة (STYLE §5)، وصيغة «ou» من §8.7. المقيّم لم يُبلَّغ بها ← قائمة «choix imposés» في حزمة التقييم. |
-| طلب گلوس في تسمية أو نص بديل أو حيث تعرّف البطاقة الطبق | tannour في alt المندي؛ harees وasida وsagou؛ Guinness | حكم 12: الگلوس في متن الصفحة. وبطاقة الطبق تعرّفه بلفظ الأصل. |
+| حذف شرح المسرد عند أول ورود، أو تغيير صيغته | `, ou montagne Al-Qarah,` ← `(mont Al-Qarah)` أو حذفه؛ `(en arabe, Ardh Al-Hadarat)`؛ شرح Dougha Al-Gharash وbisht وtannour (`four traditionnel`) وsaj؛ `riz local cultivé à Al-Ahsa` | شرحات المسرد ملزمة (STYLE §5)، وصيغة «ou» من §8.7. المقيّم لم يُبلَّغ بها ← قائمة «choix imposés» في حزمة التقييم. |
+| طلب شرح في تسمية أو نص بديل أو حيث تعرّف البطاقة الطبق | tannour في alt المندي؛ harees وasida وsagou؛ Guinness | حكم 12: الشرح في متن الصفحة. وبطاقة الطبق تعرّفه بلفظ الأصل. |
 | إعادة نقحرة علم مثبت في المسرد | `Al-Naqa, Al-Eid, Al-Mahyoub`؛ `Al-Shaaban / Al-Shibaan`؛ `haris, balalit`؛ `assida`؛ `riz hasawi` بحرف صغير | المسرد ملزم: `naqa-cave` ينصّ على التعداد بلا Al-، وقاعدة النقل بلا رمز العين، و`Hasawi` كبيرة ثابتة. |
 | تغيير اسم جنس أو مصطلح مثبت | `jardins` ← `vergers/palmeraies`؛ `montagne Al-Arba` ← `mont`؛ `Province orientale` ← حرف صغير؛ `4x4` ← `4×4`؛ `élément constitutif` ← `composante`؛ `l’Oasis de l’Est` ← `l’oasis orientale`؛ `paysage culturel en évolution` ← `évolutif`؛ `souks` ← `marchés`؛ `La porte` ← `Porte d’entrée` | مداخل المسرد (`palm-grove`، `arbaa`، `eastern-province`، `four-wheel`، `component-part`، `comp-1563-001`، `unesco-property` المؤكَّد من اليونسكو الفرنسية، `souk-generic`، `chapters-gate-finale`). |
 | أسماء علامات وأعلام مركّبة | `Livre Guinness des records`؛ `palais Ibrahim`؛ `Visitez Al-Ahsa`؛ `parc écologique du roi Abdullah`؛ `parc ornithologique Al-Sawsan`؛ `l’itinéraire historique` بحرف صغير | المسرد (`guinness`، `qasr-ibrahim`، `site-name`، `king-abdullah-park`، `sawsan-gardens`، `trail-historic-hofuf`). |
@@ -60,3 +104,35 @@
 | طباعة يفرضها القالب أو الأداة | مائل `Al-Yaum` و`bishts`؛ المسافات غير المنقسمة في `fr.rev`؛ `Échap` قبل «pour fermer» | متن المعلم بلا ماركداون، والمائل غير مطلوب (§5)؛ `fr-typo fix` يضع المسافات؛ المفتاح يعرضه وسم `<kbd>`. |
 | ادعاء خطأ لا يثبت على الأصل | «galeries traversent les ouvertures» ([30]، الأصل «عبر فتحات»)؛ «Deux sources» (تمييز بعد عدد لا مثنى)؛ «أكبر واحة» في وصف لا يحملها؛ `lang.suggest` «en arabe»؛ `L’érosion` لـ«التجوية» | §8.20: الملاحظة تُقاس على النص والأصل قبل العمل بها. |
 | ذوق بلا خطأ | `le détour`؛ `Parcours gourmand`؛ `récits`؛ `cœur historique`؛ `proportions/appellations`؛ `sources officielles`؛ `effluves`؛ `ardent` | الصيغة الحالية سليمة وأمينة؛ لا تُبدَّل صيغة صحيحة بمرادفها. |
+
+### phase-2 / r1 (2026-12-06) — CG للصفحات الست، LC لـcards-a وcards-b وlegal-a
+
+المرفوض **158** من 220 صفاً (قُبل 13، وبصياغة أخرى أو جزئياً 49، وتصحيح ذاتي 1). الصفوف كاملة في `output/phase-2/_eval/r1/verdicts.md`.
+
+| النمط | أمثلة | سبب الرفض |
+|---|---|---|
+| اسم جنس أو علم في عنوان بطاقة بخلاف المسرد | `Mont` (Al-Arba، Kanzan، Al-Shaban، Al-Thulaim، Abu Husais)؛ `Grande mosquée Al-Jabri`؛ `Parc écologique du roi Abdullah`؛ `Parc ornithologique`؛ `Mosquée Est/Ouest`؛ `Parc du stade`؛ `Al-Amiriah`، `Ain Al-Najm`، `Al-Shibaan` | generic_nouns والمداخل (`jami`، `king-abdullah-park`، `sawsan-gardens`، `tahimiyah-*`، `stadium-park`)؛ أُعلن في `eval-externe.md`. |
+| `Royaume` بكبيرة | legal-a (4 مواضع)، cards-a | المسرد `saudi-arabia`: `le royaume`. |
+| مصطلح قانون بلد فرنكفوني بعينه | `traceurs`؛ `la réglementation applicable`؛ `Titularité des droits`؛ `coordonnées de contact`؛ `juridiques` | النص يتبع الأصل السعودي (`tracking-files`، `regulations-in-force`، `legal-title`)؛ أُعلن في `eval-externe.md`. |
+| قلب حكم المدير أو المسرد | `agents de réponse` (CG وLC)؛ `moyens de contact`؛ `Mes sites favoris` و`Ajouter aux favoris`؛ `vergers`؛ `Livre Guinness des records`؛ `tièdes` | `answer-engines`، `official-channels`، حكم 1 و5، `palm-grove`، `guinness`، §9.1. |
+| `site` بدل `lieu` في جملة تذكر الموقع | `ses sites patrimoniaux`؛ `fiches des sites`؛ `monuments et sites touristiques` | حكم 5. |
+| شرح في ملخص بطاقة أو تسمية | majlis، cadi، ribat، riz Hasawi، citron vert Hasawi | حكم 12. |
+| سجل إداري يقترحه المقيّم | `dans le cadre de`؛ `procéderons à leur suppression`؛ `prendrons les mesures nécessaires`؛ `exploitations agricoles` | §8.18 وgeneric_nouns (مزرعة = ferme). |
+| زيادة أو ترقيع | `où se trouve la plus grande oasis`؛ `toutes les informations utiles`؛ `HTTP`؛ `dûment`؛ `spécialisé`؛ `des responsables du site`؛ `engageant le site`؛ `ski` | §8.2: الفجوة والالتباس يُرفعان للمالك. |
+| مخاطبة مخترعة | `préparer votre voyage` (about)؛ `vous pourrez observer`؛ `vous pouvez cueillir` | §9.6. |
+| تصحيح يعكس المعنى | `ne relève d’aucun organisme` لـ«ليست جهة»؛ `responsabilité` لـ«إخلاء المسؤولية» في الوصف؛ `plateaux coniques` | §8.20. |
+| ذوق يبدّل صحيحاً بمرادفه | `Planifier`، `Comment s’y rendre`، `bonnes pratiques`، `veille sur`، `festivités`، `pédagogiques`، `liens brisés`، `toits/plafonds` | الصيغة سليمة وأمينة. |
+
+### phase-2 / r2 (2026-12-06) — CG وGemini للصفحات الست (المتوسط 8.97)
+
+المرفوض **198** من 207 صفوف (قُبل 4، وبصياغة أخرى أو جزئياً 5). معيار الجولة: لا يُطبَّق إلا الخطأ المُثبت. الصفوف كاملة في `output/phase-2/_eval/r2/verdicts.md`. لم يُمسّ أي `ui:nav.*`. وأعاد المقيّمان `le Sharq Restaurant` و`glisse en montagne` و`Patrimoine mondial de l’UNESCO` (foot) و`Boutiques en ligne`: تبقى عند المالك كما هي أعلاه.
+
+| النمط | أمثلة | سبب الرفض |
+|---|---|---|
+| إعادة مقترح رُدّ في r1 (نحو ثلثي المرفوض، وأغلب «majeure») | `Boutiques`، `Saveurs et shopping`، `Planifier`، `agents de réponse`، `dispositifs de suivi`، `moyens de communication`، `historique` لـ«أثري»، `restaurant Sharq`، `ski`، `cessation`، `exploitations` | §9.1: تكرار المقيّم ليس دليلاً جديداً. |
+| `lieu` بدل `site` في حقل البحث والحالة الفارغة | `Rechercher un lieu…`، `Aucun lieu ne correspond`، `Lieux historiques` | حكم 5 وسابقة `search.placeholder` (site = «معلم»، lieu = «مكان»)؛ ليس تناقضاً مصطلحياً. |
+| ترقيم النص الجاري على بنود قائمة | minuscule أولى وpoint-virgule في legal-a [54–59] و[70–72] وlegal-b [25–28] | البنود عناصر منفصلة في القالب، وبعضها جملتان. |
+| «تعريب» ما أبقاه الأصل لاتينياً | `adresse électronique/courriel` لـe-mail؛ `robots logiciels` لـbots؛ اسم فرنسي لـGoogle Analytics Opt-out Browser Add-on | `e-mail` متسق في الموقع؛ الأصل يذكر اللفظ الأجنبي؛ لا سند للتسمية. |
+| حدّ مقيس لا ينطبق، أو يُكسر | حدّ 45 كلمة على ملخص بطاقة (CG)؛ «touristique» في `about:seoDesc` (167 > 155) | الحد لفقرة الإجابة وحدها؛ الوصف ≤ 155. |
+| خلاف المسرد في الأداة والصيغة | `quartier d’Al-Koot`، `mosquée de Jawatha`، `de Qasr Ibrahim`، `Qasr Sahood`، `Premier État saoudien`، `Al-Rifaa` جنوبية بصيغة أخرى | قاعدة النقل 4 والمداخل (`alkoot`، `qasr-ibrahim`، `first-saudi-state`، `rifaa-north`). |
+| ذوق يبدّل صحيحاً | `Organisez`، `partir à la découverte`، `village traditionnel`، `couvrent`→`retracent`، `fêtes de la récolte`، `pertinentes`→`applicables` | الصيغة الحالية سليمة وأمينة. |

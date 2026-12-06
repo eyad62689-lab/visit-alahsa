@@ -18,7 +18,10 @@ Consignes de la commande (à ne pas compter comme des fautes) :
 - beaucoup de segments sont des libellés d'interface isolés (boutons, titres, légendes) : jugez-les comme tels ;
 - contraintes techniques : titre SEO de 60 caractères au plus, description de 155 au plus, paragraphe-réponse d'une fiche de 45 mots au plus ; une condensation sans perte de fait y est voulue ;
 - le bandeau de suggestion de langue annonce volontairement « disponible en français » là où l'original arabe dit « disponible en arabe » (adaptation fonctionnelle) ;
-- les liens internes, noms de champs et balises éventuels ne sont pas à évaluer.
+- les liens internes, noms de champs et balises éventuels ne sont pas à évaluer ;
+- les titres de fiches sont des noms propres fixés par le glossaire et alignés sur le titre arabe (« Montagne Al-Arba », « Parc environnemental Roi-Abdullah », « Jardins aux oiseaux Al-Sawsan ») ; les résumés de fiche sont des champs courts, sans glose ; « royaume » s'écrit avec une minuscule ;
+- les textes juridiques suivent l'original saoudien, sans terminologie propre au droit d'un pays francophone (RGPD, CNIL, « traceurs », « mentions légales ») ;
+- « lieu » (et non « site ») désigne un lieu touristique là où « site » se lirait « site web » (« Mes lieux enregistrés », « Enregistrer ce lieu »).
 
 Pour CHAQUE page ci-dessous, notez la traduction sur 10 pour chacun des six critères, puis donnez une note finale sur 10 pour la page :
 1. Exactitude et fidélité à l'original arabe (ni ajout, ni omission, ni contresens)
