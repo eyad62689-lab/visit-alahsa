@@ -30,6 +30,10 @@ title_tr: "El-Hubeyş Camii"
 summary_tr: "Güney er-Rifa mahallesinde, Hicri on üçüncü yüzyıldan kalma bir cami; Şeyh Abdülaziz el-Alci'nin dersleri burada verilirdi."
 body_tr: "Güney er-Rifa mahallesi, Hüfuf'un merkezindedir. Mahallede El-Hubeyş Camii bulunur; cami, El-Ahsa'nın en eski tarihî camilerinden biridir ve Hicri on üçüncü yüzyıla (yaklaşık on dokuzuncu yüzyıl) tarihlenir. Şeyh Abdülaziz el-Alci Camii adıyla da bilinir. Bu ad, El-Ahsa'nın fıkıh ve dil bilgisi alanındaki önde gelen âlimlerinden birine aittir; âlimin dersleri bu camide verilirdi. Cami, kireç taşı ve çamurdan yapılmıştır. Çatısı şandal ağacı, bambu ve dokuma hasırlarla örtülüdür. Şandal, eskiden Arap Körfezi bölgesine dışarıdan getirilen bir kerestedir. Cami, yuvarlak kemerli revağı ve kuzeydoğu köşesindeki kare biçimli minaresiyle öne çıkar. Toplam alanı yaklaşık 318 metrekaredir; yaklaşık doksan kişi namaz kılabilir. Cami, 2020'de “Prens Muhammed bin Selman Tarihî Camileri Geliştirme Projesi” kapsamında, projenin ilk aşamasında rehabilite edildi. Özgün özelliklerini koruyarak yeniden ibadete açık, yaşayan bir cami oldu."
 area_tr: "Güney er-Rifa mahallesi — Hüfuf'un merkezi"
+# @fr-apply:begin card
+title_fr: "Mosquée Al-Hubaish"
+summary_fr: "Une mosquée du XIIIe siècle de l’hégire, à Al-Rifaa Sud, où le cheikh Abdulaziz Al-Alji donnait ses leçons."
+# @fr-apply:end card
 slug_ar: "مسجد-الحبيش"
 slug_en: "hubaish"
 category: religious

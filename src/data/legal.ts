@@ -1355,3 +1355,260 @@ export const LEGAL_SECTIONS_TR: LegalSection[] = [
     ],
   },
 ];
+
+// @fr-apply:begin legal-sections
+// French (fr-FR), from fr-translation/output/phase-2/legal-a and legal-b; as in LEGAL_SECTIONS_TR, without
+// the tour-guides directory item of the disclaimer (Arabic and English only)
+export const LEGAL_SECTIONS_FR: LegalSection[] = [
+  {
+    n: "Première partie",
+    h: "Politique de confidentialité",
+    lead: "Chez Visit Al-Ahsa, nous accordons la plus haute importance à la vie privée de nos visiteurs et nous nous engageons à protéger leurs données personnelles selon les meilleures pratiques, conformément à la loi sur la protection des données personnelles du royaume d’Arabie saoudite. La présente politique précise la nature des données que nous collectons, la manière dont nous les utilisons et les protégeons, ainsi que vos droits à leur égard.",
+    subs: [
+      {
+        h: "1. Données que nous collectons",
+        before: [
+          "Visit Al-Ahsa est avant tout un site d’information, et la consultation de son contenu ne nécessite ni inscription ni création de compte. Nous pouvons néanmoins collecter les catégories de données suivantes :",
+        ],
+        list: [
+          "Des données techniques collectées automatiquement lors de la navigation sur le site, telles que l’adresse IP (protocole Internet), le type de navigateur et de système d’exploitation, les pages consultées et la durée de la visite, ainsi que la source du trafic vers le site.",
+          "Des données d’utilisation et d’analyse collectées via le service Google Analytics et des outils d’analyse similaires, soit des données statistiques le plus souvent anonymes, qui servent à comprendre les habitudes de navigation.",
+          "Des données que vous fournissez volontairement lorsque vous nous contactez par e-mail ou via les formulaires de contact, telles que le nom, l’adresse e-mail et le contenu du message.",
+        ],
+      },
+      {
+        h: "2. Finalités de la collecte et de l’utilisation des données",
+        before: [
+          "Nous utilisons les données mentionnées ci-dessus exclusivement aux fins légitimes suivantes :",
+        ],
+        list: [
+          "Améliorer le contenu du site et l’expérience utilisateur en fonction des habitudes de navigation et des centres d’intérêt généraux des visiteurs.",
+          "Mesurer les performances du site et analyser statistiquement son trafic à des fins d’amélioration continue.",
+          "Répondre aux questions et aux messages des visiteurs.",
+          "Protéger le site contre les utilisations abusives et les activités frauduleuses ou malveillantes.",
+        ],
+        after: [
+          "En aucun cas nous ne vendons, ne louons ni ne commercialisons vos données personnelles à quelque tiers que ce soit. Nous ne les partageons que dans la mesure nécessaire au fonctionnement des outils d’analyse mentionnés, ou lorsque la loi nous oblige à les communiquer à une autorité compétente.",
+        ],
+      },
+      {
+        h: "3. Service Google Analytics et fichiers de suivi",
+        before: [
+          "Le site utilise le service Google Analytics (y compris sa version GA4), fourni par la société Google, pour analyser l’utilisation du site. Ce service s’appuie sur des cookies et des moyens de suivi similaires pour recueillir des informations statistiques sur les visites, et ces informations peuvent être transférées vers les serveurs de Google et y être stockées. Le traitement de ces données par Google est régi par sa propre politique de confidentialité. Vous trouverez le détail de la gestion des fichiers de suivi et des options de désactivation dans la « Politique relative aux cookies », quatrième partie du présent document.",
+        ],
+      },
+      {
+        h: "4. Droits des utilisateurs",
+        before: [
+          "Conformément à la loi saoudienne sur la protection des données personnelles, vous disposez des droits suivants concernant vos données personnelles :",
+        ],
+        list: [
+          "Droit d’être informé : connaître la nature des données que nous collectons à votre sujet, la finalité de leur collecte et la manière dont elles sont traitées.",
+          "Droit d’accès : demander à consulter les données personnelles vous concernant que nous détenons et en obtenir une copie.",
+          "Droit de rectification : demander la correction de toute donnée inexacte ou incomplète.",
+          "Droit à l’effacement (destruction) : demander la suppression de vos données personnelles lorsqu’elles ne sont plus nécessaires ou que vous retirez votre consentement, sauf si un motif légal justifie leur conservation.",
+          "Droit de retirer votre consentement : revenir à tout moment sur votre consentement au traitement de vos données, sans que cela affecte la licéité du traitement effectué avant ce retrait.",
+        ],
+        after: [
+          "Pour exercer l’un de ces droits, vous pouvez nous contacter via les canaux de contact officiels du site. Nous répondrons à votre demande dans un délai raisonnable et conformément aux exigences réglementaires.",
+        ],
+      },
+      {
+        h: "5. Protection des données et durée de conservation",
+        before: [
+          "Nous appliquons des mesures techniques et organisationnelles appropriées pour protéger les données contre l’accès non autorisé, la divulgation, la modification ou la destruction, notamment le chiffrement de la connexion au site via le protocole HTTPS, l’activation d’en-têtes de sécurité (security headers) et la limitation de l’accès aux données aux seules personnes qui en ont besoin. Nous ne conservons les données personnelles que pendant la durée nécessaire à la réalisation des finalités pour lesquelles elles ont été collectées, ou pendant la durée exigée par la réglementation en vigueur.",
+        ],
+      },
+      {
+        h: "6. Vie privée des mineurs",
+        before: [
+          "Le site n’a pas pour objet de collecter sciemment des données personnelles auprès de personnes âgées de moins de dix-huit ans. S’il apparaît que nous avons collecté des données auprès d’un mineur sans le consentement de son représentant légal, nous nous empresserons de les supprimer dès que nous en aurons connaissance.",
+        ],
+      },
+    ],
+  },
+  {
+    n: "Deuxième partie",
+    h: "Conditions d’utilisation",
+    lead: "Les présentes conditions régissent votre utilisation du site Visit Al-Ahsa ainsi que des contenus et services qu’il comprend. Le fait d’accéder au site et de l’utiliser vaut acceptation de ces conditions et engagement à les respecter.",
+    subs: [
+      {
+        h: "1. Nature et objet du site",
+        before: [
+          "Visit Al-Ahsa est un site d’information indépendant qui a pour but de faire connaître l’oasis d’Al-Ahsa, ses lieux patrimoniaux et naturels et ses événements saisonniers, et de proposer aux visiteurs et aux personnes intéressées des contenus pratiques et culturels. Le site n’est pas un organisme gouvernemental, ne représente aucune autorité officielle et ne fournit aucun service direct de réservation ou de vente.",
+        ],
+      },
+      {
+        h: "2. Droits de propriété intellectuelle",
+        before: [
+          "Tous les contenus du site (textes, articles, récits littéraires, images, créations graphiques, logos, cartes interactives, identité visuelle et code source) appartiennent au site Visit Al-Ahsa ou lui sont concédés sous licence, et sont protégés par la loi saoudienne sur la protection du droit d’auteur et par les conventions internationales pertinentes. Il est interdit de les copier, de les republier, de les distribuer, de les modifier ou de les exploiter commercialement sans autorisation écrite préalable.",
+        ],
+      },
+      {
+        h: "3. Utilisation autorisée",
+        list: [
+          "Consulter le site et prendre connaissance de son contenu à des fins personnelles et non commerciales.",
+          "Partager des liens vers les pages du site via les réseaux sociaux ou par d’autres moyens, en citant la source.",
+          "Citer des extraits limités du contenu à des fins d’enseignement, de recherche ou de critique, dans la mesure permise par la réglementation, en les attribuant clairement au site.",
+        ],
+      },
+      {
+        h: "4. Utilisation interdite",
+        before: [
+          "Lorsque vous utilisez le site, il vous est interdit de :",
+        ],
+        list: [
+          "Copier ou republier, en tout ou en partie, les contenus ou les images à des fins commerciales sans autorisation écrite préalable.",
+          "Utiliser le site pour toute activité contraire à la réglementation en vigueur dans le royaume d’Arabie saoudite, notamment la loi sur la lutte contre la cybercriminalité.",
+          "Tenter de pirater le site, de le mettre hors service ou d’accéder sans autorisation à ses systèmes ou à ses données.",
+          "Utiliser des programmes automatisés (tels que des bots ou des scrapers) pour extraire le contenu ou collecter des données de manière systématique sans accord. Cette interdiction ne vise pas les moteurs de recherche, les moteurs de réponse et les assistants intelligents que le fichier robots.txt autorise à explorer le site, dans les limites qu’il fixe.",
+          "Usurper l’identité du site ou laisser entendre l’existence d’un partenariat avec lui, d’un parrainage ou d’une approbation de sa part sans accord documenté.",
+          "Publier ou envoyer, via l’un des canaux de communication liés au site, tout contenu offensant, diffamatoire ou contraire aux bonnes mœurs et aux valeurs islamiques.",
+        ],
+      },
+      {
+        h: "5. Modifications et interruption du service",
+        before: [
+          "Le site se réserve le droit de modifier, de suspendre ou d’interrompre tout ou partie de ses contenus ou de ses services, à tout moment et sans préavis, sans que sa responsabilité puisse être engagée de ce fait envers les utilisateurs.",
+        ],
+      },
+      {
+        h: "6. Droit applicable",
+        before: [
+          "Les présentes conditions sont régies par la réglementation en vigueur dans le royaume d’Arabie saoudite et interprétées conformément à celle-ci. Tout litige né de ces conditions relève des tribunaux et instances judiciaires compétents du royaume.",
+        ],
+      },
+    ],
+  },
+  {
+    n: "Troisième partie",
+    h: "Clause de non-responsabilité",
+    lead: "Chez Visit Al-Ahsa, nous déployons des efforts importants pour assurer l’exactitude et l’actualité des informations publiées. Toutefois, la nature des contenus touristiques et informatifs impose de signaler ce qui suit :",
+    subs: [
+      {
+        h: "1. Exactitude et mise à jour des informations",
+        before: [
+          "Les informations figurant sur le site (notamment les horaires d’ouverture des sites et des lieux, les tarifs d’entrée et ceux des services, les dates des événements et des festivals saisonniers, ainsi que les détails relatifs aux restaurants, cafés et hébergements) sont fournies à titre indicatif et général et peuvent être modifiées à tout moment par les exploitants concernés, sans que nous en ayons connaissance. Le site ne garantit donc pas qu’elles soient exactes, complètes et à jour à tout moment, et nous conseillons toujours aux visiteurs de les vérifier directement auprès des organismes officiels ou des exploitants des lieux et des organisateurs des événements avant de planifier leur visite.",
+        ],
+      },
+      {
+        h: "2. Limites de responsabilité",
+        before: [
+          "Le site Visit Al-Ahsa et les personnes qui le gèrent n’assument aucune responsabilité quant à :",
+        ],
+        list: [
+          "Tout dommage direct, indirect ou consécutif résultant de l’utilisation du site ou du fait de se fier à ses informations.",
+          "Toute perte financière, tous frais ou toute obligation découlant de décisions prises sur la base du contenu du site, par exemple en cas de changement de prix, d’annulation d’événements ou de fermeture de lieux.",
+          "La qualité des services fournis par les organismes et établissements mentionnés sur le site, leur mention ne constituant ni une recommandation contraignante ni une garantie du niveau de leurs services.",
+          "Toute interruption de l’accès au site, toute panne technique ou toute erreur logicielle échappant à un contrôle raisonnable.",
+        ],
+      },
+      {
+        h: "3. Contenu indicatif, sans valeur de conseil",
+        before: [
+          "Le contenu publié sur le site est un contenu général de présentation, fourni à titre indicatif, qui ne constitue pas un conseil spécialisé, de quelque nature que ce soit. L’utilisateur doit faire preuve de la diligence personnelle nécessaire et effectuer ses propres vérifications avant de prendre toute décision fondée sur le contenu du site.",
+        ],
+      },
+    ],
+  },
+  {
+    n: "Quatrième partie",
+    h: "Politique relative aux cookies",
+    lead: "La présente politique explique ce que sont les cookies utilisés sur le site Visit Al-Ahsa, à quoi ils servent et comment les contrôler.",
+    subs: [
+      {
+        h: "1. Que sont les cookies ?",
+        before: [
+          "Les cookies sont de petits fichiers texte enregistrés sur votre appareil lorsque vous visitez des sites web. Ils aident le site à reconnaître votre appareil et à mémoriser certaines informations sur votre visite, ce qui améliore l’expérience de navigation et permet d’analyser les performances du site.",
+        ],
+      },
+      {
+        h: "2. Types de cookies utilisés sur le site",
+        list: [
+          "Cookies nécessaires au fonctionnement : ils sont requis pour le fonctionnement de base du site et le bon affichage de ses pages, et ne peuvent pas être désactivés depuis le site.",
+          "Cookies d’analyse : ils sont utilisés via le service Google Analytics (GA4) pour recueillir des statistiques anonymes sur les visites, telles que le nombre de visiteurs, les pages les plus consultées, la durée de navigation et les sources de trafic, dans le but de développer le contenu et d’améliorer l’expérience.",
+          "Cookies de performance et de mesure liés à des outils d’analyse similaires susceptibles d’être ajoutés à l’avenir. La présente politique sera mise à jour lors de leur adoption.",
+        ],
+        after: [
+          "Le site n’utilise actuellement aucun cookie publicitaire ou de marketing destiné à cibler les visiteurs.",
+        ],
+      },
+      {
+        h: "3. Options de contrôle et de désactivation",
+        before: [
+          "Vous êtes entièrement libre de gérer ou de désactiver les cookies grâce aux options suivantes :",
+        ],
+        list: [
+          "Paramètres du navigateur : tous les navigateurs récents (Chrome, Safari, Firefox, Edge) permettent de supprimer ou de bloquer les cookies, en tout ou en partie, depuis leurs paramètres de confidentialité.",
+          "Outil de désactivation de Google Analytics : vous pouvez installer le module complémentaire officiel Google Analytics Opt-out Browser Add-on pour empêcher le partage de vos données de navigation avec ce service.",
+          "Navigation privée : l’utilisation du mode incognito ou de la navigation privée limite le stockage des fichiers de suivi sur votre appareil.",
+        ],
+        after: [
+          "Veuillez noter que la désactivation de certains cookies peut affecter les performances de certaines fonctionnalités du site, sans empêcher l’accès à son contenu essentiel.",
+        ],
+      },
+    ],
+  },
+  {
+    n: "Cinquième partie",
+    h: "Politique relative aux droits de propriété intellectuelle",
+    subs: [
+      {
+        h: "1. Déclaration de propriété",
+        before: [
+          "Tous droits réservés © Visit Al-Ahsa (visit-alahsa.com). Ces droits couvrent, à titre d’exemple et de façon non exhaustive, les textes, les articles et les récits littéraires et historiques, les photographies et les images retouchées, les illustrations et les créations graphiques, le logo et l’identité visuelle (y compris le personnage du bulbul à oreillons blancs), les cartes interactives, ainsi que la structure du site et son code source. Tout contenu du site concédé sous licence par des tiers demeure la propriété de ses titulaires et est utilisé conformément aux licences correspondantes.",
+        ],
+      },
+      {
+        h: "2. Étendue de la protection",
+        before: [
+          "Le contenu du site bénéficie de la protection prévue par la loi sur la protection du droit d’auteur du royaume d’Arabie saoudite et par les conventions internationales auxquelles le royaume est partie, notamment la Convention de Berne pour la protection des œuvres littéraires et artistiques. Toute utilisation non autorisée constitue une atteinte qui engage la responsabilité de son auteur conformément à la réglementation.",
+        ],
+      },
+      {
+        h: "3. Procédure de signalement d’une atteinte aux droits",
+        before: [
+          "Si vous estimez qu’un contenu publié sur le site porte atteinte à des droits de propriété intellectuelle dont vous-même ou les personnes que vous représentez êtes titulaires, nous vous prions de nous en informer via les canaux de contact officiels du site. Le signalement doit comporter les éléments suivants :",
+        ],
+        list: [
+          "L’identification de l’œuvre faisant l’objet de l’atteinte alléguée et la qualité de l’auteur du signalement (titulaire du droit ou son mandataire).",
+          "Le lien vers le contenu contesté sur le site et sa description précise.",
+          "Les éléments prouvant la titularité du droit ou le mandat d’agir au nom de son titulaire.",
+          "Les coordonnées de l’auteur du signalement (nom et adresse e-mail).",
+        ],
+        after: [
+          "Nous examinerons tout signalement sérieux dans un délai raisonnable et prendrons les mesures appropriées (correction de l’attribution ou retrait du contenu) lorsque le bien-fondé de la réclamation sera établi, et informerons l’auteur du signalement de la suite donnée.",
+        ],
+      },
+      {
+        h: "4. Demandes de licence et d’utilisation",
+        before: [
+          "Les personnes qui souhaitent utiliser le contenu ou les images du site à des fins médiatiques, éducatives ou commerciales peuvent adresser une demande de licence via les canaux de contact officiels. Chaque demande sera examinée selon sa nature et sa finalité.",
+        ],
+      },
+    ],
+  },
+  {
+    n: "Sixième partie",
+    h: "Politique relative aux liens externes",
+    lead: "Le site Visit Al-Ahsa peut contenir des liens vers des sites web, des applications ou des plateformes gérés par des tiers, tels que les sites des organismes officiels, les plateformes de réservation, Google Maps, les comptes sur les réseaux sociaux et les sites web des événements et des établissements touristiques. Ces liens sont fournis uniquement pour faciliter la tâche des visiteurs et enrichir le contenu.",
+    subs: [
+      {
+        h: "1. Limites de responsabilité concernant les liens",
+        list: [
+          "L’insertion d’un lien externe ne signifie pas nécessairement que le site approuve le contenu de l’entité vers laquelle il renvoie ni qu’il garantit ses services.",
+          "Le site n’assume aucune responsabilité quant au contenu des sites et applications externes, à son exactitude, à sa licéité ou à sa mise à jour.",
+          "Le site n’est pas responsable des politiques de confidentialité, des conditions d’utilisation ni des pratiques de collecte de données de ces entités. Nous vous conseillons de consulter leurs politiques avant de traiter avec elles.",
+          "Toute opération financière ou contractuelle que vous effectuez avec une entité externe via un lien du site relève de votre entière responsabilité et intervient directement entre vous et cette entité.",
+        ],
+      },
+      {
+        h: "2. Signalement des liens morts ou non conformes",
+        before: [
+          "Nous veillons à vérifier régulièrement les liens externes et vous invitons à nous signaler, via les canaux de contact officiels, tout lien mort ou menant à un contenu inapproprié ou non conforme. Nous nous empresserons d’y remédier dans les meilleurs délais.",
+        ],
+      },
+    ],
+  },
+];
+// @fr-apply:end legal-sections

@@ -30,6 +30,10 @@ title_tr: "Cebel es-Suleym"
 summary_tr: "El-Ahsa'nın kuzey kapısındaki ilk önemli yer; El-Uyun şehrinin hemen batısında."
 body_tr: "Cebel es-Suleym, El-Ahsa'nın kuzey kapısında, El-Uyun şehrinin yaklaşık bir kilometre batısında yükselir. Dağ, vahaya kuzeyden gelen yolcuları karşılayan ilk önemli yerdir. Tek başına duran kayalık bir oluşumdur; vahanın kenarlarına serpilmiş tortul çöl tepelerinden biridir. Dağ, hem El-Uyun'un hem de vahanın kuzey yolunun yanında durur; bu konum onu çöl gezileri ve yürüyüş için kolayca gidilebilecek bir yer yapar. Halktan gelen öneriler, dağı El-Ahsa'nın kuzeydeki turizm kapısı olarak geliştirmeyi gündeme getirdi; bu fikirler hâlâ öneri aşamasındadır."
 area_tr: "El-Uyun'un batısı — El-Ahsa'nın kuzeyi"
+# @fr-apply:begin card
+title_fr: "Montagne Al-Thulaim"
+summary_fr: "Le premier site d’Al-Ahsa que l’on rencontre en arrivant par le nord, à l’ouest de la ville d’Al-Oyoun."
+# @fr-apply:end card
 slug_ar: "جبل-الثليم"
 slug_en: "thulaim"
 category: nature

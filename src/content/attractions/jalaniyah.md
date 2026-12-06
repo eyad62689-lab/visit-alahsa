@@ -31,6 +31,10 @@ title_tr: "El-Calaniye Camii"
 summary_tr: "El-Battaliye köyünde, Uyuniler Devleti dönemine ait bir cami; El-Battaliye Camii adıyla da bilinir."
 body_tr: "El-Battaliye köyü, Hüfuf'un yaklaşık on iki kilometre kuzeydoğusundadır. Köyün batı mahallesinde El-Calaniye Camii yükselir; cami, El-Battaliye Camii adıyla da bilinir ve El-Ahsa'nın en ünlü tarihî camilerinden biridir. Cami, Uyuniler Devleti dönemine aittir; Hicri beşinci yüzyılda (yaklaşık on birinci yüzyıl) inşa edilmiştir. Adı, devletin kurucusunun kızı Prenses Hibe bint Abdullah bin Ali el-Uyuni ile ilişkilendirilir; cami de ona atfedilir. Taş ve çamurdan yapılan caminin çatısı hurma ağacı gövdeleri ve yapraklarıyla örtülüdür. Cami, kıble duvarındaki iki mihrabıyla ve sivri kemerleri taşıyan sütun sıralarıyla dikkat çeker. Bin kişiden çok daha fazlası burada namaz kılabilir. Camiyi Cübeyl ve Yenbu Kraliyet Komisyonu restore etti; çalışmalar Hicri 1430 (2009) yılında tamamlandı. 2017'de cami, El-Ahsa'nın resmen tescil edilmiş tarihî camileri arasına alındı."
 area_tr: "El-Battaliye köyü — Hüfuf'un kuzeydoğusu"
+# @fr-apply:begin card
+title_fr: "Mosquée Al-Jalaniyah"
+summary_fr: "Une mosquée de l’époque des Uyunides, dans le village d’Al-Battaliyah, aussi appelée mosquée d’Al-Battaliyah."
+# @fr-apply:end card
 slug_ar: "مسجد-الجعلانية"
 slug_en: "jalaniyah"
 category: religious

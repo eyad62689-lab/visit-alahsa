@@ -30,6 +30,10 @@ title_tr: "El-Hubeyl Gölü"
 summary_tr: "El-Ahsa'nın kuzeyinde, vahadaki çiftliklerin tarımsal drenaj suyundan oluşmuş bir göl."
 body_tr: "El-Hubeyl Gölü, El-Ahsa'nın kuzeyindeki bir su kütlesidir. Göl, vahadaki çiftliklerden gelen tarımsal drenaj suyunun zaman içinde birikmesiyle oluştu. Gölün büyüklüğüne ve varsa ziyaretçi tesislerine dair ayrıntılar, güvenilir kaynaklardan teyit edilmeyi bekliyor."
 area_tr: "El-Ahsa'nın kuzeyi"
+# @fr-apply:begin card
+title_fr: "Lac Al-Hubail"
+summary_fr: "Un lac dans le nord d’Al-Ahsa, formé par les eaux de drainage des fermes de l’oasis."
+# @fr-apply:end card
 slug_ar: "بحيرة-الحبيل"
 slug_en: "hubail-lake"
 category: nature

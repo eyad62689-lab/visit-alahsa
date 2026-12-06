@@ -25,6 +25,10 @@ body_ur: "الاحساء کے نخلستان کے ماحول میں ایک با�
 title_tr: "Es-Sevsen Kuş Bahçeleri"
 summary_tr: "El-Ahsa vahasının havasında kuşların sergilendiği bir bahçe."
 body_tr: "El-Ahsa vahasının havasında kuşların sergilendiği bir bahçe."
+# @fr-apply:begin card
+title_fr: "Jardins aux oiseaux Al-Sawsan"
+summary_fr: "Un jardin où sont présentés des oiseaux, dans l’atmosphère de l’oasis d’Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "حدائق-السوسن-للطيور"
 slug_en: "sawsan-gardens"
 category: parks

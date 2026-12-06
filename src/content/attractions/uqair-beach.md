@@ -35,6 +35,10 @@ summary_tr: "Suları berrak ve sığ, kumu beyaz bir plaj; Arap Körfezi'nin en 
 body_tr: "Arap Körfezi kıyısı boyunca tarihî Ukayr Plajı uzanır. Plajın suları sakin ve sığdır, kumu beyazdır; kumullar da vardır. Burası, bu kıyının en eski yaz tatili yörelerinden biridir. Plajın yanında tarihî Ukayr Limanı bulunur; liman eskiden El-Ahsa'nın denize açılan kapısıydı. Plaj, ailelere ve fotoğraf meraklılarına uygundur; ziyaretçilere ayrılmış gölgeliklere ve tesislere bitişiktir."
 area_tr: "Ukayr kıyısı — El-Ahsa'nın doğusu"
 bestTime_tr: "Sabahın erken saatleri ya da öğleden sonranın geç saatlerinden itibaren; günün en sıcak saatlerinden uzak."
+# @fr-apply:begin card
+title_fr: "Plage d’Al-Uqair"
+summary_fr: "Une plage aux eaux peu profondes et limpides et au sable blanc, l’un des plus anciens lieux de villégiature estivale au bord du golfe Arabique."
+# @fr-apply:end card
 slug_ar: "شاطئ-العقير"
 slug_en: "uqair-beach"
 category: nature

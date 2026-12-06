@@ -30,6 +30,10 @@ title_tr: "Selva Plajı"
 summary_tr: "El-Ahsa'nın en uç güneydoğusundaki Selva kasabasında, Katar sınırına yakın sakin bir plaj."
 body_tr: "El-Ahsa'nın en uç güneydoğusundaki Selva kasabasında Selva Plajı bulunur. Plaj, Suudi Arabistan'ın Katar'a karadan açılan kapısının yanındadır. Plaj, Arap Körfezi boyunca uzanır ve Hüfuf'a yaklaşık 150 kilometre uzaklıktadır. Selva, idari olarak El-Ahsa'ya bağlıdır. Plajın kumlarının Arap Körfezi'nin en güzel kumları arasında olduğu söylenir. Plajın batı yanı El-Cafura Çölü'nün kumullarına bitişiktir; bölge kuşlar bakımından zengindir. Plaj, deniz balıkçılığıyla tanınır; ailece oturmak ve kıyıda yürümek için de sakin bir yerdir. Belediye, plajı ve parkını gölgelikler, oyun alanları, bir yürüyüş yolu ve açık hava spor aletleriyle geliştirdi."
 area_tr: "Selva — El-Ahsa'nın en uç güneydoğusu"
+# @fr-apply:begin card
+title_fr: "Plage de Salwa"
+summary_fr: "Une plage tranquille à Salwa, localité de l’extrême sud-est d’Al-Ahsa, près de la frontière avec le Qatar."
+# @fr-apply:end card
 slug_ar: "شاطئ-سلوى"
 slug_en: "salwa-beach"
 category: nature

@@ -29,6 +29,7 @@
 //          OG_UR_FONTFILE=<مسار الـTTF> node tools/gen-og-images.mjs ur
 // والتركية كذلك من ملف خط: ادمج lora-latin-400-normal وlora-latin-ext-400-normal (woff2 → TTF ثم fontTools.merge)، ثم:
 //          OG_TR_FONTFILE=<مسار الـTTF المدمج> node tools/gen-og-images.mjs tr
+// والفرنسية من ملف lora-latin-400-normal (woff2 → TTF):  OG_FR_FONTFILE=<مسار الـTTF> node tools/gen-og-images.mjs fr
 import sharp from 'sharp';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -47,6 +48,12 @@ function uiValue(lang, key) {
   if (at < 0) throw new Error(`المفتاح ${key} غائب من ${lang}`);
   let i = at + needle.length;
   while (block[i] === ' ' || block[i] === '\t') i++;
+  // a JSON string literal (the French block is written by its apply script with JSON.stringify)
+  if (block[i] === '"') {
+    let j = i + 1;
+    while (j < block.length && block[j] !== '"') j += block[j] === '\\' ? 2 : 1;
+    return JSON.parse(block.slice(i, j + 1));
+  }
   if (block[i] !== "'") throw new Error(`قيمة ${key} في ${lang} ليست سلسلة بين علامتي اقتباس مفردتين`);
   let out = '';
   for (let j = i + 1; j < block.length && block[j] !== "'"; j++) {
@@ -69,6 +76,8 @@ const LANGS = {
   ur: { font: 'Noto Nastaliq Urdu', size: 36, fontfileEnv: 'OG_UR_FONTFILE', base: 'en' },
   // التركية: سطرها من ملف خط Lora (latin + latin-ext مدمجان من @fontsource/lora بـfonttools) لا من خطوط النظام
   tr: { font: 'Lora', size: 40, fontfileEnv: 'OG_TR_FONTFILE', base: 'en' },
+  // French: its line from a Lora latin file (U+2019 and U+00B7 are in the latin subset)
+  fr: { font: 'Lora', size: 40, fontfileEnv: 'OG_FR_FONTFILE', base: 'en' },
 };
 const only = process.argv.slice(2);
 const unknown = only.filter((l) => !(l in LANGS));

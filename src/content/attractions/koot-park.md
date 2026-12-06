@@ -30,6 +30,10 @@ title_tr: "El-Kut Parkı"
 summary_tr: "Hüfuf'un tarihî merkezinde, Kasr İbrahim'e birkaç adım uzaklıkta bir belediye bahçesi; “Şehirleri iyileştirme” programının bir parçası."
 body_tr: "El-Kut Parkı, Hüfuf'un tarihî merkezinde, El-Kut mahallesinin kalbindedir. Park, Kasr İbrahim'e ve El-Kaysariye Çarşısı'na birkaç adım mesafededir. El-Ahsa Belediyesi bu bahçeyi 2020'nin sonlarında, “Şehirleri iyileştirme” programındaki sekiz bahçeden biri olarak hizmete açtı. Bahçede su fıskiyeleri, ağaçlar ve çimenlik alanlar, gölgelikli bir çocuk oyun alanı, yürüyüş alanı ve halka açık tuvaletler bulunur. Engelli kişilerin erişilebilirliği de dikkate alınmıştır. Park aynı zamanda Hüfuf'un tarihî merkezini geliştirmeye yönelik daha geniş proje grubunun parçasıdır. Bu projelerde mahallenin bahçelerine El-Ahsa'nın mimari motifleri işleniyor. Böylece park, mahallenin tarihî yerleri arasında doğal bir mola yeri oluyor."
 area_tr: "El-Kut mahallesi — Hüfuf merkezi"
+# @fr-apply:begin card
+title_fr: "Parc Al-Koot"
+summary_fr: "Un parc municipal dans le centre historique d’Al-Hofuf, qui fait partie du projet « Humanisation des villes », à quelques pas du Qasr Ibrahim."
+# @fr-apply:end card
 slug_ar: "حديقة-الكوت"
 slug_en: "koot-park"
 category: parks

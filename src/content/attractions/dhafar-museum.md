@@ -30,6 +30,10 @@ title_tr: "Salih ez-Zafer Müzesi"
 summary_tr: "Hüfuf'un güneyinde, benzersiz izcilik koleksiyonuyla ünlü bir miras müzesi; koleksiyon Suudi Arabistan'da türünün ilki."
 body_tr: "Hüfuf'un güneyinde Salih bin Abdüllatif ez-Zafer'in müzesi bulunur. Bu özel müzenin halk kültürü koleksiyonu otuz beş yıldan uzun bir sürede biriktirilmiştir. Koleksiyondaki nadir parçalar şu bölümlere ayrılmıştır: konuk ağırlama ve kahve, tarım ve sulama, silahlar, yemek pişirme kapları, geleneksel giysi ve takılar. Müzeyi farklı kılan şey ünlü izcilik müzesidir. Bu izcilik müzesi, Suudi Arabistan'da türünün ilki olarak tanımlanır. İzcilik parçaları arasında üniformalar, fularlar, rozetler, düdükler, pusulalar, sertifikalar ve belgesel fotoğraflar vardır; bunlar izcilik hareketinin onlarca yıllık geçmişini anlatır. Halk kültürü ve izcilik koleksiyonları birlikte müzeyi El-Ahsa'nın en kendine özgü özel müzelerinden biri yapar."
 area_tr: "Hüfuf'un güneyi — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Musée Saleh Abdullatif Al-Dhafar"
+summary_fr: "Un musée du patrimoine au sud d’Al-Hofuf, connu pour sa collection unique consacrée au scoutisme, la première du genre dans le royaume."
+# @fr-apply:end card
 slug_ar: "متحف-صالح-عبد-اللطيف-الظفر"
 slug_en: "dhafar-museum"
 category: museum

@@ -113,6 +113,10 @@ const CAT_ICONS: Record<string, string> = {
   farm: '<path d="M12 21v-8"/><path d="M12 13c-.5-3-3-5-7-4 3-1.5 5.5-1 7 1 .5-3 3-5 7-4-3-1.5-5.5-1-7 1z"/>',
   experience: '<path d="M4 10h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 10 11 4"/><path d="M15.5 10 13 4"/><path d="M4.6 14.5h14.8"/>',
 };
+// fr: written by fr-translation/output/phase-2/apply-phase-2.mjs from its final.json
+// @fr-apply:begin groups-hint
+const GROUPS_HINT_FR = "Recherchez par nom ou parcourez les groupes ci-dessous.";
+// @fr-apply:end groups-hint
 // النص الصيني من خط zh-translation-pipeline (misc.groupsHint — دفعة 2026-08-29)
 // والروسي من خط ru-translation-pipeline (دفعة الواجهة 2026-09-05).
 const groupsHint = ar
@@ -123,7 +127,7 @@ const groupsHint = ar
       ? 'Suchen Sie nach einem Namen oder stöbern Sie unten in den Gruppen.'
       : ru
         ? 'Ищите по названию или просматривайте группы ниже.'
-        : ur ? 'نام سے تلاش کریں، یا نیچے دیے گئے زمرے دیکھیں۔' : tr ? 'İsme göre arayın ya da aşağıdaki gruplara göz atın.' : 'Search by name, or browse the groups below.';
+        : ur ? 'نام سے تلاش کریں، یا نیچے دیے گئے زمرے دیکھیں۔' : tr ? 'İsme göre arayın ya da aşağıdaki gruplara göz atın.' : fr ? GROUPS_HINT_FR : 'Search by name, or browse the groups below.';
 
 // sizes الصور بحسب موضع البطاقة في الشبكة (مطابقة لقواعد CSS): المميّزة عمودان من ثلاثة (≥900) وصف كامل (761–899) والوحيدة صف كامل؛
 // والأخيرة اليتيمة في صفّها (ثلاثية الأعمدة حين العدد من مضاعفات 3، وثنائية حين العدد زوجي) تمتدّ بعرض الصف فتُعلَن كذلك
@@ -135,7 +139,7 @@ const cardSizes = (idx: number, n: number): string => {
   return `(max-width: 760px) 100vw, (max-width: 899px) ${mid}, ${wide}`;
 };
 const siteUrl = 'https://visit-alahsa.com';
-const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : '/en/';
+const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : fr ? '/fr/' : '/en/';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(homeHref, siteUrl).href },

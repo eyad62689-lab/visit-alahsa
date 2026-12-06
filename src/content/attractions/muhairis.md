@@ -32,6 +32,10 @@ title_tr: "Muheyris Sarayı"
 summary_tr: "Müberrez'in kenarında, İlk Suudi Devleti döneminden kalma, gözetleme ve koruma amaçlı küçük bir kale."
 body_tr: "Muheyris Sarayı (Kasr Muheyris), Müberrez'in kuzeyinde duran, gözetleme ve koruma amaçlı küçük bir kaledir. İlk Suudi Devleti döneminde, Hicri 1208 (1794) yılında, daha sonra imamlık makamına gelen Suud bin Abdülaziz'in emriyle yapıldı. Çamur, kerpiç ve taştan yapılan kalenin çatısı ağaç gövdeleri ve hurma yapraklarıyla örtülüdür. Planı kare, her kenarı yaklaşık yirmi metredir. Güneydoğu köşesinde iki katlı, yuvarlak bir kule yükselir; kalenin duvarları yükseldikçe içe doğru eğilir. Kale gözetleme ve nöbet noktası olarak kullanıldı; son döneminde erzak ve cephane de burada saklanıyordu. Yanı başında bugün yeşil bir park var; El-Ahsa'nın festival dönemlerinde kale alanında kültürel miras ve sanat etkinlikleri düzenleniyor."
 area_tr: "Müberrez'in kuzeyi — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Palais Muhairis"
+summary_fr: "Un petit fort de guet de l’époque du premier État saoudien, en bordure d’Al-Mubarraz."
+# @fr-apply:end card
 slug_ar: "قصر-محيرس"
 slug_en: "muhairis"
 category: historic

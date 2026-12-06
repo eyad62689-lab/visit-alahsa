@@ -30,6 +30,10 @@ title_tr: "Ukayr Kalesi"
 summary_tr: "Limanı gözeten tarihî bir kale; Ukayr'ın eski ticari refahının tanığı."
 body_tr: "Ukayr Kalesi, Arap Körfezi kıyısında, El-Ahsa'nın doğusundadır. Kale, tarihî Ukayr Limanı'nın yapıları arasında yükselir. Liman, Suudi Arabistan'ın doğu kıyısındaki ilk deniz limanıdır; eskiden Necid'in denize açılan kapısıydı. Arkeolojik buluntular burada ticaretin çok eski çağlara uzandığını gösterir. Bugün ayakta olan yapılar arasında kale, han, emirlik binası, gümrük binası ve cami bulunur. Sınırları belirleyen Ukayr Protokolü, Hicri 1341 (1922) yılında liman alanında imzalandı. Limanın rolü, yirminci yüzyılın ortasında Dammam Limanı kurulduktan sonra azaldı; binaları ise bütün bir çağın tanığı olarak ayakta kaldı. Yapılar 1990'ların sonunda restore edildi. Alanda restorasyon çalışmaları sürüyor; bazı bölümler kapalı olabilir."
 area_tr: "Ukayr Limanı — El-Ahsa'nın doğusundaki Arap Körfezi kıyısı"
+# @fr-apply:begin card
+title_fr: "Forteresse d’Al-Uqair"
+summary_fr: "Une forteresse historique qui garde le port et remonte à l’époque où Al-Uqair prospérait grâce au commerce."
+# @fr-apply:end card
 slug_ar: "قلعة-العقير"
 slug_en: "uqair-castle"
 category: historic

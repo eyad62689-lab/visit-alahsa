@@ -110,8 +110,9 @@ export type StaticPage = keyof typeof STATIC_AR;
 
 /** صفحة «عن زوروا الأحساء» (2026-09-27) — عربي/إنجليزي فقط، فلا تدخل STATIC_AR
  *  (نظائرها الخمس ستعلن zh/de/ru غير مبنية). تُترجم عبر خطوط الترجمة متى قُرّر. */
-export const ABOUT_ALT = { ar: '/من-نحن/', en: '/en/about/' } as const;
-export const aboutHref = (lang: Lang): string => (lang === 'ar' ? ABOUT_ALT.ar : ABOUT_ALT.en);
+// fr: built since phase 2 (src/pages/fr/about/); every other language links to English
+export const ABOUT_ALT = { ar: '/من-نحن/', en: '/en/about/', fr: '/fr/about/' } as const;
+export const aboutHref = (lang: Lang): string => (lang === 'ar' ? ABOUT_ALT.ar : lang === 'fr' ? ABOUT_ALT.fr : ABOUT_ALT.en);
 
 /** دليل المتاجر الإلكترونية (أُعلن 2026-10-09) — النظائر الخمس؛ المبنيّ منها فعلاً
  *  يقرّره وجود ملف الترجمة (src/lib/stores.ts storesLangs)، وهو ما يدخل الخريطة وhreflang. */
@@ -178,8 +179,9 @@ const UR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco',
  *  والخريطة التضاريسية منذ tr-static-1، والسياسات منذ tr-legal-1؛ ما ليس هنا يقصد الإنجليزية. */
 const TR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco', 'report', 'reportThanks', 'terrainMap', 'legal']);
 
-/** Static pages built in French (fr-translation pipeline, batch by batch); empty in the core, so every one links to English. */
-const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>([]);
+/** Static pages built in French (fr-translation pipeline, batch by batch): the policies, the error report and its
+ *  thank-you page since phase 2; any page not listed here links to English. */
+const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks']);
 
 /** رابط صفحة ثابتة بلغة — بشرطة ختامية دائماً. الأوردو تقصد نسختها متى بُنيت (UR_STATIC) وإلا الإنجليزية،
  *  والتركية كذلك (TR_STATIC). */

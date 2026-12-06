@@ -35,9 +35,10 @@ const ur = lang === 'ur';
 // التركية: الرئيسية /tr/ (tr-home-1) وفهرس المعالم وصفحات المعالم الحاملة title_tr والمسارات، فلها فروع
 // صريحة فيها؛ وبقية الأقسام إلى الإنجليزية حتى تُبنى.
 const tr = lang === 'tr';
-// fr core: only the attractions index is built under /fr/; home and every other section link to English.
+// fr: the home, the attractions index, the policies, the error report and the about page are built under /fr/;
+// every other section links to English until its batch lands.
 const fr = lang === 'fr';
-const home = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/';
+const home = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/';
 const routes = {
   attractions: ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/',
   leisure: ar ? '/أسواق-ومنتزهات-ومزارع/' : zh ? '/zh/souqs-parks-farms/' : de ? '/de/souqs-parks-farms/' : ru ? '/ru/souqs-parks-farms/' : ur ? '/ur/souqs-parks-farms/' : tr ? '/tr/souqs-parks-farms/' : '/en/souqs-parks-farms/',
@@ -153,7 +154,7 @@ const langItems = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as Lang[])
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a15.6 15.6 0 0 1 0 18a15.6 15.6 0 0 1 0-18Z" />
           </svg>
-          <span>{t('lang.menu')}{zh ? '：' : ': '}<b lang={lang}>{LANG_META[lang].native}</b></span>
+          <span>{t('lang.menu')}{zh ? '：' : fr ? '\u00a0: ' : ': '}<b lang={lang}>{LANG_META[lang].native}</b></span>
           <span class="nav-lang-change">{t('nav.langChange')}<span class="ng-chev" aria-hidden="true"></span></span>
         </summary>
         <div class="nav-langs" role="group" aria-label={t('lang.menu')}>
@@ -282,6 +283,9 @@ const langItems = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as Lang[])
     .beta { padding-inline: 7px; margin-inline-start: calc(var(--s-3) / -1.5); }
     :global([lang='en']) .hd-grouped .nav { gap: 22px; }
     :global([lang='en']) .ng--flat .ng-list { gap: 22px; }
+    /* French labels are the widest of the grouped bar: tighter gaps keep the 24px safety margin down to 1181px */
+    :global([lang='fr']) .hd-grouped .nav { gap: 20px; }
+    :global([lang='fr']) .ng--flat .ng-list { gap: 20px; }
   }
   .site-header--overlay:not(.is-solid):not(:has(.nav-toggle:checked)) .beta { color: var(--c-sand); border-color: rgba(247,243,234,.55); background: rgba(247,243,234,.08); }
   /* 16px لا 20px: ثمان فجوات × 4px = 32px موفَّرة في كل لغة، وهي وحدها تكفي

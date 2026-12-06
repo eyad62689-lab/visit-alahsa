@@ -46,8 +46,9 @@ function normalizeProse(s) {
   // العدد ووحدته، وصيغة الساعة «16 h 30»
   t = t.replace(new RegExp(`(\\d) (?=(?:${UNITS})(?![\\p{L}]))`, 'gu'), `$1${NBSP}`);
   t = t.replace(/(\d[  ]h) (?=\d{2}(?!\d))/g, (m, a) => `${a.replace(' ', NBSP)}${NBSP}`);
-  // n° و p. قبل رقم
+  // n° و p. قبل رقم، وn° قبل حرف كبير (n° M/19)
   t = t.replace(/\b(n°|p\.) (?=\d)/g, `$1${NBSP}`);
+  t = t.replace(/\bn° (?=[A-Z])/g, `n°${NBSP}`);
   return t;
 }
 

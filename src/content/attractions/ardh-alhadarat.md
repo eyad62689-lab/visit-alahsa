@@ -31,6 +31,10 @@ title_tr: "Medeniyetler Diyarı"
 summary_tr: "Cebel el-Kare'nin yanında, bölgenin medeniyet aşamalarını gözler önüne seren bir miras köyü ve sergi."
 body_tr: "Medeniyetler Diyarı, Cebel el-Kare'nin eteğinde bir miras köyü ve sergidir. Köy ve sergi, bölgenin medeniyet aşamalarının izini sürer. Köy, Cebel el-Kare'yi ve mağaralarını ziyaret etme deneyimiyle bütünleşmiştir. Bu bütünleşmeyi rotalar, tesisler ve manzara noktaları sağlar. Ziyaret saatleri ve ücretler aşağıdaki ziyaret bilgileri kartında yer alır; biletler Cebel el-Kare'deki mağara deneyimini de kapsar."
 area_tr: "El-Umran şehri, Hüfuf'un doğusu — Cebel el-Kare'nin yanı"
+# @fr-apply:begin card
+title_fr: "Terre des civilisations"
+summary_fr: "Un village patrimonial et une exposition près du Jabal Al-Qarah, qui présentent les étapes de la civilisation dans la région."
+# @fr-apply:end card
 slug_ar: "أرض-الحضارات"
 slug_en: "ardh-alhadarat"
 category: parks

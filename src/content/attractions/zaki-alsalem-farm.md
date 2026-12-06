@@ -30,6 +30,10 @@ title_tr: "Zeki es-Salim Çiftliği"
 summary_tr: "El-Ahsa pirinci yetiştiren en büyük çiftliklerden biri; hasat mevsimi kutlamalarıyla ünlüdür. Çiftlikte kükürtlü bir pınar ve hurma yaprağından geleneksel kulübeler vardır."
 body_tr: "Zeki es-Salim Çiftliği, El-Ahsa Vahası'nın doğusunda, Arap Körfezi Yolu üzerindedir. Çiftlik, El-Ahsa kırmızı pirinci yetiştiren en büyük çiftliklerden biridir; vahanın başka ürünleri de burada yetişir. Her yıl hasat mevsiminde kutlamalar yapılır. Kutlamalar, El-Ahsa pirinci hasadıyla ilgili şenlik gibi etkinlikler sunarak ziyaretçileri çiftliğe çeker. Çiftlikte ayrıca yerden çıkan doğal bir kükürtlü pınar vardır. Pınarın çevresine hurma yaprağından geleneksel kulübeler yapılmıştır; bunlar “Eryaf Zeki” adıyla bilinir. Bu kulübelerde konuklar, yeşilliğin ortasında mineralce zengin ılık suda banyo yapabilir."
 area_tr: "Arap Körfezi Yolu — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Ferme Zaki Al-Salem"
+summary_fr: "L’une des plus grandes fermes de riz Hasawi d’Al-Ahsa, connue pour ses fêtes de la moisson ; on y trouve une source sulfureuse et des huttes traditionnelles en palmes."
+# @fr-apply:end card
 slug_ar: "مزرعة-زكي-السالم"
 slug_en: "zaki-alsalem-farm"
 category: farm

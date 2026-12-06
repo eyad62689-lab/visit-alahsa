@@ -30,6 +30,10 @@ title_tr: "El-Ahsa Millî Parkı"
 summary_tr: "Kumları durdurmak için 1962'de başlatılan bir projeden doğan yapay orman; milyonlarca ılgın ağacı, gölgelikli oturma alanları ve yürüyüş yolları."
 body_tr: "El-Ahsa Millî Parkı, vahanın kuzeydoğusunda, El-Umran şehrinde uzanır. Park, Cebel el-Kare'ye yakındır. Parkın hikâyesi Hicri 1382 (1962) yılında bir projeyle başladı. Proje, Suudi Arabistan'ın Tarım Bakanlığına aitti ve vahadaki köylere doğru ilerleyen kumları durdurmayı amaçlıyordu. Yaklaşık 4.500 hektarlık bir alana milyonlarca ağaç dikildi; bunların çoğu ılgın ağacıydı. Alanda yirmi kilometre boyunca uzanan bir kuşak da bulunur. Zamanla kum bariyerleri önce gür, yapay bir ormana, sonra gölgelikli oturma alanları, yürüyüş yolları ve aile tesisleri olan halka açık bir parka dönüştü. Park bugün Millî Bitki Örtüsünü Geliştirme ve Çölleşmeyle Mücadele Merkezinin gözetimindedir. Merkez, parkın rehabilitasyon projelerini sürdürüyor. Park sınırları içinde, tuza dayanıklı yerli türlerden iki milyon ağaçla Cüvasa Ormanı hayata geçirildi."
 area_tr: "El-Umran — vahanın kuzeydoğusu"
+# @fr-apply:begin card
+title_fr: "Parc national d’Al-Ahsa"
+summary_fr: "Une forêt artificielle née du projet de fixation des sables de 1962 : des millions de tamaris, des ombrières et des allées."
+# @fr-apply:end card
 slug_ar: "منتزه-الأحساء-الوطني"
 slug_en: "national-park"
 category: parks

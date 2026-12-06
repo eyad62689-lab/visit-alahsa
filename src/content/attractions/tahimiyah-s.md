@@ -30,6 +30,10 @@ title_tr: "Et-Tahimiye Batı Camii"
 summary_tr: "Et-Tahimiye köyünün eski çamur camilerinden biri."
 body_tr: "Et-Tahimiye, El-Ahsa'nın doğu köylerinden biridir ve Cebel el-Kare'ye yakındır. Bu cami, köyün geriye kalan eski çamur camilerinden biridir. Köy eskiden “kırk caminin köyü” olarak ünlüydü; bugün bu camilerden ancak on bir kadarı ayakta. Et-Tahimiye'nin camileri, çamur ve hurma ağacı gövdelerinden yapılmış geleneksel yapılardır. Bunlardan ikisi, Doğu Camii ile Batı Camii, El-Ahsa'daki tarihî camilerin resmî kaydında yer alıyor."
 area_tr: "Et-Tahimiye köyü — El-Ahsa'nın doğu köyleri"
+# @fr-apply:begin card
+title_fr: "Mosquée occidentale d’Al-Tahimiyah"
+summary_fr: "L’une des mosquées anciennes en terre crue du village d’Al-Tahimiyah."
+# @fr-apply:end card
 slug_ar: "مسجد-التهيمية-الغربي"
 slug_en: "tahimiyah-w"
 category: religious

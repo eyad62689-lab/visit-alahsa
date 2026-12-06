@@ -30,6 +30,10 @@ title_tr: "Velid en-Nacim Müzesi"
 summary_tr: "El-Cefr kasabasında özel bir müze; koleksiyonu yirmi altı temalı köşeye yayılır ve bu köşeler El-Ahsa'nın eski yaşamını yeniden canlandırır."
 body_tr: "Vahanın doğusundaki El-Cefr kasabasında Velid en-Nacim Müzesi bulunur. Müze, bölgenin en öne çıkan özel müzelerinden biridir; koleksiyonu yaklaşık 400 metrekarelik bir alanda, yirmi altı temalı köşede düzenlenmiştir. Müze, Suudi Arabistan'ın Kültür Bakanlığından ruhsat almıştır. Müzenin köşeleri, El-Ahsa'nın eski yaşamından eksiksiz sahneleri yeniden canlandırır: eski bir bakkal dükkânı, bir gelin odası, tarihî bir sınıf, erkeklerin ve kadınların meclis salonları, demircilik, marangozluk ve kuyumculuk için zanaatkâr köşeleri. Bunların yanında Suudi Arabistan'ın eski sikkeleri ve pulları, antika mobilyalar, giysiler ve ilk dönem makineleri de vardır. Suudi Arabistan'ın turizm ve miras otoritesinin yetkilileri, müzeyi miras değeri bakımından kayda değer bir özel müze olarak övmüştür."
 area_tr: "El-Cefr kasabası — El-Ahsa'nın doğusu"
+# @fr-apply:begin card
+title_fr: "Musée Walid Al-Najim"
+summary_fr: "Un musée privé à Al-Jafr, dont les collections, réparties en vingt-six espaces thématiques, restituent la vie d’autrefois à Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "متحف-وليد-الناجم"
 slug_en: "najim-museum"
 category: museum

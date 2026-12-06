@@ -25,6 +25,18 @@ const run = (label, mutate, { expect = true, needle = null } = {}) => {
 };
 const pass = { expect: false };
 const page0 = (c, fn) => { c.pages[0].html = fn(c.pages[0].html); };
+// صفحة بعينها بمسارها (المعلَنة: /fr/ وفهرس المعالم والسياسات ومن نحن؛ الإبلاغ والشكر noindex)
+const pageAt = (c, p, fn) => {
+  const pg = c.pages.find((x) => x.path === p);
+  if (!pg) throw new Error(`test-fr-text: ${p} not built`);
+  pg.html = fn(pg.html);
+};
+const listedCount = base.stats.listed;
+// يضيف كتلة إلى كل نظيرة إنجليزية (في النسخة) كي تُختبر كتلةٌ لا تحملها النظيرة المبنية
+const withEn = (c, extra) => {
+  const en = c.enHtml;
+  c.enHtml = (href) => { const h = en(href); return h ? h.replace('<main id="main"', `<p>${extra}</p><main id="main"`) : h; };
+};
 const intoMain = (s) => (html) => html.replace('<main id="main"', `<p>${s}</p><main id="main"`);
 const AR = 'الأحساء';
 const ARABIC = { needle: 'حرف عربي' };
@@ -46,7 +58,7 @@ run('control: Arabic in <script>', (c) => page0(c, intoMain(`<script>var a="${AR
 run('control: Arabic in href and data-*', (c) => page0(c, intoMain(`<a href="/${AR}/" data-x="${AR}">Lien</a>`)), pass);
 
 // (ج) الشرطة الطويلة والمسافة الضيقة
-run('U+2014 in <title>', (c) => page0(c, (h) => h.replace(/<title>([^<]*?) \| /, '<title>$1 — ')), DASH);
+run('U+2014 in <title>', (c) => page0(c, (h) => h.replace('<title>', '<title>Oasis — ')), DASH);
 run('U+2014 in og:title', (c) => page0(c, (h) => h.replace(/(<meta property="og:title" content=")/, '$1Oasis — ')), DASH);
 run('U+2014 in copyright line', (c) => page0(c, (h) => h.replace(/(class="container ft-bar"[^>]*>\s*<span[^>]*>©\s*\d{4} Visit Al-Ahsa) \| /, '$1 — ')), DASH);
 run('U+202F in visible text', (c) => page0(c, intoMain('Bienvenue !')), { needle: 'U+202F' });
@@ -58,12 +70,11 @@ run('404 fr block removed', (c) => { c.notFound = c.notFound.replace('data-lang=
 run('404 fr data-title with U+2014', (c) => { c.notFound = c.notFound.replace(/(data-lang="fr" data-title="[^"|]*)\|/, '$1—'); }, DASH);
 run('404 fr block with Arabic', (c) => { c.notFound = c.notFound.replace(/(data-lang="fr"[^>]*>)/, `$1<p>${AR}</p>`); }, ARABIC);
 
-// (ب) والأوصاف: نسخة الصفحة الأولى تصير معلَنة بنظيرة إنجليزية
+// (ب) والأوصاف: صفحة الإبلاغ (noindex) تصير معلَنة وفيها كتلة من نظيرتها الإنجليزية
 const advertise = (c) => {
-  c.unlisted = c.unlisted.filter((u) => u.path !== c.pages[0].path);
-  c.sitemapFr = 1;
-  page0(c, (h) => h.replace(/<meta name="robots" content="noindex[^>]*>/, '')
-    .replace('</head>', '<link rel="alternate" hreflang="en" href="https://visit-alahsa.com/en/attractions/"></head>'));
+  withEn(c, 'Spotted an error? Let us know');
+  pageAt(c, '/fr/report/', (h) => intoMain('Spotted an error? Let us know')(h.replace(/<meta name="robots" content="noindex[^>]*>/, '')
+    .replace('</head>', '<link rel="alternate" hreflang="en" href="https://visit-alahsa.com/en/report/"></head>')));
 };
 const frenchOnly = (c) => {
   c.unlisted = c.unlisted.filter((u) => u.path !== c.pages[0].path);
@@ -74,13 +85,23 @@ const frenchOnly = (c) => {
     + '<body><main id="main"><h1>Les sites de la plus grande oasis du monde</h1><p>Découvrez les forts et les palais.</p></main>'
     + '<footer><div class="container ft-bar"><span>© 2026 Visit Al-Ahsa | visit-alahsa.com</span></div></footer></body></html>';
 };
-run('listed page carrying English blocks', advertise, { needle: 'كتلة إنجليزية' });
+run('noindex page made listed, carrying English blocks', advertise, { needle: 'كتلة إنجليزية' });
+// الصفحات المعلَنة فعلاً: كتلة منسوخة من النظيرة الإنجليزية تُمسك، ورقم الفصل والمقياس الثابت لا يُمسكان
+const EN_BLOCK = 'Jabal Al-Qarah from dawn to sunset';
+run('listed home carrying a block of its English counterpart', (c) => pageAt(c, '/fr/', intoMain(EN_BLOCK)), { needle: 'كتلة إنجليزية' });
+run('listed attractions index carrying an English block', (c) => { withEn(c, 'Pick a category and start exploring'); pageAt(c, '/fr/attractions/', intoMain('Pick a category and start exploring')); }, { needle: 'كتلة إنجليزية' });
+run('chapter number followed by English text', (c) => { withEn(c, '03 · Jabal Al-Qarah by day'); pageAt(c, '/fr/', intoMain('03 · Jabal Al-Qarah by day')); }, { needle: 'كتلة إنجليزية' });
+run('measure followed by an English word', (c) => { withEn(c, '10 km away'); pageAt(c, '/fr/', intoMain('10 km away')); }, { needle: 'كتلة إنجليزية' });
+run('control: chapter number followed by a source name', (c) => { withEn(c, '07 · Qasr Ibrahim'); pageAt(c, '/fr/', intoMain('07 · Qasr Ibrahim')); }, pass);
+run('control: invariant measure (10 km)', (c) => { withEn(c, '10 km'); pageAt(c, '/fr/legal/', intoMain('10 km')); }, pass);
 run('U+2014 in meta description of a listed page', (c) => { frenchOnly(c); page0(c, (h) => h.replace('content="Les forts', 'content="Les forts — les')); }, DASH);
 run('control: listed page, French text only', frenchOnly, pass);
-run('control: U+2014 in description of an unlisted page (English fallback)', (c) => page0(c, (h) => h.replace(/(<meta name="description" content=")/, '$1Oasis — ')), pass);
+run('control: U+2014 in description of a noindex page', (c) => pageAt(c, '/fr/report/', (h) => h.replace(/(<meta name="description" content=")/, '$1Oasis — ')), pass);
+run('U+2014 in description of a listed page', (c) => pageAt(c, '/fr/attractions/', (h) => h.replace(/(<meta name="description" content=")/, '$1Oasis — ')), DASH);
 
 // الحرّاس الإيجابية
-run('positive: sitemap lists a /fr/ page not checked', (c) => { c.sitemapFr = 1; }, { needle: 'sitemap' });
+run('positive: sitemap lists a /fr/ page not checked', (c) => { c.sitemapFr = listedCount + 1; }, { needle: 'sitemap' });
+run('positive: every /fr/ page unlisted', (c) => { c.unlisted = c.pages.map((p) => ({ path: p.path, noindex: true })); c.sitemapFr = 0; }, { needle: 'معلَنة فقط' });
 run('positive: a dist /fr/ page skipped', (c) => { c.pages = c.pages.slice(1); }, { needle: 'فُحصت' });
 run('positive: no /fr/ page at all', (c) => { c.pages = []; c.distFrCount = 0; }, { needle: 'الحدّ الأدنى' });
 run('positive: copyright line gone', (c) => page0(c, (h) => h.replace('class="container ft-bar"', 'class="container"')), { needle: 'سطر الحقوق' });

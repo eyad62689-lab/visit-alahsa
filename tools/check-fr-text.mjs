@@ -8,7 +8,8 @@
 //       العربي) و<style> وhref وdata-*.
 //   (ب) صفر كتلة إنجليزية في صفحات /fr/ المعلَنة (لا في src/i18n/unlisted.ts، ولا noindex، وتحمل hreflang):
 //       خوارزمية C22 نفسها (كتلة نصّ من كلمتين فأكثر مطابقة حرفياً لكتلة في النظيرة الإنجليزية) بعتبة 0،
-//       بعد استثناء الأعلام: أسماء المصدر (title/title_en/name_en/area_en/kicker_en) والقائمة الصريحة FR_NAMES.
+//       بعد استثناء الأعلام: أسماء المصدر (title/title_en/name_en/area_en/kicker_en) والقائمة الصريحة FR_NAMES،
+//       والمقادير الثابتة FR_INVARIANT، ورقم فصل يتبعه عَلَم مستثنى («03 · <عَلَم>»).
 //   (ج) لا U+2014 في العنوان (title وog/twitter) وسطر الحقوق في كل صفحة /fr/ (يُركَّبان بفاصل اللغة)، ولا في
 //       الأوصاف (description وog/twitter) في الصفحات المعلَنة (غير المعلَنة تحمل وصفها الإنجليزي حتى دفعتها)،
 //       ولا U+202F في أي نص. وتحذير (لا إخفاق) عند فاصلة عليا ASCII بين حرفين في النص المرئي (الطباعة ’).
@@ -20,10 +21,17 @@ import { cutBlocks } from './check-visit-card.mjs';
 import { stripLangElements } from './check-ur-text.mjs';
 
 /** الحدّ الأدنى لصفحات /fr/ المبنية — يرتفع مع كل دفعة ولا ينزل (حارس فارغ يمرّ بصمت). */
-export const MIN_FR_PAGES = 1;
+export const MIN_FR_PAGES = 6;
+/** الحدّ الأدنى لصفحات /fr/ المعلَنة المفحوصة في (ب) — يمنع أن يمرّ الفحص لأن كل الصفحات صارت غير معلَنة. */
+export const MIN_FR_LISTED = 4;
 
 /** أعلام لاتينية مشتركة بين الفرنسية والإنجليزية بالتصميم (تُضاف إليها أسماء المصدر وقت التحميل). */
 export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-alahsa.com', 'Ctrl K', 'Esc', 'OpenStreetMap'];
+/** مقادير بوحدة دولية تُكتب بالفرنسية والإنجليزية حرفاً واحداً (مقياس الخريطة في الرئيسية): نصّ متطابق بالتصميم لا متراجَع إليه. */
+export const FR_INVARIANT = ['10 km'];
+// رقم الفصل وعَلَم مستثنى («03 · Jabal Al-Qarah»): الرقم والفاصل ليسا نصّاً، والباقي عَلَم من المجموعة نفسها
+const NUMBERED_NAME = /^\d{1,2} · (.+)$/;
+const isNumberedName = (t, names) => { const m = NUMBERED_NAME.exec(t); return m !== null && names.has(m[1]); };
 
 export const ARABIC_CHAR = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
 // لغات تُكتب بالحرف العربي: عنصر موسوم بإحداها يحمل العربي بالتصميم
@@ -85,7 +93,7 @@ function c22Chunks(html, names) {
   const attrs = [...body.matchAll(/(?:alt|aria-label|placeholder)="([^"]{3,})"/g)].map((m) => m[1]);
   return [...tagsToBreaks(body).split(/\n+/), ...attrs]
     .map((t) => decode(t).replace(/\s+/g, ' ').trim())
-    .filter((t) => t.split(' ').length >= 2 && !/^[\d\s.,:%+\-–—/·|]+$/.test(t) && !names.has(t) && !COPYRIGHT_LINE.test(t));
+    .filter((t) => t.split(' ').length >= 2 && !/^[\d\s.,:%+\-–—/·|]+$/.test(t) && !names.has(t) && !isNumberedName(t, names) && !COPYRIGHT_LINE.test(t));
 }
 
 /** كتلة fr في 404.html: من وسم فتحها إلى الكتلة التالية أو نهاية القسم. */
@@ -176,6 +184,7 @@ export function checkFrText(ctx) {
   // الحرّاس الإيجابية
   if (ctx.pages.length !== ctx.distFrCount) problems.push(`فُحصت ${ctx.pages.length} صفحة /fr/ من ${ctx.distFrCount} في dist`);
   if (ctx.pages.length < MIN_FR_PAGES) problems.push(`${ctx.pages.length} صفحة /fr/ فقط (الحدّ الأدنى ${MIN_FR_PAGES}) — الحارس صار فارغاً`);
+  if (listed < MIN_FR_LISTED) problems.push(`${listed} صفحة /fr/ معلَنة فقط (الحدّ الأدنى ${MIN_FR_LISTED}) — الفحص (ب) صار فارغاً`);
   if (listed < ctx.sitemapFr) problems.push(`فُحصت ${listed} صفحة /fr/ معلَنة و${ctx.sitemapFr} في sitemap.xml`);
   if (footers < ctx.pages.length) problems.push(`سطر الحقوق في ${footers} صفحة /fr/ من ${ctx.pages.length} — حارس التذييل صار فارغاً`);
   return { problems, warnings, stats: { pages: ctx.pages.length, listed, blocks: blocksSeen, foreign, footers } };
@@ -203,7 +212,7 @@ export function loadFrContext(root, dist) {
   const nfFile = path.join(dist, '404.html');
   const unlistedSrc = readLf(path.join(root, 'src/i18n/unlisted.ts'));
   const unlisted = [...unlistedSrc.matchAll(/\{\s*path:\s*'([^']+)',\s*noindex:\s*(true|false)/g)].map((m) => ({ path: m[1], noindex: m[2] === 'true' }));
-  const names = new Set(FR_NAMES);
+  const names = new Set([...FR_NAMES, ...FR_INVARIANT]);
   for (const dir of ['src/content/attractions', 'src/content/dining', 'src/content/stay']) {
     for (const f of readdirSync(path.join(root, dir)).filter((n) => n.endsWith('.md'))) {
       const head = /^---\n([\s\S]*?)\n---/.exec(readLf(path.join(root, dir, f)))?.[1] ?? '';

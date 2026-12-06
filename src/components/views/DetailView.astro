@@ -120,7 +120,7 @@ const backLabel = isLeisure ? t('det.allLeisure') : t('det.allSights');
 const siteUrl = 'https://visit-alahsa.com';
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const DAY_NAME: Record<string, string> = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' };
-const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : '/en/';
+const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : fr ? '/fr/' : '/en/';
 // اسم المنطقة في السكيما بلغة الصفحة — الروسية من معجم ru-translation حرفياً
 // (مدخل «Al-Ahsa» = Аль-Ахса)؛ والألمانية تبقى لاتينية بحكم سياسة أعلامها؛
 // والأوردية من معجم ur-translation حرفياً (مفتاح المدخل «Al-Ahsa»).

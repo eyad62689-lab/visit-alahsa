@@ -18,17 +18,21 @@ import { brandName } from '../lib/schema';
 import type { Lang } from '../i18n/ui';
 
 const alt = { ar: '/', en: '/en/' };
-const HOME: Record<Lang, string> = { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/en/', fr: '/en/' }; // fr: falls back to English until its batch lands (becomes '/fr/' with src/pages/fr/index.astro; check-links fails on an unbuilt target)
+const HOME: Record<Lang, string> = { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/en/', fr: '/fr/' };
 const LIST: Record<Lang, string> = { ar: '/معالم/', en: '/en/attractions/', zh: '/zh/attractions/', de: '/de/attractions/', ru: '/ru/attractions/', ur: '/ur/attractions/', tr: '/tr/attractions/', fr: '/fr/attractions/' };
+// fr: written by fr-translation/output/phase-2/apply-phase-2.mjs from its final.json
+// @fr-apply:begin not-found
+const FR_404 = { title: "Page introuvable", heading: "Vous semblez avoir quitté le chemin de l’oasis", text: "La page que vous cherchez n’existe pas ou a été déplacée. Essayez l’une de ces rubriques :" };
+// @fr-apply:end not-found
 const EN_LINE = 'This page doesn’t exist or has moved. Try the home page or the attractions below.';
 const blocks = LANGS.map((l) => {
   const t = useTranslations(l);
   return {
     lang: l, code: LANG_META[l].code, dir: LANG_META[l].dir,
     home: HOME[l], list: LIST[l], homeLabel: t('crumb.home'), listLabel: t('nav.attractions'),
-    title: `${l === 'ar' ? 'الصفحة غير موجودة' : l === 'en' ? 'Page not found' : l === 'ur' ? 'صفحہ نہیں ملا' : l === 'tr' ? 'Sayfa bulunamadı' : '404'} ${titleSep(l)} ${brandName(l)}`,
-    heading: l === 'ar' ? 'يبدو أنّك خرجت عن مسار الواحة' : l === 'en' ? 'Looks like you wandered off the oasis trail' : l === 'ur' ? 'لگتا ہے آپ نخلستان کے راستے سے بھٹک گئے ہیں' : l === 'tr' ? 'Vahada yolunuzu şaşırmış gibisiniz' : null,
-    text: l === 'ar' ? 'الصفحة التي تبحث عنها غير موجودة أو انتقلت. جرّب أحد هذه الأبواب:' : l === 'en' ? EN_LINE : l === 'ur' ? 'یہ صفحہ موجود نہیں یا کہیں اور منتقل ہو گیا ہے۔ نیچے سے صفحہ اول یا سیاحتی مقامات پر جائیں۔' : l === 'tr' ? 'Aradığınız sayfa yok ya da taşınmış. Aşağıdan ana sayfaya ya da gezilecek yerlere geçebilirsiniz.' : null,
+    title: `${l === 'ar' ? 'الصفحة غير موجودة' : l === 'en' ? 'Page not found' : l === 'ur' ? 'صفحہ نہیں ملا' : l === 'tr' ? 'Sayfa bulunamadı' : l === 'fr' ? FR_404.title : '404'} ${titleSep(l)} ${brandName(l)}`,
+    heading: l === 'ar' ? 'يبدو أنّك خرجت عن مسار الواحة' : l === 'en' ? 'Looks like you wandered off the oasis trail' : l === 'ur' ? 'لگتا ہے آپ نخلستان کے راستے سے بھٹک گئے ہیں' : l === 'tr' ? 'Vahada yolunuzu şaşırmış gibisiniz' : l === 'fr' ? FR_404.heading : null,
+    text: l === 'ar' ? 'الصفحة التي تبحث عنها غير موجودة أو انتقلت. جرّب أحد هذه الأبواب:' : l === 'en' ? EN_LINE : l === 'ur' ? 'یہ صفحہ موجود نہیں یا کہیں اور منتقل ہو گیا ہے۔ نیچے سے صفحہ اول یا سیاحتی مقامات پر جائیں۔' : l === 'tr' ? 'Aradığınız sayfa yok ya da taşınmış. Aşağıdan ana sayfaya ya da gezilecek yerlere geçebilirsiniz.' : l === 'fr' ? FR_404.text : null,
     // العربية والإنجليزية ظاهرتان بلا JS (السلوك السابق)؛ البقية تُكشف بالسكربت
     initiallyHidden: l !== 'ar' && l !== 'en',
   };

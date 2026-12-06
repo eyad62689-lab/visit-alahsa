@@ -6,7 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
-import { LEGAL_SECTIONS_AR, LEGAL_SECTIONS_EN, LEGAL_SECTIONS_RU, LEGAL_SECTIONS_DE, LEGAL_SECTIONS_ZH, LEGAL_SECTIONS_UR, LEGAL_SECTIONS_TR } from '../../data/legal';
+import { LEGAL_SECTIONS_AR, LEGAL_SECTIONS_EN, LEGAL_SECTIONS_RU, LEGAL_SECTIONS_DE, LEGAL_SECTIONS_ZH, LEGAL_SECTIONS_UR, LEGAL_SECTIONS_TR, LEGAL_SECTIONS_FR } from '../../data/legal';
 import { localize, titleSep, useTranslations, altHref, type AltLinks } from '../../i18n/utils';
 import { breadcrumb } from '../../lib/schema';
 import type { Lang } from '../../i18n/ui';
@@ -139,9 +139,30 @@ const C = localize(lang, {
     contactPre: "Bu politikalarla ilgili tüm sorularınız, kişisel verilerinize ilişkin haklarınızı kullanma talebiniz ya da bir hak ihlali veya kurallara aykırı bir bağlantı bildiriminiz için sitenin resmî e-posta adresi üzerinden bize ulaşmanızdan memnuniyet duyarız: ",
     copyright: "© 2026 Visit Al-Ahsa. Tüm hakları saklıdır. | visit-alahsa.com",
   },
+  // @fr-apply:begin legal-view
+  fr: {
+    title: "Politiques et conditions légales",
+    updated: "Dernière mise à jour : 10 juillet 2026",
+    introH: "Introduction générale",
+    intro: [
+      "Bienvenue sur le site Visit Al-Ahsa (visit-alahsa.com), portail numérique indépendant qui fait connaître l’oasis d’Al-Ahsa, son patrimoine, sa nature, sa culture et ses événements. Le présent document définit l’ensemble des politiques et conditions légales qui encadrent votre utilisation du site ainsi que des contenus et services qu’il propose, conformément à la réglementation en vigueur dans le royaume d’Arabie saoudite, notamment la loi sur la protection des données personnelles, promulguée par le décret royal n° M/19 du 9/2/1443 de l’hégire (correspondant au 16 septembre 2021), et son règlement d’application.",
+      "En utilisant ce site ou en consultant l’une de ses pages, vous reconnaissez avoir lu et compris les présentes politiques et conditions, et avoir accepté de vous y conformer. Si vous n’acceptez pas l’une de leurs dispositions, nous vous prions de cesser d’utiliser le site.",
+      "Le site se réserve le droit de modifier ou de mettre à jour ces politiques à tout moment, sans préavis, et la poursuite de votre utilisation du site après la publication d’une modification vaut acceptation tacite de celle-ci. Nous vous conseillons donc de consulter cette page régulièrement. La date de la dernière mise à jour sera toujours indiquée en haut du document.",
+    ],
+    sections: LEGAL_SECTIONS_FR,
+    closingH: "Dispositions finales et contact",
+    closing: [
+      "Le présent document, composé de six parties, constitue l’intégralité des politiques et conditions qui régissent l’utilisation du site Visit Al-Ahsa. Si une autorité compétente prononce la nullité de l’une de ses dispositions ou la déclare inapplicable, les autres dispositions conservent leur validité et leur effet.",
+    ],
+    contactPre: "Pour toute question relative à ces politiques, pour exercer vos droits relatifs à vos données personnelles ou pour signaler une atteinte à des droits ou un lien non conforme, nous serons heureux de recevoir votre message à l’adresse e-mail officielle du site : ",
+    copyright: "© 2026 Visit Al-Ahsa. Tous droits réservés. | visit-alahsa.com",
+  },
+  // @fr-apply:end legal-view
 });
 
 const email = 'info@visit-alahsa.com';
+// French puts a no-break space before the colon after the section number
+const nColon = lang === 'fr' ? '\u00a0:' : ':';
 // وصف الصفحة بلغاتها — zh/de/ru من خطوطها (المرحلة هـ)
 const SEO_DESC: Partial<Record<Lang, string>> = {
   ar: 'السياسات والشروط القانونية لموقع زوروا الأحساء: سياسة الخصوصية، شروط الاستخدام، إخلاء المسؤولية، ملفات تعريف الارتباط، حقوق الملكية الفكرية، والروابط الخارجية.',
@@ -151,6 +172,7 @@ const SEO_DESC: Partial<Record<Lang, string>> = {
   ru: "Правила и условия использования сайта «Аль-Ахса»: политика конфиденциальности, условия использования, отказ от ответственности, политика использования файлов cookie, политика интеллектуальной собственности и политика внешних ссылок.",
   ur: "Visit Al-Ahsa کی پالیسیاں اور قانونی شرائط: رازداری کی پالیسی، استعمال کی شرائط، ذمہ داری سے دستبرداری، کوکیز کی پالیسی، دانشورانہ ملکیت کے حقوق اور بیرونی لنکس۔",
   tr: "Visit Al-Ahsa'nın politikaları ve yasal koşulları: gizlilik politikası, kullanım koşulları, sorumluluk reddi, çerezler, fikrî mülkiyet ve dış bağlantılar.",
+  fr: "Visit Al-Ahsa : politique de confidentialité, conditions d’utilisation, clause de non-responsabilité, cookies, propriété intellectuelle et liens externes.",
 };
 const seoDesc = SEO_DESC[lang] ?? SEO_DESC.en!;
 // عنوان التبويب العربي والإنجليزي بعناوين أقسامه المعروضة (العربي: الخصوصية وشروط الاستخدام؛ الإنجليزي: الخصوصية وشروط الاستخدام وملفات الارتباط)؛ اللغات الأخرى: العنوان نفسه.
@@ -181,7 +203,7 @@ const jsonLd = [
 
       {C.sections.map((s, i) => (
         <section class="lg-sec" id={`sec-${i}`}>
-          <h2 class="lg-h2"><span class="lg-n">{s.n}:</span> {s.h}</h2>
+          <h2 class="lg-h2"><span class="lg-n">{s.n}{nColon}</span> {s.h}</h2>
           {s.lead && <p class="lg-p lg-lead">{s.lead}</p>}
           {s.subs.map((sub) => (
             <div class="lg-sub">

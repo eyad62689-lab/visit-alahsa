@@ -30,6 +30,10 @@ title_tr: "Zanaatkârlar Çarşısı"
 summary_tr: "Tarihî Hüfuf'un kalbinde bir çarşı; zanaatkârları, dükkânlarını ve bir el sanatları akademisini bir araya getirir. Çarşı, El-Ahsa Belediyesinin gözetimindedir."
 body_tr: "Hüfuf'un tarihî merkezinde Zanaatkârlar Çarşısı bulunur. Çarşı, el sanatlarını ve halk sanatlarını desteklemek amacıyla Mart 2020'de açıldı. 12.000 metrekareden fazla bir alana yayılan çarşıda zanaatkârlar için 112 dükkân, açık bir avlu, geleneksel bir kahvehane, bir tandır fırını ve bir etkinlik meydanı vardır. Çarşıda ayrıca deneyimli ustaların mesleklerini yeni kuşaklara öğrettiği bir akademi bulunur. Akademinin bu görevi, El-Ahsa'nın UNESCO Yaratıcı Şehirler Ağı'na katılımıyla yakından bağlantılıdır. Çarşı, Hüfuf'un tarihî şehir merkezini geliştirme projeleri kapsamında kuruldu; çarşıyı El-Ahsa Belediyesi yönetir."
 area_tr: "Hüfuf — tarihî şehir merkezi"
+# @fr-apply:begin card
+title_fr: "Souk des artisans"
+summary_fr: "Un souk au cœur du centre historique d’Al-Hofuf qui réunit les artisans, leurs boutiques et une académie de formation aux métiers artisanaux, sous la supervision de la municipalité d’Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "سوق-الحرفيين"
 slug_en: "craftsmen-souq"
 category: market

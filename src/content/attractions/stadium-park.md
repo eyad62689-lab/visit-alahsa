@@ -25,6 +25,10 @@ body_ur: "ہفوف میں کھیلوں کے اسٹیڈیم کے پہلو میں 
 title_tr: "Spor Stadyumu Parkı"
 summary_tr: "Hüfuf'ta spor stadyumunun yanındaki halka açık park."
 body_tr: "Hüfuf'ta spor stadyumunun yanında halka açık bir park bulunur."
+# @fr-apply:begin card
+title_fr: "Parc du Stade"
+summary_fr: "Un parc public à côté du stade, à Al-Hofuf."
+# @fr-apply:end card
 slug_ar: "حديقة-الاستاد-الرياضي"
 slug_en: "stadium-park"
 category: parks

@@ -30,6 +30,10 @@ title_tr: "Kanzan Macera Parkı (Eş-Şube)"
 summary_tr: "El-Ahsa Belediyesinin Eş-Şube/Kanzan dağ kütlesinde inşa etmekte olduğu dağ parkı; dağ kaydırakları, asma köprüler ve şelaleler."
 body_tr: "Vahanın kuzeydoğusunda Cebel eş-Şube kütlesi uzanır; tarihî adı Kanzan'dır. El-Ahsa Belediyesi, bu kütlede dinlenme ve eğlence amaçlı büyük bir dağ parkını aşamalar hâlinde inşa ediyor. Projenin resmî adı Cebel eş-Şube Parkı'dır. Parkın üst bölümü 2022'nin sonlarında kısmen hizmete girdi. Bu bölümde dağ kaydırağı alanları, yaklaşık 1.100 metre uzunluğunda yapay şelaleler, üç ahşap asma köprü, zipline hattı, çocuk oyun alanları ve yürüyüş yolları var. Proje kapsamında ayrıca üç istasyonlu, 1.500 metrelik bir teleferik ile iki göl duyuruldu. Projenin kalan inşaat aşamaları sürüyor; parkın tamamen hizmete girmesi henüz teyit edilmedi."
 area_tr: "Cebel eş-Şube — vahanın kuzeydoğusu"
+# @fr-apply:begin card
+title_fr: "Parc de la montagne Kanzan (Al-Shu’bah)"
+summary_fr: "Le parc de montagne que la municipalité d’Al-Ahsa aménage sur le massif d’Al-Shu’bah/Kanzan : glisse en montagne, ponts suspendus et cascades."
+# @fr-apply:end card
 slug_ar: "منتزه-جبل-كنزان"
 slug_en: "kanzan-park"
 category: nature

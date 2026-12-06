@@ -30,6 +30,10 @@ title_tr: "Ayn en-Necm Parkı"
 summary_tr: "Müberrez'in batısında, tarihî Ayn en-Necm'in çevresindeki park; bu pınar, El-Ahsa'nın şifalı kükürtlü pınarlarının en ünlüsüdür."
 body_tr: "Müberrez'in batısında Ayn en-Necm Parkı bulunur. Bu halka açık parkı El-Ahsa Belediyesi, tarihî Ayn en-Necm'in çevresine kurdu. Ayn en-Necm, El-Ahsa'nın en ünlü sıcak kükürtlü pınarlarından biridir. Pınar, şifalı suları için eski zamanlardan beri aranmıştır; Suudi Arabistan'ın şifa ve sağlıklı yaşama yönelik ilk turistik yeri olarak da tanımlanır. Pınarın kendine özgü yarı oval kubbeli yapıları Hicri 1115 (1703) yılında inşa edildi. Pınar, bölgenin tarihiyle iç içedir: 1799'da El-Ahsa halkı pınarın yanında, daha sonra imamlık makamına gelen Suud bin Abdülaziz'e biat etti; Kral Abdülaziz de Hicri 1367 (1948) yılında pınarın sularından yararlanmaya geldi. Yeniden geliştirilmesinin ardından park, 2015'in ortasında ziyaretçilerini yeşilliğiyle ve sakin aile oturma alanlarıyla karşıladı. Parkı bugün El-Ahsa Belediyesi yönetiyor."
 area_tr: "Müberrez'in batısı — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Parc Ain Najm"
+summary_fr: "Un parc autour d’Ain Najm, source historique située à l’ouest d’Al-Mubarraz et la plus célèbre des sources sulfureuses thérapeutiques d’Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "حديقة-عين-النجم"
 slug_en: "najm-park"
 category: parks

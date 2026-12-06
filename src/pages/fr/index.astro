@@ -1,0 +1,7 @@
+---
+// French home (fr-FR), the chapters view: its copy comes from the French pipeline (home-copy.ts, home-chapters.ts),
+// written by fr-translation/output/phase-2/apply-phase-2.mjs
+import HomeChaptersView from '../../components/views/HomeChaptersView.astro';
+const alt = { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/tr/', fr: '/fr/' };
+---
+<HomeChaptersView lang="fr" alt={alt} />

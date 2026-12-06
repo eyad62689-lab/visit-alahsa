@@ -30,6 +30,10 @@ title_tr: "Cebel el-Erba"
 summary_tr: "Hüfuf'un güneydoğusunda birbirine bitişik dört konik tepe; kamp ve çöl gezileri için gözde bir yer."
 body_tr: "Hüfuf'un yaklaşık 22 kilometre güneydoğusunda, Selva ve Katar yönüne giden yolun üzerinde Cebel el-Erba'nın tepeleri yükselir. Tepeler, kırmızımsı tortul kayadan oluşan, birbirine bitişik dört konik oluşumdur. Bunların bir zamanlar tek bir tepe olduğu, aşınmayla dört parçaya ayrıldığı düşünülür. Dağın adı da buradan gelir: “El-Erba”, Arapçada “dörtler” demektir. Et-Taraf kasabası dağın yaklaşık altı kilometre kuzeyindedir. Dağ, El-Ahsa'nın güneyinde kamp, çöl gezisi ve yürüyüş için en bilinen yerlerden biridir. El-Ahsa Belediyesi, Cebel el-Erba yolunu iyileştirecek ve dağa ulaşımı kolaylaştıracak bir proje başlattı."
 area_tr: "Hüfuf'un güneydoğusu — Et-Taraf yakınları"
+# @fr-apply:begin card
+title_fr: "Montagne Al-Arba"
+summary_fr: "Quatre collines coniques côte à côte, au sud-est d’Al-Hofuf ; une destination connue pour le camping et les sorties dans le désert."
+# @fr-apply:end card
 slug_ar: "جبل-الأربع"
 slug_en: "arbaa"
 category: nature

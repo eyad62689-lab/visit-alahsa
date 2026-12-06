@@ -30,6 +30,10 @@ title_tr: "El-Musa Parkı"
 summary_tr: "Müberrez'in El-Faysal mahallesinde bir aile parkı, “Birlikte Oynuyoruz” girişiminin parçası; parkta kapsayıcı oyun ekipmanları engelli çocukları akranlarıyla buluşturuyor."
 body_tr: "Müberrez'in El-Faysal mahallesinde El-Musa Parkı yer alır. Park, 2019'un kasım ayı sonlarında “Birlikte Oynuyoruz” (Nalaab Ma'an) girişiminin ikinci parkı olarak açıldı. Girişim, El-Muheydib Toplum Hizmeti ile El-Musa Uzmanlık Hastanesi arasında toplumsal bir ortaklıktır. Park, o dönemde Suudi Arabistan'da nadir görülen basit bir fikirden doğdu: engelli çocukların ve akranlarının yan yana oynayabilmesi için özel olarak tasarlanmış oyun ekipmanları. Böylece kapsayıcılık, çocuklara öğretilen bir şey olmaktan çıkıp onların yaşadığı bir şeye dönüşür. Park, yaklaşık 2.200 metrekarelik bir alana yayılır ve on ikiden fazla özel kapsayıcı oyun ünitesi barındırır. Girişimin ilk parkı ise bundan önce El-Huber'de açılmıştı."
 area_tr: "El-Faysal mahallesi — Müberrez"
+# @fr-apply:begin card
+title_fr: "Parc Al-Moosa"
+summary_fr: "Un parc familial du quartier Al-Faisal, à Al-Mubarraz, qui fait partie de l’initiative « Jouons ensemble », avec des jeux inclusifs où les enfants en situation de handicap jouent aux côtés de leurs camarades."
+# @fr-apply:end card
 slug_ar: "حديقة-الموسى"
 slug_en: "musa-park"
 category: parks
