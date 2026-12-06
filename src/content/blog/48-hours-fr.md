@@ -1,7 +1,7 @@
 ---
 title: "48 heures à Al-Ahsa : programme de deux jours au rythme de l’oasis"
 seoTitle: "48 heures à Al-Ahsa : deux jours au rythme de l’oasis"
-description: "Un plan pratique pour deux jours à Al-Ahsa : une journée pour le cœur patrimonial d’Al-Hofuf, une autre pour l’oasis, son eau et sa côte, avec des étapes calées sur le rythme de la journée et des liens vers la page de chaque site."
+description: "Un plan pratique pour deux jours à Al-Ahsa : une journée pour le cœur patrimonial d’Al-Hofuf, une autre pour l’oasis, son eau et sa côte, avec des étapes calées sur le rythme de la journée et des liens vers la page de chaque lieu."
 seoDescription: "Deux jours à Al-Ahsa : une journée pour le cœur patrimonial d’Al-Hofuf, une autre pour l’oasis, son eau et sa côte, au rythme de la journée."
 lang: fr
 key: 48-hours-itinerary
@@ -31,7 +31,7 @@ Commencez par le [Qasr Ibrahim](/fr/attractions/qasr-ibrahim/), au centre d’Al
 
 ### En milieu de matinée : le quartier Al-Koot et la mémoire de la ville
 
-Tout près du fort se trouve le quartier historique Al-Koot, où s’élève [Bayt Al-Bay’ah](/fr/attractions/baiah/), la maison de la famille Al-Mulla construite par le cadi d’Al-Ahsa, le cheikh Abdulrahman bin Omar Al-Mulla, en 1203 de l’hégire (1788). C’est là que les habitants d’Al-Ahsa ont prêté allégeance au roi Abdulaziz en 1913, rejoignant ainsi l’État saoudien ; la maison est aujourd’hui un musée. Le vendredi, elle ouvre de 13 h à 17 h, reportez donc sa visite à l’après-midi. Continuez ensuite vers l’est jusqu’à l’[école Amiriah](/fr/attractions/ameeriah/), première école publique d’enseignement formel d’Al-Ahsa (1937), dont le bâtiment historique est aujourd’hui une maison de la culture ; elle est actuellement fermée de façon temporaire.
+Tout près du fort se trouve le quartier historique Al-Koot, où s’élève [Bayt Al-Bay’ah](/fr/attractions/baiah/), la maison de la famille Al-Mulla construite par le cadi d’Al-Ahsa, le cheikh Abdulrahman bin Omar Al-Mulla, en 1203 de l’hégire (1788). C’est là que les habitants d’Al-Ahsa ont prêté allégeance au roi Abdulaziz en 1913, rejoignant ainsi l’État saoudien ; la maison est aujourd’hui un musée. Le vendredi, elle ouvre de 13 h à 17 h ; reportez donc sa visite à l’après-midi. Continuez ensuite vers l’est jusqu’à l’[école Amiriah](/fr/attractions/ameeriah/), première école publique d’enseignement formel d’Al-Ahsa (1937), dont le bâtiment historique est aujourd’hui une maison de la culture ; elle est actuellement fermée de façon temporaire.
 
 ### Le soir : le souk Al-Qaisariyah
 
@@ -41,7 +41,7 @@ Terminez votre première journée au [souk Al-Qaisariyah](/fr/attractions/qaisar
 
 ### Le matin : le Jabal Al-Qarah et Dougha Al-Gharash
 
-Rendez-vous à l’est d’Al-Hofuf, au [Jabal Al-Qarah](/fr/attractions/jabal-al-qarah/), ou montagne Al-Qarah, merveille géologique au cœur de l’oasis dont le temps a sculpté les grottes, fraîches en été et douces en hiver. Au pied de la montagne, dans le village d’Al-Qarah, arrêtez-vous à [Dougha Al-Gharash](/fr/attractions/duqat-algharash/), l’atelier de poterie traditionnel transmis de génération en génération au sein de la famille Al-Gharash, l’un des lieux les plus connus d’Arabie saoudite pour cet artisanat.
+Rendez-vous à l’est d’Al-Hofuf, au [Jabal Al-Qarah](/fr/attractions/jabal-al-qarah/), ou montagne Al-Qarah, merveille géologique au cœur de l’oasis dont le temps a sculpté les grottes, fraîches en été et douces en hiver. Au pied de la montagne, dans le village d’Al-Qarah, arrêtez-vous à [Dougha Al-Gharash](/fr/attractions/duqat-algharash/), l’atelier de poterie traditionnel que la famille Al-Gharash s’est transmis de génération en génération et qui compte parmi les lieux les plus connus d’Arabie saoudite pour cet artisanat.
 
 ### En milieu de matinée : la mosquée Jawatha
 
@@ -57,7 +57,7 @@ Terminez votre voyage sur la côte du golfe Arabique, à l’est d’Al-Ahsa, à
 
 ## Conseils pratiques
 
-- **Organisez votre itinéraire avant de partir** : ajoutez les étapes à [Mes lieux enregistrés](/en/plan/) depuis la page de chaque site, et obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps.
+- **Organisez votre itinéraire avant de partir** : ajoutez les étapes à [Mes lieux enregistrés](/en/plan/) depuis la page de chaque lieu, et obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps.
 - **Sans voiture ?** La page [Accès et déplacements](/fr/getting-around/) réunit les bus, les taxis, les applications de transport et la location de voitures.
-- **Aidez-vous de la carte** : la [carte des sites](/en/map/) montre toutes les étapes à leur emplacement et vous aide à décider de l’ordre de votre journée.
+- **Aidez-vous de la carte** : la [carte des lieux](/en/map/) montre toutes les étapes à leur emplacement et vous aide à décider de l’ordre de votre journée.
 - **Première fois à Al-Ahsa ?** La page [Préparer votre voyage](/en/plan-your-trip/) réunit pour vous l’essentiel pour venir et circuler sur place.

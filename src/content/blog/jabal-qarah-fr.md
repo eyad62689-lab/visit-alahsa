@@ -45,9 +45,9 @@ Le meilleur moment pour monter : **en journée**. Quant aux grottes elles-même
 
 ## Côté pratique
 
-- **Emplacement :** à l’est d’Al-Hofuf, au village d’Al-Qarah ; la [page du lieu](/fr/attractions/jabal-al-qarah/) donne le lien vers la carte et les coordonnées.
-- **Horaires et tarifs :** sur la [page du lieu](/fr/attractions/jabal-al-qarah/) ; les billets sont vendus via « Terre des civilisations » et incluent l’expérience des grottes. Les horaires varient selon les saisons et les fêtes, et les canaux officiels font foi.
-- **Dans votre itinéraire :** la montagne figure en tête du [programme d’une journée](/fr/blog/one-day-in-al-ahsa/) et ouvre la deuxième journée du [programme de deux jours](/fr/blog/48-hours-in-al-ahsa/). Planifiez vos étapes avec la [carte des sites](/en/map/) et l’outil [Mes lieux enregistrés](/en/plan/).
+- **Emplacement :** à l’est d’Al-Hofuf, au village d’Al-Qarah ; la [page du lieu](/fr/attractions/jabal-al-qarah/) donne le lien vers la carte et les coordonnées.
+- **Horaires et tarifs :** sur la [page du lieu](/fr/attractions/jabal-al-qarah/) ; les billets sont vendus via « Terre des civilisations » et incluent l’expérience des grottes. Les horaires varient selon les saisons et les fêtes, et les canaux officiels font foi.
+- **Dans votre itinéraire :** la montagne figure en tête du [programme d’une journée](/fr/blog/one-day-in-al-ahsa/) et ouvre la deuxième journée du [programme de deux jours](/fr/blog/48-hours-in-al-ahsa/). Planifiez vos étapes avec la [carte des lieux](/en/map/) et l’outil [Mes lieux enregistrés](/en/plan/).
 
 ## En bref
 

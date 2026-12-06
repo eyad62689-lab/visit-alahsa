@@ -37,11 +37,11 @@ Al-Ahsa ne rivalise ni avec les tours de Riyad ni avec les rochers sculptés d�
 
 ## Côté pratique
 
-- **Temps nécessaire :** l’essentiel tient en [une journée bien remplie](/fr/blog/one-day-in-al-ahsa/) ; pour l’ensemble (le cœur patrimonial avec l’eau, les fermes et la côte), comptez [deux jours](/fr/blog/48-hours-in-al-ahsa/).
-- **Déplacements :** la voiture est la solution la plus pratique ; planifiez vos étapes avec la [carte des sites](/en/map/) et l’outil [Mes lieux enregistrés](/en/plan/).
-- **Face à la chaleur :** l’été est chaud, mais les grottes du Jabal Al-Qarah restent fraîches à l’intérieur ; réservez les étapes en plein air pour le matin et le coucher du soleil, et le souk pour le soir.
-- **Horaires et tarifs :** ils varient selon les saisons et les fêtes ; les informations vérifiées figurent sur la page de chaque site, et les canaux officiels font foi.
-- **Où manger :** le guide [Restaurants et cafés](/fr/restaurants-cafes/) et la page [Cuisine d’Al-Ahsa](/fr/food/) font le tour de la gastronomie locale, des dattes de l’oasis et du célèbre citron vert d’Al-Ahsa jusqu’aux plats traditionnels.
+- **Temps nécessaire :** l’essentiel tient en [une journée bien remplie](/fr/blog/one-day-in-al-ahsa/) ; pour l’ensemble (le cœur patrimonial avec l’eau, les fermes et la côte), comptez [deux jours](/fr/blog/48-hours-in-al-ahsa/).
+- **Déplacements :** la voiture est la solution la plus pratique ; planifiez vos étapes avec la [carte des lieux](/en/map/) et l’outil [Mes lieux enregistrés](/en/plan/).
+- **Face à la chaleur :** l’été est chaud, mais les grottes du Jabal Al-Qarah restent fraîches à l’intérieur ; réservez les étapes en plein air pour le matin et le coucher du soleil, et le souk pour le soir.
+- **Horaires et tarifs :** ils varient selon les saisons et les fêtes ; les informations vérifiées figurent sur la page de chaque site, et les canaux officiels font foi.
+- **Où manger :** le guide [Restaurants et cafés](/fr/restaurants-cafes/) et la page [Cuisine d’Al-Ahsa](/fr/food/) font le tour de la gastronomie locale, des dattes de l’oasis et du célèbre citron vert d’Al-Ahsa jusqu’aux plats traditionnels.
 
 ## En bref
 

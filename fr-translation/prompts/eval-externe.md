@@ -23,7 +23,12 @@ Consignes de la commande (à ne pas compter comme des fautes) :
 - les textes juridiques suivent l'original saoudien, sans terminologie propre au droit d'un pays francophone (RGPD, CNIL, « traceurs », « mentions légales ») ;
 - « lieu » (et non « site ») désigne un lieu touristique là où « site » se lirait « site web » (« Mes lieux enregistrés », « Enregistrer ce lieu ») ;
 - la phrase « Le vendredi, prévoyez votre visite en soirée. », ajoutée là où le texte conseille le matin pour le souk Al-Qaisariyah, est une consigne éditoriale du propriétaire du site (le souk n'ouvre que le soir le vendredi) : ce n'est pas un ajout fautif ;
-- les contraintes de longueur ne valent que pour les champs nommés plus haut ; la description d'une fiche ne reprend que des phrases de son paragraphe-réponse, les horaires restant dans la fiche de visite.
+- les contraintes de longueur ne valent que pour les champs nommés plus haut ; la description d'une fiche ne reprend que des phrases de son paragraphe-réponse, les horaires restant dans la fiche de visite ;
+- dans les articles du blog, les vers et formules arabes cités restent volontairement en arabe (balise `<span lang="ar" dir="rtl">`), suivis de leur traduction française en italique : ce n'est pas un défaut de localisation ;
+- dans les listes de sources, le titre d'un ouvrage non arabe reste dans sa langue d'origine, avec sa ponctuation d'origine ; le titre d'un ouvrage arabe est traduit et suivi de « (en arabe) » ;
+- les dates de l'hégire s'écrivent « en 1238 de l'hégire (1822) » ;
+- « lomi » rend « اللومي » et « citron vert » rend « الليمون », « Hasawi » rend « الحساوي » et « d'Al-Ahsa » rend « الأحسائي » : la traduction suit la graphie de l'original ;
+- les champs `fm.seoTitle` et `fm.seoDescription`, sans équivalent arabe, sont des condensés voulus du titre et de la description.
 
 Pour CHAQUE page ci-dessous, notez la traduction sur 10 pour chacun des six critères, puis donnez une note finale sur 10 pour la page :
 1. Exactitude et fidélité à l'original arabe (ni ajout, ni omission, ni contresens)

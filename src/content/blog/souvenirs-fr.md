@@ -38,8 +38,8 @@ La visite complète de l’artisanat (où il se fabrique et comment le voir à l
 ## Où acheter
 
 - Le [souk Al-Qaisariyah](/fr/attractions/qaisariyah/), cœur du commerce traditionnel depuis plus de deux siècles : bishts, vannerie, dattes, café et épices. La visite est gratuite, et le meilleur moment pour y aller est le soir.
-- Le [souk des artisans](/fr/attractions/craftsmen-souq/) : 112 boutiques tenues par les artisans eux-mêmes, dans le centre historique d’Al-Hofuf, avec un café populaire et une boulangerie au tannour (four traditionnel).
-- [Dougha Al-Gharash](/fr/attractions/duqat-algharash/) : la poterie à la source, près du Jabal Al-Qarah.
+- Le [souk des artisans](/fr/attractions/craftsmen-souq/) : 112 boutiques tenues par les artisans eux-mêmes, dans le centre historique d’Al-Hofuf, avec un café populaire et une boulangerie au tannour (four traditionnel).
+- [Dougha Al-Gharash](/fr/attractions/duqat-algharash/) : la poterie à la source, près du Jabal Al-Qarah.
 
 ## Terminez votre journée par les achats
 
