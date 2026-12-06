@@ -52,7 +52,7 @@ featured: false
 heroImage: /img/taraf-zoo
 order: 65
 practical:
-  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_de: "Öffnungszeiten", value_de: "Täglich 15:30–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_zh: "开放时间", value_zh: "每日 15:30–22:30", label_de: "Öffnungszeiten", value_de: "Täglich 15:30–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.366635, lng: 49.722483 }
 mapUrl: "https://maps.app.goo.gl/LQqCFeu7UHmaMpLn8"
 ---

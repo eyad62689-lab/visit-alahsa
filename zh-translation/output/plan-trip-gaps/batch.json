@@ -1,0 +1,666 @@
+{
+  "batch": "plan-trip-gaps",
+  "lang": "zh",
+  "date": "2026-12-06",
+  "context": "Gaps found by an external review of /zh/: (1) 73 visit-card rows on 43 attraction pages carry Arabic and English but no Chinese, so those attractions drop out of the hours-and-fees table on /zh/plan-your-trip/; the rows are grouped here by identical source, one target per group. (2) The Land of Civilisations fee row lost the child price. (3) The itineraries section of the plan page exists in ar/en/de/ru and not in zh. (4) Qasr Ibrahim body leaves Al-Qubba Mosque unnamed.",
+  "rules": [
+    "Each practical item needs TWO strings: label_zh and value_zh. Reuse the published label for the same Arabic label wherever one exists (see published.labels).",
+    "Hours follow the published info-box format: 24-hour clock, en dash between times, 每日 for daily, weekday ranges as 周六–周四, \" · \" between day groups.",
+    "Translate what the source says and nothing more: no added advice, no invented facts, no softening of «call ahead».",
+    "Simplified Chinese, full-width punctuation, Western digits, a space between digits and CJK as in the published strings.",
+    "Proper names only from termbase; titles_zh lists the published name of every page touched."
+  ],
+  "published": {
+    "labels": {
+      "Hours": "开放时间",
+      "Fees": "门票",
+      "Current status": "现状"
+    },
+    "values": [
+      "每日 8:00–23:00",
+      "每日 16:00–24:00",
+      "每日 7:30–24:00（周日、周一 7:00 起；周五 14:30 起）",
+      "周六–周四 8:00–16:00 · 周五闭馆",
+      "周日–周四 9:00–18:00 · 周五 13:00–17:00 · 周六 9:00–13:00",
+      "免费",
+      "免费入场",
+      "开放的公共区域，免收门票",
+      "开放参观，请注意衣着端庄，尊重场所的神圣",
+      "成人 50 沙特里亚尔（SAR），一张门票同时涵盖文明之地和卡拉山",
+      "周日至周三 10 沙特里亚尔起，周四至周六 15 沙特里亚尔起，需提前预订"
+    ]
+  },
+  "titles_zh": {
+    "abdulrazaq-museum": {
+      "zh": "阿卜杜勒拉扎克·阿拉卜博物馆",
+      "en": "Abdulrazaq Al-Arab Museum"
+    },
+    "abubakr-mosque": {
+      "zh": "谢赫穆罕默德·本·阿比·伯克尔·穆拉清真寺",
+      "en": "Sheikh Muhammad bin Abi Bakr Al-Mulla Mosque"
+    },
+    "ahsa-house-museum": {
+      "zh": "哈萨民居博物馆",
+      "en": "Al-Ahsa House Museum"
+    },
+    "ahsa-museum": {
+      "zh": "哈萨博物馆",
+      "en": "Al-Ahsa Museum"
+    },
+    "ameeriah": {
+      "zh": "阿米里亚学校",
+      "en": "Amiriah School"
+    },
+    "arbaa": {
+      "zh": "阿尔巴山",
+      "en": "Al-Arba Mountain"
+    },
+    "baiah": {
+      "zh": "效忠之家",
+      "en": "Bayt Al-Bay'ah"
+    },
+    "bubakr-ribat": {
+      "zh": "阿比·伯克尔·穆拉家族里巴特",
+      "en": "Al Abi Bakr Al-Mulla Ribat"
+    },
+    "dar-alturath": {
+      "zh": "遗产之家",
+      "en": "Dar Al-Turath (Heritage House)"
+    },
+    "dhafar-museum": {
+      "zh": "萨利赫·阿卜杜勒拉蒂夫·扎法尔博物馆",
+      "en": "Saleh Al-Dhafar Museum"
+    },
+    "dibs": {
+      "zh": "迪布斯清真寺",
+      "en": "Al-Dibs Mosque"
+    },
+    "duqat-algharash": {
+      "zh": "加拉什家族杜加陶坊",
+      "en": "Dougha Al-Gharash Pottery"
+    },
+    "hubaish": {
+      "zh": "胡拜什清真寺",
+      "en": "Al-Hubaish Mosque"
+    },
+    "jabri-mosque": {
+      "zh": "贾布里清真寺",
+      "en": "Al-Jabri Mosque"
+    },
+    "jalaniyah": {
+      "zh": "贾拉尼亚清真寺",
+      "en": "Al-Jalaniyah Mosque"
+    },
+    "kanzan-park": {
+      "zh": "坎赞山公园（舒阿巴）",
+      "en": "Kanzan Adventure Park (Al-Shu'bah)"
+    },
+    "kanzan": {
+      "zh": "坎赞山",
+      "en": "Kanzan Mountain"
+    },
+    "khalifa-museum": {
+      "zh": "哈利法遗产博物馆",
+      "en": "Al-Khalifa Heritage Museum"
+    },
+    "khuzam": {
+      "zh": "胡扎姆宫",
+      "en": "Khuzam Palace"
+    },
+    "king-abdullah-park": {
+      "zh": "阿卜杜拉国王环境公园",
+      "en": "King Abdullah Environmental Park"
+    },
+    "koot-park": {
+      "zh": "库特公园",
+      "en": "Al-Koot Park"
+    },
+    "lemon-farm": {
+      "zh": "哈萨青柠农场",
+      "en": "Hasawi Lime Farm"
+    },
+    "muhairis": {
+      "zh": "穆海里斯宫",
+      "en": "Muhairis Palace"
+    },
+    "musa-park": {
+      "zh": "穆萨公园",
+      "en": "Al-Moosa Park"
+    },
+    "mushaqar": {
+      "zh": "穆沙卡尔公园",
+      "en": "Al-Shaibani / Al-Mushaqar Park"
+    },
+    "najim-museum": {
+      "zh": "瓦利德·纳吉姆博物馆",
+      "en": "Walid Al-Najim Museum"
+    },
+    "najm-park": {
+      "zh": "艾因奈杰姆公园",
+      "en": "Ain Najm Park"
+    },
+    "national-park": {
+      "zh": "哈萨国家公园",
+      "en": "Al-Ahsa National Park"
+    },
+    "qubba-mosque": {
+      "zh": "圆顶清真寺",
+      "en": "Al-Qubba Mosque"
+    },
+    "salwa-beach": {
+      "zh": "萨尔瓦海滩",
+      "en": "Salwa Beach"
+    },
+    "sawsan-gardens": {
+      "zh": "苏珊鸟园",
+      "en": "Al-Sawsan Bird Gardens"
+    },
+    "shaban": {
+      "zh": "沙巴安山",
+      "en": "Al-Shaban Mountain"
+    },
+    "stadium-park": {
+      "zh": "体育场公园",
+      "en": "Sports Stadium Park"
+    },
+    "strawberry-farm": {
+      "zh": "草莓农场",
+      "en": "Strawberry Farm"
+    },
+    "tahimiyah-e": {
+      "zh": "塔希米亚东清真寺",
+      "en": "Al-Tahimiyah East Mosque"
+    },
+    "tahimiyah-s": {
+      "zh": "塔希米亚西清真寺",
+      "en": "Al-Tahimiyah West Mosque"
+    },
+    "taraf-zoo": {
+      "zh": "塔拉夫动物园",
+      "en": "Al-Taraf Zoo"
+    },
+    "thulaim": {
+      "zh": "苏莱姆山",
+      "en": "Al-Thulaim Mountain"
+    },
+    "tuwaither": {
+      "zh": "阿布·胡赛斯山",
+      "en": "Abu Husais Mountain"
+    },
+    "umzurainiq": {
+      "zh": "乌姆·祖赖尼格清真寺",
+      "en": "Umm Zurainiq Mosque"
+    },
+    "uqair-castle": {
+      "zh": "乌盖尔城堡",
+      "en": "Al-Uqair Castle"
+    },
+    "uqair-mosque": {
+      "zh": "乌盖尔港清真寺",
+      "en": "Al-Uqair Port Mosque"
+    },
+    "zaki-alsalem-farm": {
+      "zh": "扎基·萨利姆农场",
+      "en": "Zaki Al-Salem Farm"
+    },
+    "qasr-ibrahim": {
+      "zh": "易卜拉欣宫",
+      "en": "Qasr Ibrahim"
+    },
+    "ardh-alhadarat": {
+      "zh": "文明之地",
+      "en": "Land of Civilisations"
+    },
+    "jabal-al-qarah": {
+      "zh": "卡拉山",
+      "en": "Jabal Al-Qarah"
+    }
+  },
+  "items": [
+    {
+      "id": "practical.01",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Evenings 4:30–9:30 pm; call ahead before visiting",
+      "authority_ar": "الفترة المسائية: 4:30 م - 9:30 م (بالاتصال المسبق)",
+      "applies_to": [
+        "abdulrazaq-museum"
+      ]
+    },
+    {
+      "id": "practical.02",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الدخول",
+      "label_en": "Entry",
+      "source_en": "A working mosque, no entry fee",
+      "authority_ar": "مسجد عامل، بلا رسوم دخول",
+      "applies_to": [
+        "abubakr-mosque",
+        "dibs",
+        "hubaish",
+        "jabri-mosque",
+        "umzurainiq"
+      ]
+    },
+    {
+      "id": "practical.03",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الرسوم",
+      "label_en": "Fees",
+      "source_en": "Free entry",
+      "authority_ar": "مجاني",
+      "applies_to": [
+        "abubakr-mosque",
+        "ahsa-museum",
+        "ameeriah",
+        "arbaa",
+        "baiah",
+        "bubakr-ribat",
+        "dibs",
+        "hubaish",
+        "jabri-mosque",
+        "jalaniyah",
+        "kanzan-park",
+        "kanzan",
+        "koot-park",
+        "muhairis",
+        "musa-park",
+        "mushaqar",
+        "najm-park",
+        "national-park",
+        "qubba-mosque",
+        "salwa-beach",
+        "shaban",
+        "stadium-park",
+        "tahimiyah-e",
+        "tahimiyah-s",
+        "thulaim",
+        "tuwaither",
+        "umzurainiq",
+        "uqair-mosque"
+      ]
+    },
+    {
+      "id": "practical.04",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00–10:00 pm",
+      "authority_ar": "يومياً: 4:00 م - 10:00 م",
+      "applies_to": [
+        "ahsa-house-museum"
+      ]
+    },
+    {
+      "id": "practical.05",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Sunday–Thursday 8:00 am – 2:30 pm (closed Friday & Saturday)",
+      "authority_ar": "الأحد - الخميس: 8:00 ص - 2:30 م (مغلق الجمعة والسبت)",
+      "applies_to": [
+        "ahsa-museum"
+      ]
+    },
+    {
+      "id": "practical.06",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Temporarily closed",
+      "authority_ar": "مغلق مؤقتاً",
+      "applies_to": [
+        "ameeriah"
+      ]
+    },
+    {
+      "id": "practical.07",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Open 24 hours",
+      "authority_ar": "مفتوح على مدار الساعة (24 ساعة)",
+      "applies_to": [
+        "arbaa",
+        "kanzan",
+        "koot-park",
+        "musa-park",
+        "salwa-beach",
+        "shaban",
+        "stadium-park",
+        "thulaim",
+        "tuwaither"
+      ]
+    },
+    {
+      "id": "practical.08",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الزيارات الثقافية",
+      "label_en": "Cultural visits",
+      "source_en": "By prior arrangement with those who run it",
+      "authority_ar": "بالتنسيق المسبق مع القائمين",
+      "applies_to": [
+        "bubakr-ribat"
+      ]
+    },
+    {
+      "id": "practical.09",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00–10:30 pm",
+      "authority_ar": "يومياً: 4:00 م - 10:30 م",
+      "applies_to": [
+        "dar-alturath"
+      ]
+    },
+    {
+      "id": "practical.10",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الرسوم",
+      "label_en": "Fees",
+      "source_en": "SAR 20 per person",
+      "authority_ar": "20 ريال للفرد",
+      "applies_to": [
+        "dar-alturath"
+      ]
+    },
+    {
+      "id": "practical.11",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Evenings; call ahead to book",
+      "authority_ar": "الفترة المسائية (بالحجز والاتصال المسبق)",
+      "applies_to": [
+        "dhafar-museum"
+      ]
+    },
+    {
+      "id": "practical.12",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الرسوم",
+      "label_en": "Fees",
+      "source_en": "SAR 15",
+      "authority_ar": "15 ريال",
+      "applies_to": [
+        "dhafar-museum",
+        "najim-museum"
+      ]
+    },
+    {
+      "id": "practical.13",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 8:00 am – 12:00 noon and 3:00–7:30 pm",
+      "authority_ar": "يومياً: 8:00 ص - 12:00 ظهراً | 3:00 م - 7:30 م",
+      "applies_to": [
+        "duqat-algharash"
+      ]
+    },
+    {
+      "id": "practical.14",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الرسوم",
+      "label_en": "Fees",
+      "source_en": "Free entry",
+      "authority_ar": "الدخول مجاني",
+      "applies_to": [
+        "duqat-algharash"
+      ]
+    },
+    {
+      "id": "practical.15",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00 pm – midnight",
+      "authority_ar": "يومياً: 4:00 م - 12:00 منتصف الليل",
+      "applies_to": [
+        "kanzan-park"
+      ]
+    },
+    {
+      "id": "practical.16",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00–9:30 pm",
+      "authority_ar": "يومياً: 4:00 م - 9:30 م",
+      "applies_to": [
+        "khalifa-museum"
+      ]
+    },
+    {
+      "id": "practical.17",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الوضع الحالي",
+      "label_en": "Current status",
+      "source_en": "Currently closed for restoration and heritage development",
+      "authority_ar": "مغلق حالياً لأعمال الترميم والتطوير التراثي",
+      "applies_to": [
+        "khuzam"
+      ]
+    },
+    {
+      "id": "practical.18",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00 pm – midnight (fountain shows after sunset)",
+      "authority_ar": "يومياً: 4:00 م - 12:00 منتصف الليل (عروض النافورة من بعد المغرب)",
+      "applies_to": [
+        "king-abdullah-park"
+      ]
+    },
+    {
+      "id": "practical.19",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily in the growing seasons, 4:00–9:30 pm",
+      "authority_ar": "يومياً في المواسم الزراعية: 4:00 م - 9:30 م",
+      "applies_to": [
+        "lemon-farm"
+      ]
+    },
+    {
+      "id": "practical.20",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Garden and walkway: daily 4:00–11:30 pm",
+      "authority_ar": "الحديقة والممشى يومياً: 4:00 م - 11:30 م",
+      "applies_to": [
+        "muhairis"
+      ]
+    },
+    {
+      "id": "practical.21",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 4:00–11:30 pm",
+      "authority_ar": "يومياً: 4:00 م - 11:30 م",
+      "applies_to": [
+        "mushaqar",
+        "najm-park"
+      ]
+    },
+    {
+      "id": "practical.22",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Evenings; call ahead to arrange your visit",
+      "authority_ar": "الفترة المسائية (بالاتصال والتنسيق المسبق)",
+      "applies_to": [
+        "najim-museum"
+      ]
+    },
+    {
+      "id": "practical.23",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 6:00 am – 6:00 pm",
+      "authority_ar": "يومياً: 6:00 ص - 6:00 م",
+      "applies_to": [
+        "national-park"
+      ]
+    },
+    {
+      "id": "practical.24",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Same opening hours as Qasr Ibrahim",
+      "authority_ar": "مفتوح مع أوقات فتح قصر إبراهيم التاريخي",
+      "applies_to": [
+        "qubba-mosque"
+      ]
+    },
+    {
+      "id": "practical.25",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Daily 3:30–10:30 pm",
+      "authority_ar": "يومياً: 3:30 م - 10:30 م",
+      "applies_to": [
+        "sawsan-gardens",
+        "taraf-zoo"
+      ]
+    },
+    {
+      "id": "practical.26",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Winter and spring season, 3:30–9:30 pm",
+      "authority_ar": "الموسم الشتوي والربيعي: 3:30 م - 9:30 م",
+      "applies_to": [
+        "strawberry-farm"
+      ]
+    },
+    {
+      "id": "practical.27",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Open to visitors during daylight hours",
+      "authority_ar": "متاح للزيارة طوال ساعات النهار",
+      "applies_to": [
+        "tahimiyah-e",
+        "tahimiyah-s"
+      ]
+    },
+    {
+      "id": "practical.28",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Open for exterior visits",
+      "authority_ar": "متاح للزيارة الخارجية",
+      "applies_to": [
+        "uqair-castle"
+      ]
+    },
+    {
+      "id": "practical.29",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "الرسوم",
+      "label_en": "Fees",
+      "source_en": "No entry inside",
+      "authority_ar": "لا دخول إلى الداخل",
+      "applies_to": [
+        "uqair-castle"
+      ]
+    },
+    {
+      "id": "practical.30",
+      "where": "visit-card row (label + value) on attraction pages and one row of the hours-and-fees table on /zh/plan-your-trip/",
+      "label_ar": "المواعيد",
+      "label_en": "Hours",
+      "source_en": "Thursday, Friday and Saturday 3:30–10:00 pm",
+      "authority_ar": "الخميس والجمعة والسبت: 3:30 م - 10:00 م",
+      "applies_to": [
+        "zaki-alsalem-farm"
+      ]
+    },
+    {
+      "id": "ardh.fees",
+      "where": "src/content/attractions/ardh-alhadarat.md practical «الرسوم» value_zh",
+      "source_en": "SAR 50 for adults and SAR 10 for children — one ticket covers the Land of Civilisations and Jabal Al-Qarah",
+      "authority_ar": "50 ريالاً للبالغين و10 ريالات للأطفال — تذكرة واحدة تشمل أرض الحضارات وجبل القارة",
+      "current_target": "成人 50 沙特里亚尔（SAR），一张门票同时涵盖文明之地和卡拉山",
+      "note": "The child price is missing from the current target. Change as little else as possible."
+    },
+    {
+      "id": "itin.h",
+      "where": "PlanTripView.astro zh ITIN block: section h2",
+      "source_en": "How much time do you have in Al-Ahsa?",
+      "authority_ar": "ما الجدول السياحي المناسب لأيامك في الأحساء؟"
+    },
+    {
+      "id": "itin.lead",
+      "where": "section lead",
+      "source_en": "Three ways to arrange your days: a one-day plan, a two-day plan, and a planner that builds a route for one to three days.",
+      "authority_ar": "ثلاث طرق لترتيب أيامك: جدول ليوم واحد، وجدول ليومين، ومخطّط يبني لك مساراً من يوم إلى ثلاثة أيام."
+    },
+    {
+      "id": "itin.day1.h",
+      "where": "card heading, links to the published post «哈萨一日：写给过路旅人的 24 小时行程»",
+      "source_en": "One day in Al-Ahsa",
+      "authority_ar": "يوم واحد في الأحساء"
+    },
+    {
+      "id": "itin.day1.d",
+      "where": "card text",
+      "source_en": "A 24-hour itinerary for a short visit.",
+      "authority_ar": "جدول 24 ساعة لزائر عابر."
+    },
+    {
+      "id": "itin.day2.h",
+      "where": "card heading, links to the published post «哈萨 48 小时：跟着绿洲节奏的两日行程»",
+      "source_en": "48 hours in Al-Ahsa",
+      "authority_ar": "48 ساعة في الأحساء"
+    },
+    {
+      "id": "itin.day2.d",
+      "where": "card text",
+      "source_en": "A two-day plan: historic Hofuf, then the oasis and its coast.",
+      "authority_ar": "جدول يومين: الهفوف التراثية ثم الواحة وساحلها."
+    },
+    {
+      "id": "itin.planner.h",
+      "where": "card heading, links to the planner on the same page, whose published heading is «行程规划，只需三个问题»",
+      "source_en": "Trip planner",
+      "authority_ar": "مخطّط الرحلة"
+    },
+    {
+      "id": "itin.planner.d",
+      "where": "card text",
+      "source_en": "Answer three questions and get a route for one to three days.",
+      "authority_ar": "أجب عن ثلاثة أسئلة، فيظهر مسارك من يوم إلى ثلاثة أيام."
+    },
+    {
+      "id": "qasr.body",
+      "where": "src/content/attractions/qasr-ibrahim.md body_zh, second sentence only",
+      "source_en": "Despite its name, it is not a lavish palace but a fortress. Within its walls stand Al-Qubba Mosque, with its elegant dome, as well as barracks, watchtowers, stables and storerooms.",
+      "authority_ar": "حصنٌ جمع تحت سوره ما لا يجتمع عادةً: مسجدٌ بقبّةٍ أنيقة هو مسجد القبة، وثكناتٌ عسكرية وأبراج مراقبة وإسطبلات ومخازن.",
+      "current_target": "说是宫，其实是一座城堡——同一道围墙之内，容纳了平日难得共处的空间：穹顶秀雅的清真寺、军营、瞭望塔、马厩与仓廪。",
+      "note": "The mosque is named in the source and unnamed in the current target. Its termbase name is 圆顶清真寺 (title_zh of the Al-Qubba Mosque page). Name it; change as little else as possible."
+    },
+    {
+      "id": "qasr.faq.inside",
+      "where": "src/content/attractions/qasr-ibrahim.md faq[«易卜拉欣宫里有什么？»] a_zh",
+      "source_en": "Inside the fort are a domed mosque, military barracks, watchtowers, stables and storerooms. These buildings form part of the historic townscape of Al-Ahsa Oasis, inscribed on the UNESCO World Heritage List in 2018.",
+      "authority_ar": "حصن يجمع تحت سوره مسجداً بقبّة أنيقة وثكنات عسكرية وأبراج مراقبة وإسطبلات ومخازن، وهو جزء من النسيج العمراني الذي أدرج الواحة على قائمة التراث العالمي لليونسكو عام 2018.",
+      "current_target": "易卜拉欣宫其实是一座城堡：同一道围墙之内，有穹顶秀雅的清真寺、军营、瞭望塔、马厩与仓廪。它也是老城肌理的一部分，而哈萨绿洲正是凭这片老城肌理，于 2018 年列入联合国教科文组织世界遗产名录。",
+      "note": "Neither the Arabic nor the English answer names the mosque here. Decide whether the answer should stay as published (allowed outcome: unchanged)."
+    }
+  ]
+}

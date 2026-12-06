@@ -31,7 +31,7 @@ const evLang = ar ? 'ar' : lang === 'en' ? 'en' : null;
 
 // جدول سياحي: مقالان منشوران ومخطّط الرئيسية (عربي/إنجليزي فقط). الرابط من مجموعة المدونة بمفتاح المقال
 // فلا يُكتب slug يدوياً، ومقال غير منشور يسقط من القائمة بدل أن يترك رابطاً مكسوراً.
-const posts = ar || lang === 'en' || lang === 'ru' || lang === 'de' ? await getCollection('blog', ({ data }) => !data.draft && data.lang === lang) : [];
+const posts = ar || lang === 'en' || lang === 'ru' || lang === 'de' || lang === 'zh' ? await getCollection('blog', ({ data }) => !data.draft && data.lang === lang) : [];
 const postHref = (key: string) => { const p = posts.find((x) => x.data.key === key); return p ? blogHref(p.data) : null; };
 const ITIN = ar
   ? {
@@ -53,6 +53,17 @@ const ITIN = ar
         { href: '#ch-plan', h: 'Планировщик поездки', d: 'Ответьте на три вопроса — и получите маршрут на один, два или три дня.' },
       ],
     }
+  : lang === 'zh'
+  ? {
+      // zh-translation-pipeline (batch plan-trip-gaps)
+      h: '在哈萨待几天？行程这样安排',
+      lead: '三种安排方式：一日行程、两日行程，以及可为您生成 1 至 3 天路线的行程规划工具。',
+      items: [
+        { href: postHref('24-hours-itinerary'), h: '哈萨一日', d: '专为短暂停留安排的 24 小时行程。' },
+        { href: postHref('48-hours-itinerary'), h: '哈萨 48 小时', d: '两日行程：先游历史悠久的胡富夫，再赴绿洲与海岸。' },
+        { href: '#ch-plan', h: '行程规划', d: '回答三个问题，即可获得 1 至 3 天的游览路线。' },
+      ],
+    }
   : lang === 'de'
   ? {
       h: 'Welche Route durch Al-Ahsa passt zu Ihren Reisetagen?',
@@ -72,7 +83,7 @@ const ITIN = ar
         { href: '#ch-plan', h: 'Trip planner', d: 'Answer three questions and get a route for one to three days.' },
       ],
     };
-const itinItems = ar || lang === 'en' || lang === 'ru' || lang === 'de' ? ITIN.items.filter((i): i is { href: string; h: string; d: string } => i.href !== null) : [];
+const itinItems = ar || lang === 'en' || lang === 'ru' || lang === 'de' || lang === 'zh' ? ITIN.items.filter((i): i is { href: string; h: string; d: string } => i.href !== null) : [];
 
 /* أيقونات خطّية بلغة أيقونات فئات المعالم نفسها. كانت إيموجي (✈ 🚗 🚆) تُصيَّرها
    ويندوز ملوّنةً — السيارة حمراء والقطار بنفسجي — فتصير الألوان المشبعة الوحيدة

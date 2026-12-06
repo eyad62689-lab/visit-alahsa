@@ -52,7 +52,7 @@ description_de: "In Hofuf liegt das Museum von Abdulrazaq Al-Arab, ein Privatmus
 featured: false
 order: 54
 practical:
-  - { label: "المواعيد", value: "الفترة المسائية: 4:30 م - 9:30 م (بالاتصال المسبق)", label_en: "Hours", value_en: "Evenings 4:30–9:30 pm; call ahead before visiting", label_de: "Öffnungszeiten", value_de: "Abends 16:30–21:30 Uhr, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام 4:30 بجے سے رات 9:30 بجے تک، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları 16.30–21.30, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الفترة المسائية: 4:30 م - 9:30 م (بالاتصال المسبق)", label_en: "Hours", value_en: "Evenings 4:30–9:30 pm; call ahead before visiting", label_zh: "开放时间", value_zh: "下午至晚间 16:30–21:30（需提前致电）", label_de: "Öffnungszeiten", value_de: "Abends 16:30–21:30 Uhr, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام 4:30 بجے سے رات 9:30 بجے تک، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları 16.30–21.30, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.360015, lng: 49.608017 }
 mapUrl: "https://goo.gl/maps/b9Sdf6HmKhbBXUNz7"
 ---

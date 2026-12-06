@@ -52,8 +52,8 @@ description_de: "Die erste reguläre staatliche Schule Al-Ahsas, eröffnet 1937.
 featured: false
 order: 12
 practical:
-  - { label: "المواعيد", value: "مغلق مؤقتاً", label_en: "Hours", value_en: "Temporarily closed", label_de: "Öffnungszeiten", value_de: "Vorübergehend geschlossen", label_ur: "اوقات", value_ur: "عارضی طور پر بند", label_tr: "Ziyaret saatleri", value_tr: "Geçici olarak kapalı", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=17635747024803710542", verifiedAt: "2026-11-17", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مغلق مؤقتاً", label_en: "Hours", value_en: "Temporarily closed", label_zh: "开放时间", value_zh: "暂停开放", label_de: "Öffnungszeiten", value_de: "Vorübergehend geschlossen", label_ur: "اوقات", value_ur: "عارضی طور پر بند", label_tr: "Ziyaret saatleri", value_tr: "Geçici olarak kapalı", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=17635747024803710542", verifiedAt: "2026-11-17", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.37411, lng: 49.58745 }
 mapUrl: "https://goo.gl/maps/KsemJ5EufHLVJwaWA"
 ---
