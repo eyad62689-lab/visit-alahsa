@@ -5,7 +5,7 @@ slug_ar: "مطعم-شرق"
 slug_en: "sharq-alqaisariah"
 kind: restaurant
 district: rafah-north
-area: "حي الرفعة الشمالية — الهفوف"
+area: "حي الرفعة الشمالية، الهفوف"
 area_en: "North Al-Rifaa — Hofuf"
 blurb: "بوابة بقوس مزخرف تفضي إلى جلسات بطابع تراثي."
 blurb_en: "An ornate arched gateway opening onto heritage-styled seating."

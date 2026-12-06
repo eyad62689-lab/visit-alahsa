@@ -37,7 +37,7 @@ kicker: "معلم طبيعي"
 summary: "أربع هضاب مخروطية متجاورة جنوب شرق الهفوف، وجهة تخييم ورحلات برية شهيرة."
 summary_en: "Four adjoining conical hills south-east of Hofuf, a favourite camping and desert-trip destination."
 body_en: "Some 22 kilometres south-east of Hofuf, on the road heading towards Salwa and Qatar, rise the hills of Jabal Al-Arba — four adjoining conical formations of reddish sedimentary rock, thought to have once been a single hill split apart by erosion, which is how the mountain earned its name ('the Four'). The town of Al-Taraf lies about six kilometres to its north, and the mountain is one of southern Al-Ahsa's best-known spots for camping, desert trips and hiking. Al-Ahsa Municipality has launched a project to humanise the Jabal Al-Arba road, making the landmark easier to reach."
-area: جنوب شرق الهفوف — قرب بلدة الطرف
+area: جنوب شرق الهفوف، قرب بلدة الطرف
 area_en: "Southeast of Hofuf — near Al-Taraf"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -52,7 +52,7 @@ featured: false
 order: 35
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح — بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
   - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 fee: { free: true }
@@ -66,7 +66,7 @@ heroImage: /img/jabal-al-arab
 ---
 
 على نحو 22 كيلومتراً جنوب شرق الهفوف، على الطريق المتجه نحو سلوى وقطر،
-تبرز هضاب جبل الأربع — **أربعة تكوينات مخروطية متجاورة** من الصخور
+تبرز هضاب جبل الأربع: **أربعة تكوينات مخروطية متجاورة** من الصخور
 الرسوبية المحمرّة، يُرجَّح أنها كانت تلّة واحدة فرّقتها عوامل التعرية،
 ومن هنا جاء الاسم. تقع بلدة الطرف شماله على بعد نحو ستة كيلومترات، وهو
 من أشهر وجهات التخييم والرحلات البرية والهايكنج في جنوب الأحساء. وقد

@@ -6,12 +6,12 @@ slug_en: "7st"
 kind: cafe
 district: rafah-north
 near: [qasr-ibrahim]
-area: "حي الرفعة الشمالية — الهفوف"
+area: "حي الرفعة الشمالية، الهفوف"
 area_en: "North Al-Rifaa — Hofuf"
 blurb: "قهوة مختصة في جلسة كلاسيكية بكراسٍ جلدية ونوافذ من الزجاج الملون."
 blurb_en: "Specialty coffee in a classic sitting room of leather chairs and stained glass."
 # وصف الصفحة لـSEO: جمل حرفية من المتن (body وbody_en) بلا أسعار ولا أحكام جودة.
-description: "مقهى شارع 7 — ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st» — يقع في حي الرفعة الشمالية بالهفوف بجوار قصر إبراهيم. ويعرّف نفسه بالقهوة المختصة والإسبريسو."
+description: "مقهى شارع 7، ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st»، يقع في حي الرفعة الشمالية بالهفوف بجوار قصر إبراهيم. ويعرّف نفسه بالقهوة المختصة والإسبريسو."
 description_en: "7st — which writes its name in both scripts at once, as Maqha Shari' 7 alongside 7st — sits in the North Al-Rifaa district of Hofuf, beside Qasr Ibrahim."
 seoTitle_de: "7st. Speciality Coffee: Café in Hofuf"
 description_de: "7st ist ein Café im Al-Rifaa-Nord-Viertel von Hofuf, neben Qasr Ibrahim. Es wurde 2025 eröffnet und setzt auf Spezialitätenkaffee und Espresso."
@@ -49,7 +49,7 @@ body_zh: "7st 咖啡馆的店名同时用阿拉伯文（音译 Maqha Shari' 7）
 # الأسماء تتبع تسمية المنشأة نفسها بقرار إياد في التاريخ نفسه.
 ---
 
-مقهى شارع 7 — ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st» — يقع في حي الرفعة الشمالية بالهفوف بجوار قصر إبراهيم، وافتُتح عام 2025.
+مقهى شارع 7، ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st»، يقع في حي الرفعة الشمالية بالهفوف بجوار قصر إبراهيم، وافتُتح عام 2025.
 
 ويعرّف نفسه بالقهوة المختصة والإسبريسو. وله في الأحساء فرعان يسمّيهما بنفسه: «شارع 7 البيت» وهو هذا الذي بجوار القصر، و«شارع 7 الكِنّة» في حي السلام بمنطقة الحزام الذهبي.
 

@@ -40,7 +40,7 @@ body_en: "In the historic centre of Hofuf stands the Craftsmen Souq, opened in M
 heroImage: /img/craftsmen-souq
 featured: false
 order: 59
-area: "الهفوف — وسط المدينة التاريخي"
+area: "الهفوف، وسط المدينة التاريخي"
 area_en: "Hofuf — the historic town centre"
 practical:
   - { label: "المواعيد", value: "يومياً 7:30 ص – 12 منتصف الليل (الأحد والاثنين من 7 ص · الجمعة من 2:30 م)", label_en: "Hours", value_en: "Daily 7:30 am – midnight (Sunday & Monday from 7:00 am · Friday from 2:30 pm)", label_ru: "Часы работы", value_ru: "Ежедневно 7:30–24:00 (по воскресеньям и понедельникам с 7:00 · по пятницам с 14:30)", label_zh: "开放时间", value_zh: "每日 7:30–24:00（周日、周一 7:00 起；周五 14:30 起）", label_de: "Öffnungszeiten", value_de: "Täglich 7:30–24:00 Uhr (sonntags und montags ab 7:00 Uhr · freitags ab 14:30 Uhr)", label_ur: "اوقات", value_ur: "روزانہ صبح 7:30 بجے سے رات 12 بجے تک (اتوار اور پیر صبح 7 بجے سے · جمعہ دوپہر 2:30 بجے سے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 07.30–24.00 (Pazar ve Pazartesi 07.00'den · Cuma 14.30'dan)", source: "خرائط قوقل — ساعات حدّثتها المؤسسة", source_en: "Google Maps — hours updated by the business", source_ru: "Google Карты — часы работы, обновлённые самим рынком", source_zh: "谷歌地图（营业时间由商家更新）", source_de: "Google Maps – vom Betrieb selbst aktualisierte Öffnungszeiten", sourceUrl: "https://maps.app.goo.gl/Sm86zgpMPBcqcWVAA", verifiedAt: "2026-09-03", verified: true }
@@ -71,7 +71,7 @@ mapUrl: "https://maps.app.goo.gl/Sm86zgpMPBcqcWVAA"
 # أسئلة التركية: معتمدة من خط tr-translation-pipeline بدرجة 90/100 (2026-10-30، الدفعة tr-attr-10)
 faq:
   - q: "ما مواعيد سوق الحرفيين؟"
-    a: "يومياً من 7:30 ص إلى 12 منتصف الليل، والأحد والاثنين من 7 ص، والجمعة من 2:30 م — بحسب الساعات التي حدّثتها المؤسسة في خرائط قوقل."
+    a: "يومياً من 7:30 ص إلى 12 منتصف الليل، والأحد والاثنين من 7 ص، والجمعة من 2:30 م، بحسب الساعات التي حدّثتها المؤسسة في خرائط قوقل."
     q_en: "What are the opening hours of the Craftsmen Souq?"
     a_en: "Daily from 7:30 am to midnight; Sunday and Monday from 7:00 am, and Friday from 2:30 pm, according to the hours updated by the business on Google Maps."
     q_zh: "手工艺人集市的开放时间是几点到几点？"
@@ -134,6 +134,6 @@ faq:
 تنور وساحة للفعاليات.
 
 وفي السوق **أكاديمية لتعليم الحرف اليدوية** يديرها حرفيون ذوو خبرة، ينقلون
-صنعتهم للأجيال الجديدة — وهو ما يرتبط بانضمام الأحساء إلى شبكة المدن
+صنعتهم للأجيال الجديدة، وهو ما يرتبط بانضمام الأحساء إلى شبكة المدن
 الإبداعية في اليونسكو. جاء إنشاء السوق ضمن مشاريع تطوير وسط الهفوف
 التاريخي، وتشرف عليه أمانة الأحساء.

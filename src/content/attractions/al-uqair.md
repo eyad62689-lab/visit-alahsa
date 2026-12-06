@@ -45,7 +45,7 @@ summary: أوّل ميناء بحري شرق المملكة، حيث تلامس 
 ar: https://visit-alahsa-ar.netlify.app/al-uqair
 summary_en: "Saudi Arabia’s first seaport on its eastern coast, where desert sands meet the blue of the Arabian Gulf."
 body_en: "Before the roads were paved, Al-Uqair was Al-Ahsa’s gateway to the world. An ancient port on the Arabian Gulf, where vessels moored laden with dates and goods, and through which news and trade entered the heart of the peninsula. Today two rare scenes meet at Al-Uqair: soft white sands stretching in from the desert, and the clear blue of the Arabian Gulf beginning where the sand ends. The remains of mud buildings and the old fort still guard the place, reminding the visitor that this quiet shore was once the heart of restless movement. A site for history and contemplation alike — you walk in the trace of caravans, and sit on sand that touches the sea."
-area: ساحل الخليج العربي — شرق الأحساء
+area: ساحل الخليج العربي، شرق الأحساء
 area_en: "The Arabian Gulf coast — eastern Al-Ahsa"
 fee: { free: true }
 answer: "العُقير ميناء الأحساء القديم على ساحل الخليج العربي شرق الواحة، رست عنده المراكب محمّلةً بالتمر والبضائع قبل تعبيد الطرق. اليوم تلتقي فيه رمال بيضاء ناعمة بزرقة الخليج الصافية، وتحرسه بقايا المباني الطينية والحصن القديم. موقع عام مفتوح بلا رسوم دخول."
@@ -74,7 +74,7 @@ bestTime: قبيل الغروب، حين تتوهّج الرمال البيضا�
 bestTime_en: "Just before sunset, when the white sands glow against the blue of the water."
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح — بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
 tags: ["ساحل", "تاريخ", "بحر"]
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة 15 — السجل في zh-translation/memory/scores.csv).
 # أسئلة الروسية: معتمدة من خط ru-translation-pipeline بدرجة 91/100 (2026-09-05، الدفعة ru-attr-1 — السجل في ru-translation/memory/scores.csv).
@@ -148,5 +148,5 @@ faq:
 والحصن القديم ما زالت تحرس المكان، تذكّر الزائر بأنّ هذا الشاطئ الهادئ كان يوماً
 قلب حركةٍ لا تهدأ.
 
-موقعٌ للتاريخ والتأمّل معاً — تمشي فيه على أثر القوافل، وتجلس على رملٍ يلامس
+موقعٌ للتاريخ والتأمّل معاً: تمشي فيه على أثر القوافل، وتجلس على رملٍ يلامس
 البحر.

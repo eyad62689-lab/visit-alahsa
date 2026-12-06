@@ -6,7 +6,7 @@ slug_ar: "سيرموني"
 slug_en: "ceremony"
 kind: restaurant
 district: mubarraz
-area: "حي السلام — المبرز"
+area: "حي السلام، المبرز"
 area_en: "Al-Salam district — Al-Mubarraz"
 blurb: "جذعُ زيتونٍ ضخم يتوسّط الصالة، تحيط به كراسٍ برتقالية وطاولةُ بارٍ طويلة."
 blurb_en: "A massive olive trunk stands mid-hall, ringed by orange chairs and a long bar counter."

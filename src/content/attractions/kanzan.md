@@ -37,7 +37,7 @@ kicker: "معلم طبيعي"
 summary: "كتلة جبلية شمال شرق الواحة عرفتها كتب التاريخ باسم كنزان، وعندها وقعت معركة كنزان عام 1915م."
 summary_en: "A mountain massif north-east of the oasis, known in the history books as Kanzan — site of the 1915 Battle of Kanzan."
 body_en: "On the eastern rim of the northern oasis, some fifteen kilometres north-east of Hofuf, stretches the massif of Kanzan Mountain — the name the history books know it by, though today it is commonly called Al-Shu'bah Mountain. A chain of sedimentary and sandy hills, it neighbours the villages of Al-Shu'bah, Al-Kilabiyah, Al-Battaliyah and Al-Jurn, and adjoins the surroundings of the ancient Jawatha Mosque on its western side. In the Kanzan area, in 1333 AH / 1915 CE, the famous Battle of Kanzan was fought in the era of King Abdulaziz, in which the King was wounded and his brother Prince Saad fell. Its clean, soft sands have made it a favourite spot for outings, dune driving and gazing over the palm groves, and Al-Ahsa Municipality is developing a major recreational park on the massif."
-area: شمال شرق الهفوف — قرب قرى الشعبة والكلابية
+area: شمال شرق الهفوف، قرب قرى الشعبة والكلابية
 area_en: "Northeast of Hofuf — near the villages of Al-Shu'bah and Al-Kilabiyah"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -51,7 +51,7 @@ featured: false
 order: 34
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح — بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
   - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 fee: { free: true }
@@ -61,7 +61,7 @@ heroImage: /img/kanzan-mountain
 ---
 
 على الحافة الشرقية للواحة الشمالية، على نحو 15 كيلومتراً شمال شرق الهفوف،
-تمتد كتلة جبل كنزان — وهو الاسم الذي عرفته به كتب التاريخ، بينما يشتهر
+تمتد كتلة جبل كنزان، وهو الاسم الذي عرفته به كتب التاريخ، بينما يشتهر
 اليوم باسم **جبل الشعبة**. وهو سلسلة تلال رسوبية ورملية تجاور قرى الشعبة
 والكلابية والبطالية والجرن، وتلاصق من جهتها الغربية محيط مسجد جواثا
 الأثري. وفي منطقة كنزان وقعت عام 1333هـ/1915م **معركة كنزان** الشهيرة في

@@ -5,7 +5,7 @@ slug_ar: "محمصة-ومقهى-تشارت"
 slug_en: "chart-coffee-roasters"
 kind: cafe
 # لا district: حي المعلمين الغربية (عنوان خرائط قوقل) ليس من مفاتيح التصفية بعد.
-area: "طريق الأمير سعود بن جلوي — المعلمين الغربية، الهفوف"
+area: "طريق الأمير سعود بن جلوي، المعلمين الغربية، الهفوف"
 area_en: "Prince Saud bin Jalawi Road — Al-Muallimin Al-Gharbiyyah, Hofuf"
 blurb: "جدرانٌ بيضاء ودرجٌ خشبيّ حلزونيّ، وفي الركن لوحةُ جملٍ فوق أريكةٍ بلون الكريم."
 blurb_en: "White walls and a spiral wooden stair, with a camel painting above a cream sofa in the corner."

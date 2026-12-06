@@ -384,7 +384,7 @@ const desc = ev.seoDesc ?? (ru || tr
   ? `${[ev.name, ev.place, ev.season, ev.time, ...ev.acts.slice(0, 2)].join('. ')}.`
   : de
     ? `${ev.name} – ${ev.place}. ${ev.season} · ${ev.time}. ${ev.acts.slice(0, 2).join(sep)}.`
-    : `${ev.name} — ${ev.place}${stop} ${ev.season}${sep}${ev.time}${stop} ${ev.acts.slice(0, 2).join(sep)}${stop}`);
+    : `${ev.name}${ar ? ':' : ' —'} ${ev.place}${stop} ${ev.season}${sep}${ev.time}${stop} ${ev.acts.slice(0, 2).join(sep)}${stop}`);
 // Event schema للنسخ المؤكدة فقط: قوقل يشترط startDate محدداً، ومواسمنا تقريبية
 // بقرار محتوى ملزم — فلا تُضاف إلا حين يوثّق المصدر الرسمي تاريخين دقيقين (startISO/endISO).
 if (ev.startISO && ev.endISO) {

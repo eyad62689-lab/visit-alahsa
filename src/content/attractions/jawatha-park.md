@@ -40,7 +40,7 @@ summary_en: "A green park beside the historic Jawatha Mosque, a destination for 
 body_en: "A broad green park in the village of Al-Kilabiyah, joining nature to history: beside it stand the ancient Jawatha Mosque — the first place where Friday prayer was held after the Prophet's Mosque in Medina — and the Jawatha archaeological site. A fitting destination for family outings; opening hours and fees are listed in the visit-information card below."
 featured: false
 order: 44
-area: "الكلابية — شمال شرق الهفوف"
+area: "الكلابية، شمال شرق الهفوف"
 area_en: "Al-Kilabiyah — northeast of Hofuf"
 practical:
   - { label: "المواعيد", value: "يومياً 8 ص – 12 منتصف الليل", label_en: "Hours", value_en: "Daily 8 am – 12 midnight", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–24:00", label_zh: "开放时间", value_zh: "每日 8:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–24:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–24.00", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }

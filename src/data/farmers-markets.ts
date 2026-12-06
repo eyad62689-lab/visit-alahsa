@@ -45,7 +45,7 @@ export const MARKETS: Market[] = [
   {
     slug: 'seasonal-market-mazrouiya', kind: 'seasonal', placeId: 'ChIJzy8dGDGXNz4RA0-NnTWfXQU', query: 'سوق الرطب و الفواكة والخضار الموسمية بالهفوف',
     name: { ar: 'سوق الرطب والفواكه والخضار الموسمية', en: 'Seasonal Dates, Fruit and Vegetable Market' },
-    area: { ar: 'المزروعية، الهفوف — طريق الأمير محمد بن عبدالعزيز', en: 'Al-Mazrouiya, Hofuf — Prince Mohammed bin Abdulaziz Road' },
+    area: { ar: 'المزروعية، الهفوف، طريق الأمير محمد بن عبدالعزيز', en: 'Al-Mazrouiya, Hofuf — Prince Mohammed bin Abdulaziz Road' },
     blurb: {
       ar: 'بسطاتٌ للرطب والفواكه والخضار الموسمية داخل الهفوف، يتبدّل معروضها بتبدّل المواسم.',
       en: 'Stalls of fresh dates, fruit and seasonal vegetables inside Hofuf; what is on sale changes with the season.',
@@ -54,7 +54,7 @@ export const MARKETS: Market[] = [
   {
     slug: 'vegetable-market-ain-najm', kind: 'wholesale', placeId: 'ChIJmfgTHaGXNz4RZZj1TZAFDRk', query: 'سوق الخضار',
     name: { ar: 'سوق الخضار المركزي', en: 'Central Vegetable Market' },
-    area: { ar: 'عين نجم، المبرز — شارع خالد بن الوليد', en: 'Ain Najm, Al-Mubarraz — Khalid bin Al-Walid Street' },
+    area: { ar: 'عين نجم، المبرز، شارع خالد بن الوليد', en: 'Ain Najm, Al-Mubarraz — Khalid bin Al-Walid Street' },
     blurb: {
       ar: 'سوقٌ للجملة والتجزئة يجمع الخضار والفواكه المحلية والواردة في مكان واحد.',
       en: 'A wholesale and retail market bringing local and imported vegetables and fruit together in one place.',

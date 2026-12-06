@@ -6,7 +6,7 @@ name_en: "Continent Hotel Al Uqayr"
 slug_ar: "فندق-كونتننت-العقير"
 slug_en: "continent-hotel-al-uqayr"
 kind: hotel
-area: "ساحل العقير — شرق الأحساء"
+area: "ساحل العقير، شرق الأحساء"
 area_en: "Al-Uqair coast — eastern Al-Ahsa"
 blurb: "مبنىً رمليّ اللون بشُرفاتٍ مسنّنة وفتحاتٍ ضيقة، يطلّ على مسطّحٍ أخضر قرب الساحل."
 blurb_en: "A sand-coloured building with crenellated parapets and narrow slot openings, facing a lawn near the shore."

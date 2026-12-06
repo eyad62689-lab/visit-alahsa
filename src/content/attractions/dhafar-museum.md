@@ -35,10 +35,10 @@ slug_en: "dhafar-museum"
 category: museum
 heroImage: /img/dhafar-museum
 kicker: "متحف خاص"
-summary: "متحف تراثي جنوب الهفوف يشتهر بمجموعته الكشفية الفريدة — الأولى من نوعها في المملكة."
+summary: "متحف تراثي جنوب الهفوف يشتهر بمجموعته الكشفية الفريدة، الأولى من نوعها في المملكة."
 summary_en: "A heritage museum south of Hofuf famed for its unique scouting collection — the first of its kind in the Kingdom."
 body_en: "South of Hofuf lies the museum of Saleh bin Abdullatif Al-Dhafar, a private museum whose folk-heritage collection was gathered over more than thirty-five years — rare pieces arranged across sections for hospitality and coffee, farming and irrigation, weapons, cooking vessels, and traditional dress and jewellery. What sets it apart is its celebrated scouting museum, described as the first of its kind in Saudi Arabia: scouting pieces spanning uniforms, neckerchiefs, badges, whistles, compasses, certificates and documentary photographs, tracing decades of the scouting movement. Together the two collections make it one of Al-Ahsa's most distinctive private museums."
-area: جنوب الهفوف — الأحساء
+area: جنوب الهفوف، الأحساء
 area_en: "South of Hofuf — Al-Ahsa"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة بندا «المواعيد» و«الرسوم» موثّقان بترجمتيهما وليس الموقع مفتوحاً.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.

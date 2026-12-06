@@ -54,7 +54,7 @@ export async function practicalTable(lang: Lang): Promise<Table | null> {
   if (!rows.length || !nameHead || !hoursHead || !feesHead) return null;
   return {
     id: 'practical',
-    caption: ({ ar: 'المواعيد والرسوم — كما وردت في بطاقة كل معلم', en: 'Hours and fees — as shown on each attraction’s visit card' } as Partial<Record<Lang, string>>)[lang],
+    caption: ({ ar: 'المواعيد والرسوم (كما وردت في بطاقة كل معلم)', en: 'Hours and fees — as shown on each attraction’s visit card' } as Partial<Record<Lang, string>>)[lang],
     head: [nameHead, hoursHead, feesHead],
     rows,
   };
@@ -66,7 +66,7 @@ export function eventsTable(lang: Lang, heads: { name: string; place: string; ti
   const list = eventsFor(lang).filter((e) => !e.oneOff).map((e) => evView(e)).sort((a, b) => a.start - b.start);
   return {
     id: 'events',
-    caption: ({ ar: 'روزنامة مواسم الفعاليات — مواعيد تقريبية تعود سنوياً', en: 'Seasonal calendar of events — approximate, recurring annually', de: 'Saisonaler Kalender der Veranstaltungen – ungefähre Angaben, jährlich wiederkehrend', ru: 'Календарь сезонных мероприятий — даты приблизительны и повторяются ежегодно', ur: 'ہر سال لوٹنے والی تقریبات کی موسمی تقویم، تخمینی تاریخوں کے ساتھ' } as Partial<Record<Lang, string>>)[lang],
+    caption: ({ ar: 'روزنامة مواسم الفعاليات: مواعيد تقريبية تعود سنوياً', en: 'Seasonal calendar of events — approximate, recurring annually', de: 'Saisonaler Kalender der Veranstaltungen – ungefähre Angaben, jährlich wiederkehrend', ru: 'Календарь сезонных мероприятий — даты приблизительны и повторяются ежегодно', ur: 'ہر سال لوٹنے والی تقریبات کی موسمی تقویم، تخمینی تاریخوں کے ساتھ' } as Partial<Record<Lang, string>>)[lang],
     head: [heads.name, heads.place, heads.time],
     rows: list.map((e) => ({ cells: [{ text: e.name, href: `${base}${e.slug}/` }, e.place, `${e.season} · ${e.time}`] })),
   };
@@ -83,7 +83,7 @@ export function fruitsTable(lang: Lang, heads: { fruit: string; season: string; 
   }
   return {
     id: 'fruits',
-    caption: ({ ar: 'مواسم ثمار الواحة — كما في بطاقات الثمار', en: 'Oasis fruit seasons — as on the fruit cards', de: 'Saisons der Oasenfrüchte – wie auf den Fruchtkarten', ru: 'Сезоны плодов оазиса — те же, что на карточках', ur: 'نخلستان کے پھلوں کے موسم، جیسے اوپر پھلوں کے ساتھ درج ہیں' } as Partial<Record<Lang, string>>)[lang],
+    caption: ({ ar: 'مواسم ثمار الواحة (كما في بطاقات الثمار)', en: 'Oasis fruit seasons — as on the fruit cards', de: 'Saisons der Oasenfrüchte – wie auf den Fruchtkarten', ru: 'Сезоны плодов оазиса — те же, что на карточках', ur: 'نخلستان کے پھلوں کے موسم، جیسے اوپر پھلوں کے ساتھ درج ہیں' } as Partial<Record<Lang, string>>)[lang],
     head: [heads.fruit, heads.season, heads.group],
     rows,
   };

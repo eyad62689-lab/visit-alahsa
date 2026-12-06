@@ -38,7 +38,7 @@ kicker: "معلم طبيعي"
 summary: "جبل بمغارات باردة وتشكيلات صخرية شمالي التويثير، وسط حزام القرى الشرقية."
 summary_en: "A mountain of cool grottoes and rock formations north of Al-Tuwaither, amid the eastern villages."
 body_en: "In the Al-Qou' quarter north of Al-Tuwaither village, amid the belt of Al-Ahsa's eastern villages some twenty kilometres east of Hofuf, rises Abu Husais Mountain, bordered on the west by the palm groves of Al-Tuwaither and Al-Qarah. The mountain is famed for its narrow grottoes, from which cool draughts flow year-round — a trait of Al-Ahsa's sedimentary hills — and for wind-carved rock formations and slopes easy enough for casual climbing. In 2024, Al-Ahsa Municipality signed an investment contract to develop and operate the mountain as a tourist resort with eco-friendly rural lodges over an area of 100,000 square metres."
-area: قرية التويثير — القرى الشرقية، الأحساء
+area: قرية التويثير، القرى الشرقية، الأحساء
 area_en: "Al-Tuwaither village — the eastern villages, Al-Ahsa"
 # عنوان ووصف الصفحة لـSEO (ar/en): المكان «الأحساء»، والفائدة fee مجاني وبند الرسوم/الدخول موثّق بترجمته.
 # الوصف جمل حرفية من الملخص والمتن (يتحقق C24 من المتن على dist)؛ يفرضه المخطط ويحرسه C24 على dist.
@@ -53,7 +53,7 @@ featured: false
 order: 38
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح — بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
   - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
   - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 fee: { free: true }
@@ -64,7 +64,7 @@ mapUrl: "https://maps.app.goo.gl/NCjJF7bsuFv66CDVA"
 في حي القوع شمالي قرية التويثير، وسط حزام القرى الشرقية وعلى نحو عشرين
 كيلومتراً شرق الهفوف، يقوم جبل أبو حصيص الذي تجاوره نخيل التويثير
 والقارة من الغرب. اشتهر الجبل **بمغاراته الضيقة** التي تنساب منها نسمات
-باردة على مدار العام — على عادة تلال الأحساء الرسوبية — وبتشكيلاته
+باردة على مدار العام، على عادة تلال الأحساء الرسوبية، وبتشكيلاته
 الصخرية التي نحتتها الرياح وسفوحه السهلة على المتسلقين. وفي عام 2024م
 وقّعت أمانة الأحساء عقداً استثمارياً لتطوير الجبل وتشغيله منتجعاً سياحياً
 بنُزل ريفية صديقة للبيئة على مساحة مائة ألف متر مربع.

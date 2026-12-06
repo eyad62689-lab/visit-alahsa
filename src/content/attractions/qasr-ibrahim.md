@@ -44,7 +44,7 @@ summary: جدرانٌ من الطين وأسقفٌ من جذوع النخل في
 ar: https://visit-alahsa-ar.netlify.app/qasr-ibrahim
 summary_en: "Mud walls and palm-trunk roofs in a fortress that houses a mosque, barracks and towers."
 body_en: "In the heart of Hofuf, Qasr Ibrahim (Ibrahim Palace) stands witness to centuries of change. Despite its name, it is not a lavish palace but a fortress. Within its walls stand Al-Qubba Mosque, with its elegant dome, as well as barracks, watchtowers, stables and storerooms. It was built in the traditional manner of the Arabian Gulf region: walls of mud mixed with straw, roofs of palm trunks, chandal wood (timber once imported to the Arabian Gulf region) and stone, and a minaret reached by a spiral stone staircase. Wander its broad courtyard, watch the dome shade the mihrab (the prayer niche facing Mecca), and you will read layers of history accumulated generation by generation. Today the fort is one of Al-Ahsa’s best-known heritage sites. It forms part of the historic townscape of Al-Ahsa Oasis, which UNESCO added to its World Heritage List in 2018."
-area: وسط الهفوف — الأحساء
+area: وسط الهفوف، الأحساء
 area_en: "Central Hofuf — Al-Ahsa"
 hoursSpec:
   - { days: "Mo Tu We Th Sa Su", opens: "08:00", closes: "16:00" }
@@ -143,13 +143,12 @@ faq:
     a_tr: "Tek bir surun içinde kubbeli bir cami, askerî kışlalar, gözetleme kuleleri, ahırlar ve depolar bulunur. Kale aynı zamanda vahanın 2018'de UNESCO Dünya Mirası Listesi'ne girmesini sağlayan kentsel dokunun bir parçasıdır."
 ---
 
-في قلب الهفوف يقف قصر إبراهيم شاهداً على قرونٍ من التحوّل. ليس قصراً بالمعنى
+في قلب الهفوف يقف قصر إبراهيم، وقد مرّت عليه قرونٌ من التحوّل. ليس قصراً بالمعنى
 المترف، بل **حصنٌ** جمع تحت سوره ما لا يجتمع عادةً: مسجدٌ بقبّةٍ أنيقة هو [مسجد القبة](/معالم/مسجد-القبة/)، وثكناتٌ
 عسكرية، وأبراجٌ تراقب الأفق، وإسطبلاتٌ ومخازن.
 
 بُني على الطريقة التقليدية في عمارة الخليج: جدرانٌ من الطين المخلوط بالقش، وأسقفٌ من جذوع النخل
-والشندل (خشبٌ كان يُجلب إلى الخليج) والحجارة، ومئذنةٌ يُصعد إليها بسلّمٍ حلزونيٍّ من الحجر. تَجوّل في فنائه الواسع وتأمّل القبّة وهي تظلّل المحراب، وستقرأ في جدرانه
-طبقاتٍ من التاريخ تراكمت جيلاً بعد جيل.
+والشندل (خشبٌ كان يُجلب إلى الخليج) والحجارة، ومئذنةٌ يُصعد إليها بسلّمٍ حلزونيٍّ من الحجر. تَجوّل في فنائه الواسع وتأمّل القبّة وهي تظلّل المحراب.
 
 قصر إبراهيم في الأحساء اليوم أحد أبرز معالمها التراثية، وجزءٌ من نسيجٍ عمرانيٍّ جعل الواحة
 على قائمة التراث العالمي لليونسكو عام 2018.

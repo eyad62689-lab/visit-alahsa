@@ -5,7 +5,7 @@ slug_ar: "لافا"
 slug_en: "lava"
 kind: restaurant
 district: olaya
-area: "طريق الخليج — حي العليا"
+area: "طريق الخليج، حي العليا"
 area_en: "Al-Khaleej Road — Al-Olaya"
 blurb: "أطباق تصل ساخنة في مقالٍ حديدية على طاولات رخامية."
 blurb_en: "Dishes arriving hot in iron skillets on marble tables."

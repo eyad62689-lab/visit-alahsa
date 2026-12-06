@@ -147,8 +147,8 @@ const preloadSet = preloadImage ? srcsetFor(preloadImage) : undefined;
 <html lang={htmlLang(lang)} dir={dir(lang)}>
   <head>
     <meta charset="utf-8" />
-    <!-- حارس الجافاسكربت: إخفاء عناصر [data-reveal] مشروط بوجود JS. بدونه كانت
-         الصفحة تظهر فارغة تماماً إذا تعطّل السكربت أو عُطِّل JS في المتصفح. -->
+    {/* حارس الجافاسكربت: إخفاء عناصر [data-reveal] مشروط بوجود JS. بدونه كانت
+         الصفحة تظهر فارغة تماماً إذا تعطّل السكربت أو عُطِّل JS في المتصفح. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

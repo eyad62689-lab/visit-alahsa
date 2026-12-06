@@ -5,7 +5,7 @@ slug_ar: "مطعم-دار-بسمة"
 slug_en: "dar-basma"
 kind: restaurant
 district: alkoot
-area: "حي الكوت — بجوار حديقة قصر إبراهيم"
+area: "حي الكوت، بجوار حديقة قصر إبراهيم"
 area_en: "Al-Koot district — next to Qasr Ibrahim park"
 blurb: "جلسات خارجية بين النخيل وواجهة زجاجية على طرف حديقة قصر إبراهيم."
 blurb_en: "Outdoor seating among the palms and a glass façade on the edge of the Qasr Ibrahim park."
