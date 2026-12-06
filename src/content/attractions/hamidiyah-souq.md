@@ -37,7 +37,7 @@ category: historic
 kicker: "معلم تراثي"
 summary: "مبنى السوق التراثي في وسط الهفوف، رُمِّم ضمن تطوير المدينة التاريخية — ولم يعد يعمل سوقاً، والنشاط القائم فيه اليوم مطعم شرق."
 summary_en: "The heritage souq building in central Hofuf, restored as part of the historic downtown development — no longer trading as a souq; Sharq Restaurant occupies it today."
-body_en: "Al-Hamidiyah Souq is a building in central Hofuf, in the North Al-Rifaa district on King Abdulaziz Road. It was restored as part of the development of the historic centre of Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq, joining the cluster of heritage souq buildings at the city's core. Today it is a heritage landmark rather than a working souq: it no longer trades as a folk market, and the activity in its building is Sharq Restaurant. Further details of the building and its history are pending confirmation from reliable sources before being published here."
+body_en: "On King Abdulaziz Road, in the North Al-Rifaa district of central Hofuf, stands the Al-Hamidiyah Souq building. It was restored as part of the development of the historic centre of Hofuf, alongside the reconstruction of Qaisariyah Souq and the creation of the Craftsmen Souq, joining the cluster of heritage souq buildings at the city's core. Today it is a heritage landmark rather than a working souq: it no longer trades as a folk market, and the activity in its building is Sharq Restaurant. Further details of the building and its history are pending confirmation from reliable sources before being published here."
 heroImage: /img/hamidiyah-souq
 featured: false
 order: 66
@@ -110,8 +110,8 @@ faq:
     a_tr: "Çarşı, Hüfuf'un tarihî şehir merkezini geliştirme çalışmaları kapsamında restore edildi. Bu çalışmalarla birlikte El-Kaysariye Çarşısı yeniden inşa edildi, Zanaatkârlar Çarşısı da kuruldu."
 ---
 
-سوق الحميدية مبنىً في وسط الهفوف، بحي الرفعة الشمالية على طريق الملك
-عبدالعزيز. رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي، إلى جانب
+في وسط الهفوف، بحي الرفعة الشمالية على طريق الملك عبدالعزيز، يقوم مبنى
+سوق الحميدية. رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي، إلى جانب
 إعادة بناء سوق القيصرية وإنشاء سوق الحرفيين، فصار جزءاً من منظومة
 الأسواق التراثية المتجاورة في قلب المدينة.
 

@@ -12,12 +12,14 @@ faq:
   - q: "Are two days enough to visit Al-Ahsa?"
     a: "Two days are enough to feel the spirit of the oasis and cover its foremost landmarks: the heritage heart of Hofuf on day one, and the oasis's nature, water and coast on day two. If you want more, the attractions pages on this site hold museums, parks and folk souqs enough to fill a third day."
   - q: "How do I get between the stops on this itinerary?"
-    a: "A car is the practical way to move between these stops — some sit inside Hofuf, others at the edges of the oasis and on the coast. Arrange your stops on the site's “My saved places” page to get a ready-made route that opens in Google Maps."
+    a: "A car is the practical way to move between these stops — some sit inside Hofuf, others at the edges of the oasis and on the coast. Arrange your stops on the site's “My saved places” page to get a ready-made route that opens in Google Maps. Without a car, the site's “Transport and getting around” page covers city buses, taxis, ride-hailing apps and car rental."
 ---
 
 Two days are enough to feel the spirit of Al-Ahsa — the largest oasis on earth, a UNESCO World Heritage Site since 2018, where life thrives among more than 2.5 million date palms. This itinerary splits the visit the way the oasis itself is split: **day one for its heritage heart in Hofuf**, **day two for its water, green and coast**.
 
 One note before you start: the stops here are arranged by the **rhythm of the day**, from morning to sunset, not by fixed hours, because opening times and fees change with the seasons. You will find the verified details on each landmark's page on this site; confirm through official channels before you visit.
+
+**Starting on a Friday?** Swap the two days: give Friday to “Water, Green and the Coast” and keep Hofuf's heritage heart for Saturday, because Qasr Ibrahim is closed on Fridays and Qaisariyah Souq opens on Fridays in the evening only. On Saturday, keep Bayt Al-Bay'ah in the morning: it closes at 1 pm that day.
 
 ## Day One: Hofuf's Heritage Heart
 
@@ -27,7 +29,7 @@ Begin at [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) in central Hofuf — the 
 
 ### Mid-morning: Al-Koot District and the City's Memory
 
-Close to the palace lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum. Then continue east to the [Amiriah School](/en/attractions/ameeriah/), Al-Ahsa's first formal government school (1937), whose historic building now serves as a house of culture; it is temporarily closed at present.
+Close to the palace lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum. On Fridays the house opens from 1 pm to 5 pm, so move this stop to the afternoon. Then continue east to the [Amiriah School](/en/attractions/ameeriah/), Al-Ahsa's first formal government school (1937), whose historic building now serves as a house of culture; it is temporarily closed at present.
 
 ### Evening: Qaisariyah Souq
 
@@ -54,5 +56,6 @@ End your trip on the Arabian Gulf coast of eastern Al-Ahsa at [Al-Uqair](/en/att
 ## Practical Tips
 
 - **Arrange your route before you set out**: add stops to [My saved places](/en/plan/) from each landmark's page and get a ready-made route that opens in Google Maps.
+- **No car?** The [Transport and getting around](/en/getting-around/) page covers city buses, taxis, ride-hailing apps and car rental.
 - **Use the map**: the [attractions map](/en/map/) shows every stop in its place and helps you judge the order of your day.
 - **First time in Al-Ahsa?** The [Plan your trip](/en/plan-your-trip/) page gathers the essentials of getting there and getting around.

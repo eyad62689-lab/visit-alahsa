@@ -5,7 +5,7 @@
 // إكمال الأسئلة يُقاس بحدث route_built.
 import { HOME_COPY, chapterEyebrow, type HomeLang } from '../../data/home-copy';
 type ResolvedStop = { name: string; href: string; kind: 'trail' | 'place' };
-type Resolved = { title: string; note?: string; trails: string[]; days: ResolvedStop[][] };
+type Resolved = { title: string; note?: string; friday?: string; trails: string[]; days: ResolvedStop[][] };
 type Tip = { when?: string; text: string }; // جزء من فقرة المرافقين، يظهر حين يضمّ القالب مسار when إن وُجد
 interface Props {
   lang: HomeLang;
@@ -61,7 +61,7 @@ const payload = JSON.stringify({ templates, tips, sep: H.sep, places, L }).repla
 <script>
   type Stop = { name: string; href: string; kind: 'trail' | 'place' };
   type Data = {
-    templates: Record<string, { title: string; note?: string; trails: string[]; days: Stop[][] }>;
+    templates: Record<string, { title: string; note?: string; friday?: string; trails: string[]; days: Stop[][] }>;
     tips: Record<string, { when?: string; text: string }[]>;
     sep: string;
     places: Record<string, { name: string; href: string }>;
@@ -110,6 +110,7 @@ const payload = JSON.stringify({ templates, tips, sep: H.sep, places, L }).repla
         body.append(day);
       });
       if (tpl.note) body.append(el('p', 'p6-note', tpl.note));
+      if (tpl.friday) body.append(el('p', 'p6-note', tpl.friday));
       const tip = (D.tips[com] ?? []).filter((p) => !p.when || tpl.trails.includes(p.when)).map((p) => p.text).join(D.sep);
       if (tip) body.append(el('p', 'p6-tip', tip));
       body.hidden = false; wait.hidden = true;

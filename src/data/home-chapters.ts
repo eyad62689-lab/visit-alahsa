@@ -116,8 +116,8 @@ export const COMPANION_TIPS: Record<Companion, TipPart[]> = {
     {
       id: 'family',
       text: {
-        ar: 'أضف إلى رحلتك منتزهاً عائلياً: منتزه جواثا السياحي بجوار مسجد جواثا، أو منتزه الملك عبدالله البيئي للمشي والتنزّه.',
-        en: 'Add a family park to your trip: Jawatha Park beside Jawatha Mosque, or King Abdullah Environmental Park for walking and outings.',
+        ar: 'أضف إلى رحلتك منتزهاً عائلياً: منتزه جواثا السياحي بجوار مسجد جواثا، أو منتزه الملك عبدالله البيئي للمشي والتنزّه. ولآخر النهار محطات تفتح عصراً: حدائق السوسن للطيور، وحديقة حيوانات الطرف، ومزرعة الفراولة في موسمها شتاءً وربيعاً.',
+        en: 'Add a family park to your trip: Jawatha Park beside Jawatha Mosque, or King Abdullah Environmental Park for walking and outings. For the end of the day, these open in the afternoon: Al-Sawsan Bird Gardens, Al-Taraf Zoo, and the Strawberry Farm in its winter and spring season.',
         zh: '为这趟行程添一处家庭公园：贾瓦塔清真寺旁边的贾瓦塔公园，或适合散步和出游的阿卜杜拉国王环境公园。',
         de: 'Ergänzen Sie Ihre Reise um einen Park für die ganze Familie: den Jawatha-Park neben der Jawatha-Moschee oder den König-Abdullah-Umweltpark für Spaziergänge und Ausflüge.',
         ru: 'Добавьте в поездку семейный парк: парк Джавата (по соседству — мечеть Джавата) или Экологический парк короля Абдаллы для прогулок и отдыха на природе.',

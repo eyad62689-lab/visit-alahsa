@@ -42,7 +42,7 @@ heroImage: /img/uqair-beach
 kicker: "معلم طبيعي"
 summary: "شاطئ بمياه ضحلة صافية ورمال بيضاء، من أقدم وجهات الاصطياف على الخليج."
 summary_en: "A beach of clear shallow waters and white sand, one of the Arabian Gulf's oldest summer destinations."
-body_en: "Along the Arabian Gulf coast stretches the historic Al-Uqair Beach, with its calm shallow waters, white sand and dunes — one of the oldest summer destinations on this coast, and beside it the historic Al-Uqair port that was Al-Ahsa’s gateway to the sea. The beach suits families and photography enthusiasts, and adjoins shades and facilities set aside for visitors."
+body_en: "Calm shallow waters, white sand and dunes mark the historic Al-Uqair Beach on the Arabian Gulf coast — one of the oldest summer destinations on this coast, and beside it the historic Al-Uqair port that was Al-Ahsa’s gateway to the sea. The beach suits families and photography enthusiasts, and adjoins shades and facilities set aside for visitors."
 featured: false
 order: 40
 area: "ساحل العقير — شرق الأحساء"
@@ -137,8 +137,8 @@ faq:
     a_tr: "El-Ahsa'nın doğusundaki Ukayr kıyısında, tarihî Ukayr Limanı'nın yanında."
 ---
 
-على ساحل الخليج العربي يمتدّ شاطئ العقير التاريخي بمياهه الهادئة الضحلة ورماله
-البيضاء وكثبانه — من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير
+مياهٌ هادئة ضحلة ورمالٌ بيضاء وكثبان: هكذا يمتدّ شاطئ العقير التاريخي على ساحل
+الخليج العربي — من أقدم وجهات الاصطياف على الخليج، وبجواره ميناء العقير
 التاريخي الذي كان بوّابة الأحساء البحرية.
 
 الشاطئ مناسبٌ للعائلات وهواة التصوير، ويجاور مظلّاتٍ ومرافق مخصّصة للزوّار.

@@ -37,7 +37,7 @@ category: parks
 kicker: "قرية تراثية"
 summary: "قرية تراثية ومعرض عند جبل القارة تستعرض مراحل الحضارة في المنطقة."
 summary_en: "A heritage village and exhibition at Al-Qarah Mountain showcasing the region's stages of civilisation."
-body_en: "A heritage village and exhibition at the foot of Al-Qarah Mountain, tracing the region’s stages of civilisation, and integrated with the experience of visiting the mountain and its caves through trails, facilities and viewpoints. Opening hours and fees are listed in the visit-information card below, and tickets include the Al-Qarah Mountain caves experience."
+body_en: "At the foot of Al-Qarah Mountain, this heritage village and its exhibition trace the region’s stages of civilisation, and trails, facilities and viewpoints tie them to the experience of visiting the mountain and its caves. Opening hours and fees are listed in the visit-information card below, and tickets include the Al-Qarah Mountain caves experience."
 featured: false
 order: 59
 area: "مدينة العمران، شرق الهفوف — عند جبل القارة"
@@ -129,7 +129,8 @@ faq:
     a_tr: "Hüfuf'un doğusundaki El-Umran şehrinde, Cebel el-Kare'nin yanındadır."
 ---
 
-قرية تراثية ومعرضٌ عند سفح جبل القارة، تستعرض مراحل الحضارة في المنطقة، وتتكامل
+عند سفح جبل القارة، تستعرض أرض الحضارات بقريتها التراثية ومعرضها مراحل الحضارة
+في المنطقة، وتتكامل
 معها تجربة زيارة الجبل وكهوفه بمساراتٍ ومرافق ومطلّات.
 
 المواعيد والرسوم في بطاقة «معلومات الزيارة» أدناه، والتذاكر تشمل تجربة كهوف جبل القارة.

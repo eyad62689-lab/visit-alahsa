@@ -27,7 +27,7 @@ Start your day east of Hofuf at [Jabal Al-Qarah](/en/attractions/jabal-al-qarah/
 
 ## Mid-morning: Qasr Ibrahim and the Al-Koot District
 
-Return to central Hofuf for [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) — the fortress that houses a mosque, barracks and towers within its walls; the mid-morning light brings out its architecture and inner courtyard. The fortress does not open on Fridays. Close by lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum.
+Return to central Hofuf for [Qasr Ibrahim](/en/attractions/qasr-ibrahim/) — the fortress that houses a mosque, barracks and towers within its walls; the mid-morning light brings out its architecture and inner courtyard. The fortress does not open on Fridays. Close by lies the historic Al-Koot district, home to [Bayt Al-Bay'ah](/en/attractions/baiah/) — the Al-Mulla family house built by Al-Ahsa's judge, Sheikh Abdulrahman bin Omar Al-Mulla, in 1203 AH / 1788 CE, where the people of Al-Ahsa pledged allegiance to King Abdulaziz in 1913 and joined the Saudi state; today it is a museum. On Fridays the house opens from 1 pm to 5 pm, so move this stop to the afternoon.
 
 For lunch, with the city centre around you, the restaurants and cafés are gathered in the [Restaurants & Cafés](/en/restaurants-cafes/) guide.
 
@@ -42,7 +42,7 @@ End your day at [Qaisariyah Souq](/en/attractions/qaisariyah/), about half a kil
 
 ## Practical Tips
 
-- **A car** is the practical way between stops — some sit in central Hofuf, others at the edges of the oasis.
+- **A car** is the practical way between stops — some sit in central Hofuf, others at the edges of the oasis. Without one, the [Transport and getting around](/en/getting-around/) page covers city buses, taxis, ride-hailing apps and car rental.
 - Add your stops to [My saved places](/en/plan/) from each landmark's page for a ready-made route that opens in Google Maps, and use the [attractions map](/en/map/) to order your day.
 - **Staying the night?** Step up to the [two-day itinerary (48 hours)](/en/blog/48-hours-in-al-ahsa/) — it adds the Hasawi Lime Farm in season and the Al-Uqair coast.
 - First time in Al-Ahsa? The [Plan your trip](/en/plan-your-trip/) page gathers the essentials of getting there and getting around.
