@@ -160,7 +160,7 @@ export function collect() {
   for (const mod of conf.modules ?? []) {
     if (!existsSync(path.join(ROOT, mod.source))) { units.push({ id: `module:${mod.id}`, ar: '', fr: undefined, kind: 'module', note: `المصدر مفقود: ${mod.source}` }); continue; }
     const src = read(mod.source);
-    let arText = src;
+    let arText;
     if (mod.arPattern) { const m = knownPattern(mod.arPattern).exec(src); arText = m ? m[0] : src; }
     else arText = src.split(/\r?\n/).filter(hasArabic).join('\n'); // الأسطر العربية وحدها: تعديل لغة أخرى لا يُقادِم الفرنسية
     let present = false;
@@ -224,7 +224,8 @@ function byKind(list) {
 
 function main() {
   const args = process.argv.slice(2);
-  const lock = existsSync(LOCK_FILE) ? JSON.parse(readFileSync(LOCK_FILE, 'utf8')) : {};
+  let lock = {};
+  try { lock = JSON.parse(readFileSync(LOCK_FILE, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
   const col = collect();
 
   if (args[0] === 'record') {
