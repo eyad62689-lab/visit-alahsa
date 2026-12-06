@@ -1,0 +1,50 @@
+{
+  "score": 92,
+  "breakdown": {
+    "accuracy": 29,
+    "nativeness": 27,
+    "termbase_style": 19,
+    "cultural_fit": 8,
+    "structure": 9
+  },
+  "decision": "APPROVE",
+  "return_to_stage": null,
+  "rulings": {
+    "accepted": [
+      "N1/N19: practical.01 晚间 16:30–21:30 → 下午至晚间 16:30–21:30. «الفترة المسائية»/\"Evenings\" is the local evening shift, which here starts at 16:30; 晚间 alone misstates the clock time to a Chinese reader. 11/22 keep 晚间 (no clock times in the source, nothing to contradict).",
+      "N2 (partly): practical.22 需提前致电协调 → 需提前致电安排参观. \"call ahead to arrange your visit\"; 协调 read as officialese. The three call-ahead rows stay distinct because the three sources differ (before visiting / to book / to arrange the visit).",
+      "N20 (partly): practical.08 需提前与管理方协调 → 需提前与管理方约定. \"By prior arrangement\"; 约定 is the plain word. Label 文化参访 kept (proposed label, mirrors «الزيارات الثقافية»).",
+      "N21: practical.24 与易卜拉欣宫开放时间相同 → 与易卜拉欣宫相同. Removes 开放时间 repeated from the label; meaning unchanged.",
+      "N25 (partly): itin.lead 规划…行程规划工具 → 生成…行程规划工具. \"a planner that builds a route\"; removes the repeated 规划. Rest of the lead kept.",
+      "N27: itin.day2.d 再赴绿洲及其海岸 → 再赴绿洲与海岸. «الواحة وساحلها»; 及其 made the coast read as the oasis's own shoreline. No place name added.",
+      "N32: qasr.body 穹顶秀雅的圆顶清真寺 → 造型秀雅的圆顶清真寺. 穹顶/圆顶 doubled the same word; the dome is carried by the termbase name 圆顶清真寺. Only change besides the name insertion; rest of current_target untouched."
+    ],
+    "rejected": [
+      "N1 (门票 —), N3, N7 (specific times), N8, N10, N11, N15, N19 (fees), N24, intro point 1: ask for facts the source does not carry (fees, clock times, months of a season, rules for non-Muslims, what \"—\" means); source matters, listed below.",
+      "N2 (unify), N1 (purpose of the call), intro point 2: the three sources differ, so the three wordings are faithful; phone numbers are not in the source.",
+      "N4, N6, N12, N18, N22 (table membership, reopening date), N23, intro point 3, N7 (relation to Qasr Ibrahim in the table): \"—\" cells, row duplication (入场 + 门票 on the mosques; closed school with a free-entry row), the «الرسوم» label over \"No entry inside\", and which attractions appear in the table come from the template and source data, identical in ar/en.",
+      "N5, N9 (里巴特), N16, N17: attraction names are published termbase names; not touched.",
+      "N13, N14, N38: currency follows the termbase rule (沙特里亚尔（SAR） at first mention, then 里亚尔) and the published 成人 50 沙特里亚尔（SAR） value; 每人 renders \"per person\" in the source.",
+      "N34, N35, N36, N37, N39: published info-box format (space between digits and CJK, en dash, 24:00, \" · \" between day groups); 每日 is written only where the source says daily.",
+      "N26, N28: card headings echo the published post titles 哈萨一日 / 哈萨 48 小时 and the published planner heading; the sources themselves say \"One day\" and \"48 hours\" and \"A 24-hour itinerary\".",
+      "N22 (遗产开发工程): faithful to \"restoration and heritage development\"; stiff but accurate, no better equivalent without interpretation.",
+      "N25 (rest), N28 (定制/马上生成): stylistic rewrites that add tone not in the source.",
+      "N29, N30, N31, N33: published Qasr Ibrahim text outside the scope (only the insertion of the mosque's name is in scope)."
+    ]
+  },
+  "source_matters": [
+    "Meaning of \"—\" cells in the plan-page hours-and-fees table is not stated in any language (reader cannot tell free / unknown / no fee).",
+    "Fees missing for Abdulrazaq Al-Arab Museum, Al-Ahsa House Museum, Al-Khalifa Heritage Museum, King Abdullah Environmental Park, the farms, Al-Sawsan Bird Gardens and Al-Taraf Zoo.",
+    "Hours missing for the working mosques (Abi Bakr Al-Mulla, Al-Dibs, Al-Hubaish, Al-Jabri, Umm Zurainiq, Al-Jalaniyah, Al-Uqair Port) and for Al Abi Bakr Al-Mulla Ribat; whether visitors (incl. non-Muslims) may enter outside prayer times is still pending with the owner.",
+    "No clock times for the evening hours of Saleh Al-Dhafar and Walid Al-Najim museums, nor for \"daylight hours\" at Al-Tahimiyah East/West mosques.",
+    "No phone numbers for the three call-ahead museums (Abdulrazaq Al-Arab, Saleh Al-Dhafar, Walid Al-Najim) nor a contact for the Ribat cultural visits.",
+    "Months of the \"growing seasons\" (Hasawi Lime Farm) and of the \"winter and spring season\" (Strawberry Farm) are not given; whether the strawberry farm opens daily is not stated.",
+    "Amiriah School: \"Temporarily closed\" sits beside a \"Free entry\" row; consider dropping the fee row while closed.",
+    "Al-Uqair Castle: the «الرسوم» (Fees) label carries \"No entry inside\"; the label does not match the value in ar/en either; no fee or hours given.",
+    "Muhairis Palace: only garden and walkway hours given; whether the palace interior opens is not stated.",
+    "Al-Qubba Mosque row says \"same hours as Qasr Ibrahim\" but Qasr Ibrahim is not in the plan-page table; Jabal Al-Qarah likewise referenced from the Land of Civilisations fee row but absent from the table.",
+    "Working mosques carry both an «الدخول» \"no entry fee\" row and a «الرسوم» \"Free entry\" row: the same fact twice in ar/en/zh.",
+    "Khuzam Palace (closed) is absent from the table while Amiriah School (closed) is listed; no expected reopening date for Khuzam."
+  ],
+  "notes": "Edits made by the judge are listed under accepted; every other item is the stage-5 text. qasr.faq.inside left as published (neither ar nor en names the mosque there). ardh.fees mixed 沙特里亚尔（SAR）/里亚尔 is the termbase currency rule, not a defect. 06-judge.md says APPROVE also appends to memory/tm.json and logs to memory/scores.csv: not done here because this run was scoped to writing judge-r1.json and final.json only; the orchestrator should do both. New proposed labels with no zh precedent: 入场 (practical.02) and 文化参访 (practical.08)."
+}

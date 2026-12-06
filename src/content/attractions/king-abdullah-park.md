@@ -35,7 +35,7 @@ body_en: "A vast environmental park for walking and family outings."
 featured: false
 order: 42
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 12:00 منتصف الليل (عروض النافورة من بعد المغرب)", label_en: "Hours", value_en: "Daily 4:00 pm – midnight (fountain shows after sunset)", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr (Wasserspiele nach Sonnenuntergang)", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک (فوارے کی نمائش غروب آفتاب کے بعد)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00 (fıskiye gösterileri gün batımından sonra)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 12:00 منتصف الليل (عروض النافورة من بعد المغرب)", label_en: "Hours", value_en: "Daily 4:00 pm – midnight (fountain shows after sunset)", label_zh: "开放时间", value_zh: "每日 16:00–24:00（日落后有喷泉表演）", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr (Wasserspiele nach Sonnenuntergang)", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک (فوارے کی نمائش غروب آفتاب کے بعد)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00 (fıskiye gösterileri gün batımından sonra)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.321457, lng: 49.558356 }
 mapUrl: "https://goo.gl/maps/XBJEVnW23eQz96db8"
 heroImage: /img/king-abdullah-ecopark
