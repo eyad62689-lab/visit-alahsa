@@ -28,17 +28,23 @@ export function arabicLangRanges(text) {
   const open = /<(\w+)((?:[\s/][^<>]*)?)>/g;
   const lower = text.toLowerCase();
   const out = [];
-  let m;
-  while ((m = open.exec(text))) {
-    const code = /\blang="([^"]*)"/i.exec(m[2])?.[1];
-    if (code === undefined || !ARABIC_SCRIPT_LANGS.has(code.toLowerCase().split('-')[0])) continue;
-    const closeTag = `</${m[1].toLowerCase()}>`;
-    const close = lower.indexOf(closeTag, m.index + m[0].length);
-    if (close < 0) continue;
-    out.push([m.index, close + closeTag.length]);
-    open.lastIndex = close + closeTag.length;
+  for (let m = open.exec(text); m; m = open.exec(text)) {
+    const end = arabicElementEnd(lower, m);
+    if (end < 0) continue;
+    out.push([m.index, end]);
+    // the element's content is skipped whole (outermost element only)
+    open.lastIndex = end;
   }
   return out;
+}
+
+/** End offset of the element opened by the tag match `m` when it carries an Arabic-script lang, otherwise -1. */
+function arabicElementEnd(lower, m) {
+  const code = /\blang="([^"]*)"/i.exec(m[2])?.[1];
+  if (code === undefined || !ARABIC_SCRIPT_LANGS.has(code.toLowerCase().split('-')[0])) return -1;
+  const closeTag = `</${m[1].toLowerCase()}>`;
+  const close = lower.indexOf(closeTag, m.index + m[0].length);
+  return close < 0 ? -1 : close + closeTag.length;
 }
 
 /** يقسّم النص إلى مقاطع: ما يُطبَّع (نثر) وما يُترك كما هو (روابط، وسوم، شيفرة، نوائب القوالب).
@@ -208,7 +214,53 @@ export function lintFr(text, opt = {}) {
 // A page folder holding edits.json has its final.json written by the batch's apply script (scripted rulings edits,
 // verbatim source titles): `fix` never overwrites it, and `lint` reads the verbatim titles from it.
 const APPLY_OWNED = 'edits.json';
-const readJson = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
+const readJson = (file) => {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    // no such file (or not JSON): the folder is not owned by an apply script
+    return null;
+  }
+};
+const atSuffix = (p) => (p.at ? ` — «${p.at}»` : '');
+
+/** Prints one lint problem and counts it. */
+function reportProblem(p, label, key, tally) {
+  const isError = p.level === 'error';
+  if (isError) tally.errors++;
+  else tally.warns++;
+  console.log(`${isError ? '✗' : '!'} ${label} · ${key}: ${p.id} ${p.msg}${atSuffix(p)}`);
+}
+
+/** One page folder: fix writes final.json from the reviewed (or translated) text, and both commands lint. */
+function processPage({ cmd, dir, label, markers, tally }) {
+  const owned = readJson(path.join(dir, APPLY_OWNED));
+  if (cmd === 'fix' && owned) {
+    tally.skipped++;
+    console.log(`- ${label}: final.json written by its apply script, not by fix`);
+    return;
+  }
+  const pick = (names) => names.map((n) => path.join(dir, n)).find((f) => existsSync(f));
+  // fix: المراجَع (أو المترجَم) ← final.json · lint: أحدث ما وُجد
+  const src = cmd === 'fix' ? pick(['fr.rev.json', 'fr.json']) : pick(['final.json', 'fr.rev.json', 'fr.json']);
+  if (!src) return;
+  const data = JSON.parse(readFileSync(src, 'utf8'));
+  const verbatim = Array.isArray(owned?.verbatim) ? owned.verbatim : [];
+  for (const [k, v] of Object.entries(data)) {
+    if (typeof v !== 'string') continue;
+    tally.fields++;
+    const t = cmd === 'fix' ? normalizeFr(v) : v;
+    if (t !== v) {
+      data[k] = t;
+      tally.changed++;
+    }
+    for (const p of lintFr(t, { markers, verbatim })) reportProblem(p, label, k, tally);
+  }
+  if (cmd === 'fix') writeFileSync(path.join(dir, 'final.json'), `${JSON.stringify(data, null, 2)}\n`);
+}
+
+/** Page subfolders of a batch (folders starting with `_` are working folders), in name order. */
+const pageFolders = (root) => readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name).sort((a, b) => a.localeCompare(b));
 
 function main() {
   const [, , cmd, batch] = process.argv;
@@ -219,35 +271,13 @@ function main() {
   }
   const root = path.join(here, '..', 'fr-translation', 'output', ...batch.split('/').map((s) => path.basename(s)));
   const markers = loadMarkers();
-  let errors = 0, warns = 0, changed = 0, fields = 0, skipped = 0;
-  const has = (dir, n) => existsSync(path.join(dir, n));
-  const flat = ['final.json', 'fr.rev.json', 'fr.json'].some((n) => has(root, n));
-  const pages = flat ? ['.'] : readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name).sort((a, b) => a.localeCompare(b));
-  for (const page of pages) {
-    const dir = path.join(root, page);
-    const owned = readJson(path.join(dir, APPLY_OWNED));
-    if (cmd === 'fix' && owned) { skipped++; console.log(`- ${page === '.' ? batch : page}: final.json written by its apply script, not by fix`); continue; }
-    const pick = (names) => names.map((n) => path.join(dir, n)).find((f) => existsSync(f));
-    // fix: المراجَع (أو المترجَم) ← final.json · lint: أحدث ما وُجد
-    const src = cmd === 'fix' ? pick(['fr.rev.json', 'fr.json']) : pick(['final.json', 'fr.rev.json', 'fr.json']);
-    if (!src) continue;
-    const data = JSON.parse(readFileSync(src, 'utf8'));
-    const verbatim = Array.isArray(owned?.verbatim) ? owned.verbatim : [];
-    for (const [k, v] of Object.entries(data)) {
-      if (typeof v !== 'string') continue;
-      fields++;
-      let t = v;
-      if (cmd === 'fix') { t = normalizeFr(v); if (t !== v) { data[k] = t; changed++; } }
-      for (const p of lintFr(t, { markers, verbatim })) {
-        if (p.level === 'error') errors++; else warns++;
-        console.log(`${p.level === 'error' ? '✗' : '!'} ${page === '.' ? batch : page} · ${k}: ${p.id} ${p.msg}${p.at ? ` — «${p.at}»` : ''}`);
-      }
-    }
-    if (cmd === 'fix') writeFileSync(path.join(dir, 'final.json'), `${JSON.stringify(data, null, 2)}\n`);
-  }
-  if (skipped) console.log(`${skipped} folder(s) left to their apply script`);
-  console.log(`fr-typo ${cmd}: ${pages.length} صفحة · ${fields} حقلاً · ${changed} طُبِّع · ${errors} خطأ · ${warns} تنبيه`);
-  process.exit(errors ? 1 : 0);
+  const tally = { errors: 0, warns: 0, changed: 0, fields: 0, skipped: 0 };
+  const flat = ['final.json', 'fr.rev.json', 'fr.json'].some((n) => existsSync(path.join(root, n)));
+  const pages = flat ? ['.'] : pageFolders(root);
+  for (const page of pages) processPage({ cmd, dir: path.join(root, page), label: page === '.' ? batch : page, markers, tally });
+  if (tally.skipped) console.log(`${tally.skipped} folder(s) left to their apply script`);
+  console.log(`fr-typo ${cmd}: ${pages.length} صفحة · ${tally.fields} حقلاً · ${tally.changed} طُبِّع · ${tally.errors} خطأ · ${tally.warns} تنبيه`);
+  process.exit(tally.errors ? 1 : 0);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -74,9 +74,21 @@ const BUILT_NOW = { '/أكلات/': '/fr/food/' };
 
 // ───────────── sources ─────────────
 const readText = (file) => fs.readFileSync(file, 'utf8');
-const tryRead = (file) => { try { return readText(file); } catch { return null; } };
+const tryRead = (file) => {
+  try {
+    return readText(file);
+  } catch {
+    // absent or unreadable: the caller treats null as "no such file"
+    return null;
+  }
+};
 const readJson = (file) => JSON.parse(readText(file));
-const lf = (s) => s.replace(/\r\n/g, '\n');
+const lf = (s) => s.replaceAll('\r\n', '\n');
+/** The list stored under `key`, created empty on first use. */
+const bucket = (map, key, init) => {
+  if (!map.has(key)) map.set(key, init());
+  return map.get(key);
+};
 
 function readPost(file) {
   const raw = lf(readText(file));
@@ -95,7 +107,11 @@ for (const f of fs.readdirSync(BLOG).filter((n) => n.endsWith('.md'))) {
   posts.set(`${m[1]}:${m[2]}`, p);
   if (p.data.key) slugsByKey.set(p.data.key, { ...slugsByKey.get(p.data.key), [m[2]]: p.data.slug });
 }
-const arPost = (stem) => { const p = posts.get(`${stem}:ar`); if (!p) throw new Error(`${stem}: no Arabic article`); return p; };
+const arPost = (stem) => {
+  const p = posts.get(`${stem}:ar`);
+  if (!p) throw new Error(`${stem}: no Arabic article`);
+  return p;
+};
 const enSlugOf = (stem) => {
   const s = slugsByKey.get(arPost(stem).data.key)?.en;
   if (!s) throw new Error(`${stem}: no English sibling`);
@@ -109,29 +125,39 @@ const enSlugOf = (stem) => {
 // integration changes.)
 const isLi = (k) => /\.(?:li|ol)$/.test(k);
 const kindOf = (k) => k.slice(k.lastIndexOf('.') + 1);
+/** HTML comments removed, repeated until none is left (a removal cannot join two halves into a new one). */
 function stripComments(text) {
   let out = text;
-  for (let prev; prev !== out;) { prev = out; out = out.replace(/<!--[\s\S]*?-->/g, ''); }
+  let prev;
+  do {
+    prev = out;
+    out = out.replaceAll(/<!--[\s\S]*?-->/g, '');
+  } while (out !== prev);
   return out;
 }
-const normalBody = (body) => stripComments(body).split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+const normalBody = (body) => stripComments(body).split('\n').map((l) => l.trimEnd()).join('\n').replaceAll(/\n{3,}/g, '\n\n').trim();
+/** The body from its keys: consecutive li/li or ol/ol items share one line break, other blocks a blank line. */
+function joinBody(vals) {
+  const keys = Object.keys(vals).filter((k) => k.startsWith('body.'));
+  let s = '';
+  keys.forEach((k, i) => {
+    if (i) s += isLi(k) && kindOf(keys[i - 1]) === kindOf(k) ? '\n' : '\n\n';
+    s += vals[k];
+  });
+  return s;
+}
+/** Value of a frontmatter key `fm.<field>[.<n>[.q|a]]` in the Arabic frontmatter. */
+function fmValue(data, key) {
+  const [, f, i, sub] = /^fm\.(\w+)(?:\.(\d+))?(?:\.(q|a))?$/.exec(key) ?? [];
+  if (!f) return undefined;
+  if (i === undefined) return data[f];
+  const item = data[f]?.[Number(i)];
+  return sub ? item?.[sub] : item;
+}
 function staleKeys(stem, ar) {
   const { data, body } = arPost(stem);
-  const out = [];
-  const fmVal = (key) => {
-    const [, f, i, sub] = /^fm\.(\w+)(?:\.(\d+))?(?:\.(q|a))?$/.exec(key) ?? [];
-    if (!f) return undefined;
-    if (i === undefined) return data[f];
-    const item = data[f]?.[Number(i)];
-    return sub ? item?.[sub] : item;
-  };
-  for (const [k, v] of Object.entries(ar)) {
-    if (k.startsWith('fm.') && String(fmVal(k) ?? '').trim() !== v) out.push(k);
-  }
-  const keys = Object.keys(ar).filter((k) => k.startsWith('body.'));
-  let rebuilt = '';
-  keys.forEach((k, i) => { rebuilt += (i ? (isLi(k) && kindOf(keys[i - 1]) === kindOf(k) ? '\n' : '\n\n') : '') + ar[k]; });
-  if (rebuilt !== normalBody(body)) out.push('body');
+  const out = Object.entries(ar).filter(([k, v]) => k.startsWith('fm.') && String(fmValue(data, k) ?? '').trim() !== v).map(([k]) => k);
+  if (joinBody(ar) !== normalBody(body)) out.push('body');
   return out;
 }
 const STEMS = [...Object.values(BATCHES).flat(), SAMPLE.stem];
@@ -145,14 +171,15 @@ for (const b of Object.keys(BATCHES)) {
   }
 }
 const routes = new Map(); // Arabic target -> French route used
-function routeOf(target) {
-  let r;
+function frRouteOf(target) {
   const blog = /^\/مدونة\/([^/]+)\/$/.exec(target);
-  if (blog) {
-    const stem = arBlogSlugToStem.get(blog[1]);
-    if (!stem) throw new Error(`link to an article not in this phase: ${target}`);
-    r = `/fr/blog/${enSlugOf(stem)}/`;
-  } else r = TO_ENGLISH[target] ?? BUILT_NOW[target] ?? contextTarget.get(target);
+  if (!blog) return TO_ENGLISH[target] ?? BUILT_NOW[target] ?? contextTarget.get(target);
+  const stem = arBlogSlugToStem.get(blog[1]);
+  if (!stem) throw new Error(`link to an article not in this phase: ${target}`);
+  return `/fr/blog/${enSlugOf(stem)}/`;
+}
+function routeOf(target) {
+  const r = frRouteOf(target);
   if (!r) throw new Error(`no French route for ${target}`);
   routes.set(target, r);
   return r;
@@ -179,73 +206,107 @@ function restoreVerbatim(value) {
   return v;
 }
 
+const atSuffix = (p) => (p.at ? ` «${p.at}»` : '');
+
 function checkKey(label, fr, ar) {
-  const fl = linksIn(fr), al = linksIn(ar ?? '');
-  if (ar !== undefined && fl.join('\n') !== al.join('\n')) throw new Error(`${label}: link targets differ from the Arabic value`);
-  for (const s of spansIn(fr)) if (!ar?.includes(s)) throw new Error(`${label}: <span lang="ar"> text not found verbatim in the Arabic value`);
-  if (count(fr, '<span lang="ar"') !== spansIn(fr).length || (fr.match(AR_SPANS) ?? []).length !== spansIn(fr).length) throw new Error(`${label}: malformed Arabic span`);
-  for (const p of lintFr(fr, { markers, verbatim: VERBATIM })) if (p.level === 'error') lintErrors.push(`${label}: ${p.id} ${p.msg}${p.at ? ` «${p.at}»` : ''}`);
+  if (ar !== undefined && linksIn(fr).join('\n') !== linksIn(ar).join('\n')) throw new Error(`${label}: link targets differ from the Arabic value`);
+  const spans = spansIn(fr);
+  for (const s of spans) if (!ar?.includes(s)) throw new Error(`${label}: <span lang="ar"> text not found verbatim in the Arabic value`);
+  if (count(fr, '<span lang="ar"') !== spans.length || (fr.match(AR_SPANS) ?? []).length !== spans.length) throw new Error(`${label}: malformed Arabic span`);
+  for (const p of lintFr(fr, { markers, verbatim: VERBATIM })) if (p.level === 'error') lintErrors.push(`${label}: ${p.id} ${p.msg}${atSuffix(p)}`);
 }
 
 /** final title of an article (before any link edit is resolved) */
-const titleOf = (stem) => VALUES.get(stem)?.['fm.title'] ?? (() => { throw new Error(`title of ${stem} not loaded`); })();
+function titleOf(stem) {
+  const title = VALUES.get(stem)?.['fm.title'];
+  if (title === undefined || title === null) throw new Error(`title of ${stem} not loaded`);
+  return title;
+}
 
 const editLog = new Map(); // batch -> [{ key, from, to, rule }]
 let normalized = 0;
 const pending = []; // [batch, stem, key, value] after edits, before normalisation of link edits
-for (const [batch, stems] of Object.entries(BATCHES)) {
-  const ar = readJson(path.join(HERE, batch, 'ar.json'));
+
+/** Every article of the batch: its Arabic keys still equal today's source. */
+function checkBatchSource(batch, stems, ar) {
   for (const stem of stems) {
     const own = Object.fromEntries(Object.entries(ar).filter(([k]) => k.startsWith(`${stem}::`)).map(([k, v]) => [k.slice(stem.length + 2), v]));
     const stale = staleKeys(stem, own);
     if (stale.length) throw new Error(`${batch}/${stem}: Arabic source changed since extraction: ${stale.join(', ')}`);
   }
-  const rev = readJson(path.join(HERE, batch, 'fr.rev.json'));
-  const arKeys = Object.keys(ar);
-  const extra = Object.keys(rev).filter((k) => !(k in ar));
-  const missing = arKeys.filter((k) => !(k in rev));
+}
+
+/** fr.rev.json has every key of ar.json, the body keys in the same order, and no extra key but the SEO overrides. */
+function checkRevKeys(batch, ar, rev) {
+  const missing = Object.keys(ar).filter((k) => !(k in rev));
   if (missing.length) throw new Error(`${batch}: keys missing in fr.rev.json: ${missing.join(', ')}`);
   // the only keys a translator may add: fm.seoTitle / fm.seoDescription (rulings.md §5)
-  const bad = extra.filter((k) => !/::fm\.seo(?:Title|Description)$/.test(k));
+  const bad = Object.keys(rev).filter((k) => !(k in ar) && !/::fm\.seo(?:Title|Description)$/.test(k));
   if (bad.length) throw new Error(`${batch}: unexpected keys in fr.rev.json: ${bad.join(', ')}`);
   const bodyOrder = (o) => Object.keys(o).filter((k) => k.includes('::body.')).join('\n');
   if (bodyOrder(ar) !== bodyOrder(rev)) throw new Error(`${batch}: body keys of fr.rev.json differ from ar.json in order`);
+}
+
+/** The scripted edits (EDITS) of one key, each found exactly the expected number of times. */
+function scriptedEdits(batch, k, raw) {
+  let v = raw;
+  for (const e of EDITS.filter((x) => x.batch === batch && x.key === k)) {
+    const n = count(v, e.from);
+    if (n !== e.n) throw new Error(`${k}: «${e.from}» found ${n}x, expected ${e.n} (${e.rule})`);
+    v = v.replaceAll(e.from, e.to);
+    bucket(editLog, batch, () => []).push({ key: k, from: e.from, to: e.to, rule: e.rule });
+  }
+  return v;
+}
+
+function loadBatch(batch, stems) {
+  const ar = readJson(path.join(HERE, batch, 'ar.json'));
+  checkBatchSource(batch, stems, ar);
+  const rev = readJson(path.join(HERE, batch, 'fr.rev.json'));
+  checkRevKeys(batch, ar, rev);
   for (const [k, raw] of Object.entries(rev)) {
     if (typeof raw !== 'string' || !raw.trim()) throw new Error(`${batch}: ${k} empty or not a string`);
     const [stem, key] = k.split('::');
     if (!stems.includes(stem)) throw new Error(`${batch}: key of another article: ${k}`);
-    let v = raw;
-    for (const e of EDITS.filter((x) => x.batch === batch && x.key === k)) {
-      const n = count(v, e.from);
-      if (n !== e.n) throw new Error(`${k}: «${e.from}» found ${n}x, expected ${e.n} (${e.rule})`);
-      v = v.replaceAll(e.from, e.to);
-      (editLog.get(batch) ?? editLog.set(batch, []).get(batch)).push({ key: k, from: e.from, to: e.to, rule: e.rule });
-    }
-    pending.push({ batch, stem, key, k, v, raw });
-    (AR.get(stem) ?? AR.set(stem, {}).get(stem))[key] = ar[k];
+    pending.push({ batch, stem, key, k, v: scriptedEdits(batch, k, raw), raw });
+    bucket(AR, stem, () => ({}))[key] = ar[k];
   }
 }
+for (const [batch, stems] of Object.entries(BATCHES)) loadBatch(batch, stems);
+
 const finish = (v) => restoreVerbatim(normalizeFr(v));
 for (const p of pending) {
-  const vals = VALUES.get(p.stem) ?? VALUES.set(p.stem, {}).get(p.stem);
+  const vals = bucket(VALUES, p.stem, () => ({}));
   vals[p.key] = finish(p.v);
   if (vals[p.key] !== p.v) normalized++;
 }
+
 // worth-visiting: output/sample-1 final.json (flat keys), compared with today's Arabic by extract-blog.mjs --check
-{
+function loadSample() {
   const fin = readJson(path.join(SAMPLE.dir, 'final.json'));
   const ar = readJson(path.join(SAMPLE.dir, 'ar.json'));
   const stale = staleKeys(SAMPLE.stem, ar);
   if (stale.length) throw new Error(`${SAMPLE.stem}: Arabic source changed since the sample: ${stale.join(', ')}`);
   if (Object.keys(fin).join('\n') !== Object.keys(ar).join('\n')) throw new Error('worth-visiting: final.json keys differ from ar.json');
-  VALUES.set(SAMPLE.stem, Object.fromEntries(Object.entries(fin).map(([k, v]) => { const f = finish(v); if (f !== v) normalized++; return [k, f]; })));
+  const finished = Object.entries(fin).map(([k, v]) => {
+    const f = finish(v);
+    if (f !== v) normalized++;
+    return [k, f];
+  });
+  VALUES.set(SAMPLE.stem, Object.fromEntries(finished));
   AR.set(SAMPLE.stem, ar);
 }
+loadSample();
+
 // link texts (rulings.md §9), from the final titles just computed
-for (const e of LINK_EDITS) {
+function linkText(e) {
   const title = titleOf(e.target);
+  if (e.form === 'title') return title;
   const core = title.split(/ :\s/)[0];
-  const text = e.form === 'title' ? title : core.charAt(0).toLowerCase() + core.slice(1);
+  return core.charAt(0).toLowerCase() + core.slice(1);
+}
+for (const e of LINK_EDITS) {
+  const text = linkText(e);
   const p = pending.find((x) => x.k === e.key);
   if (!p) throw new Error(`${e.key}: not in ${e.batch}`);
   const from = `[${e.from}](`;
@@ -253,9 +314,12 @@ for (const e of LINK_EDITS) {
   if (n !== 1) throw new Error(`${e.key}: link «${e.from}» found ${n}x`);
   p.v = p.v.replace(from, () => `[${text}](`);
   VALUES.get(p.stem)[p.key] = finish(p.v);
-  (editLog.get(e.batch) ?? editLog.set(e.batch, []).get(e.batch)).push({ key: e.key, from: e.from, to: text, rule: `rulings.md §9 (link text = ${e.form === 'title' ? 'title' : 'title before « : »'} of ${e.target})` });
+  const part = e.form === 'title' ? 'title' : 'title before « : »';
+  bucket(editLog, e.batch, () => []).push({ key: e.key, from: e.from, to: text, rule: `rulings.md §9 (link text = ${part} of ${e.target})` });
 }
+
 // integrity and final.json per batch
+const jsonText = (o) => `${JSON.stringify(o, null, 2)}\n`;
 for (const [batch, stems] of Object.entries(BATCHES)) {
   const final = {};
   for (const p of pending.filter((x) => x.batch === batch)) {
@@ -264,8 +328,11 @@ for (const [batch, stems] of Object.entries(BATCHES)) {
     final[p.k] = v;
   }
   if (Object.keys(final).length === 0 || !stems.every((s) => VALUES.has(s))) throw new Error(`${batch}: empty`);
-  outputs.push([path.join(HERE, batch, 'final.json'), `${JSON.stringify(final, null, 2)}\n`]);
-  outputs.push([path.join(HERE, batch, 'edits.json'), `${JSON.stringify({ generator: 'apply-blog.mjs', edits: editLog.get(batch) ?? [], verbatim: VERBATIM.filter((t) => Object.values(final).some((v) => v.includes(t))) }, null, 2)}\n`]);
+  const verbatim = VERBATIM.filter((t) => Object.values(final).some((v) => v.includes(t)));
+  outputs.push(
+    [path.join(HERE, batch, 'final.json'), jsonText(final)],
+    [path.join(HERE, batch, 'edits.json'), jsonText({ generator: 'apply-blog.mjs', edits: editLog.get(batch) ?? [], verbatim })],
+  );
 }
 for (const [k, v] of Object.entries(VALUES.get(SAMPLE.stem))) checkKey(`${SAMPLE.stem}::${k}`, v, AR.get(SAMPLE.stem)[k]);
 
@@ -275,46 +342,63 @@ const uiAr = readJson(path.join(HERE, 'blog-ui', 'ar.json'));
 if (Object.keys(uiRev).join('\n') !== Object.keys(uiAr).join('\n')) throw new Error('blog-ui: fr.rev.json keys differ from ar.json');
 const uiFinal = Object.fromEntries(Object.entries(uiRev).map(([k, v]) => [k, normalizeFr(v)]));
 for (const [k, v] of Object.entries(uiFinal)) checkKey(k, v, undefined);
-outputs.push([path.join(HERE, 'blog-ui', 'final.json'), `${JSON.stringify(uiFinal, null, 2)}\n`]);
-outputs.push([path.join(HERE, 'blog-ui', 'edits.json'), `${JSON.stringify({ generator: 'apply-blog.mjs', edits: [], verbatim: [] }, null, 2)}\n`]);
+outputs.push(
+  [path.join(HERE, 'blog-ui', 'final.json'), jsonText(uiFinal)],
+  [path.join(HERE, 'blog-ui', 'edits.json'), jsonText({ generator: 'apply-blog.mjs', edits: [], verbatim: [] })],
+);
 
 if (lintErrors.length) throw new Error(`lintFr errors:\n  ${lintErrors.join('\n  ')}`);
 
 // ───────────── articles ─────────────
-function bodyOf(vals) {
-  const keys = Object.keys(vals).filter((k) => k.startsWith('body.'));
-  let s = '';
-  keys.forEach((k, i) => {
-    if (i) s += isLi(k) && kindOf(keys[i - 1]) === kindOf(k) ? '\n' : '\n\n';
-    s += vals[k];
-  });
-  return s.replace(LINK, (m, href) => (href.startsWith('/') ? `](${routeOf(href)})` : m));
-}
+/** The body with internal links turned into French routes. */
+const bodyOf = (vals) => joinBody(vals).replaceAll(LINK, (m, href) => (href.startsWith('/') ? `](${routeOf(href)})` : m));
 const interLinks = [];
+// frontmatter fields copied as they are in the Arabic file
+const KEPT_FIELDS = new Set(['key', 'pubDate', 'updatedDate', 'heroImage']);
+/** Frontmatter on the model of the Arabic file, field by field in its order. */
 function frontmatter(stem, vals) {
-  const ar = arPost(stem);
-  const L = [];
   const fm = (k) => vals[`fm.${k}`];
   const list = (prefix) => Object.keys(vals).filter((k) => k.startsWith(`fm.${prefix}.`) && /^\d+$/.test(k.slice(prefix.length + 4))).map((k) => vals[k]);
-  for (const line of ar.head.split('\n')) {
+  // a field, then its SEO override when the French has one
+  const withOverride = (field, override) => (fm(override) ? [`${field}: ${q(fm(field))}`, `${override}: ${q(fm(override))}`] : [`${field}: ${q(fm(field))}`]);
+  // an override the Arabic has: the French must have it too (written after its field)
+  const requireOverride = (override) => {
+    if (!fm(override)) throw new Error(`${stem}: the Arabic has a ${override}, the French not`);
+    return [];
+  };
+  const faqValue = (i, part) => vals[`fm.faq.${i}.${part}`];
+  const faqLines = () => {
+    const L = ['faq:'];
+    for (let i = 0; faqValue(i, 'q') !== undefined; i++) L.push(`  - q: ${q(faqValue(i, 'q'))}`, `    a: ${q(faqValue(i, 'a'))}`);
+    return L;
+  };
+  const WRITE = {
+    title: () => withOverride('title', 'seoTitle'),
+    seoTitle: () => requireOverride('seoTitle'),
+    description: () => withOverride('description', 'seoDescription'),
+    seoDescription: () => requireOverride('seoDescription'),
+    lang: () => ['lang: fr'],
+    slug: () => [`slug: ${q(enSlugOf(stem))}`],
+    topic: () => [`topic: ${q(fm('topic'))}`],
+    tags: () => [`tags: [${list('tags').map(q).join(', ')}]`],
+    faq: faqLines,
+  };
+  const L = [];
+  for (const line of arPost(stem).head.split('\n')) {
     const m = /^([A-Za-z]+):/.exec(line);
     if (!m) continue; // list items and faq lines are written below with their key
     const f = m[1];
-    if (f === 'title') { L.push(`title: ${q(fm('title'))}`); if (fm('seoTitle')) L.push(`seoTitle: ${q(fm('seoTitle'))}`); }
-    else if (f === 'seoTitle') { if (!fm('seoTitle')) throw new Error(`${stem}: the Arabic has a seoTitle, the French not`); }
-    else if (f === 'description') { L.push(`description: ${q(fm('description'))}`); if (fm('seoDescription')) L.push(`seoDescription: ${q(fm('seoDescription'))}`); }
-    else if (f === 'seoDescription') { if (!fm('seoDescription')) throw new Error(`${stem}: the Arabic has a seoDescription, the French not`); }
-    else if (f === 'lang') L.push('lang: fr');
-    else if (f === 'slug') L.push(`slug: ${q(enSlugOf(stem))}`);
-    else if (f === 'topic') L.push(`topic: ${q(fm('topic'))}`);
-    else if (f === 'tags') L.push(`tags: [${list('tags').map(q).join(', ')}]`);
-    else if (f === 'faq') {
-      L.push('faq:');
-      for (let i = 0; vals[`fm.faq.${i}.q`] !== undefined; i++) L.push(`  - q: ${q(vals[`fm.faq.${i}.q`])}`, `    a: ${q(vals[`fm.faq.${i}.a`])}`);
-    } else if (['key', 'pubDate', 'updatedDate', 'heroImage'].includes(f)) L.push(line);
+    if (Object.hasOwn(WRITE, f)) L.push(...WRITE[f]());
+    else if (KEPT_FIELDS.has(f)) L.push(line);
     else throw new Error(`${stem}: frontmatter field ${f} not handled`);
   }
   return L.join('\n');
+}
+/** How a link text relates to the title of the linked article. */
+function linkRelation(text, title) {
+  if (text === title) return 'title';
+  const core = title.split(/ :\s| \?\s/)[0];
+  return text.toLowerCase() === core.toLowerCase() ? 'title before « : »/« ? »' : 'descriptive';
 }
 const titles = new Map(STEMS.map((s) => [s, VALUES.get(s)['fm.title']]));
 for (const stem of STEMS) {
@@ -325,57 +409,67 @@ for (const stem of STEMS) {
     for (const m of v.matchAll(/\[([^\]]+)\]\((\/مدونة\/[^)]+)\)/g)) {
       const target = arBlogSlugToStem.get(/^\/مدونة\/([^/]+)\/$/.exec(m[2])[1]);
       const t = titles.get(target);
-      const core = t.split(/ :\s| \?\s/)[0];
-      const rel = m[1] === t ? 'title' : m[1].toLowerCase() === core.toLowerCase() ? 'title before « : »/« ? »' : 'descriptive';
-      interLinks.push({ from: stem, key: k, text: m[1], target, title: t, rel });
+      interLinks.push({ from: stem, key: k, text: m[1], target, title: t, rel: linkRelation(m[1], t) });
     }
   }
   const eol = (tryRead(path.join(BLOG, `${stem}-ar.md`)) ?? '').includes('\r\n') ? '\r\n' : '\n';
   const text = `---\n${frontmatter(stem, vals)}\n---\n\n${body}\n`;
-  outputs.push([path.join(BLOG, `${stem}-fr.md`), eol === '\n' ? text : text.replace(/\n/g, eol)]);
+  outputs.push([path.join(BLOG, `${stem}-fr.md`), eol === '\n' ? text : text.replaceAll('\n', eol)]);
 }
 
 // ───────────── src/i18n/ui.ts: the blog keys in the fr block ─────────────
-{
-  const rel = path.join(REPO, 'src', 'i18n', 'ui.ts');
-  const raw = readText(rel);
-  const crlf = raw.includes('\r\n');
-  let s = lf(raw);
+const UI_BEGIN = '    // @fr-apply:begin blog-ui\n';
+const UI_END = '    // @fr-apply:end blog-ui\n';
+/** [start, close] of the fr block in ui.ts (LF text): `\n  fr: {\n` once, up to its `} as Record<string, string>,`. */
+function frBlockBounds(s) {
   const start = s.indexOf('\n  fr: {\n');
-  if (start < 0 || s.indexOf('\n  fr: {\n', start + 1) >= 0) throw new Error('ui.ts: fr block not found once');
+  if (start < 0 || s.includes('\n  fr: {\n', start + 1)) throw new Error('ui.ts: fr block not found once');
   const close = s.indexOf('\n  } as Record<string, string>,\n', start);
   const nextBlock = s.slice(start + 1).search(/\n {2}[a-z]{2}: \{\n/);
   if (close < 0 || (nextBlock >= 0 && start + 1 + nextBlock < close)) throw new Error('ui.ts: end of the fr block not found');
+  return [start, close];
+}
+/** ui.ts with the blog-ui region of the fr block written (inserted at the end of the block the first time). */
+function uiTsWithBlogKeys(raw) {
+  let s = lf(raw);
+  const [start, close] = frBlockBounds(s);
   const frBlock = s.slice(start, close + 1);
-  const begin = '    // @fr-apply:begin blog-ui\n', end = '    // @fr-apply:end blog-ui\n';
+  const outside = frBlock.replace(/ {4}\/\/ @fr-apply:begin blog-ui\n[\s\S]*? {4}\/\/ @fr-apply:end blog-ui\n/, '');
   const lines = Object.entries(uiFinal).map(([k, v]) => {
     const key = k.slice('ui::'.length);
-    const outside = frBlock.replace(/ {4}\/\/ @fr-apply:begin blog-ui\n[\s\S]*? {4}\/\/ @fr-apply:end blog-ui\n/, '');
     if (outside.includes(`\n    '${key}':`)) throw new Error(`ui.ts: fr.${key} already set outside the blog-ui region`);
     return `    '${key}': ${q(v)},\n`;
   }).join('');
-  const region = begin + lines + end;
-  const b = count(frBlock, begin), e = count(frBlock, end);
+  const region = UI_BEGIN + lines + UI_END;
+  const b = count(frBlock, UI_BEGIN);
+  const e = count(frBlock, UI_END);
   if (b === 1 && e === 1) {
-    const i = s.indexOf(begin, start), j = s.indexOf(end, start) + end.length;
+    const i = s.indexOf(UI_BEGIN, start);
+    const j = s.indexOf(UI_END, start) + UI_END.length;
     s = s.slice(0, i) + region + s.slice(j);
   } else if (b === 0 && e === 0) {
     s = s.slice(0, close + 1) + region + s.slice(close + 1);
   } else throw new Error(`ui.ts: blog-ui markers ${b}/${e}`);
-  outputs.push([rel, crlf ? s.replace(/\n/g, '\r\n') : s]);
+  return raw.includes('\r\n') ? s.replaceAll('\n', '\r\n') : s;
 }
+const UI_TS = path.join(REPO, 'src', 'i18n', 'ui.ts');
+outputs.push([UI_TS, uiTsWithBlogKeys(readText(UI_TS))]);
 
 // ───────────── write ─────────────
 let changed = 0;
 for (const [file, text] of outputs) {
   if (tryRead(file) === text) continue;
   changed++;
-  if (CHECK) { console.log(`would change: ${path.relative(REPO, file)}`); continue; }
+  if (CHECK) {
+    console.log(`would change: ${path.relative(REPO, file)}`);
+    continue;
+  }
   fs.writeFileSync(file, text);
 }
 const fmt = (o) => `${o.from}: ${o.key} [${o.text}] -> ${o.target} (${o.rel})`;
+const routeItem = ([a, r]) => `${a} -> ${r}`;
 console.log(`${STEMS.length} articles · ${[...editLog.values()].flat().length} scripted edits · ${normalized} value(s) changed by normalizeFr · ${VERBATIM.length} verbatim titles`);
-console.log(`routes: ${[...routes].map(([a, r]) => `${a} -> ${r}`).join(' · ')}`);
+console.log(`routes: ${[...routes].map(routeItem).join(' · ')}`);
 console.log(`inter-article links (${interLinks.length}):\n  ${interLinks.map(fmt).join('\n  ')}`);
 console.log(`${changed} file(s) ${CHECK ? 'would change' : 'written'}`);
 if (CHECK && changed) process.exit(1);

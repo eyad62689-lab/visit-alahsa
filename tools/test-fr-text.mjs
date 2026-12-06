@@ -109,7 +109,8 @@ run('positive: copyright line gone', (c) => page0(c, (h) => h.replace('class="co
 
 // tools/fr-typo.mjs lintFr skips exactly the elements C88 drops (Arabic-script lang), and nothing else: the same
 // fragment must be judged alike by both (Arabic letters flagged by C88 <=> AR error from lintFr)
-{
+function lintAlignedWithC88() {
+  let aligned = true;
   const AR_WORD = 'بَنْزَهِير';
   const cases = [
     { label: 'lang="ar" span', frag: `Le mot <span lang="ar" dir="rtl">${AR_WORD}</span> vient du persan.`, arabic: false },
@@ -124,17 +125,18 @@ run('positive: copyright line gone', (c) => page0(c, (h) => h.replace('class="co
   for (const { label, frag, arabic } of cases) {
     const c88 = frTextBlocks(`<p>${frag}</p>`).blocks.some((b) => ARABIC_CHAR.test(b));
     const lint = lintFr(frag, { markers: { banned: [], limited: [] } }).some((p) => p.id === 'AR');
-    const typoSafe = normalizeFr(frag).includes(frag.match(/<span[^>]*>[^<]*<\/span>/)?.[0] ?? '');
+    const typoSafe = normalizeFr(frag).includes(/<span[^>]*>[^<]*<\/span>/.exec(frag)?.[0] ?? '');
     const good = c88 === arabic && lint === arabic && typoSafe;
     console.log(`  ${good ? 'aligned' : 'MISALIGNED'} lintFr/C88: ${label} (C88 ${c88 ? 'flags' : 'passes'}, lintFr ${lint ? 'flags' : 'passes'})`);
-    ok &&= good;
+    aligned &&= good;
   }
   // the content of a lang="ar" element is left byte for byte by normalizeFr (no French spacing inside the verse)
   const verse = '<span lang="ar" dir="rtl">قال: «نعم»!</span>';
   const kept = normalizeFr(`Il dit : ${verse}`) === `Il dit : ${verse}`;
   console.log(`  ${kept ? 'kept' : 'CHANGED'} normalizeFr leaves a lang="ar" element byte for byte`);
-  ok &&= kept;
+  return aligned && kept;
 }
+ok &&= lintAlignedWithC88();
 
 // التحذير لا يُفشل
 const w = clone();

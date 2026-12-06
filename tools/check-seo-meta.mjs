@@ -56,10 +56,15 @@ function walk(dir, scope, out) {
   }
 }
 
+// languages read from their own dist folder and judged against their own baseline file
+const OWN_BASELINE_LANGS = new Set(['de', 'fr']);
+/** Language of a page path: /en/, /de/ and /fr/ by their prefix, every other path Arabic. */
+const pageLang = (p) => ['en', 'de', 'fr'].find((l) => p.startsWith(`/${l}/`)) ?? 'ar';
+
 /** يقرأ صفحات ar/en القابلة للفهرسة من dist ويعيد صفاً لكل صفحة؛ و'de' يقرأ صفحات /de/ وحدها. */
 export function auditSeoMeta(dist, lang) {
   const files = [];
-  if (lang === 'de' || lang === 'fr') walk(join(dist, lang), lang, files);
+  if (OWN_BASELINE_LANGS.has(lang)) walk(join(dist, lang), lang, files);
   else walk(dist, '', files);
   const rows = [];
   for (const f of files) {
@@ -71,7 +76,7 @@ export function auditSeoMeta(dist, lang) {
     const desc = unesc((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
     const core = titleCore(title);
     rows.push({
-      path, lang: path.startsWith('/en/') ? 'en' : path.startsWith('/de/') ? 'de' : path.startsWith('/fr/') ? 'fr' : 'ar', title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
+      path, lang: pageLang(path), title, core, titleLen: titleLen(core), desc, descLen: descLen(desc),
       h1: (html.match(/<h1[\s>]/g) || []).length,
     });
   }
@@ -106,7 +111,7 @@ export function checkSeoMeta(rows, baseline) {
   }
   // سقّاطة التقلّص: مدرج في الأساس وقد أُصلح (أو اختفت صفحته) → يُحذف من الملف
   const fixed = baseline.filter((b) => !curPaths.has(b.path));
-  const own = rows[0]?.lang === 'de' || rows[0]?.lang === 'fr' ? rows[0].lang : null;
+  const own = OWN_BASELINE_LANGS.has(rows[0]?.lang) ? rows[0].lang : null;
   const [bFile, bCmd] = own ? [`seo-head-baseline.${own}.json`, `node tools/check-seo-meta.mjs dist --lang ${own} --write-baseline`] : ['seo-head-baseline.json', 'node tools/check-seo-meta.mjs dist --write-baseline'];
   if (fixed.length) problems.push(`${fixed.length} مخالفة أُصلحت وما زالت في ${bFile} — أعد توليده (${bCmd}): ${fixed.slice(0, 3).map((b) => b.path).join('، ')}`);
 
@@ -147,7 +152,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const distDir = process.argv[2];
   if (!distDir) { console.error('usage: node tools/check-seo-meta.mjs <dist> [--lang de|fr] [--write-baseline]'); process.exit(2); }
   const lang = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : undefined;
-  if (lang !== undefined && lang !== 'de' && lang !== 'fr') { console.error('--lang: de or fr'); process.exit(2); }
+  if (lang !== undefined && !OWN_BASELINE_LANGS.has(lang)) { console.error('--lang: de or fr'); process.exit(2); }
   const rows = auditSeoMeta(distDir, lang);
   if (process.argv.includes('--write-baseline')) {
     // a French article is never written into the baseline (FR_STRICT): it must meet the limits

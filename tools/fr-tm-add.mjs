@@ -39,9 +39,9 @@ for (const page of readdirSync(batchDir).sort()) {
   // final.json may add French-only SEO fields (phase 4 blog: fm.seoTitle / fm.seoDescription where the
   // Arabic has none); they have no Arabic side, so they are not memory pairs. Any other difference fails.
   const frKeys = Object.keys(fr).filter((k) => {
-    if (k in ar) return true;
-    if (/::fm\.seo(?:Title|Description)$/.test(k)) { frOnly++; return false; }
-    return true;
+    if (k in ar || !/::fm\.seo(?:Title|Description)$/.test(k)) return true;
+    frOnly++;
+    return false;
   });
   if (arKeys.join('\n') !== frKeys.join('\n')) throw new Error(`${page}: ar.json and final.json keys differ`);
   for (const key of arKeys) {
@@ -58,4 +58,5 @@ for (const page of readdirSync(batchDir).sort()) {
   }
 }
 writeFileSync(TM_FILE, JSON.stringify(tm, null, 1) + '\n', 'utf8');
-console.log(`fr-tm-add ${batch}: ${added} added, ${replaced} replaced${frOnly ? `, ${frOnly} French-only SEO fields skipped` : ''}, ${tm.pairs.length} pairs in tm.json`);
+const frOnlyNote = frOnly ? `, ${frOnly} French-only SEO fields skipped` : '';
+console.log(`fr-tm-add ${batch}: ${added} added, ${replaced} replaced${frOnlyNote}, ${tm.pairs.length} pairs in tm.json`);
