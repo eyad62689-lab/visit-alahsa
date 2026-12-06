@@ -34,6 +34,12 @@ area_tr: "Müberrez merkezi — El-Ahsa"
 title_fr: "Palais Sahood"
 summary_fr: "Une imposante forteresse défensive à sept tours, au centre d’Al-Mubarraz ; l’un des éléments constitutifs du site de l’oasis d’Al-Ahsa classé par l’UNESCO."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Centre d’Al-Mubarraz, Al-Ahsa"
+answer_fr: "Le palais Sahood, imposante forteresse au centre d’Al-Mubarraz, date de la fin du XIIe siècle de l’hégire. Sept tours de guet gardent ses murs de six mètres. Restauré par la Commission du patrimoine, c’est l’un des douze éléments constitutifs de l’oasis d’Al-Ahsa (UNESCO, 2018)."
+description_fr: "Le palais Sahood, imposante forteresse au centre d’Al-Mubarraz, date de la fin du XIIe siècle de l’hégire. Sept tours de guet gardent ses murs de six mètres."
+body_fr: "Au centre d’Al-Mubarraz se dresse le palais Sahood, une imposante forteresse militaire qui s’étend sur près de dix mille mètres carrés. Sept tours de guet gardent ses murs hauts de six mètres, et des douves défensives l’entouraient autrefois. Construit à la fin du XIIe siècle de l’hégire, il a été le théâtre d’épisodes de la résistance d’Al-Ahsa à l’expédition d’Ali Pacha. Le fort réunissait dans son enceinte une mosquée, un puits, des entrepôts, des chambres pour les soldats et des écuries, et servait de refuge aux habitants en temps de siège. Aujourd’hui, après sa restauration par la Commission du patrimoine, il est l’un des douze éléments constitutifs du site « Oasis d’Al-Ahsa », inscrit sur la Liste du patrimoine mondial de l’UNESCO en 2018."
+# @fr-apply:end page
 slug_ar: "قصر-صاهود"
 slug_en: "sahood"
 category: historic

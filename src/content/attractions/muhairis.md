@@ -36,6 +36,11 @@ area_tr: "Müberrez'in kuzeyi — El-Ahsa"
 title_fr: "Palais Muhairis"
 summary_fr: "Un petit fort de guet de l’époque du premier État saoudien, en bordure d’Al-Mubarraz."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Nord d’Al-Mubarraz, Al-Ahsa"
+description_fr: "Un petit fort de guet de l’époque du premier État saoudien. Il a été bâti en terre crue, briques crues et pierres, et couvert de troncs d’arbres et de palmes."
+body_fr: "Au nord d’Al-Mubarraz se dresse le palais Muhairis, un petit fort de guet et de garde érigé en 1208 de l’hégire (1794) sur ordre de Saud bin Abdulaziz (qui devint ensuite imam), à l’époque du premier État saoudien. Il a été bâti en terre crue, briques crues et pierres, et couvert de troncs d’arbres et de palmes, sur un plan carré d’environ vingt mètres de côté ; une tour ronde de deux niveaux le surmonte à son angle sud-est, et ses façades s’inclinent vers l’intérieur à mesure qu’elles s’élèvent. Il a servi de poste de guet et de garde, et l’on y entreposait des provisions et des munitions à la fin de son utilisation. Aujourd’hui, un parc verdoyant le jouxte, et ses esplanades accueillent des manifestations patrimoniales et artistiques pendant les saisons événementielles d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "قصر-محيرس"
 slug_en: "muhairis"
 category: historic
@@ -59,8 +64,8 @@ featured: false
 order: 13
 district: mubarraz
 practical:
-  - { label: "المواعيد", value: "الحديقة والممشى يومياً: 4:00 م - 11:30 م", label_en: "Hours", value_en: "Garden and walkway: daily 4:00–11:30 pm", label_zh: "开放时间", value_zh: "花园与步道：每日 16:00–23:30", label_de: "Öffnungszeiten", value_de: "Park und Spazierweg täglich 16:00–23:30 Uhr", label_ur: "اوقات", value_ur: "باغ اور چہل قدمی کا راستہ: روزانہ شام 4 بجے سے رات 11:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Bahçe ve yürüyüş yolu her gün 16.00–23.30", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الحديقة والممشى يومياً: 4:00 م - 11:30 م", label_en: "Hours", value_en: "Garden and walkway: daily 4:00–11:30 pm", label_zh: "开放时间", value_zh: "花园与步道：每日 16:00–23:30", label_de: "Öffnungszeiten", value_de: "Park und Spazierweg täglich 16:00–23:30 Uhr", label_ur: "اوقات", value_ur: "باغ اور چہل قدمی کا راستہ: روزانہ شام 4 بجے سے رات 11:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Bahçe ve yürüyüş yolu her gün 16.00–23.30", label_fr: "Horaires", value_fr: "Parc et promenade : tous les jours, 16 h – 23 h 30", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.448248, lng: 49.582469 }
 sameAs:
   - https://www.wikidata.org/wiki/Q12233066

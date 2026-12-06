@@ -34,6 +34,10 @@ bestTime_tr: "Haziran ortasından ağustos ayına kadar, misket limonu toplama m
 title_fr: "Ferme du citron vert Hasawi"
 summary_fr: "Une ferme d’agrumes où l’on vient cueillir, en saison, le célèbre citron vert d’Al-Ahsa."
 # @fr-apply:end card
+# @fr-apply:begin page
+bestTime_fr: "De la mi-juin à août, saison de la cueillette du citron vert."
+body_fr: "Une ferme d’agrumes où l’on vient cueillir, en saison, le célèbre citron vert d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "مزرعة-الليمون-الحساوي"
 slug_en: "lemon-farm"
 category: farm
@@ -46,7 +50,7 @@ bestTime_en: "From mid-June to August, the lime-picking season."
 featured: false
 order: 61
 practical:
-  - { label: "المواعيد", value: "يومياً في المواسم الزراعية: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily in the growing seasons, 4:00–9:30 pm", label_zh: "开放时间", value_zh: "种植季节内每日 16:00–21:30", label_de: "Öffnungszeiten", value_de: "In der Anbausaison täglich 16:00–21:30 Uhr", label_ur: "اوقات", value_ur: "زرعی موسموں میں روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30 (yetişme mevsimlerinde)", source: "تحقق مباشر من إدارة المزرعة", source_en: "Verified directly with the farm’s management", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً في المواسم الزراعية: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily in the growing seasons, 4:00–9:30 pm", label_zh: "开放时间", value_zh: "种植季节内每日 16:00–21:30", label_de: "Öffnungszeiten", value_de: "In der Anbausaison täglich 16:00–21:30 Uhr", label_ur: "اوقات", value_ur: "زرعی موسموں میں روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30 (yetişme mevsimlerinde)", label_fr: "Horaires", value_fr: "Tous les jours pendant les saisons agricoles, 16 h – 21 h 30", source: "تحقق مباشر من إدارة المزرعة", source_en: "Verified directly with the farm’s management", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.382611, lng: 49.605278 }
 mapUrl: "https://maps.app.goo.gl/P24d8Cya5Fg2ChTi6"
 heroImage: /img/hasawi-lemon-farm

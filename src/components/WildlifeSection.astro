@@ -16,7 +16,7 @@ const withEnglishName = ar || lang === 'ur';
 // Punctuation the markup puts around the strings, in the form each script uses.
 const P = lang === 'zh'
   ? { colon: '：', gap: '', open: '（', close: '）', sep: '、' }
-  : { colon: ': ', gap: ' ', open: '(', close: ')', sep: ar || lang === 'ur' ? '، ' : ', ' };
+  : { colon: lang === 'fr' ? '\u00a0: ' : ': ', gap: ' ', open: '(', close: ')', sep: ar || lang === 'ur' ? '، ' : ', ' };
 // A reference link without a label of its own shows where it leads: the DOI, or the publisher's host name.
 const linkText = (url: string) => (url.startsWith('https://doi.org/') ? 'doi:' + url.slice(16) : new URL(url).hostname.replace(/^www\./, ''));
 ---

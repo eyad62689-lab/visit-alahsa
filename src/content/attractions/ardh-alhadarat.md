@@ -35,6 +35,12 @@ area_tr: "El-Umran şehri, Hüfuf'un doğusu — Cebel el-Kare'nin yanı"
 title_fr: "Terre des civilisations"
 summary_fr: "Un village patrimonial et une exposition près du Jabal Al-Qarah, qui présentent les étapes de la civilisation dans la région."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Ville d’Al-Omran, à l’est d’Al-Hofuf, près du Jabal Al-Qarah"
+answer_fr: "« Terre des civilisations », village patrimonial et exposition au pied du Jabal Al-Qarah, à Al-Omran, à l’est d’Al-Hofuf, présente les étapes de la civilisation dans la région. Ouvert chaque jour, 8 h – 23 h. Billet adulte 50 SAR, grottes du Jabal Al-Qarah comprises."
+description_fr: "« Terre des civilisations », village patrimonial et exposition au pied du Jabal Al-Qarah, à Al-Omran, à l’est d’Al-Hofuf. Ouvert chaque jour, 8 h – 23 h."
+body_fr: "Au pied du Jabal Al-Qarah, ou montagne Al-Qarah, « Terre des civilisations » (en arabe, Ardh Al-Hadarat) présente, avec son village patrimonial et son exposition, les étapes de la civilisation dans la région, et la visite de la montagne et de ses grottes la complète grâce à des sentiers, des équipements et des belvédères.\n\nLes horaires et les tarifs figurent dans la fiche de visite ci-dessous, et les billets incluent la visite des grottes du Jabal Al-Qarah."
+# @fr-apply:end page
 slug_ar: "أرض-الحضارات"
 slug_en: "ardh-alhadarat"
 category: parks
@@ -47,8 +53,8 @@ order: 59
 area: "مدينة العمران، شرق الهفوف، عند جبل القارة"
 area_en: "Al-Omran, east of Hofuf — by Al-Qarah Mountain"
 practical:
-  - { label: "المواعيد", value: "يومياً 8:00 ص – 11:00 م (قد تُمدّد في العطلات)", label_en: "Hours", value_en: "Daily 8:00 am – 11:00 pm (may be extended on holidays)", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–23:00 (в праздники может быть открыто дольше)", label_zh: "开放时间", value_zh: "每日 8:00–23:00（节假日与旺季可能延长）", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–23:00 Uhr (an Feiertagen möglicherweise länger)", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک (چھٹیوں میں زیادہ دیر تک کھلا رہ سکتا ہے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–23.00 (tatillerde uzatılabilir)", source: "مواعيد جبل القارة (الهيئة السعودية للسياحة) — تذكرة واحدة للموقعَين؛ التمديد في العطلات من مسودة دليل الأحساء السياحي المعتمدة", source_en: "Jabal Al-Qarah hours (Saudi Tourism Authority) — one ticket covers both sites; holiday extension from the approved draft of the Al-Ahsa tourist guide", source_de: "Öffnungszeiten des Jabal Al-Qarah (Saudi Tourism Authority) – ein Ticket für beide Orte; Verlängerung an Feiertagen laut genehmigtem Entwurf des Al-Ahsa-Reiseführers", source_ru: "Часы работы Джебель-эль-Кара (Саудовское управление по туризму) — один билет на оба объекта; продление в праздники по утверждённому проекту путеводителя", verifiedAt: "2026-10-26", verified: true }
-  - { label: "الرسوم", value: "50 ريالاً للبالغين و10 ريالات للأطفال؛ تذكرة واحدة تشمل أرض الحضارات وجبل القارة", label_en: "Fees", value_en: "SAR 50 for adults and SAR 10 for children — one ticket covers the Land of Civilisations and Jabal Al-Qarah", label_ru: "Стоимость входа", value_ru: "50 саудовских риялов (SAR) для взрослых; один билет на «Землю цивилизаций» и Джабаль-эль-Кара", label_zh: "门票", value_zh: "成人 50 沙特里亚尔（SAR）、儿童 10 里亚尔，一张门票同时涵盖文明之地和卡拉山", label_de: "Eintritt", value_de: "50 Saudi-Riyal (SAR) für Erwachsene – ein Ticket gilt für „Land of Civilisations“ und den Qarah-Berg", label_ur: "فیس", value_ur: "بڑوں کے لیے 50 سعودی ریال۔ ایک ٹکٹ میں “ارض الحضارات” اور جبل القارہ شامل ہیں", label_tr: "Ücretler", value_tr: "Yetişkinler için 50 Suudi riyali (SAR), çocuklar için 10 SAR — tek bilet Medeniyetler Diyarı'nı ve Cebel el-Kare'yi kapsar", source: "مسودة دليل الأحساء السياحي المعتمدة؛ التذكرة الواحدة للموقعين تأكيد فريق زوروا الأحساء", source_en: "Approved draft of the Al-Ahsa tourist guide; the single ticket for both sites confirmed by the Visit Al-Ahsa team", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-10-23", verified: true }
+  - { label: "المواعيد", value: "يومياً 8:00 ص – 11:00 م (قد تُمدّد في العطلات)", label_en: "Hours", value_en: "Daily 8:00 am – 11:00 pm (may be extended on holidays)", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–23:00 (в праздники может быть открыто дольше)", label_zh: "开放时间", value_zh: "每日 8:00–23:00（节假日与旺季可能延长）", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–23:00 Uhr (an Feiertagen möglicherweise länger)", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک (چھٹیوں میں زیادہ دیر تک کھلا رہ سکتا ہے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–23.00 (tatillerde uzatılabilir)", label_fr: "Horaires", value_fr: "Tous les jours, 8 h – 23 h (horaires pouvant être prolongés pendant les vacances)", source: "مواعيد جبل القارة (الهيئة السعودية للسياحة) — تذكرة واحدة للموقعَين؛ التمديد في العطلات من مسودة دليل الأحساء السياحي المعتمدة", source_en: "Jabal Al-Qarah hours (Saudi Tourism Authority) — one ticket covers both sites; holiday extension from the approved draft of the Al-Ahsa tourist guide", source_de: "Öffnungszeiten des Jabal Al-Qarah (Saudi Tourism Authority) – ein Ticket für beide Orte; Verlängerung an Feiertagen laut genehmigtem Entwurf des Al-Ahsa-Reiseführers", source_ru: "Часы работы Джебель-эль-Кара (Саудовское управление по туризму) — один билет на оба объекта; продление в праздники по утверждённому проекту путеводителя", verifiedAt: "2026-10-26", verified: true }
+  - { label: "الرسوم", value: "50 ريالاً للبالغين و10 ريالات للأطفال؛ تذكرة واحدة تشمل أرض الحضارات وجبل القارة", label_en: "Fees", value_en: "SAR 50 for adults and SAR 10 for children — one ticket covers the Land of Civilisations and Jabal Al-Qarah", label_ru: "Стоимость входа", value_ru: "50 саудовских риялов (SAR) для взрослых; один билет на «Землю цивилизаций» и Джабаль-эль-Кара", label_zh: "门票", value_zh: "成人 50 沙特里亚尔（SAR）、儿童 10 里亚尔，一张门票同时涵盖文明之地和卡拉山", label_de: "Eintritt", value_de: "50 Saudi-Riyal (SAR) für Erwachsene – ein Ticket gilt für „Land of Civilisations“ und den Qarah-Berg", label_ur: "فیس", value_ur: "بڑوں کے لیے 50 سعودی ریال۔ ایک ٹکٹ میں “ارض الحضارات” اور جبل القارہ شامل ہیں", label_tr: "Ücretler", value_tr: "Yetişkinler için 50 Suudi riyali (SAR), çocuklar için 10 SAR — tek bilet Medeniyetler Diyarı'nı ve Cebel el-Kare'yi kapsar", label_fr: "Tarifs", value_fr: "50 SAR par adulte et 10 SAR par enfant ; un billet unique, valable pour « Terre des civilisations » et le Jabal Al-Qarah", source: "مسودة دليل الأحساء السياحي المعتمدة؛ التذكرة الواحدة للموقعين تأكيد فريق زوروا الأحساء", source_en: "Approved draft of the Al-Ahsa tourist guide; the single ticket for both sites confirmed by the Visit Al-Ahsa team", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-10-23", verified: true }
 hoursSpec:
   - { days: "Mo Tu We Th Fr Sa Su", opens: "08:00", closes: "23:00" }
 fee: { amount: 50, currency: SAR }
@@ -89,6 +95,8 @@ faq:
     a_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک۔ چھٹیوں میں زیادہ دیر تک کھلا رہ سکتا ہے۔"
     q_tr: "Medeniyetler Diyarı'nın ziyaret saatleri nedir?"
     a_tr: "Her gün 08.00'den 23.00'e kadar açıktır; tatillerde saatler uzatılabilir."
+    q_fr: "Quels sont les horaires de « Terre des civilisations » ?"
+    a_fr: "Tous les jours, de 8 h à 23 h, avec des horaires pouvant être prolongés pendant les vacances."
   - q: "كم رسوم دخول أرض الحضارات؟"
     a: "50 ريالاً للبالغين و10 ريالات للأطفال، والتذاكر تشمل تجربة كهوف جبل القارة."
     q_en: "How much is entry to the Land of Civilisations?"
@@ -103,6 +111,8 @@ faq:
     a_ur: "بڑوں کے لیے 50 سعودی ریال، اور ٹکٹ میں جبل القارہ کے غاروں کی سیر بھی شامل ہے۔"
     q_tr: "Medeniyetler Diyarı'na giriş ücreti ne kadar?"
     a_tr: "Yetişkinler için 50 SAR, çocuklar için 10 SAR; biletler Cebel el-Kare'deki mağara deneyimini de kapsar."
+    q_fr: "Combien coûte l’entrée à « Terre des civilisations » ?"
+    a_fr: "50 SAR par adulte et 10 SAR par enfant ; les billets incluent la visite des grottes du Jabal Al-Qarah."
   - q: "ما أرض الحضارات؟"
     a: "قرية تراثية ومعرض عند سفح جبل القارة، تستعرض مراحل الحضارة في المنطقة."
     q_en: "What is the Land of Civilisations?"
@@ -117,6 +127,8 @@ faq:
     a_ur: "جبل القارہ کے دامن میں ایک ثقافتی گاؤں اور نمائش، جہاں اس خطے کی تہذیب کے مراحل دکھائے گئے ہیں۔"
     q_tr: "Medeniyetler Diyarı nedir?"
     a_tr: "Cebel el-Kare'nin eteğinde bir miras köyü ve sergidir; bölgenin medeniyet aşamalarının izini sürer."
+    q_fr: "Qu’est-ce que « Terre des civilisations » ?"
+    a_fr: "Un village patrimonial et une exposition au pied du Jabal Al-Qarah, qui présentent les étapes de la civilisation dans la région."
   - q: "أين تقع أرض الحضارات؟"
     a: "في مدينة العمران شرق الهفوف، عند جبل القارة."
     q_en: "Where is the Land of Civilisations?"
@@ -131,6 +143,8 @@ faq:
     a_ur: "العمران شہر میں، ہفوف کے مشرق میں، جبل القارہ کے پاس۔"
     q_tr: "Medeniyetler Diyarı nerede?"
     a_tr: "Hüfuf'un doğusundaki El-Umran şehrinde, Cebel el-Kare'nin yanındadır."
+    q_fr: "Où se trouve « Terre des civilisations » ?"
+    a_fr: "Dans la ville d’Al-Omran, à l’est d’Al-Hofuf, près du Jabal Al-Qarah."
 ---
 
 عند سفح جبل القارة، تستعرض أرض الحضارات بقريتها التراثية ومعرضها مراحل الحضارة

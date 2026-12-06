@@ -172,6 +172,21 @@ async function main() {
       const urlUr = `${SITE}/ur/attractions/${slugEn}/`
       push({ id: id(urlUr), type: 'attraction', lang: 'ur', title: fmField(fm, 'title_ur'), url: urlUr, phrase: pickPhraseUr(bodyUr.replace(/\s+/g, ' ').trim(), taken) })
     }
+    // French: the gate is body_fr (attractionPagesBy('body_fr')). body_fr/title_fr are JSON string literals
+    // (apply scripts), so they are parsed, not read raw; «## » paragraphs are h2 headings, left out so that
+    // no phrase joins a heading to the next paragraph.
+    const bodyFrRaw = fmField(fm, 'body_fr')
+    if (bodyFrRaw) {
+      const json = (m) => (m ? JSON.parse(m[1]) : undefined)
+      const bodyFr = json(fm.match(/^body_fr:[ \t]*(".*")[ \t]*\r?$/m))
+      const titleFr = json(fm.match(/^title_fr:[ \t]*(".*")[ \t]*\r?$/m))
+      if (bodyFr && titleFr) {
+        const urlFr = `${SITE}/fr/attractions/${slugEn}/`
+        const prose = bodyFr.split('\n\n').filter((p) => !p.startsWith('## ')).join(' ')
+        // U+00A0 is kept: it is in the published text (only ordinary whitespace runs are folded)
+        push({ id: id(urlFr), type: 'attraction', lang: 'fr', title: titleFr, url: urlFr, phrase: pickPhrase(prose.replace(/[ \t\r\n]+/g, ' ').trim(), taken) })
+      }
+    }
   }
 
   // المنشآت (مطاعم ومقاهٍ): تُبصَّم الصفحة المفردة فقط — أي من عبر متنُها عتبة

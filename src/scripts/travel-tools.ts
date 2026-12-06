@@ -3,7 +3,7 @@
 // النصوص من JSON داخل الصفحة (src/data/travel-tools.ts RUNTIME) — لا نصّ مكتوب هنا.
 import type { Runtime } from '../data/travel-tools';
 
-type Data = { lang: 'ar' | 'en'; R: Runtime; cities: Record<string, string>; ahsa: string };
+type Data = { lang: 'ar' | 'en' | 'fr'; R: Runtime; cities: Record<string, string>; ahsa: string };
 type Person = { id: string; name: string };
 type Expense = { id: string; title: string; amount: number; currency: string; rate: number; units: number; payer: string; participants: string[] };
 type Trip = { people: Person[]; expenses: Expense[]; currency: string };
@@ -110,10 +110,15 @@ function initTools() {
   // رموز العملات المسموحة = خيارات القائمة نفسها؛ أي قيمة أخرى تُرفض قبل الشبكة والتخزين
   const CODES: ReadonlySet<string> = new Set([...document.querySelectorAll<HTMLOptionElement>('#tt-cur-from option')].map((o) => o.value));
   const code = (c: string): string | null => (CODES.has(c) && /^[A-Z]{3}$/.test(c) ? c : null);
-  const dateFmt = (zone: string) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { timeZone: zone, dateStyle: 'full' });
+  const dateFmt = (zone: string) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : lang === 'fr' ? 'fr-FR' : 'en-GB', { timeZone: zone, dateStyle: 'full' });
+  // French: numbers in fr-FR (decimal comma), with U+00A0 for the U+202F group separator missing in the site fonts
+  const numLocale = lang === 'fr' ? 'fr-FR' : 'en';
+  const nbsp = (s: string) => (lang === 'fr' ? s.replace(/\u202f/g, '\u00a0') : s);
+  // French: à/de + Le (a city name with its article, Le Caire) contract to au/du
+  const contract = (s: string) => (lang === 'fr' ? s.replace(/(^|\s)([àÀ]) Le /g, (_m: string, sp: string, a: string) => `${sp}${a === 'à' ? 'au' : 'Au'} `).replace(/(^|\s)de Le /g, '$1du ') : s);
   const clockFmt = (zone: string) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' });
   const fracDigits = (c: string) => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
-  const money = (v: number, c: string) => new Intl.NumberFormat('en', { minimumFractionDigits: fracDigits(c), maximumFractionDigits: fracDigits(c) }).format(v) + ' ' + c;
+  const money = (v: number, c: string) => nbsp(new Intl.NumberFormat(numLocale, { minimumFractionDigits: fracDigits(c), maximumFractionDigits: fracDigits(c) }).format(v)) + ' ' + c;
   const download = (name: string, text: string) => {
     const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/plain;charset=utf-8' }));
     const a = el('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
@@ -167,7 +172,7 @@ function initTools() {
       curOut(R.dash, R.dash, R.dash, R.amountBad); return;
     }
     curOut(money((amount - charges) * rate, to), money(amount * rate, to), money(charges, from),
-      `1 ${from} = ${new Intl.NumberFormat('en', { maximumSignificantDigits: 8 }).format(rate)} ${to}`);
+      `1 ${from} = ${nbsp(new Intl.NumberFormat(numLocale, { maximumSignificantDigits: 8 }).format(rate))} ${to}`);
   };
   const rateStatus = (msg: string, error = false) => { const s = $<HTMLElement>('cur-status'); s.textContent = msg; s.classList.toggle('is-error', error); };
   const refreshRate = async () => {
@@ -244,14 +249,14 @@ function initTools() {
   const convertTime = () => {
     const local = $('time-when').value;
     const src = sourceIsAhsa() ? AHSA : city(), dst = sourceIsAhsa() ? city() : AHSA;
-    $<HTMLElement>('time-dst-title').textContent = fill(R.inPlace, { place: sourceIsAhsa() ? cityName() : ahsa });
+    $<HTMLElement>('time-dst-title').textContent = contract(fill(R.inPlace, { place: sourceIsAhsa() ? cityName() : ahsa }));
     updateClocks();
     if (!local) return;
     const matches = possibleInstants(local, src);
     $<HTMLElement>('time-repeat').hidden = matches.length < 2;
     if (!matches.length) {
       $<HTMLElement>('time-result').textContent = R.dash; $<HTMLElement>('time-date').textContent = '';
-      $<HTMLElement>('time-diff').textContent = fill(R.gapNone, { city: cityName() }); return;
+      $<HTMLElement>('time-diff').textContent = contract(fill(R.gapNone, { city: cityName() })); return;
     }
     const instant = matches[Math.min(+$<HTMLSelectElement>('time-occ').value, matches.length - 1)];
     const target = localString(instant, dst);
@@ -261,7 +266,7 @@ function initTools() {
     const ahsaMinusCity = (Date.parse(localString(instant, AHSA) + 'Z') - Date.parse(localString(instant, city()) + 'Z')) / 60000;
     const gap = fmtGap(Math.abs(ahsaMinusCity));
     const diffMsg = pick([[ahsaMinusCity > 0, R.ahsaAhead], [ahsaMinusCity < 0, R.ahsaBehind]], R.sameTime);
-    $<HTMLElement>('time-diff').textContent = fill(diffMsg, { city: cityName(), diff: gap });
+    $<HTMLElement>('time-diff').textContent = contract(fill(diffMsg, { city: cityName(), diff: gap }));
   };
   const setNow = () => { $('time-when').value = localString(Date.now(), sourceIsAhsa() ? AHSA : city()); $<HTMLSelectElement>('time-occ').value = '0'; convertTime(); };
   const savedCity = read<string>('city', '');

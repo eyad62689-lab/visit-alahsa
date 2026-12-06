@@ -29,6 +29,9 @@ body_tr: "Hüfuf'ta spor stadyumunun yanında halka açık bir park bulunur."
 title_fr: "Parc du Stade"
 summary_fr: "Un parc public à côté du stade, à Al-Hofuf."
 # @fr-apply:end card
+# @fr-apply:begin page
+body_fr: "Un parc public à côté du stade, à Al-Hofuf."
+# @fr-apply:end page
 slug_ar: "حديقة-الاستاد-الرياضي"
 slug_en: "stadium-park"
 category: parks
@@ -40,8 +43,8 @@ featured: false
 order: 50
 openSite: true
 practical:
-  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", label_fr: "Horaires", value_fr: "Ouvert en permanence (24 h/24)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.309695, lng: 49.611511 }
 mapUrl: "https://goo.gl/maps/SasB8ksT1gdzCiC99"
 heroImage: /img/stadium-park

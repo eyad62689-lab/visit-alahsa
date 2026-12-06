@@ -15,13 +15,15 @@ import DataTable from '../DataTable.astro';
 import { eventsTable } from '../../lib/tables';
 import { altHref, localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import { ui, type Lang } from '../../i18n/ui';
-import { EVENTS_AR, EVENTS_DE, EVENTS_EN, EVENTS_RU, EVENTS_TR, EVENTS_UR, EVENTS_ZH, evStatus, evView, type Ev } from '../../data/events';
+import { EVENTS_AR, EVENTS_DE, EVENTS_EN, EVENTS_RU, EVENTS_TR, EVENTS_UR, EVENTS_ZH, EVENTS_FR, evStatus, evView, type Ev } from '../../data/events';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
 import { deNum } from '../../lib/de-count';
 import { DE_HUB_NOUNS, joinDe } from '../../data/de-nouns';
+import { frCount, frList } from '../../lib/fr-count';
+import { FR_NOUNS, FR_AND, FR_EXAMPLES_LEAD, FR_ONE_OFF, FR_ANNUAL } from '../../data/fr-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -49,6 +51,10 @@ const answerRu = `На этой странице — ${ruCount(EVENTS_RU.filter(
 const exDe = firstTwo(EVENTS_DE);
 const answerDe = `Diese Seite stellt ${deNum(EVENTS_DE.filter((e) => !e.oneOff).length, DE_HUB_NOUNS.annualEvent)} in Al-Ahsa vor${exDe.length ? `, darunter ${joinDe(exDe.map((n) => `„${n}“`))}` : ''}${EVENTS_DE.some((e) => e.oneOff) ? ', dazu befristete Veranstaltungen, sobald sie angekündigt sind' : ''}; zu jeder nennt sie Saison, Ort und Veranstalter.`;
 
+// @fr-apply:begin EventsView-answer
+const exFr = firstTwo(EVENTS_FR);
+const answerFr = `Cette page présente ${(EVENTS_FR.filter((e) => !e.oneOff).length === 1 ? `un événement ${FR_ANNUAL}` : frCount(EVENTS_FR.filter((e) => !e.oneOff).length, FR_NOUNS.annualEvent))} à Al-Ahsa${exFr.length ? `${FR_EXAMPLES_LEAD}${frList(exFr.map((n) => `«\u00a0${n}\u00a0»`), FR_AND)}` : ''}, de retour chaque année à la même saison${EVENTS_FR.some((e) => e.oneOff) ? FR_ONE_OFF : ''} ; chaque événement a sa saison, son lieu et ses organisateurs.`;
+// @fr-apply:end EventsView-answer
 const C = localize(lang, {
   ar: {
     eyebrow: 'مواسم الواحة',
@@ -344,6 +350,44 @@ const C = localize(lang, {
     seoTitle: 'El-Ahsa festival ve etkinlikleri: vahanın yıl boyu takvimi',
     seoDesc: 'El-Ahsa\'nın mevsimlik festival ve etkinlikleri: El-Ahsa Bişt Festivali, El-Kaysariye Geceleri, El-Ahsa Lomi Sergisi ve dahası; zamanları ve düzenleyenleriyle.',
   },
+  // @fr-apply:begin EventsView-C
+  fr: {
+    eyebrow: "Saisons de l’oasis",
+    title: "Événements et festivals d’Al-Ahsa",
+    lead: answerFr,
+    notice: "Ces événements reviennent chaque année à leur saison approximative ; leurs dates et leurs détails peuvent varier d’une année à l’autre selon l’organisation de chaque édition. Veuillez vérifier les annonces des organisateurs et les canaux officiels avant votre visite.",
+    placeK: "Lieu",
+    mapK: "Carte ↗",
+    ticketK: "Réservez votre billet",
+    orgK: "Organisateurs",
+    spanK: "Durée approximative",
+    actsK: "Principales activités",
+    statusL: { confirmed: "Confirmé cette année", expected: "Saison prévue", tba: "En attente d’annonce" },
+    cd: {
+      pre: { one: "Commence demain", two: "Commence dans {n} jours", few: "Commence dans {n} jours", many: "Commence dans {n} jours", other: "Commence dans {n} jours" },
+      today: "Commence aujourd’hui",
+      last: "Aujourd’hui, dernier jour",
+      left: { one: "Il reste un jour", two: "Il reste {n} jours", few: "Il reste {n} jours", many: "Il reste {n} jours", other: "Il reste {n} jours" },
+      live: { pre: "Commence dans", left: "Il reste", d: "j", h: "h", m: "min", s: "s" },
+    },
+    nowBadge: "Nous en sommes ici",
+    orderNote: "Les fiches sont classées automatiquement de la plus proche à la plus éloignée de la date de votre appareil, en commençant par ce qui a lieu en ce moment.",
+    events: EVENTS_FR,
+    notesH: "Avant de vous y rendre",
+    notes: [
+      { h: "Calendrier", d: "Les événements suivent les calendriers hégirien et grégorien et reviennent chaque année à leur saison approximative, mais leurs dates officielles peuvent varier d’une année à l’autre ; suivez les annonces de chaque édition." },
+      { h: "Patrimoine et créativité", d: "Les festivals mettent en lumière l’identité et le patrimoine d’Al-Ahsa à travers les costumes populaires, l’artisanat et les produits locaux authentiques." },
+      { h: "Ambiance familiale", d: "Des programmes adaptés à toute la famille, axés sur le divertissement, la créativité, les achats et la dégustation, pour tous les âges." },
+    ],
+    srcNote: "Pour plus d’informations et de mises à jour, veuillez suivre la municipalité d’Al-Ahsa, l’Autorité de développement d’Al-Ahsa et les canaux officiels des événements.",
+    ctaH: "Faites de votre saison un voyage complet",
+    ctaD: "Associez la visite du festival aux sites de l’oasis situés à proximité, et préparez votre itinéraire dans « Mes lieux enregistrés ».",
+    ctaBrowse: "Parcourir les sites",
+    ctaPlan: "Préparer votre voyage",
+    seoTitle: "Événements et festivals d’Al-Ahsa : les saisons de l’oasis",
+    seoDesc: "Festivals d’Al-Ahsa : Festival du bisht Hasawi, Nuits d’Al-Qaisariyah, Festival des produits à base de dattes, Hiver d’Al-Uqair ; lieux et organisateurs.",
+  },
+  // @fr-apply:end EventsView-C
 });
 
 // العرض الفعّال وقت البناء: النسخة المؤكدة ما دامت قائمة، والموسم التقريبي بعدها
@@ -402,13 +446,13 @@ const ur = lang === 'ur';
 const tr = lang === 'tr';
 // الألمانية: الصفحات المفردة /de/events/<slug>/ مبنية منذ ج4
 const de = lang === 'de';
-const browseHref = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : '/en/attractions/';
-const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
+const browseHref = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : lang === 'fr' ? '/fr/attractions/' : '/en/attractions/';
+const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : lang === 'fr' ? '/fr/events/' : '/en/events/';
 const planHref = ar ? '/خطط/' : zh ? '/zh/plan-your-trip/' : de ? '/de/plan-your-trip/' : ru ? '/ru/plan-your-trip/' : ur ? '/ur/plan-your-trip/' : tr ? '/tr/plan-your-trip/' : '/en/plan-your-trip/';
 const siteUrl = SITE;
 const jsonLd = [
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : lang === 'fr' ? '/fr/' : '/en/' },
     { name: C.title, path: altHref(alt, lang) },
   ]),
   // ItemList فقط — لا Event schema عمداً: قوقل يشترط startDate محدداً للأهلية،

@@ -7,7 +7,7 @@ import { useTranslations } from '../i18n/utils';
 import { descLen, titleLen, SEO_LIMITS } from './seo-len.mjs';
 
 export type { TrailLang };
-const TRAIL_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const satisfies readonly Lang[];
+const TRAIL_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const satisfies readonly Lang[];
 
 /** المسار المحدَّد من المالك: /trails/ و/en/trails/ (لا slug عربي كبقية الأقسام — طلبٌ
  *  صريح)، وzh/de/ru/ur تحت بادئة لغتها بالـslug نفسه. بشرطة ختامية دائماً (تطابق canonical). */

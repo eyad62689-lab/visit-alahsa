@@ -34,6 +34,11 @@ area_tr: "El-Kare köyü yakınları — El-Ahsa'nın doğusu"
 title_fr: "Al-Mushaqar"
 summary_fr: "Un vaste parc près du village d’Al-Qarah, qui porte le nom du fort préislamique Al-Mushaqar ; en son centre se dresse un palais inspiré de ce fort."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Près du village d’Al-Qarah, à l’est d’Al-Ahsa"
+description_fr: "Un vaste parc près du village d’Al-Qarah, qui porte le nom du fort préislamique Al-Mushaqar ; en son centre se dresse un palais inspiré de ce fort."
+body_fr: "Près du village d’Al-Qarah, à l’est de l’oasis, s’étend le parc Al-Mushaqar (anciennement parc Al-Shaibani), un vaste parc entouré de cultures denses, avec des espaces verts, un souk populaire et des aires de jeux pour les familles. Le lieu porte le nom du célèbre fort Al-Mushaqar, le fort préislamique que les anciennes sources arabes désignent sous le nom de « fort de Hajar » et dont le nom est associé aux batailles et aux marchés des Arabes (près de lui se tenait le souk Al-Mushaqar, l’un des souks des Arabes à l’époque préislamique) ; l’emplacement d’origine du fort reste toutefois débattu entre les chercheurs, qui le situent à Al-Battaliyah, à Jawatha ou à Al-Qarah. Au centre du parc se dresse l’édifice appelé « palais Al-Mushaqar », une construction moderne inspirée de ce fort, devenue la façade et l’emblème du lieu."
+# @fr-apply:end page
 slug_ar: "المشقر"
 slug_en: "mushaqar"
 category: parks
@@ -56,8 +61,8 @@ featured: false
 order: 46
 district: qarah
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 11:30 م", label_en: "Hours", value_en: "Daily 4:00–11:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–23:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–23:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 11:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–23.30", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 11:30 م", label_en: "Hours", value_en: "Daily 4:00–11:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–23:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–23:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 11:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–23.30", label_fr: "Horaires", value_fr: "Tous les jours, 16 h – 23 h 30", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.423663, lng: 49.67916 }
 mapUrl: "https://goo.gl/maps/RmGxkW2cm1xvkW4W7"
 heroImage: /img/al-mashqar-park-01

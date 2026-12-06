@@ -34,6 +34,11 @@ area_tr: "Hüfuf — El-Ahsa"
 title_fr: "Musée de la Maison d’Al-Ahsa"
 summary_fr: "Le musée « Al-Na’athil », fondé par Sulaiman Al-Majed : une maison ancienne d’Al-Ahsa, avec ses majlis, sa cuisine et sa chambre nuptiale."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, Al-Ahsa"
+description_fr: "Le musée « Al-Na’athil », fondé par Sulaiman Al-Majed : une maison ancienne d’Al-Ahsa, avec ses majlis, sa cuisine et sa chambre nuptiale."
+body_fr: "À Al-Hofuf, le musée de la Maison d’Al-Ahsa, connu sous le nom de musée « Al-Na’athil », reproduit pièce par pièce la maison traditionnelle d’Al-Ahsa d’autrefois. Sulaiman bin Mohammed Al-Majed l’a fondé dans la cour extérieure de sa demeure, sur une surface d’environ 180 mètres carrés. Ses espaces suivent l’organisation de la vie traditionnelle : le majlis des hommes (salon de réception), avec ses dallahs d’Al-Ahsa (cafetières arabes) et ses ustensiles pour torréfier et moudre le café ; le majlis des femmes et son mobilier ancien ; la cuisine, avec sa meule de pierre et ses plats en cuivre ; la chambre nuptiale, avec les vêtements et les bijoux de la mariée ; la chambre des enfants et ses jouets d’antan ; ainsi que des manuscrits, des pièces de monnaie, des photographies anciennes et des outils agricoles. Le musée accueille aussi des rencontres et des ateliers consacrés au patrimoine, qui gardent la maison ancienne vivante, et pas seulement exposée."
+# @fr-apply:end page
 slug_ar: "متحف-البيت-الأحسائي"
 slug_en: "ahsa-house-museum"
 category: museum
@@ -55,7 +60,7 @@ description_en: "The 'Naathel' museum — an old Hasawi house with its majlis ro
 featured: false
 order: 52
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:00 م", label_en: "Hours", value_en: "Daily 4:00–10:00 pm", label_zh: "开放时间", value_zh: "每日 16:00–22:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–22:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.00", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/ahsa_house", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:00 م", label_en: "Hours", value_en: "Daily 4:00–10:00 pm", label_zh: "开放时间", value_zh: "每日 16:00–22:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–22:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.00", label_fr: "Horaires", value_fr: "Tous les jours, 16 h – 22 h", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/ahsa_house", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.341541, lng: 49.611248 }
 mapUrl: "https://goo.gl/maps/AheTCeTPrZybFnZU8"
 ---

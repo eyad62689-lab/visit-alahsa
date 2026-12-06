@@ -39,6 +39,13 @@ bestTime_tr: "Gündüz saatleri; mimari ayrıntıları ve iç avlunun ışığı
 title_fr: "Qasr Ibrahim"
 summary_fr: "Murs de terre crue et toits en troncs de palmier, dans un fort qui réunit mosquée, casernes et tours."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Centre d’Al-Hofuf, Al-Ahsa"
+bestTime_fr: "En journée, pour voir les détails de l’architecture et la lumière de la cour intérieure."
+answer_fr: "Le Qasr Ibrahim, fort historique au cœur d’Al-Hofuf, abrite mosquée à coupole, casernes, tours de guet, écuries et entrepôts. Murs de terre crue mêlée de paille, toits en troncs de palmier. Classé par l’UNESCO en 2018 avec l’oasis d’Al-Ahsa. Gratuit, visite d’une à deux heures."
+description_fr: "Le Qasr Ibrahim, fort historique au cœur d’Al-Hofuf. Classé par l’UNESCO en 2018 avec l’oasis d’Al-Ahsa. Gratuit, visite d’une à deux heures."
+body_fr: "Au centre d’Al-Hofuf se dresse le Qasr Ibrahim, ou fort Ibrahim, qui a traversé des siècles de transformations. Il ne s’agit pas d’un qasr (« palais ») au sens fastueux du terme, mais d’un fort qui réunit dans son enceinte ce que l’on trouve rarement ensemble : une mosquée à l’élégante coupole, appelée la mosquée Al-Qubba, des casernes militaires, des tours qui surveillent l’horizon, des écuries et des entrepôts.\n\nIl a été bâti à la manière traditionnelle de l’architecture de la région du golfe Arabique : des murs de terre crue mêlée de paille, des toits faits de troncs de palmier, de bois de chandal (que l’on importait dans cette région) et de pierres, et un minaret auquel on accède par un escalier en colimaçon en pierre. Parcourez sa vaste cour et contemplez la coupole qui couvre de son ombre le mihrab.\n\nLe Qasr Ibrahim compte aujourd’hui parmi les sites patrimoniaux les plus remarquables d’Al-Ahsa, et il fait partie du tissu urbain qui a valu à l’oasis son inscription sur la Liste du patrimoine mondial de l’UNESCO en 2018."
+# @fr-apply:end page
 slug_ar: قصر-إبراهيم
 slug_en: qasr-ibrahim
 category: historic
@@ -80,9 +87,9 @@ order: 2
 bestTime: النهار، لرؤية تفاصيل العمارة وضوء الفناء الداخلي.
 bestTime_en: "Daytime, to see the architectural details and the light of the inner courtyard."
 practical:
-  - { label: "المواعيد", value: "السبت–الخميس 8 ص–4 م · الجمعة مغلق", label_en: "Hours", value_en: "Sat–Thu 8 am–4 pm · Closed Friday", label_ru: "Часы работы", value_ru: "Сб–чт 8:00–16:00 · пт — выходной", label_de: "Öffnungszeiten", value_de: "Sa.–Do. 8–16 Uhr · Fr. geschlossen", label_zh: "开放时间", value_zh: "周六–周四 8:00–16:00 · 周五闭馆", label_ur: "اوقات", value_ur: "ہفتہ تا جمعرات صبح 8 بجے سے شام 4 بجے تک · جمعہ کو بند", label_tr: "Ziyaret saatleri", value_tr: "Cumartesi–Perşembe 08.00–16.00 · Cuma kapalı", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=16179717000714983363", verifiedAt: "2026-11-17", verified: true }
-  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_de: "Eintritt", value_de: "Kostenlos", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
-  - { label: "مدة الزيارة", value: "ساعة إلى ساعتين", label_en: "Visit duration", value_en: "One to two hours", label_ru: "Время на осмотр", value_ru: "От одного до двух часов", label_de: "Besuchsdauer", value_de: "Ein bis zwei Stunden", label_zh: "建议游览时长", value_zh: "1–2 小时", label_ur: "سیر کا دورانیہ", value_ur: "ایک سے دو گھنٹے", label_tr: "Ziyaret süresi", value_tr: "Bir ila iki saat", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
+  - { label: "المواعيد", value: "السبت–الخميس 8 ص–4 م · الجمعة مغلق", label_en: "Hours", value_en: "Sat–Thu 8 am–4 pm · Closed Friday", label_ru: "Часы работы", value_ru: "Сб–чт 8:00–16:00 · пт — выходной", label_de: "Öffnungszeiten", value_de: "Sa.–Do. 8–16 Uhr · Fr. geschlossen", label_zh: "开放时间", value_zh: "周六–周四 8:00–16:00 · 周五闭馆", label_ur: "اوقات", value_ur: "ہفتہ تا جمعرات صبح 8 بجے سے شام 4 بجے تک · جمعہ کو بند", label_tr: "Ziyaret saatleri", value_tr: "Cumartesi–Perşembe 08.00–16.00 · Cuma kapalı", label_fr: "Horaires", value_fr: "Du samedi au jeudi, 8 h – 16 h · fermé le vendredi", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=16179717000714983363", verifiedAt: "2026-11-17", verified: true }
+  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_de: "Eintritt", value_de: "Kostenlos", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Entrée gratuite", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
+  - { label: "مدة الزيارة", value: "ساعة إلى ساعتين", label_en: "Visit duration", value_en: "One to two hours", label_ru: "Время на осмотр", value_ru: "От одного до двух часов", label_de: "Besuchsdauer", value_de: "Ein bis zwei Stunden", label_zh: "建议游览时长", value_zh: "1–2 小时", label_ur: "سیر کا دورانیہ", value_ur: "ایک سے دو گھنٹے", label_tr: "Ziyaret süresi", value_tr: "Bir ila iki saat", label_fr: "Durée de la visite", value_fr: "Une à deux heures", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
 tags: ["قلاع", "تاريخ", "عمارة"]
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة 17 — السجل في zh-translation/memory/scores.csv).
 # أسئلة الروسية: معتمدة من خط ru-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة ru-attr-1 — السجل في ru-translation/memory/scores.csv).
@@ -103,6 +110,8 @@ faq:
     a_ur: "ہفتہ تا جمعرات صبح 8 بجے سے شام 4 بجے تک کھلا رہتا ہے، جبکہ جمعہ کو بند رہتا ہے۔"
     q_tr: "Kasr İbrahim'in ziyaret saatleri nedir?"
     a_tr: "Cumartesi–Perşembe günleri 08.00–16.00 saatleri arasında açıktır; Cuma günü kapalıdır."
+    q_fr: "Quels sont les horaires de visite du Qasr Ibrahim ?"
+    a_fr: "Du samedi au jeudi, de 8 h à 16 h ; il est fermé le vendredi."
   - q: "هل دخول قصر إبراهيم برسوم؟"
     a: "لا، الدخول مجاني."
     q_en: "Is there an entry fee at Qasr Ibrahim?"
@@ -117,6 +126,8 @@ faq:
     a_ur: "نہیں، داخلہ مفت ہے۔"
     q_tr: "Kasr İbrahim'e giriş ücretli mi?"
     a_tr: "Hayır, giriş ücretsizdir."
+    q_fr: "L’entrée au Qasr Ibrahim est-elle payante ?"
+    a_fr: "Non, l’entrée est gratuite."
   - q: "كم تستغرق زيارة قصر إبراهيم؟"
     a: "ساعة إلى ساعتين."
     q_en: "How long does a visit to Qasr Ibrahim take?"
@@ -131,6 +142,8 @@ faq:
     a_ur: "ایک سے دو گھنٹے۔"
     q_tr: "Kasr İbrahim'i ziyaret etmek ne kadar sürer?"
     a_tr: "Bir ila iki saat sürer."
+    q_fr: "Combien de temps dure la visite du Qasr Ibrahim ?"
+    a_fr: "Une à deux heures."
   - q: "ماذا يضمّ قصر إبراهيم؟"
     a: "حصن يجمع تحت سوره مسجداً بقبّة أنيقة وثكنات عسكرية وأبراج مراقبة وإسطبلات ومخازن، وهو جزء من النسيج العمراني الذي أدرج الواحة على قائمة التراث العالمي لليونسكو عام 2018."
     q_en: "What is inside Qasr Ibrahim?"
@@ -145,6 +158,8 @@ faq:
     a_ur: "یہ ایک قلعہ ہے جس کی ایک ہی فصیل کے اندر گنبد والی مسجد، سپاہیوں کی رہائش گاہیں، نگرانی کے برج، اصطبل اور گودام یکجا ہیں۔ یہ ان عمارتوں میں شامل ہے جن کی بنا پر 2018 میں الاحساء کے نخلستان کو یونیسکو کی عالمی ورثے کی فہرست میں جگہ ملی۔"
     q_tr: "Kasr İbrahim'in içinde neler var?"
     a_tr: "Tek bir surun içinde kubbeli bir cami, askerî kışlalar, gözetleme kuleleri, ahırlar ve depolar bulunur. Kale aynı zamanda vahanın 2018'de UNESCO Dünya Mirası Listesi'ne girmesini sağlayan kentsel dokunun bir parçasıdır."
+    q_fr: "Que renferme le Qasr Ibrahim ?"
+    a_fr: "C’est un fort qui réunit dans son enceinte une mosquée à l’élégante coupole, des casernes militaires, des tours de guet, des écuries et des entrepôts. Il fait partie du tissu urbain qui a valu à l’oasis son inscription sur la Liste du patrimoine mondial de l’UNESCO en 2018."
 ---
 
 في قلب الهفوف يقف قصر إبراهيم، وقد مرّت عليه قرونٌ من التحوّل. ليس قصراً بالمعنى

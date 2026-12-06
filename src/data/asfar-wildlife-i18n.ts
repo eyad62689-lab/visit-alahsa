@@ -9,6 +9,7 @@ import { WILDLIFE_DE } from './asfar-wildlife.de';
 import { WILDLIFE_RU } from './asfar-wildlife.ru';
 import { WILDLIFE_UR } from './asfar-wildlife.ur';
 import { WILDLIFE_TR } from './asfar-wildlife.tr';
+import { WILDLIFE_FR } from './asfar-wildlife.fr';
 // @apply-imports
 
 const PACKS: Partial<Record<Lang, Record<string, string>>> = {
@@ -17,6 +18,7 @@ const PACKS: Partial<Record<Lang, Record<string, string>>> = {
   ru: WILDLIFE_RU,
   ur: WILDLIFE_UR,
   tr: WILDLIFE_TR,
+  fr: WILDLIFE_FR,
   // @apply-entries
 };
 

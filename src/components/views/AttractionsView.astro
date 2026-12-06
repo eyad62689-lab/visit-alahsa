@@ -17,6 +17,8 @@ import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
 import { deNum } from '../../lib/de-count';
 import { DE_HUB_NOUNS, DE_GROUP_LABELS, joinDe } from '../../data/de-nouns';
+import { frCount, frList } from '../../lib/fr-count';
+import { FR_NOUNS, FR_AND } from '../../data/fr-nouns';
 import { ui, type Lang } from '../../i18n/ui';
 
 // النطاق: 'sights' صفحة المعالم (تاريخ/طبيعة/دين)، و'leisure' صفحة الأسواق
@@ -81,9 +83,10 @@ const lead = answerLead ? withCount(t('list.countLead' as any)) : tx('lead');
 const topSights = answerLead ? items.filter((i) => i.data.featured) : [];
 // فاصل القائمة: «، و» بالعربية؛ «, » ثم « and » قبل الأخير بالإنجليزية
 // ru (once list.countLead/list.top exist in ui.ru): «, » then « и » before the last, no serial comma; de the same with « und »
+// fr: «, » then « et » before the last, no serial comma
 // de: a common-noun name keeps its article in the run («… Al-Uqair und die Jawatha-Moschee.»); proper names take none
 const DE_TOP_ARTICLE: Record<string, string> = { 'jawatha-mosque': 'die ' };
-const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : de ? ' und ' : n > 2 ? ', and ' : ' and ') : ', ');
+const topSep = (idx: number, n: number) => (idx === 0 ? ' ' : ar ? '، و' : idx === n - 1 ? (ru ? ' и ' : de ? ' und ' : fr ? ' et ' : n > 2 ? ', and ' : ' and ') : ', ');
 // Souqs, parks and farms page (ar/en only): the lead opens with the group counts derived from the
 // collection. The H1 stays equal to the header label (C43); the attractions index keeps its own lead.
 const leisureEn = leisure && lang === 'en';
@@ -95,6 +98,8 @@ const heroLead = leisure && ar
       ? `На этой странице — ${ruCount(items.length, RU_NOUNS.place)} для покупок и прогулок в Аль-Ахсе: ${joinRu(groups.map((g) => `${catLabel(g.cat, 'ru').toLocaleLowerCase('ru')} (${g.list.length})`))}.`
       : leisure && de
         ? `Diese Seite stellt ${deNum(items.length, DE_HUB_NOUNS.place)} zum Einkaufen und Bummeln in Al-Ahsa vor: ${joinDe(groups.map((g) => `${DE_GROUP_LABELS[g.cat as keyof typeof DE_GROUP_LABELS] ?? catLabel(g.cat, 'de')} (${g.list.length})`))}.`
+        : leisure && fr
+          ? `Voici ${frCount(items.length, FR_NOUNS.place)} à Al-Ahsa : ${frList(groups.map((g) => `${catLabel(g.cat, 'fr')} (${g.list.length})`), FR_AND)}.`
         : lead;
 
 // هيرو الصفحة: للمعالم صورة وفيديو hero-attractions؛ لصفحة الأسواق صورة القيصرية بلا فيديو.
@@ -129,6 +134,9 @@ const groupsHint = ar
         ? 'Ищите по названию или просматривайте группы ниже.'
         : ur ? 'نام سے تلاش کریں، یا نیچے دیے گئے زمرے دیکھیں۔' : tr ? 'İsme göre arayın ya da aşağıdaki gruplara göz atın.' : fr ? GROUPS_HINT_FR : 'Search by name, or browse the groups below.';
 
+// @fr-apply:begin AttractionsView-markets
+const FR_MARKETS_LINK = "Marchés de producteurs et marchés quotidiens";
+// @fr-apply:end AttractionsView-markets
 // sizes الصور بحسب موضع البطاقة في الشبكة (مطابقة لقواعد CSS): المميّزة عمودان من ثلاثة (≥900) وصف كامل (761–899) والوحيدة صف كامل؛
 // والأخيرة اليتيمة في صفّها (ثلاثية الأعمدة حين العدد من مضاعفات 3، وثنائية حين العدد زوجي) تمتدّ بعرض الصف فتُعلَن كذلك
 const cardSizes = (idx: number, n: number): string => {
@@ -199,8 +207,8 @@ const jsonLd = [
               ))}
             </div>
             {/* أسواق المزارعين عربي/إنجليزي فقط (src/lib/routes.ts MARKETS_ALT) */}
-            {leisure && g.cat === 'market' && (ar || lang === 'en') && (
-              <p class="cat-more"><a href={marketsHref(lang)} data-track="related_click" data-track-kind="markets" data-track-item-id="farmers-markets">{ar ? 'أسواق المزارعين والأسواق اليومية' : 'Farmers’ markets and daily souqs'} <span aria-hidden="true">{ar ? '←' : '→'}</span></a></p>
+            {leisure && g.cat === 'market' && (ar || lang === 'en' || fr) && (
+              <p class="cat-more"><a href={marketsHref(lang)} data-track="related_click" data-track-kind="markets" data-track-item-id="farmers-markets">{ar ? 'أسواق المزارعين والأسواق اليومية' : fr ? FR_MARKETS_LINK : 'Farmers’ markets and daily souqs'} <span aria-hidden="true">{ar ? '←' : '→'}</span></a></p>
             )}
           </details>
         ))}

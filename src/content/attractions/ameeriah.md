@@ -34,6 +34,11 @@ area_tr: "En-Naasil mahallesi — eski Hüfuf'un doğusu"
 title_fr: "École Amiriah"
 summary_fr: "La première école publique d’enseignement formel à Al-Ahsa, ouverte en 1356 de l’hégire (1937) ; son bâtiment historique est aujourd’hui une maison de la culture."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Quartier Al-Na’athil, à l’est de la vieille ville d’Al-Hofuf"
+description_fr: "La première école publique d’enseignement formel à Al-Ahsa, ouverte en 1356 de l’hégire (1937). Des générations de jeunes de la région y ont été formées."
+body_fr: "Sur le plateau d’Umm Al-Khubaisi, dans le quartier Al-Na’athil, à l’est de la vieille ville d’Al-Hofuf et près du souk Al-Qaisariyah, se dresse le bâtiment de l’école Amiriah, la première école publique d’enseignement formel à Al-Ahsa. Les cours y ont commencé en 1356 de l’hégire (1937) dans un bâtiment loué, puis le siège permanent de l’école a été construit et inauguré en 1360 H (1941) dans le style arabo-islamique : une entrée saillante à arcs et une cour intérieure bordée de galeries. Des générations de jeunes de la région y ont été formées. Le bâtiment a été restauré pour devenir la « Maison de la culture », un site qui préserve la mémoire de l’essor de l’enseignement à Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "المدرسة-الأميرية"
 slug_en: "ameeriah"
 category: historic
@@ -56,8 +61,8 @@ description_de: "Die erste reguläre staatliche Schule Al-Ahsas, eröffnet 1937.
 featured: false
 order: 12
 practical:
-  - { label: "المواعيد", value: "مغلق مؤقتاً", label_en: "Hours", value_en: "Temporarily closed", label_zh: "开放时间", value_zh: "暂停开放", label_de: "Öffnungszeiten", value_de: "Vorübergehend geschlossen", label_ur: "اوقات", value_ur: "عارضی طور پر بند", label_tr: "Ziyaret saatleri", value_tr: "Geçici olarak kapalı", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=17635747024803710542", verifiedAt: "2026-11-17", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مغلق مؤقتاً", label_en: "Hours", value_en: "Temporarily closed", label_zh: "开放时间", value_zh: "暂停开放", label_de: "Öffnungszeiten", value_de: "Vorübergehend geschlossen", label_ur: "اوقات", value_ur: "عارضی طور پر بند", label_tr: "Ziyaret saatleri", value_tr: "Geçici olarak kapalı", label_fr: "Horaires", value_fr: "Fermé temporairement", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=17635747024803710542", verifiedAt: "2026-11-17", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.37411, lng: 49.58745 }
 mapUrl: "https://goo.gl/maps/KsemJ5EufHLVJwaWA"
 ---

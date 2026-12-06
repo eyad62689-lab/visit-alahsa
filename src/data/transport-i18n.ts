@@ -9,6 +9,7 @@ import { TRANSPORT_DE } from './transport.de';
 import { TRANSPORT_RU } from './transport.ru';
 import { TRANSPORT_TR } from './transport.tr';
 import { TRANSPORT_UR } from './transport.ur';
+import { TRANSPORT_FR } from './transport.fr';
 // @apply-imports
 
 export const TRANSPORT_PAGES: Partial<Record<Lang, TransportPage>> = {
@@ -19,6 +20,7 @@ export const TRANSPORT_PAGES: Partial<Record<Lang, TransportPage>> = {
   ru: TRANSPORT_RU,
   tr: TRANSPORT_TR,
   ur: TRANSPORT_UR,
+  fr: TRANSPORT_FR,
   // @apply-entries
 };
 

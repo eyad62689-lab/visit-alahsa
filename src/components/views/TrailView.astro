@@ -67,7 +67,8 @@ const stops = trail.stops.map((s, i) => {
     teaser: st.teaser,
     quote: splitQuote(st.text),
     unesco: s.unesco,
-    href: att ? attractionHref(att.data, lang) : undefined,
+    // fr: a stop links to the French attraction page only where it is built (body_fr), else to English
+    href: att ? attractionHref(att.data, lang === 'fr' && !att.data.body_fr ? 'en' : lang) : undefined,
     loc: att?.data.location,
     img: att?.data.heroImage,
     sources: s.sources.map((k) => ({ key: k, url: TRAIL_SOURCES[k].url, title: sourceTitle(k, lang) })),

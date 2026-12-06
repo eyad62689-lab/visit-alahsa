@@ -23,6 +23,8 @@ import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
 import { deCount } from '../../lib/de-count';
 import { DE_NOUNS, joinDe } from '../../data/de-nouns';
+import { frCount, frList, frDecimal1, frInt } from '../../lib/fr-count';
+import { FR_NOUNS, FR_AND } from '../../data/fr-nouns';
 import { liveFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { localize, titleSep, useTranslations, type AltLinks, isRtl } from '../../i18n/utils';
@@ -39,6 +41,7 @@ const de = lang === 'de';
 const ru = lang === 'ru';
 const ur = lang === 'ur';
 const tr = lang === 'tr';
+const fr = lang === 'fr';
 
 // التقييمات من Google Places API — نفس آلية صفحة المطاعم (القارئ الموحّد في
 // lib/places-live.ts)، ونفس التدهور الرشيق حين يغيب المفتاح.
@@ -51,7 +54,7 @@ const entries = (await getCollection('stay')).sort((a, b) => a.data.order - b.da
 // ar/en أولاً: مكانٌ بلا نبذة بلغة الصفحة لا يُعرض في اللغات الخمس الأخرى حتى يمرّ
 // بخط ترجمتها — بطاقات إنجليزية متراجَعة تُسقط الحارس C22 (الشاليهات 2026-11-08).
 const shown = entries.filter((e) => ar || lang === 'en'
-  || Boolean(zh ? e.data.blurb_zh : de ? e.data.blurb_de : ru ? e.data.blurb_ru : ur ? e.data.blurb_ur : e.data.blurb_tr));
+  || Boolean(zh ? e.data.blurb_zh : de ? e.data.blurb_de : ru ? e.data.blurb_ru : ur ? e.data.blurb_ur : fr ? e.data.blurb_fr : e.data.blurb_tr));
 const PLACES = shown.map((e) => {
   const d = e.data;
   const bodyAr = (e.body ?? '').trim();
@@ -62,11 +65,11 @@ const PLACES = shown.map((e) => {
     img: d.img, maps: d.maps, kind: d.kind, phone: d.phone, book: d.book,
     // الاسم لا يُترجم للصينية؛ النبذة والموقع والنص البديل من *_zh (الدفعة 14) بتراجع للإنجليزية
     name: ar ? d.name : d.name_en,
-    area: ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : d.area_en,
-    alt: ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : d.alt_en,
-    blurb: ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : d.blurb_en,
+    area: ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : fr ? (d.area_fr ?? d.area_en) : d.area_en,
+    alt: ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : fr ? (d.alt_fr ?? d.alt_en) : d.alt_en,
+    blurb: ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : fr ? (d.blurb_fr ?? d.blurb_en) : d.blurb_en,
     // الصينية والألمانية والروسية تقصد كلٌّ منها صفحتها متى حمل المكان body_zh/body_de/body_ru، وإلا النظير الإنجليزي
-    href: hasPage ? stayHref(d, zh ? (d.body_zh?.trim() ? 'zh' : 'en') : de ? (d.body_de?.trim() ? 'de' : 'en') : ru ? (d.body_ru?.trim() ? 'ru' : 'en') : ur ? (d.body_ur?.trim() ? 'ur' : 'en') : tr ? (d.body_tr?.trim() ? 'tr' : 'en') : lang) : d.maps,
+    href: hasPage ? stayHref(d, zh ? (d.body_zh?.trim() ? 'zh' : 'en') : de ? (d.body_de?.trim() ? 'de' : 'en') : ru ? (d.body_ru?.trim() ? 'ru' : 'en') : ur ? (d.body_ur?.trim() ? 'ur' : 'en') : tr ? (d.body_tr?.trim() ? 'tr' : 'en') : fr ? (d.body_fr?.trim() ? 'fr' : 'en') : lang) : d.maps,
     internal: hasPage,
   };
 });
@@ -116,6 +119,14 @@ const ZH = {
   places: PLACES,
 };
 
+// @fr-apply:begin StayView-kinds
+const KIND_FR = { chalet: FR_NOUNS.chalet, 'heritage-inn': FR_NOUNS.heritageInn, hotel: FR_NOUNS.hotel } as const;
+// @fr-apply:end StayView-kinds
+// @fr-apply:begin StayView-fr
+const stayAnswerFr = `Ce guide recense ${frCount(PLACES.length, FR_NOUNS.address)} où séjourner à Al-Ahsa : ${frList(kindCounts.map((x) => frCount(x.n, KIND_FR[x.k])), FR_AND)}, d’une auberge dans la vieille ville à un hôtel sur la côte d’Al-Uqair, avec pour chaque adresse sa photo et son emplacement sur Google Maps. La liste est descriptive et ne constitue pas une recommandation ; elle s’allonge peu à peu.`;
+const FR_STAY_DESCRIPTION = "Hôtels et chalets d’Al-Ahsa : un hôtel patrimonial à Al-Koot, un hôtel sur la côte d’Al-Uqair et onze chalets à Al-Hofuf, avec photos, Google Maps et contacts.";
+const ACT_FR = { call: "Appeler", booking: "Page de réservation", instagram: "Compte Instagram", site: "Profil officiel", callFor: (n: string) => `Appeler ${n}` };
+// @fr-apply:end StayView-fr
 const C = localize(lang, {
   ar: {
     heroEyebrow: 'أين تبيت في الواحة',
@@ -316,6 +327,37 @@ const C = localize(lang, {
     methodP1: 'Adlar ve konumlar doğrudan Google Haritalar\'dan alınır; kısa yazılar her mekânı fotoğrafında göründüğü gibi anlatır. Fiyat, yıldız sınıflandırması ya da öneri yer almaz.',
     places: PLACES,
   },
+  // @fr-apply:begin StayView-C
+  fr: {
+    heroEyebrow: "Où dormir dans l’oasis",
+    title: t('nav.stay'),
+    heroSum: stayAnswerFr,
+    listH: "Où séjourner à Al-Ahsa ?",
+    kindLabels: { 'heritage-inn': "Hôtel patrimonial", hotel: "Hôtel", chalet: "Chalet" } as Record<string, string>,
+    openMaps: t('det.openMaps'),
+    newWindow: "(s’ouvre dans Google Maps, dans une nouvelle fenêtre)",
+    moreLabel: "Détails du lieu",
+    ratingLabel: "Note sur Google Maps",
+    closedPerm: "Fermé définitivement, selon Google Maps",
+    closedTemp: "Fermé temporairement, selon Google Maps",
+    srcNote: fetchedLabel ? `Notes issues de Google Maps, dernière mise à jour : ${fetchedLabel}` : null,
+    faqH: "Questions fréquentes sur l’hébergement à Al-Ahsa",
+    faqs: [
+      { q: "Existe-t-il des hôtels patrimoniaux où dormir dans la vieille ville d’Al-Hofuf ?",
+        a: "Oui, l’Al-Koot Heritage Hotel est une auberge installée dans un palais restauré du quartier Al-Koot, en face du Qasr Ibrahim, ou fort Ibrahim. C’est le premier hôtel patrimonial du gouvernorat à avoir obtenu une licence de la Commission générale du tourisme et du patrimoine national." },
+      { q: "Existe-t-il un hébergement près de la plage d’Al-Uqair ?",
+        a: "Oui, le Continent Hotel Al Uqayr se trouve sur la côte d’Al-Uqair, à l’est d’Al-Ahsa. Les propriétaires de caravanes disposent en outre d’une aire qui leur est réservée sur la plage même, avec réservation en ligne via la municipalité d’Al-Ahsa.",
+        linkText: "Plus de détails sur la page « Plage d’Al-Uqair » →", linkHref: "/fr/attractions/uqair-beach/" },
+      { q: "Y a-t-il des chalets avec piscine privée à Al-Ahsa ?",
+        a: "Oui, la liste compte onze chalets (villas de location privées) à Al-Hofuf et dans ses environs, la plupart avec une piscine privée et des coins salon en plein air. Chaque fiche propose un bouton pour appeler le chalet et un autre vers sa page de réservation ou son profil officiel ; la réservation et les prix relèvent du chalet lui-même." },
+      { q: "Cette liste recommande-t-elle les meilleurs hôtels ?",
+        a: "Non. Les fiches sont descriptives : le nom du lieu, sa photo et son emplacement sur Google Maps. Nous ne recommandons aucun établissement plutôt qu’un autre et n’affichons pas de prix ; comparez les options sur des plateformes de réservation fiables." },
+    ],
+    methodH: "À propos de cette page",
+    methodP1: "Les noms, les emplacements et les numéros de téléphone proviennent directement de Google Maps. Les courtes présentations décrivent chaque lieu tel qu’il apparaît sur sa photo et tel que l’établissement présente ses équipements, et les photos des chalets sont issues de leurs profils officiels. Ni prix, ni classement par étoiles, ni recommandations ne sont indiqués, et l’ordre des fiches n’établit aucune hiérarchie entre elles.",
+    places: PLACES,
+  },
+  // @fr-apply:end StayView-C
 });
 
 // العنوان والوصف الصينيان من الكتلة الصينية المعتمدة (title وheroSum) بدل السقوط على
@@ -326,12 +368,14 @@ const pageTitle = ar
   ? `إقامتك في الأحساء: فنادق ونُزل وشاليهات بمسابح خاصة ${titleSep(lang)} ${t('site.brand')}`
   : ru ? `Где остановиться в Аль-Ахсе: отели в Эль-Хуфуфе и Эль-Укайре ${titleSep(lang)} ${t('site.brand')}`
   : de ? `Unterkünfte in Al-Ahsa: Hotels und Chalets ${titleSep(lang)} ${t('site.brand')}`
+  : fr ? `Où séjourner à Al-Ahsa : hôtels, auberges, chalets à piscine ${titleSep(lang)} ${t('site.brand')}`
   : zh || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `Where to Stay in Al-Ahsa: Hotels in Hofuf and Al-Uqair ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? 'فنادق الأحساء وشاليهاتها: نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وأحد عشر شاليهاً في الهفوف، بالصور ومواقع خرائط قوقل وأزرار التواصل.'
   : ru ? 'Отели и шале Аль-Ахсы: исторический гостевой дом в районе Эль-Кут, отель на побережье Эль-Укайр и 11 шале в Эль-Хуфуфе — с фото и точками в Google Картах.'
   : de ? 'Hotels und Chalets in Al-Ahsa: ein Kulturerbe-Gasthaus im Al-Koot-Viertel, ein Hotel an der Küste von Al-Uqair und 11 Chalets in Hofuf – mit Foto und Standort.'
+  : fr ? FR_STAY_DESCRIPTION
   : zh || ur || tr ? C.heroSum
   : 'Hotels and chalets in Al-Ahsa: a heritage inn in Hofuf’s Al-Koot district, a hotel on the Al-Uqair coast and eleven chalets, with photos and map locations.';
 
@@ -342,6 +386,8 @@ const ACT = ar
   ? { call: 'Anrufen', booking: 'Buchungsseite', instagram: 'Instagram', site: 'Offizielles Profil', callFor: (n: string) => `${n} anrufen` }
   : ru
   ? { call: 'Позвонить', booking: 'Страница бронирования', instagram: 'Instagram', site: 'Официальный аккаунт', callFor: (n: string) => `Позвонить в ${n}` }
+  : fr
+  ? ACT_FR
   : { call: 'Call', booking: 'Booking page', instagram: 'Instagram', site: 'Official account', callFor: (n: string) => `Call ${n}` };
 const bookLabel = (u: string) => {
   const host = new URL(u).hostname;
@@ -349,12 +395,12 @@ const bookLabel = (u: string) => {
 };
 
 const siteUrl = SITE;
-const selfPath = ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : '/en/stay/';
+const selfPath = ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : fr ? '/fr/stay/' : '/en/stay/';
 // ملاحظة ملزمة: لا يُصدَّر التقييم ولا عدد المراجعات في أي JSON-LD — الحارس
 // الآلي هو الفحص C10 في tools/check-consistency.mjs.
 const jsonLd = [
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/' },
     { name: C.title, path: selfPath },
   ]),
   { '@context': 'https://schema.org', '@type': 'ItemList', name: C.title, itemListElement:
@@ -402,8 +448,8 @@ const jsonLd = [
                   <p class="sc-blurb">{p.blurb}</p>
                   {lv?.rating && (
                     <p class="sc-rating"><span class="sc-star" aria-hidden="true">★</span>
-                      <strong>{lv.rating.toFixed(1)}</strong>
-                      {lv.count && <span class="sc-count">({lv.count.toLocaleString('en-US')})</span>}
+                      <strong>{lang === 'fr' ? frDecimal1(lv.rating) : lv.rating.toFixed(1)}</strong>
+                      {lv.count && <span class="sc-count">({lang === 'fr' ? frInt(lv.count) : lv.count.toLocaleString('en-US')})</span>}
                       <span class="sr-only">{C.ratingLabel}</span>
                     </p>
                   )}

@@ -34,6 +34,12 @@ area_tr: "Hüfuf, Güney er-Rifa mahallesi"
 title_fr: "Souk populaire des femmes"
 summary_fr: "Un souk traditionnel composé d’étals, dans le quartier Al-Rifaa Sud, au centre d’Al-Hofuf ; ses vendeuses sont des femmes d’Al-Ahsa, d’où son nom, et il offre un aperçu vivant du commerce populaire de la ville."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, quartier Al-Rifaa Sud"
+answer_fr: "Le souk populaire des femmes est un souk traditionnel du quartier Al-Rifaa Sud, à Al-Hofuf. Situé dans l’ancien secteur du souk Al-Suwaiq, il vend vêtements et articles ménagers du quotidien ; la municipalité d’Al-Ahsa l’a réaménagé. Ouvert tous les jours, 8 h – 23 h."
+description_fr: "Le souk populaire des femmes est un souk traditionnel du quartier Al-Rifaa Sud, à Al-Hofuf. Ouvert tous les jours, 8 h – 23 h."
+body_fr: "Dans le quartier Al-Rifaa Sud, à Al-Hofuf, se trouve le souk populaire des femmes, un souk traditionnel composé d’étals, dans l’ancien secteur du souk Al-Suwaiq. Il doit son nom à ses vendeuses : des femmes d’Al-Ahsa, locales et bédouines, qui proposent des produits variés, dont certains sont faits de leurs mains. Le souk est ouvert à tous, femmes et hommes. Il se trouve sur la route du Roi-Abdulaziz, au centre d’Al-Hofuf.\n\nLa municipalité d’Al-Ahsa a mené des travaux d’aménagement du souk, l’un des visages vivants du commerce populaire à Al-Hofuf. On y vend des vêtements, du beurre clarifié, de l’aqit (lait caillé séché) et d’autres produits."
+# @fr-apply:end page
 slug_ar: "سوق-النساء-الشعبي"
 slug_en: "women-souq"
 category: market
@@ -47,7 +53,7 @@ order: 67
 area: "الهفوف، حي الرفعة الجنوبية"
 area_en: "Hofuf, South Al-Rifaa district"
 practical:
-  - { label: "المواعيد", value: "يومياً 8 ص – 11 م", label_en: "Hours", value_en: "Daily 8:00 am – 11:00 pm", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–23:00", label_zh: "开放时间", value_zh: "每日 8:00–23:00", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–23:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–23.00", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-04", verified: true }
+  - { label: "المواعيد", value: "يومياً 8 ص – 11 م", label_en: "Hours", value_en: "Daily 8:00 am – 11:00 pm", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–23:00", label_zh: "开放时间", value_zh: "每日 8:00–23:00", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–23:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–23.00", label_fr: "Horaires", value_fr: "Tous les jours, 8 h – 23 h", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-04", verified: true }
 hoursSpec:
   - { days: "Mo Tu We Th Fr Sa Su", opens: "08:00", closes: "23:00" }
 answer: "سوق النساء الشعبي سوق تراثي في حي الرفعة الجنوبية بالهفوف، وسط منطقة سوق السويق القديمة، وأحد مشاهد التجارة الشعبية الحيّة في المدينة، تُباع فيه الملابس وحاجات البيت اليومية، وقد نفّذت أمانة الأحساء أعمال تطوير له. يفتح يومياً من 8 ص إلى 11 م."
@@ -85,6 +91,8 @@ faq:
     a_ur: "روزانہ صبح 8 بجے سے رات 11 بجے تک۔"
     q_tr: "Kadınlar Çarşısı'nın ziyaret saatleri nedir?"
     a_tr: "Çarşı her gün 08.00'den 23.00'e kadar açıktır."
+    q_fr: "Quels sont les horaires du souk populaire des femmes ?"
+    a_fr: "Tous les jours, de 8 h à 23 h."
   - q: "أين يقع سوق النساء الشعبي؟"
     a: "في حي الرفعة الجنوبية بالهفوف، على طريق الملك عبدالعزيز وسط منطقة سوق السويق القديمة."
     q_en: "Where is the Women’s Folk Souq?"
@@ -99,6 +107,8 @@ faq:
     a_ur: "ہفوف کے محلہ جنوبی الرفعہ میں، شاہ عبد العزیز سڑک پر، سوق السویق نامی بازار کے پرانے علاقے کے وسط میں۔"
     q_tr: "Kadınlar Çarşısı nerede?"
     a_tr: "Çarşı, Hüfuf'taki Güney er-Rifa mahallesinde, Kral Abdülaziz Yolu üzerindedir; Es-Süveyk adlı eski çarşı bölgesinin kalbindedir."
+    q_fr: "Où se trouve le souk populaire des femmes ?"
+    a_fr: "Dans le quartier Al-Rifaa Sud, à Al-Hofuf, sur la route du Roi-Abdulaziz, dans l’ancien secteur du souk Al-Suwaiq."
   - q: "لماذا سُمّي سوق النساء الشعبي بهذا الاسم؟"
     a: "لأن البائعات فيه نساءٌ من الأحساء، محليّاتٌ وبدويات."
     q_en: "Why is it called the Women’s Folk Souq?"
@@ -113,6 +123,8 @@ faq:
     a_ur: "کیونکہ یہاں سامان الاحساء کی خواتین بیچتی ہیں، مقامی بھی اور بادیہ نشین بھی۔"
     q_tr: "Kadınlar Çarşısı neden bu adı taşıyor?"
     a_tr: "Çünkü buradaki satıcılar El-Ahsalı kadınlardır: hem yerleşik hem bedevi kadınlar."
+    q_fr: "Pourquoi le souk populaire des femmes porte-t-il ce nom ?"
+    a_fr: "Parce que ses vendeuses sont des femmes d’Al-Ahsa, locales et bédouines."
   - q: "هل دخول سوق النساء الشعبي مقتصر على النساء؟"
     a: "لا، السوق مفتوح للجميع نساءً ورجالاً؛ والنساء هنّ البائعات فيه."
     q_en: "Is the Women’s Folk Souq open only to women?"
@@ -127,6 +139,8 @@ faq:
     a_ur: "نہیں، یہ بازار سب کے لیے کھلا ہے، خواتین کے لیے بھی اور مردوں کے لیے بھی۔ البتہ سامان خواتین ہی بیچتی ہیں۔"
     q_tr: "Kadınlar Çarşısı yalnızca kadınlara mı açık?"
     a_tr: "Hayır. Çarşı herkese açıktır, kadınlara da erkeklere de; satıcılar kadındır."
+    q_fr: "L’entrée du souk populaire des femmes est-elle réservée aux femmes ?"
+    a_fr: "Non, le souk est ouvert à tous, femmes et hommes ; ce sont les femmes qui y vendent."
   - q: "ماذا يُباع في سوق النساء الشعبي؟"
     a: "الملابس والسمن والإقط وغيرها."
     q_en: "What is sold at the Women’s Folk Souq?"
@@ -141,6 +155,8 @@ faq:
     a_ur: "کپڑے، گھی، اقط (سکھایا ہوا دہی) اور دوسری چیزیں۔"
     q_tr: "Kadınlar Çarşısı'nda neler satılıyor?"
     a_tr: "Giysi, sadeyağ, akit (kurutulmuş yoğurt) ve başka ürünler."
+    q_fr: "Que vend-on au souk populaire des femmes ?"
+    a_fr: "Des vêtements, du beurre clarifié, de l’aqit et d’autres produits."
 ---
 
 في حي الرفعة الجنوبية بالهفوف يقع سوق النساء الشعبي، سوقُ بسطاتٍ تراثي وسط

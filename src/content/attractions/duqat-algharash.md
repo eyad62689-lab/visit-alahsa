@@ -34,6 +34,11 @@ area_tr: "El-Kare köyü — Cebel el-Kare'nin yanı, El-Ahsa'nın doğusu"
 title_fr: "Dougha Al-Gharash"
 summary_fr: "Un atelier de poterie traditionnel près du Jabal Al-Qarah, transmis de génération en génération dans la famille Al-Gharash ; l’un des lieux les plus connus du royaume pour cet artisanat."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Village d’Al-Qarah, près du Jabal Al-Qarah, à l’est d’Al-Ahsa"
+description_fr: "Un atelier de poterie traditionnel près du Jabal Al-Qarah, transmis de génération en génération dans la famille Al-Gharash."
+body_fr: "Au pied du Jabal Al-Qarah, ou montagne Al-Qarah, dans le village d’Al-Qarah, se trouve Dougha Al-Gharash, atelier de poterie traditionnel où les récipients sont encore façonnés à la main dans l’argile, selon la méthode ancienne, puis cuits dans ses fours. La famille Al-Gharash se transmet ce savoir-faire de génération en génération, et selon des articles de presse, la poterie se maintient en ce lieu depuis plus de six cents ans, ce qui en fait l’un des ateliers d’artisanat populaire les plus connus du royaume. Ses artisans ont participé à des expositions internationales en France, aux États-Unis et au Canada, et l’atelier est aujourd’hui une halte touristique où le visiteur suit les étapes de la fabrication, du pétrissage de l’argile au tour puis au four, et achète des pièces qui y sont produites."
+# @fr-apply:end page
 slug_ar: "دوقة-الغراش"
 slug_en: "duqat-algharash"
 category: market
@@ -56,8 +61,8 @@ featured: false
 order: 60
 district: qarah
 practical:
-  - { label: "المواعيد", value: "يومياً: 8:00 ص - 12:00 ظهراً | 3:00 م - 7:30 م", label_en: "Hours", value_en: "Daily 8:00 am – 12:00 noon and 3:00–7:30 pm", label_zh: "开放时间", value_zh: "每日 8:00–12:00、15:00–19:30", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–12:00 und 15:00–19:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے دوپہر 12 بجے تک اور سہ پہر 3 بجے سے شام 7:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–12.00 ve 15.00–19.30", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 8:00 ص - 12:00 ظهراً | 3:00 م - 7:30 م", label_en: "Hours", value_en: "Daily 8:00 am – 12:00 noon and 3:00–7:30 pm", label_zh: "开放时间", value_zh: "每日 8:00–12:00、15:00–19:30", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–12:00 und 15:00–19:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے دوپہر 12 بجے تک اور سہ پہر 3 بجے سے شام 7:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–12.00 ve 15.00–19.30", label_fr: "Horaires", value_fr: "Tous les jours, 8 h – 12 h | 15 h – 19 h 30", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Entrée gratuite", source: "تحقق مباشر من أسرة الغراش", source_en: "Verified directly with the Al-Gharash family", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.412022, lng: 49.6836 }
 sameAs:
   - https://www.wikidata.org/wiki/Q99941895

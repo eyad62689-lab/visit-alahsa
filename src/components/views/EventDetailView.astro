@@ -260,6 +260,35 @@ const C = localize(lang, {
     moreH: 'Diğer etkinlikler',
     back: 'Tüm etkinlikler',
   },
+  // @fr-apply:begin EventDetailView-C
+  fr: {
+    eyebrow: "Une saison de l’oasis",
+    placeK: "Lieu", orgK: "Organisateurs", seasonK: "Saison",
+    timeK: "Dates", spanK: "Durée approximative",
+    actsK: "Principales activités",
+    ticketK: "Réservez votre billet",
+    hoursK: "Horaires",
+    faqH: "Questions fréquentes",
+    relatedH: "À lire aussi",
+    mapH: "Emplacement sur la carte",
+    mapOpen: "Ouvrir dans Google Maps",
+    mapNone: "L’organisateur n’a pas encore annoncé de lieu précis pour cet événement ; c’est pourquoi nous n’avons pas ajouté de carte.",
+    mapFrameTitle: "Carte de l’emplacement de l’événement",
+    noticeH: "Avant de vous y rendre",
+    notice: "Cet événement revient chaque année à sa saison approximative ; ses dates et ses détails peuvent varier d’une année à l’autre. Veuillez vérifier les annonces de l’organisateur avant votre visite.",
+    statusL: { confirmed: "Confirmé cette année", expected: "Saison prévue", tba: "En attente d’annonce" },
+    cd: {
+      pre: { one: "Commence demain", two: "Commence dans {n} jours", few: "Commence dans {n} jours", many: "Commence dans {n} jours", other: "Commence dans {n} jours" },
+      today: "Commence aujourd’hui",
+      last: "Aujourd’hui, dernier jour",
+      left: { one: "Il reste un jour", two: "Il reste {n} jours", few: "Il reste {n} jours", many: "Il reste {n} jours", other: "Il reste {n} jours" },
+      live: { pre: "Commence dans", left: "Il reste", d: "j", h: "h", m: "min", s: "s" },
+    },
+    crumb: "Événements",
+    moreH: "Autres saisons",
+    back: "Tous les événements",
+  },
+  // @fr-apply:end EventDetailView-C
 });
 
 // نصوص الفعالية المؤقتة (oneOff) — عربية وإنجليزية فقط: صفحاتها لا تُبنى بغيرهما
@@ -326,9 +355,10 @@ if (de && DE_SEASON_SUFFIX && !EVENTS_DE.find((x) => x.id === 'palm-village')?.a
 const enSeoDe = de && DE_SEASON_SUFFIX ? EVENTS_EN.find((x) => x.id === ev.id)?.seoTitle : undefined;
 const deSeason = de && DE_SEASON_SUFFIX && !ev.seoTitle && enSeoDe?.endsWith(' in Al-Ahsa: Season & Location') && !/Al-Ahsa|^Saison/.test(ev.name)
   && titleLen(`${ev.name}${DE_SEASON_SUFFIX}`) <= SEO_LIMITS.titleMax ? `${ev.name}${DE_SEASON_SUFFIX}` : undefined;
-const listHref = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
-const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/';
-const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/';
+const fr = lang === 'fr';
+const listHref = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/';
+const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/';
+const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/';
 
 // الإحداثيات تُسحب من ملف المعلم الموثّق — لا تُقدَّر يدوياً (قاعدة المشروع).
 const venue = ev.venue
@@ -339,21 +369,21 @@ const loc = venue?.data.location ?? ev.coords;
 const mapUrl = ev.map ?? venue?.data.mapUrl ?? (loc ? `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}` : undefined);
 // تضمين بلا مفتاح API؛ hl يتبع لغة الصفحة
 const embedSrc = loc ? `https://www.google.com/maps?q=${loc.lat},${loc.lng}&hl=${lang}&z=15&output=embed` : undefined;
-const venueHref = venue ? attractionHref(venue.data, lang) : undefined;
+const venueHref = venue ? attractionHref(venue.data, fr && !venue.data.body_fr ? 'en' : lang) : undefined;
 const venueName = venue
-  ? (ar ? venue.data.title : zh ? (venue.data.title_zh ?? venue.data.title_en ?? venue.data.title) : de ? (venue.data.title_de ?? venue.data.title_en ?? venue.data.title) : ru ? (venue.data.title_ru ?? venue.data.title_en ?? venue.data.title) : ur ? (venue.data.title_ur ?? venue.data.title_en ?? venue.data.title) : tr ? (venue.data.title_tr ?? venue.data.title_en ?? venue.data.title) : (venue.data.title_en ?? venue.data.title))
+  ? (ar ? venue.data.title : zh ? (venue.data.title_zh ?? venue.data.title_en ?? venue.data.title) : de ? (venue.data.title_de ?? venue.data.title_en ?? venue.data.title) : ru ? (venue.data.title_ru ?? venue.data.title_en ?? venue.data.title) : ur ? (venue.data.title_ur ?? venue.data.title_en ?? venue.data.title) : tr ? (venue.data.title_tr ?? venue.data.title_en ?? venue.data.title) : fr && venue.data.body_fr ? (venue.data.title_fr ?? venue.data.title_en ?? venue.data.title) : (venue.data.title_en ?? venue.data.title))
   : undefined;
 // المدينة/الحي في سكيما Event: من حقل area الموثّق في ملف المعلم وحده — وإن غاب
 // المعلم أو حقله سقط addressLocality كلياً (كان «الهفوف» مكتوباً يدوياً لكل فعالية).
-const venueArea = venue ? (ar ? venue.data.area : de ? (venue.data.area_de ?? venue.data.area_en) : ru ? (venue.data.area_ru ?? venue.data.area_en) : ur ? (venue.data.area_ur ?? venue.data.area_en) : tr ? (venue.data.area_tr ?? venue.data.area_en) : venue.data.area_en) : undefined;
+const venueArea = venue ? (ar ? venue.data.area : de ? (venue.data.area_de ?? venue.data.area_en) : ru ? (venue.data.area_ru ?? venue.data.area_en) : ur ? (venue.data.area_ur ?? venue.data.area_en) : tr ? (venue.data.area_tr ?? venue.data.area_en) : fr ? (venue.data.area_fr ?? venue.data.area_en) : venue.data.area_en) : undefined;
 // دعوة المعلم (تسجيل العارضين مثلاً) من ملفه نفسه — مصدر واحد للرابط ونصّه بكل اللغات،
 // على منطق DetailView حرفياً: لغة بلا نصّ الدعوة لا يظهر فيها الصندوق. ودعوةٌ رابطها هو حجز
 // الفعالية نفسه لا تُكرَّر هنا: زرّ الحجز (data-ev-dated) يسقط بانقضاء النسخة، والصندوق لا.
 const vc = venue?.data.cta && venue.data.cta.url !== ev.ticket ? venue.data.cta : undefined;
-const ctaLabel = vc && (ar ? vc.label : zh ? vc.label_zh : de ? vc.label_de : ru ? vc.label_ru : ur ? vc.label_ur : tr ? vc.label_tr : vc.label_en);
+const ctaLabel = vc && (ar ? vc.label : zh ? vc.label_zh : de ? vc.label_de : ru ? vc.label_ru : ur ? vc.label_ur : tr ? vc.label_tr : fr ? vc.label_fr : vc.label_en);
 const cta = vc && ctaLabel ? {
   url: ar ? vc.url : (vc.url_en ?? vc.url), label: ctaLabel,
-  note: ar ? vc.note : zh ? vc.note_zh : de ? vc.note_de : ru ? vc.note_ru : ur ? vc.note_ur : tr ? vc.note_tr : vc.note_en,
+  note: ar ? vc.note : zh ? vc.note_zh : de ? vc.note_de : ru ? vc.note_ru : ur ? vc.note_ur : tr ? vc.note_tr : fr ? vc.note_fr : vc.note_en,
 } : undefined;
 
 // ثلاث فعاليات أخرى للتصفّح — بعرضها الفعّال (evView) لا الخام، وإلا عرضت
@@ -380,7 +410,7 @@ const sep = ar || ur ? '، ' : ', ';
 const stop = ur ? '۔' : '.';
 // والألمانية بـU+2013 لا U+2014 (titleSep وC17)، والموسم والموعد بـ«·» كخلية الجدول: قيمة الموعد تبدأ بحرف
 // كبير («Etwa im Dezember») فلا تلي فاصلة.
-const desc = ev.seoDesc ?? (ru || tr
+const desc = ev.seoDesc ?? (ru || tr || fr
   ? `${[ev.name, ev.place, ev.season, ev.time, ...ev.acts.slice(0, 2)].join('. ')}.`
   : de
     ? `${ev.name} – ${ev.place}. ${ev.season} · ${ev.time}. ${ev.acts.slice(0, 2).join(sep)}.`

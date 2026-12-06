@@ -34,6 +34,11 @@ area_tr: "El-Kut mahallesi — Hüfuf merkezi"
 title_fr: "Parc Al-Koot"
 summary_fr: "Un parc municipal dans le centre historique d’Al-Hofuf, qui fait partie du projet « Humanisation des villes », à quelques pas du Qasr Ibrahim."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Quartier Al-Koot, centre d’Al-Hofuf"
+description_fr: "Un parc municipal dans le centre historique d’Al-Hofuf. Le parc dispose de fontaines, d’arbres, de pelouses et d’une aire de jeux ombragée pour les enfants."
+body_fr: "Au cœur du quartier Al-Koot, dans le centre historique d’Al-Hofuf, à quelques pas du Qasr Ibrahim, ou fort Ibrahim, et du souk Al-Qaisariyah, se trouve le parc Al-Koot, un parc municipal inauguré par la municipalité d’Al-Ahsa fin 2020, l’un des huit parcs du projet « Humanisation des villes ». Le parc dispose de fontaines, d’arbres, de pelouses et d’une aire de jeux ombragée pour les enfants, ainsi que d’allées pour la marche et de toilettes publiques ; les besoins des personnes en situation de handicap y ont été pris en compte. Il fait partie d’un ensemble de projets de réaménagement du centre historique d’Al-Hofuf, dans lequel les parcs du quartier reçoivent des touches architecturales d’Al-Ahsa, ce qui en fait une halte naturelle entre les sites patrimoniaux du quartier."
+# @fr-apply:end page
 slug_ar: "حديقة-الكوت"
 slug_en: "koot-park"
 category: parks
@@ -56,8 +61,8 @@ order: 48
 district: alkoot
 openSite: true
 practical:
-  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", label_fr: "Horaires", value_fr: "Ouvert en permanence (24 h/24)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.378523, lng: 49.584952 }
 mapUrl: "https://goo.gl/maps/wUgnv5hVGcKYmxAu8"
 heroImage: /img/al-kout-garden

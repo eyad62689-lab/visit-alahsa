@@ -34,6 +34,11 @@ area_tr: "Et-Taraf kasabası — Hüfuf'un doğusu"
 title_fr: "Zoo d’Al-Taraf"
 summary_fr: "Un zoo familial dans la localité d’Al-Taraf, à l’est d’Al-Hofuf."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Taraf, à l’est d’Al-Hofuf"
+description_fr: "Un zoo familial dans la localité d’Al-Taraf, à l’est d’Al-Hofuf. C’est l’une des sorties familiales tranquilles de la région."
+body_fr: "Dans la localité d’Al-Taraf, à l’est d’Al-Hofuf, parmi les villages de l’oasis, se trouve le zoo d’Al-Taraf, une destination familiale où les plus jeunes peuvent observer de près toute une variété d’animaux. C’est l’une des sorties familiales tranquilles de la région. Sa visite se combine facilement avec celle de la campagne d’Al-Taraf et du sud de l’oasis. Il est conseillé de vérifier les informations sur place avant d’organiser la sortie."
+# @fr-apply:end page
 slug_ar: "حديقة-حيوانات-الطرف"
 slug_en: "taraf-zoo"
 category: parks
@@ -56,7 +61,7 @@ featured: false
 heroImage: /img/taraf-zoo
 order: 65
 practical:
-  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_zh: "开放时间", value_zh: "每日 15:30–22:30", label_de: "Öffnungszeiten", value_de: "Täglich 15:30–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 3:30 م - 10:30 م", label_en: "Hours", value_en: "Daily 3:30–10:30 pm", label_zh: "开放时间", value_zh: "每日 15:30–22:30", label_de: "Öffnungszeiten", value_de: "Täglich 15:30–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ سہ پہر 3:30 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 15.30–22.30", label_fr: "Horaires", value_fr: "Tous les jours, 15 h 30 – 22 h 30", source: "تحقق مباشر من إدارة الموقع", source_en: "Verified directly with the site’s management", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.366635, lng: 49.722483 }
 mapUrl: "https://maps.app.goo.gl/LQqCFeu7UHmaMpLn8"
 ---

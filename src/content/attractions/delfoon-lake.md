@@ -34,6 +34,11 @@ area_tr: "El-Hubeyl Gölü yakınları — El-Ahsa'nın kuzeyi"
 title_fr: "Lac Delfoon"
 summary_fr: "De petits lacs saisonniers près du lac Al-Hubail, qui se forment en période de pluies ; une destination appréciée pour les sorties dans le désert."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Près du lac Al-Hubail, au nord d’Al-Ahsa"
+description_fr: "Le Delfoon désigne de petits lacs saisonniers formés en période de pluies près du lac Al-Hubail, au nord d’Al-Ahsa, quand l’eau remplit les creux du sol."
+body_fr: "Le Delfoon désigne de petits lacs saisonniers formés en période de pluies près du lac Al-Hubail, au nord d’Al-Ahsa, quand l’eau remplit les creux du sol. Pendant la saison des pluies, c’est une destination appréciée des amateurs de sorties dans le désert et de promenades."
+# @fr-apply:end page
 slug_ar: "بحيرة-الديلفوون"
 slug_en: "delfoon-lake"
 category: nature
@@ -56,7 +61,7 @@ description: "الديلفوون بحيرات صغيرة موسمية تنشأ �
 description_en: "Delfoon is a cluster of small seasonal lakes near Al-Hubail Lake. In the wet spells they make a lovely destination for desert trips and outings."
 openSite: true
 practical:
-  - { label: "الزيارة", value: "موقع طبيعي عام مفتوح، بلا رسوم", label_en: "Visiting", value_en: "Open public natural site — no fee", label_ru: "Посещение", value_ru: "Открытая общедоступная природная территория — вход свободный", label_de: "Besuch", value_de: "Öffentlich zugängliches Naturgelände – kostenlos", label_zh: "游览", value_zh: "开放的公共自然景点，免收门票", label_ur: "سیر", value_ur: "کھلا عوامی قدرتی مقام، کوئی فیس نہیں", label_tr: "Ziyaret", value_tr: "Herkese açık doğal alan — ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
+  - { label: "الزيارة", value: "موقع طبيعي عام مفتوح، بلا رسوم", label_en: "Visiting", value_en: "Open public natural site — no fee", label_ru: "Посещение", value_ru: "Открытая общедоступная природная территория — вход свободный", label_de: "Besuch", value_de: "Öffentlich zugängliches Naturgelände – kostenlos", label_zh: "游览", value_zh: "开放的公共自然景点，免收门票", label_ur: "سیر", value_ur: "کھلا عوامی قدرتی مقام، کوئی فیس نہیں", label_tr: "Ziyaret", value_tr: "Herkese açık doğal alan — ücretsiz", label_fr: "Visite", value_fr: "Site naturel public ouvert, sans frais d’entrée", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
 location: { lat: 25.8130215, lng: 49.8498148 }
 mapUrl: "https://maps.app.goo.gl/zN7Z8fyjrrdkYwUk9"
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة 15 — السجل في zh-translation/memory/scores.csv).
@@ -78,6 +83,8 @@ faq:
     a_ur: "نہیں۔ یہ چھوٹی چھوٹی موسمی جھیلوں کا ایک مجموعہ ہے، جو بارشوں کے دنوں میں بنتی ہیں، جب پانی نشیبی زمین میں جمع ہو جاتا ہے۔"
     q_tr: "Ed-Dilfun Gölü kalıcı bir göl mü?"
     a_tr: "Hayır. Ed-Dilfun, küçük mevsimlik göllerden oluşan bir kümedir. Göller yağışlı dönemlerde, su arazinin alçak yerlerinde toplandığında oluşur."
+    q_fr: "Le lac Delfoon est-il permanent ?"
+    a_fr: "Non, ce sont de petits lacs saisonniers qui se forment en période de pluies, quand l’eau remplit les creux du sol."
   - q: "أين تقع بحيرة الديلفوون؟"
     a: "قرب بحيرة الحبيل في شمال الأحساء."
     q_en: "Where is Delfoon Lake?"
@@ -92,6 +99,8 @@ faq:
     a_ur: "جھیل الحبیل کے قریب، الاحساء کے شمالی حصے میں۔"
     q_tr: "Ed-Dilfun Gölü nerede?"
     a_tr: "El-Hubeyl Gölü'nün yakınında, El-Ahsa'nın kuzeyinde."
+    q_fr: "Où se trouve le lac Delfoon ?"
+    a_fr: "Près du lac Al-Hubail, au nord d’Al-Ahsa."
   - q: "هل لزيارة بحيرة الديلفوون رسوم؟"
     a: "لا، موقع طبيعي عام مفتوح بلا رسوم."
     q_en: "Is there a fee to visit Delfoon Lake?"
@@ -106,6 +115,8 @@ faq:
     a_ur: "نہیں۔ یہ ایک کھلا عوامی قدرتی مقام ہے جہاں کوئی فیس نہیں۔"
     q_tr: "Ed-Dilfun Gölü'nü ziyaret etmek ücretli mi?"
     a_tr: "Hayır. Ed-Dilfun Gölü herkese açık bir doğal alandır; giriş ücreti yoktur."
+    q_fr: "La visite du lac Delfoon est-elle payante ?"
+    a_fr: "Non, c’est un site naturel public ouvert, sans frais d’entrée."
 ---
 
 الديلفوون بحيرات صغيرة موسمية تنشأ في فترات الأمطار قرب بحيرة الحبيل

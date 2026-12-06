@@ -23,8 +23,8 @@ export const DIST_LABELS: Record<Lang, { under: string; about: string }> = {
   ur: { under: '1 کلومیٹر سے کم', about: 'تقریباً {n} کلومیٹر' },
   // التركية من خط tr-translation-pipeline — الدفعة tr-ui-1 بدرجة 91/100 (2026-10-28)
   tr: { under: '1 km\'den az', about: 'yaklaşık {n} km' },
-  // fr: falls back to English until its batch lands
-  fr: { under: 'under 1 km', about: '~{n} km' },
+  // fr: from fr-translation/output/phase-3/ui-sections (apply-attractions.mjs)
+  fr: { under: "moins de 1 km", about: "environ {n} km" },
 };
 
 export const distLabel = (km: number, lang: Lang): string =>

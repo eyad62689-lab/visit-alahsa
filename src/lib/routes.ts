@@ -117,11 +117,10 @@ export const aboutHref = (lang: Lang): string => (lang === 'ar' ? ABOUT_ALT.ar :
 /** دليل المتاجر الإلكترونية (أُعلن 2026-10-09) — النظائر الخمس؛ المبنيّ منها فعلاً
  *  يقرّره وجود ملف الترجمة (src/lib/stores.ts storesLangs)، وهو ما يدخل الخريطة وhreflang. */
 export const STORES_ALT = {
-  ar: '/متاجر-الأحساء-الإلكترونية/', en: '/en/online-stores/', zh: '/zh/online-stores/', de: '/de/online-stores/', ru: '/ru/online-stores/', ur: '/ur/online-stores/', tr: '/tr/online-stores/',
+  ar: '/متاجر-الأحساء-الإلكترونية/', en: '/en/online-stores/', zh: '/zh/online-stores/', de: '/de/online-stores/', ru: '/ru/online-stores/', ur: '/ur/online-stores/', tr: '/tr/online-stores/', fr: '/fr/online-stores/',
 } as const;
 export const STORES_AR = STORES_ALT.ar;
-// fr: falls back to English until its batch lands
-export const storesHref = (lang: Lang = 'ar'): string => STORES_ALT[lang === 'fr' ? 'en' : lang];
+export const storesHref = (lang: Lang = 'ar'): string => STORES_ALT[lang];
 
 /** دليل المرشدين السياحيين المرخّصين — عربي/إنجليزي فقط (كصفحة «عن زوروا الأحساء»)،
  *  فلا يدخل STATIC_AR. اللغات الأخرى تقصد الفهرس الإنجليزي حيث يلزم رابط، ولا رابط
@@ -132,24 +131,26 @@ export const guidesHref = (lang: Lang): string => (lang === 'ar' ? GUIDES_ALT.ar
 
 /** أدوات السفر (العملة والتوقيت والمصاريف والحقيبة والكهرباء) — عربي/إنجليزي فقط كصفحة «عن زوروا الأحساء»،
  *  فلا تدخل STATIC_AR ولا تُربط من اللغات الأخرى حتى تمرّ نصوصها بخطوط الترجمة. */
-export const TOOLS_ALT = { ar: '/أدوات-السفر/', en: '/en/travel-tools/' } as const;
-export const toolsHref = (lang: Lang): string => (lang === 'ar' ? TOOLS_ALT.ar : TOOLS_ALT.en);
+// fr: built since phase 3 (src/pages/fr/travel-tools/); every other language links to English
+export const TOOLS_ALT = { ar: '/أدوات-السفر/', en: '/en/travel-tools/', fr: '/fr/travel-tools/' } as const;
+export const toolsHref = (lang: Lang): string => (lang === 'ar' ? TOOLS_ALT.ar : lang === 'fr' ? TOOLS_ALT.fr : TOOLS_ALT.en);
 
 /** أسواق المزارعين والأسواق اليومية (2026-11-08) — عربي/إنجليزي فقط كأدوات السفر، فلا تدخل STATIC_AR
  *  ولا تُربط من اللغات الأخرى حتى تمرّ نصوصها بخطوط الترجمة. */
-export const MARKETS_ALT = { ar: '/أسواق-المزارعين/', en: '/en/farmers-markets/' } as const;
-export const marketsHref = (lang: Lang): string => (lang === 'ar' ? MARKETS_ALT.ar : MARKETS_ALT.en);
+// fr: built since phase 3 (src/pages/fr/farmers-markets/); every other language links to English
+export const MARKETS_ALT = { ar: '/أسواق-المزارعين/', en: '/en/farmers-markets/', fr: '/fr/farmers-markets/' } as const;
+export const marketsHref = (lang: Lang): string => (lang === 'ar' ? MARKETS_ALT.ar : lang === 'fr' ? MARKETS_ALT.fr : MARKETS_ALT.en);
 
 /** Restaurants & cafés index: built in all seven languages (src/pages/<lang>/restaurants-cafes/index.astro). */
-export const DINING_INDEX_ALL = { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/' } as const;
+export const DINING_INDEX_ALL = { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/', fr: '/fr/restaurants-cafes/' } as const;
 
 /** الوصول والتنقل في الأحساء (2026-11-18) — مسارات كل اللغات؛ المبنيّ منها فعلاً يقرّره
  *  src/data/transport-i18n.ts (TRANSPORT_LANGS) بعد اعتماد خط كل لغة. */
-export const TRANSPORT_ALL = { ar: '/النقل-والمواصلات/', en: '/en/getting-around/', zh: '/zh/getting-around/', de: '/de/getting-around/', ru: '/ru/getting-around/', ur: '/ur/getting-around/', tr: '/tr/getting-around/' } as const;
+export const TRANSPORT_ALL = { ar: '/النقل-والمواصلات/', en: '/en/getting-around/', zh: '/zh/getting-around/', de: '/de/getting-around/', ru: '/ru/getting-around/', ur: '/ur/getting-around/', tr: '/tr/getting-around/', fr: '/fr/getting-around/' } as const;
 
 /** الطوارئ والمساعدة (2026-11-15) — مسارات كل اللغات؛ المبنيّ منها فعلاً يقرّره
  *  src/data/emergency-i18n.ts (EMERGENCY_LANGS) بعد اعتماد خط كل لغة. */
-export const EMERGENCY_ALL = { ar: '/الطوارئ/', en: '/en/emergency/', zh: '/zh/emergency/', de: '/de/emergency/', ru: '/ru/emergency/', ur: '/ur/emergency/', tr: '/tr/emergency/' } as const;
+export const EMERGENCY_ALL = { ar: '/الطوارئ/', en: '/en/emergency/', zh: '/zh/emergency/', de: '/de/emergency/', ru: '/ru/emergency/', ur: '/ur/emergency/', tr: '/tr/emergency/', fr: '/fr/emergency/' } as const;
 
 /** ألعاب الاكتشاف (التلوين والذاكرة و2048) وفهرسها — عربي/إنجليزي فقط كأدوات السفر،
  *  فلا تُربط من اللغات الأخرى حتى تمرّ نصوصها بخطوط الترجمة. */
@@ -180,8 +181,8 @@ const UR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco',
 const TR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco', 'report', 'reportThanks', 'terrainMap', 'legal']);
 
 /** Static pages built in French (fr-translation pipeline, batch by batch): the policies, the error report and its
- *  thank-you page since phase 2; any page not listed here links to English. */
-const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks']);
+ *  thank-you page since phase 2, the UNESCO components page since phase 3; any page not listed here links to English. */
+const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco']);
 
 /** رابط صفحة ثابتة بلغة — بشرطة ختامية دائماً. الأوردو تقصد نسختها متى بُنيت (UR_STATIC) وإلا الإنجليزية،
  *  والتركية كذلك (TR_STATIC). */

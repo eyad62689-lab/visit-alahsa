@@ -34,6 +34,11 @@ area_tr: "El-Umran — vahanın kuzeydoğusu"
 title_fr: "Parc national d’Al-Ahsa"
 summary_fr: "Une forêt artificielle née du projet de fixation des sables de 1962 : des millions de tamaris, des ombrières et des allées."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Omran, au nord-est de l’oasis"
+description_fr: "Une forêt artificielle née du projet de fixation des sables de 1962. Des millions d’arbres y ont été plantés, en majorité des tamaris."
+body_fr: "Au nord-est de l’oasis, près de la ville d’Al-Omran et non loin du Jabal Al-Qarah, ou montagne Al-Qarah, s’étend le parc national d’Al-Ahsa. Son histoire commence en 1382 de l’hégire (1962) avec un projet de fixation des sables lancé par le ministère de l’Agriculture pour protéger les villages de l’oasis de l’avancée des sables. Des millions d’arbres y ont été plantés, en majorité des tamaris, sur près de 4 500 hectares et le long d’une ceinture de vingt kilomètres ; avec le temps, ces écrans contre le sable sont devenus une forêt artificielle luxuriante, puis un parc public doté d’ombrières, d’allées et d’équipements pour les familles. Le parc est aujourd’hui géré par le Centre national de développement du couvert végétal et de lutte contre la désertification, qui poursuit les projets de réhabilitation du site, et c’est dans son périmètre qu’a été inaugurée la forêt de Jawatha, avec deux millions d’arbres d’essences locales résistantes à la salinité."
+# @fr-apply:end page
 slug_ar: "منتزه-الأحساء-الوطني"
 slug_en: "national-park"
 category: parks
@@ -52,8 +57,8 @@ description_en: "A man-made forest born of a 1962 sand-control project — milli
 featured: false
 order: 43
 practical:
-  - { label: "المواعيد", value: "يومياً: 6:00 ص - 6:00 م", label_en: "Hours", value_en: "Daily 6:00 am – 6:00 pm", label_zh: "开放时间", value_zh: "每日 6:00–18:00", label_de: "Öffnungszeiten", value_de: "Täglich 6:00–18:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 6 بجے سے شام 6 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 06.00–18.00", source: "تحقق مباشر من المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", source_en: "Verified directly with the National Center for Vegetation Cover Development", sourceUrl: "https://ncvc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", source_en: "Verified directly with the National Center for Vegetation Cover Development", sourceUrl: "https://ncvc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 6:00 ص - 6:00 م", label_en: "Hours", value_en: "Daily 6:00 am – 6:00 pm", label_zh: "开放时间", value_zh: "每日 6:00–18:00", label_de: "Öffnungszeiten", value_de: "Täglich 6:00–18:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 6 بجے سے شام 6 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 06.00–18.00", label_fr: "Horaires", value_fr: "Tous les jours, 6 h – 18 h", source: "تحقق مباشر من المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", source_en: "Verified directly with the National Center for Vegetation Cover Development", sourceUrl: "https://ncvc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", source_en: "Verified directly with the National Center for Vegetation Cover Development", sourceUrl: "https://ncvc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.444967, lng: 49.727603 }
 sameAs:
   - https://www.wikidata.org/wiki/Q12245245

@@ -34,6 +34,11 @@ area_tr: "Cebel eş-Şube — vahanın kuzeydoğusu"
 title_fr: "Parc de la montagne Kanzan (Al-Shu’bah)"
 summary_fr: "Le parc de montagne que la municipalité d’Al-Ahsa aménage sur le massif d’Al-Shu’bah/Kanzan : glisse en montagne, ponts suspendus et cascades."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Montagne Al-Shu’bah, au nord-est de l’oasis"
+description_fr: "Le parc de montagne que la municipalité d’Al-Ahsa aménage sur le massif d’Al-Shu’bah/Kanzan : glisse en montagne, ponts suspendus et cascades."
+body_fr: "Sur le massif de la montagne Al-Shu’bah (historiquement Kanzan), au nord-est de l’oasis, la municipalité d’Al-Ahsa aménage par étapes un grand parc de loisirs de montagne, dont le nom officiel est « parc de la montagne Al-Shu’bah ». L’exploitation partielle des installations de la partie supérieure a commencé fin 2022 ; elles comprennent des aires de glisse en montagne, des cascades artificielles d’environ 1 100 mètres de long, trois ponts suspendus en bois, une tyrolienne, des jeux pour enfants et des allées piétonnes. Parmi les éléments annoncés du projet figurent un téléphérique de 1 500 mètres à trois stations et deux lacs, et les phases de réalisation sont toujours en cours."
+# @fr-apply:end page
 slug_ar: "منتزه-جبل-كنزان"
 slug_en: "kanzan-park"
 category: nature
@@ -54,8 +59,8 @@ description_en: "The mountain park Al-Ahsa Municipality is building on the Shu'b
 featured: false
 order: 47
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 12:00 منتصف الليل", label_en: "Hours", value_en: "Daily 4:00 pm – midnight", label_zh: "开放时间", value_zh: "每日 16:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 12:00 منتصف الليل", label_en: "Hours", value_en: "Daily 4:00 pm – midnight", label_zh: "开放时间", value_zh: "每日 16:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–24:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–24.00", label_fr: "Horaires", value_fr: "Tous les jours, 16 h – minuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.476554, lng: 49.641744 }
 mapUrl: "https://maps.app.goo.gl/MAuvnpt8hXJdWbkz9"
 heroImage: /img/kanzan-mountain-park

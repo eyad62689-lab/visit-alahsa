@@ -20,7 +20,8 @@ const C = EMERGENCY_PAGES[lang]!;
 const selfPath = EMERGENCY_ALT[lang]!;
 // الصينية: علامتها الكاملة العرض «：» ولا فراغ بعد العنوان المغلَّظ أو «资料来源：»
 const CJK = lang === 'zh';
-const COLON = CJK ? '：' : ': ';
+// French: a no-break space before the colon
+const LEAD_COLON = CJK ? '：' : lang === 'fr' ? '\u00a0:' : ':';
 const SP = CJK ? '' : ' ';
 const callAria = (n: string, who: string) => C.callAria.replace('{n}', n).replace('{who}', who);
 const before = C.sections.slice(0, 2);
@@ -85,7 +86,7 @@ const jsonLd = [
       {before.map((s) => (
         <section class="em-sec" id={s.id} aria-labelledby={`em-${s.id}-h`}>
           <h2 id={`em-${s.id}-h`}>{s.h}</h2>
-          {s.steps && <ol class="em-steps">{s.steps.map((p) => <li><strong>{p.lead}{COLON.trim()}</strong>{SP}{p.text}</li>)}</ol>}
+          {s.steps && <ol class="em-steps">{s.steps.map((p) => <li><strong>{p.lead}{LEAD_COLON}</strong>{SP}{p.text}</li>)}</ol>}
           {s.after?.map((p) => <p>{p.text}</p>)}
           {s.paras?.map((p) => <p>{p.lead && <><strong>{p.lead}</strong>{SP}</>}{p.text}</p>)}
           {s.subs?.map((u) => (
@@ -115,7 +116,7 @@ const jsonLd = [
       {afterHosp.map((s) => (
         <section class="em-sec" id={s.id} aria-labelledby={`em-${s.id}-h`}>
           <h2 id={`em-${s.id}-h`}>{s.h}</h2>
-          {s.steps && <ol class="em-steps">{s.steps.map((p) => <li><strong>{p.lead}{COLON.trim()}</strong>{SP}{p.text}</li>)}</ol>}
+          {s.steps && <ol class="em-steps">{s.steps.map((p) => <li><strong>{p.lead}{LEAD_COLON}</strong>{SP}{p.text}</li>)}</ol>}
           {s.after?.map((p) => <p>{p.text}</p>)}
           {s.paras?.map((p) => <p>{p.lead && <><strong>{p.lead}</strong>{SP}</>}{p.text}</p>)}
           {s.subs?.map((u) => (

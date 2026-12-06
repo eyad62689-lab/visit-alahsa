@@ -34,6 +34,11 @@ area_tr: "El-Mezruiye mahallesi — Hüfuf'un batısı"
 title_fr: "Palais Khuzam"
 summary_fr: "Une forteresse du premier État saoudien, à l’ouest d’Al-Hofuf, intégrée au site de l’oasis d’Al-Ahsa classé par l’UNESCO."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Quartier Al-Mazrouiyah, à l’ouest d’Al-Hofuf"
+description_fr: "Une forteresse du premier État saoudien, à l’ouest d’Al-Hofuf, intégrée au site de l’oasis d’Al-Ahsa classé par l’UNESCO."
+body_fr: "À la lisière du quartier Al-Mazrouiyah, à l’ouest d’Al-Hofuf, se dresse le palais Khuzam, une forteresse bâtie en 1220 de l’hégire (1805) par l’imam Saud bin Abdulaziz, troisième imam du premier État saoudien, parmi une série de forts élevés pour protéger Al-Ahsa et surveiller ses routes de l’ouest. Son nom vient du « zimam », la longe avec laquelle on mène les chameaux, en signe de son emprise sur la région. Son enceinte rectangulaire, d’environ 70 m sur 80, est gardée par six tours, pour la plupart coniques, et renferme une cour à ciel ouvert, une mosquée, un majlis (salon de réception), un puits et une écurie. Le palais est ensuite devenu le siège de l’administration des affaires des Bédouins et du règlement des conflits liés aux ressources en eau. Restauré puis ouvert aux visiteurs en 2017, il est aujourd’hui l’un des douze éléments constitutifs du site « Oasis d’Al-Ahsa », inscrit sur la Liste du patrimoine mondial de l’UNESCO en 2018."
+# @fr-apply:end page
 slug_ar: "قصر-خزام"
 slug_en: "khuzam"
 category: historic
@@ -56,7 +61,7 @@ featured: false
 order: 14
 district: mazrou
 practical:
-  - { label: "الوضع الحالي", value: "مغلق حالياً لأعمال الترميم والتطوير التراثي", label_en: "Current status", value_en: "Currently closed for restoration and heritage development", label_zh: "现状", value_zh: "目前因修缮及遗产开发工程暂停开放", label_de: "Aktueller Status", value_de: "Derzeit wegen Restaurierungs- und Entwicklungsarbeiten an der Kulturerbestätte geschlossen", label_ur: "موجودہ حالت", value_ur: "فی الحال بند ہے، مرمت اور ورثے کی ترقی کے کاموں کی وجہ سے", label_tr: "Güncel durum", value_tr: "Şu anda kapalı (restorasyon ve kültürel miras geliştirme çalışmaları nedeniyle)", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الوضع الحالي", value: "مغلق حالياً لأعمال الترميم والتطوير التراثي", label_en: "Current status", value_en: "Currently closed for restoration and heritage development", label_zh: "现状", value_zh: "目前因修缮及遗产开发工程暂停开放", label_de: "Aktueller Status", value_de: "Derzeit wegen Restaurierungs- und Entwicklungsarbeiten an der Kulturerbestätte geschlossen", label_ur: "موجودہ حالت", value_ur: "فی الحال بند ہے، مرمت اور ورثے کی ترقی کے کاموں کی وجہ سے", label_tr: "Güncel durum", value_tr: "Şu anda kapalı (restorasyon ve kültürel miras geliştirme çalışmaları nedeniyle)", label_fr: "Situation actuelle", value_fr: "Actuellement fermé pour des travaux de restauration et d’aménagement patrimonial", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.368042, lng: 49.576862 }
 sameAs:
   - https://www.wikidata.org/wiki/Q12233036

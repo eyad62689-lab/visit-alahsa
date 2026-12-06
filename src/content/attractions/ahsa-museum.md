@@ -34,6 +34,12 @@ area_tr: "Hüfuf — El-Ahsa"
 title_fr: "Musée d’Al-Ahsa"
 summary_fr: "Le musée régional officiel, qui présente l’histoire et les vestiges archéologiques d’Al-Ahsa à travers les époques."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, Al-Ahsa"
+answer_fr: "Le musée d’Al-Ahsa, à Al-Hofuf, est le musée public officiel de l’oasis, ouvert au début des années 1980 (1404 de l’hégire). Ses collections vont de l’âge de pierre, de Dilmun et Gerrha aux époques islamiques et aux deux États saoudiens. Idéal pour commencer votre tournée."
+description_fr: "Le musée d’Al-Ahsa, à Al-Hofuf, est le musée public officiel de l’oasis, ouvert au début des années 1980 (1404 de l’hégire)."
+body_fr: "Dans la ville d’Al-Hofuf se trouve le musée d’Al-Ahsa d’archéologie et de patrimoine populaire, le musée public officiel de l’oasis, ouvert au début des années 1980 (1404 de l’hégire) sur une surface d’environ quatre mille mètres carrés. Il rassemble des pièces archéologiques et patrimoniales qui présentent l’histoire de la région dans l’ordre chronologique : de l’âge de pierre, avec des découvertes provenant de sites comme Ain Qannas, aux époques islamiques et aux premier et deuxième États saoudiens, en passant par les civilisations de Dilmun et de Gerrha. Outre la salle d’exposition principale, il dispose d’une salle d’accueil où sont présentées des cartes des sites archéologiques et des photographies historiques d’Al-Ahsa datant des années 1930 et 1940, d’une salle de conférences et d’un service de restauration des collections. C’est un point de départ adapté pour comprendre l’oasis en profondeur avant votre tournée de ses sites."
+# @fr-apply:end page
 slug_ar: "متحف-الأحساء"
 slug_en: "ahsa-museum"
 category: museum
@@ -61,8 +67,8 @@ description_en: "The Al-Ahsa Museum in Hofuf is the oasis’s official governmen
 description_ru: "Музей Аль-Ахсы в Эль-Хуфуфе — официальный государственный музей оазиса; он открылся в начале 1980-х годов (1404 год хиджры)."
 description_de: "Das Al-Ahsa-Museum in Hofuf ist das offizielle staatliche Museum der Oase und wurde Anfang der 1980er-Jahre (1404 nach der Hidschra) eröffnet."
 practical:
-  - { label: "المواعيد", value: "الأحد - الخميس: 8:00 ص - 2:30 م (مغلق الجمعة والسبت)", label_en: "Hours", value_en: "Sunday–Thursday 8:00 am – 2:30 pm (closed Friday & Saturday)", label_zh: "开放时间", value_zh: "周日–周四 8:00–14:30 · 周五、周六闭馆", label_de: "Öffnungszeiten", value_de: "Sonntag–Donnerstag 8:00–14:30 Uhr (freitags und samstags geschlossen)", label_ur: "اوقات", value_ur: "اتوار تا جمعرات صبح 8 بجے سے دوپہر 2:30 بجے تک (جمعہ اور ہفتہ بند)", label_tr: "Ziyaret saatleri", value_tr: "Pazar–Perşembe 08.00–14.30 (cuma ve cumartesi kapalı)", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الأحد - الخميس: 8:00 ص - 2:30 م (مغلق الجمعة والسبت)", label_en: "Hours", value_en: "Sunday–Thursday 8:00 am – 2:30 pm (closed Friday & Saturday)", label_zh: "开放时间", value_zh: "周日–周四 8:00–14:30 · 周五、周六闭馆", label_de: "Öffnungszeiten", value_de: "Sonntag–Donnerstag 8:00–14:30 Uhr (freitags und samstags geschlossen)", label_ur: "اوقات", value_ur: "اتوار تا جمعرات صبح 8 بجے سے دوپہر 2:30 بجے تک (جمعہ اور ہفتہ بند)", label_tr: "Ziyaret saatleri", value_tr: "Pazar–Perşembe 08.00–14.30 (cuma ve cumartesi kapalı)", label_fr: "Horaires", value_fr: "Du dimanche au jeudi, 8 h – 14 h 30 (fermé le vendredi et le samedi)", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من هيئة المتاحف", source_en: "Verified directly with the Museums Commission", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.35964, lng: 49.599078 }
 sameAs:
   - https://www.wikidata.org/wiki/Q20400438

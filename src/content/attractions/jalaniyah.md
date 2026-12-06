@@ -35,6 +35,11 @@ area_tr: "El-Battaliye köyü — Hüfuf'un kuzeydoğusu"
 title_fr: "Mosquée Al-Jalaniyah"
 summary_fr: "Une mosquée de l’époque des Uyunides, dans le village d’Al-Battaliyah, aussi appelée mosquée d’Al-Battaliyah."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Village d’Al-Battaliyah, au nord-est d’Al-Hofuf"
+description_fr: "Une mosquée de l’époque des Uyunides, dans le village d’Al-Battaliyah. Elle se distingue par deux mihrabs dans son mur de qibla."
+body_fr: "Dans le quartier ouest du village d’Al-Battaliyah, à environ douze kilomètres au nord-est d’Al-Hofuf, se dresse la mosquée Al-Jalaniyah, aussi appelée mosquée d’Al-Battaliyah, l’une des plus célèbres mosquées anciennes d’Al-Ahsa. Elle remonte à l’époque des Uyunides, au Ve siècle de l’hégire (vers le XIe siècle), et son nom est lié à la princesse Hibah bint Abdullah bin Ali Al-Uyuni, fille du fondateur de l’État uyunide, à qui la mosquée est attribuée. Elle a été construite en pierre et en terre crue, et couverte de troncs et de palmes de palmier. Elle se distingue par deux mihrabs dans son mur de qibla et par des rangées de colonnes portant des arcs brisés, et peut accueillir plus de mille fidèles. La Commission royale de Jubail et Yanbu l’a restaurée et a achevé les travaux en 1430 de l’hégire (2009) ; en 2017, la mosquée a été inscrite sur la liste des mosquées historiques officiellement enregistrées à Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "مسجد-الجعلانية"
 slug_en: "jalaniyah"
 category: religious
@@ -57,8 +62,8 @@ featured: false
 order: 21
 practical:
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
-  - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", source: "تحقق مباشر من وزارة الشؤون الإسلامية", source_en: "Verified directly with the Ministry of Islamic Affairs", sourceUrl: "https://moia.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", label_fr: "Visite", value_fr: "Possible, en tenue décente et dans le respect du caractère sacré du lieu", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-12", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من وزارة الشؤون الإسلامية", source_en: "Verified directly with the Ministry of Islamic Affairs", sourceUrl: "https://moia.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.431233, lng: 49.625652 }
 mapUrl: "https://maps.app.goo.gl/x3Hq8z6hfpoQnBjD7"
 heroImage: /img/jalaniyah-01

@@ -20,6 +20,8 @@ import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS } from '../../data/ru-nouns';
 import { deNum } from '../../lib/de-count';
 import { DE_HUB_NOUNS } from '../../data/de-nouns';
+import { frCount, frList, frDecimal1, frInt } from '../../lib/fr-count';
+import { FR_NOUNS, FR_AND } from '../../data/fr-nouns';
 import { loadLive, liveFor, hoursData, hoursFor, fetchedLabel as fetchedLabelFor } from '../../lib/places-live';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { SOCIAL_ICON } from '../../lib/social-icons';
@@ -37,6 +39,7 @@ const de = lang === 'de';
 const ru = lang === 'ru';
 const ur = lang === 'ur';
 const tr = lang === 'tr';
+const fr = lang === 'fr';
 
 // التقييمات وأوقات العمل من Google Places API — يكتبها tools/fetch-places.mjs
 // قبل البناء إن وُجد المفتاح. غيابها متوقَّع (بناء محلي بلا مفتاح) والصفحة
@@ -67,11 +70,11 @@ const toPlace = (e: (typeof diningEntries)[number]) => {
     // الاسم لا يُترجم للصينية ولا للروسية (يبقى كما تسمّي المنشأة نفسها)؛ النبذة والموقع والنص
     // البديل من الحقول *_zh (الدفعة 14 — 2026-09-03) و*_ru (ب5 — 2026-09-18) بتراجع للإنجليزية.
     name: ar ? d.name : d.name_en,
-    area: ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : d.area_en,
-    alt: ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : d.alt_en,
-    blurb: ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : d.blurb_en,
+    area: ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : fr ? (d.area_fr ?? d.area_en) : d.area_en,
+    alt: ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : fr ? (d.alt_fr ?? d.alt_en) : d.alt_en,
+    blurb: ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : fr ? (d.blurb_fr ?? d.blurb_en) : d.blurb_en,
     // الصينية والألمانية والروسية تقصد كلٌّ منها صفحتها متى حملت المنشأة body_zh/body_de/body_ru، وإلا الإنجليزية
-    href: hasPage ? diningHref(d, (zh && !d.body_zh?.trim()) || (de && !d.body_de?.trim()) || (ru && !d.body_ru?.trim()) || (ur && !d.body_ur?.trim()) || (tr && !d.body_tr?.trim()) ? 'en' : lang) : d.maps,
+    href: hasPage ? diningHref(d, (zh && !d.body_zh?.trim()) || (de && !d.body_de?.trim()) || (ru && !d.body_ru?.trim()) || (ur && !d.body_ur?.trim()) || (tr && !d.body_tr?.trim()) || (fr && !d.body_fr?.trim()) ? 'en' : lang) : d.maps,
     internal: hasPage,
     // الترتيب ثابت؛ اسم المنصة علمٌ لا يُترجم
     social: (['instagram', 'tiktok', 'snapchat'] as const)
@@ -405,6 +408,15 @@ const RU = {
   bakeries: BAKERIES,
 };
 
+// @fr-apply:begin DiningView-fr
+const townsFr = `${['Al-Hofuf', ...(mubarrazEntries.length ? ['Al-Mubarraz'] : []), ...(hasQarah ? ['Al-Qarah'] : [])].join(', ')} et alentours`;
+const countsFr = `${frCount(RESTAURANTS.length, FR_NOUNS.restaurant)}, ${frCount(CAFES.length, FR_NOUNS.cafe)} et ${frCount(BAKERIES.length, FR_NOUNS.bakery)} de pain rouge`;
+const hofufFaqFr: DiningFaq = { q: "Où manger à Al-Hofuf ?",
+  a: `Le menu « Emplacement », au-dessus des fiches, propose ${frCount(hofufByDistrict.length, FR_NOUNS.emplacement)} d’Al-Hofuf qui réunissent en tout ${frCount(nHofuf, FR_NOUNS.address)} : ${frList(hofufByDistrict.map((x) => `${DISTRICT_NAMES.fr[x.k]} (${x.n})`), FR_AND)}. Choisissez-en un pour n’afficher que les lieux qui s’y trouvent ; chaque fiche indique son emplacement sur Google Maps.` };
+const mubarrazFaqFr: DiningFaq = { q: "Où manger à Al-Mubarraz ?",
+  a: `L’option « ${DISTRICT_NAMES.fr.mubarraz} » du menu « Emplacement », au-dessus des fiches, affiche ${frCount(mubarrazEntries.length, FR_NOUNS.address)} : ${frList(mubarrazEntries.map((e) => e.data.name_en), FR_AND)}. Chaque fiche indique son emplacement sur Google Maps.` };
+const descriptionFr = `Où manger à Al-Ahsa : ${countsFr} à ${townsFr}, en photos et sur Google Maps.`;
+// @fr-apply:end DiningView-fr
 const C = localize(lang, {
   ar: {
     heroEyebrow: 'من موائد الأحساء',
@@ -664,6 +676,70 @@ const C = localize(lang, {
     cafes: CAFES,
     bakeries: BAKERIES,
   },
+  // @fr-apply:begin DiningView-C
+  fr: {
+    heroEyebrow: "À la table d’Al-Ahsa",
+    title: "Restaurants et cafés",
+    heroSum: `Ce guide recense ${frCount(nPlaces, FR_NOUNS.address)} où manger et boire un café à Al-Ahsa : ${countsFr} (ou pain aux dattes), à ${townsFr}. Chaque adresse a sa photo et son emplacement sur Google Maps. La liste s’allonge peu à peu.`,
+    listH: "Restaurants",
+    cafesEyebrow: "Le café a ses amateurs",
+    cafesH: "Cafés",
+    bakeriesEyebrow: "Du tannour",
+    bakeriesH: "Boulangeries de pain rouge",
+    bakeriesNote: "Le pain rouge n’est autre que le pain aux dattes : deux noms pour un même plat. Voici les boulangeries où l’on allume les tannours (fours traditionnels) pour le cuire.",
+    openMaps: t('det.openMaps'),
+    newWindow: "(s’ouvre dans Google Maps, dans une nouvelle fenêtre)",
+    moreLabel: "Détails du lieu",
+    hoursLabel: "Horaires d’ouverture",
+    ratingLabel: "Note sur Google Maps",
+    searchPh: "Rechercher par nom de lieu ou par quartier…",
+    searchLabel: "Rechercher parmi les restaurants et cafés",
+    kindAria: "Filtrer par type",
+    kindRestaurants: "Restaurants",
+    kindCafes: "Cafés",
+    kindBakeries: "Boulangeries",
+    districtLabel: "Emplacement",
+    districtAll: "Tous les emplacements",
+    districtNames: DISTRICT_NAMES.fr as Record<string, string>,
+    openNow: "Ouvert en ce moment",
+    closedNow: "Fermé en ce moment",
+    openFilter: "Ouvert en ce moment",
+    hoursNote: "Les horaires proviennent de Google Maps et peuvent changer : vérifiez-les sur le lien du lieu.",
+    countPrefix: "Affichés : ",
+    countSuffix: ` sur ${diningEntries.length}`,
+    emptyMsg: "Aucun résultat. Élargissez votre recherche ou choisissez « Tous les emplacements ».",
+    closedPerm: "Fermé définitivement, selon Google Maps",
+    closedTemp: "Fermé temporairement, selon Google Maps",
+    srcNote: fetchedLabel ? `Notes et horaires d’ouverture issus de Google Maps, dernière mise à jour : ${fetchedLabel}` : null,
+    faqH: "Questions fréquentes sur les restaurants d’Al-Ahsa",
+    faqs: [
+      { q: "Pour quels plats populaires Al-Ahsa est-elle connue ?",
+        a: "Al-Ahsa est connue pour des plats comme le riz Hasawi (riz local cultivé à Al-Ahsa), le mandi, le harees (blé et viande longuement mijotés) et le pain aux dattes.",
+        linkText: "Découvrez-les sur la page « Cuisine d’Al-Ahsa » →", linkHref: "/en/food/" },
+      { q: "Y a-t-il des restaurants et des cafés près du Qasr Ibrahim ?",
+        a: "Oui, cette liste en compte deux : Dar Basma, à côté du parc du Qasr Ibrahim (ou fort Ibrahim), et le restaurant de l’Al-Koot Heritage Hotel, dans le quartier Al-Koot, juste en face du fort. Chaque fiche porte le lien vers son emplacement sur Google Maps." },
+      { q: "Où se trouvent les cafés dans la vieille ville d’Al-Hofuf ?",
+        a: "Dans le centre historique d’Al-Hofuf et le quartier Al-Rifaa Nord, vous trouverez : le café Baithana, Bait Al-Koot, Dar Huwaija dans la rue du Roi-Fahd, Al-Sayed Café, Ratio Al-Koot sur la route du Roi-Abdulaziz, et 7st. Speciality Coffee à côté du Qasr Ibrahim." },
+      { q: "Où acheter du pain rouge Hasawi ?",
+        a: "Cette liste comporte une section consacrée aux boulangeries de pain rouge (qui n’est autre que le pain aux dattes), chacune avec sa photo et son emplacement sur Google Maps.",
+        linkText: "Découvrez le pain aux dattes sur la page « Cuisine d’Al-Ahsa » →", linkHref: "/en/food/" },
+      hofufFaqFr,
+      mubarrazFaqFr,
+      { q: "Où se trouvent les restaurants et cafés de cette liste ?",
+        a: "Ils se répartissent entre Al-Hofuf (le quartier traditionnel Al-Koot, le centre historique d’Al-Hofuf, Al-Rifaa Nord, Al-Khalidiyah, Al-Rawdah, Al-Mazrou’, Al-Olaya, Al-Uwaimriyah et le quartier Al-Khudud), Al-Mubarraz (la route d’Ain Najm et le quartier Al-Salam) et Al-Qarah, à l’est de l’oasis. Chaque fiche porte le lien vers son emplacement exact sur Google Maps." },
+      liveRaw
+        ? { q: "D’où viennent les notes et les horaires d’ouverture ?",
+            a: `Les notes et les horaires d’ouverture proviennent directement de Google Maps (dernière mise à jour : ${fetchedLabel}) et peuvent changer. Pour vérifier les informations les plus récentes, ouvrez le lien Google Maps de chaque lieu. Les prix ne sont pas indiqués.` }
+        : { q: "Cette page indique-t-elle les horaires et les prix ?",
+            a: "Non. Nous n’indiquons ni horaires, ni prix, ni notes tant qu’ils ne sont pas vérifiés auprès de leurs sources officielles. Ouvrez le lien Google Maps de chaque restaurant pour consulter ses informations les plus récentes." },
+    ],
+    methodH: "À propos de cette page",
+    methodP1: "Cette liste est une première version, qui s’allonge peu à peu. Les noms et les emplacements proviennent directement de Google Maps, et les courtes présentations décrivent chaque lieu tel qu’il apparaît sur sa photo : ce ne sont ni des avis ni des recommandations de plats précis.",
+    places: RESTAURANTS,
+    cafes: CAFES,
+    bakeries: BAKERIES,
+  },
+  // @fr-apply:end DiningView-C
 });
 
 // قسما الصفحة يُصيَّران بحلقة واحدة — كانت الكتلة نفسها مكرّرة حرفياً مرتين
@@ -704,23 +780,24 @@ const pageTitle = ar
   ? `${diningIndexTitle(ALL_PLACES.length, 'ar')} ${titleSep(lang)} ${t('site.brand')}`
   : ru ? `Где поесть в Аль-Ахсе: рестораны, кафе и пекарни ${titleSep(lang)} ${t('site.brand')}`
   : de ? `Restaurants und Cafés in Al-Ahsa ${titleSep(lang)} ${t('site.brand')}`
-  : zh || ur || tr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
+  : zh || ur || tr || fr ? `${C.title} ${titleSep(lang)} ${t('site.brand')}`
   : `${diningIndexTitle(ALL_PLACES.length, 'en')} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? `مطاعم ومقاهي الأحساء في دليل واحد: ${countsAr} في ${townsAr}، بالصور ومواقعها على خرائط قوقل.`
   : ru ? 'Где поесть в Аль-Ахсе: рестораны, кафе и пекарни финикового хлеба в Эль-Хуфуфе, Эль-Мубарразе и окрестностях — у каждого фото и точка в Google Картах.'
   : de ? diningDescDe
+  : fr ? descriptionFr
   : zh || ur || tr ? C.heroSum
   : `Where to eat in Al Ahsa: ${countsEn} across ${townsEn}, with photos and Google Maps pins.`;
 
 const siteUrl = SITE;
-const selfPath = ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : '/en/restaurants-cafes/';
+const selfPath = ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : fr ? '/fr/restaurants-cafes/' : '/en/restaurants-cafes/';
 // ملاحظة ملزمة: لا يُصدَّر التقييم ولا عدد المراجعات في أي JSON-LD — بيانات
 // قوقل تُعرض في الواجهة فقط (شروط قوقل + إرشادات المراجعات الذاتية). الحارس
 // الآلي في tools/check-consistency.mjs (فحص C10) يُفشل البناء عند أي تسرّب.
 const jsonLd = [
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/' },
     { name: C.title, path: selfPath },
   ]),
   { '@context': 'https://schema.org', '@type': 'ItemList', name: C.title, itemListElement:
@@ -764,9 +841,11 @@ const jsonLd = [
         )}
         {/* الموقع قائمة أصيلة لا شرائح: تسع قيم تفيض عن شريط الشرائح، و<select>
             يعطي دلالة ولوحة مفاتيح وسلوك جوال مجاناً */}
-        <div class="dn-selwrap">
+        {/* fr: the longest French district option keeps the select and its wrapper wider than a 320–375px screen
+            (flex min-width: auto); on the French page only both may shrink, so no other language's stylesheet changes */}
+        <div class="dn-selwrap" style={fr ? 'min-inline-size:0' : undefined}>
           <label class="dn-sel-l" for="dn-district">{C.districtLabel}</label>
-          <select class="dn-select" id="dn-district">
+          <select class="dn-select" id="dn-district" style={fr ? 'min-inline-size:0' : undefined}>
             <option value="all">{C.districtAll} ({ALL_PLACES.length})</option>
             {districtOptions.map((o) => <option value={o.key}>{o.label} ({o.count})</option>)}
           </select>
@@ -812,8 +891,8 @@ const jsonLd = [
                       <p class="pc-blurb">{p.blurb}</p>
                       {lv?.rating && (
                         <p class="pc-rating"><span class="pc-star" aria-hidden="true">★</span>
-                          <strong>{lv.rating.toFixed(1)}</strong>
-                          {lv.count && <span class="pc-count">({lv.count.toLocaleString('en-US')})</span>}
+                          <strong>{lang === 'fr' ? frDecimal1(lv.rating) : lv.rating.toFixed(1)}</strong>
+                          {lv.count && <span class="pc-count">({lang === 'fr' ? frInt(lv.count) : lv.count.toLocaleString('en-US')})</span>}
                           <span class="sr-only">{C.ratingLabel}</span>
                         </p>
                       )}

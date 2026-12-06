@@ -34,6 +34,11 @@ area_tr: "Arap Körfezi Yolu — El-Ahsa"
 title_fr: "Ferme Zaki Al-Salem"
 summary_fr: "L’une des plus grandes fermes de riz Hasawi d’Al-Ahsa, connue pour ses fêtes de la moisson ; on y trouve une source sulfureuse et des huttes traditionnelles en palmes."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Route Al-Khaleej, Al-Ahsa"
+description_fr: "Sur la route Al-Khaleej se trouve la ferme Zaki Al-Salem. L’une des plus grandes fermes de riz Hasawi d’Al-Ahsa, connue pour ses fêtes de la moisson."
+body_fr: "Sur la route Al-Khaleej se trouve la ferme Zaki Al-Salem, l’une des plus grandes fermes de riz Hasawi (riz local cultivé à Al-Ahsa) de la région, où poussent aussi d’autres cultures de l’oasis.\n\nLa ferme est connue pour les fêtes de la moisson du riz Hasawi, organisées chaque année, qui attirent les visiteurs par leur ambiance de carnaval. On y trouve aussi une source naturelle d’eau sulfureuse issue des profondeurs du sol, autour de laquelle ont été construites des huttes traditionnelles en palmes, appelées « Aryaf Zaki », où les visiteurs se baignent dans une eau minérale tiède, au milieu de la verdure."
+# @fr-apply:end page
 slug_ar: "مزرعة-زكي-السالم"
 slug_en: "zaki-alsalem-farm"
 category: farm
@@ -54,8 +59,8 @@ seo:
 description: "على طريق الخليج تقع مزرعة زكي السالم. من أكبر مزارع الأرز الأحسائي في الأحساء. تشتهر باحتفالات موسم الحصاد، وفيها نبع مياه كبريتية وأكواخ تراثية من السعف."
 description_en: "One of the largest Hasawi rice farms in Al-Ahsa — famed for its harvest-season celebrations, with a sulphur-water spring and traditional palm-frond huts."
 practical:
-  - { label: "المواعيد", value: "الخميس والجمعة والسبت: 3:30 م - 10:00 م", label_en: "Hours", value_en: "Thursday, Friday and Saturday 3:30–10:00 pm", label_zh: "开放时间", value_zh: "周四–周六 15:30–22:00", label_de: "Öffnungszeiten", value_de: "Donnerstag, Freitag und Samstag 15:30–22:00 Uhr", label_ur: "اوقات", value_ur: "جمعرات، جمعہ اور ہفتہ سہ پہر 3:30 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Perşembe, Cuma ve Cumartesi 15.30–22.00", source: "تحقق مباشر من إدارة المزرعة", source_en: "Verified directly with the farm’s management", sourceUrl: "https://instagram.com/zaki_farm", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الزيارة", value: "بانتظار التأكيد", label_en: "Visiting", value_en: "Pending confirmation", label_zh: "游览", value_zh: "待确认（信息更新中）", label_ur: "سیر", value_ur: "تصدیق باقی ہے", label_tr: "Ziyaret", value_tr: "Teyit bekleniyor", verified: false }
+  - { label: "المواعيد", value: "الخميس والجمعة والسبت: 3:30 م - 10:00 م", label_en: "Hours", value_en: "Thursday, Friday and Saturday 3:30–10:00 pm", label_zh: "开放时间", value_zh: "周四–周六 15:30–22:00", label_de: "Öffnungszeiten", value_de: "Donnerstag, Freitag und Samstag 15:30–22:00 Uhr", label_ur: "اوقات", value_ur: "جمعرات، جمعہ اور ہفتہ سہ پہر 3:30 بجے سے رات 10 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Perşembe, Cuma ve Cumartesi 15.30–22.00", label_fr: "Horaires", value_fr: "Jeudi, vendredi et samedi, 15 h 30 – 22 h", source: "تحقق مباشر من إدارة المزرعة", source_en: "Verified directly with the farm’s management", sourceUrl: "https://instagram.com/zaki_farm", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الزيارة", value: "بانتظار التأكيد", label_en: "Visiting", value_en: "Pending confirmation", label_zh: "游览", value_zh: "待确认（信息更新中）", label_ur: "سیر", value_ur: "تصدیق باقی ہے", label_tr: "Ziyaret", value_tr: "Teyit bekleniyor", label_fr: "Visite", value_fr: "En attente de confirmation", verified: false }
 location: { lat: 25.2985879, lng: 49.6605849 }
 mapUrl: "https://maps.app.goo.gl/S3QhpmWT7b3ge6DKA"
 ---

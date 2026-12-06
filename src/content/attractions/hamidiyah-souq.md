@@ -35,6 +35,12 @@ area_tr: "Hüfuf, Kuzey er-Rifa mahallesi"
 title_fr: "Souk Al-Hamidiyah"
 summary_fr: "Le bâtiment du souk traditionnel, dans le centre d’Al-Hofuf, restauré lors de l’aménagement de la ville historique. Le souk n’y est plus en activité ; le bâtiment abrite aujourd’hui le Sharq Restaurant."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, quartier Al-Rifaa Nord"
+answer_fr: "Le souk Al-Hamidiyah est un bâtiment traditionnel du quartier Al-Rifaa Nord, au centre d’Al-Hofuf, sur la route du Roi-Abdulaziz. Restauré lors de l’aménagement du centre historique, c’est aujourd’hui un site patrimonial, et non un souk en activité : le bâtiment abrite le Sharq Restaurant."
+description_fr: "Le souk Al-Hamidiyah est un bâtiment traditionnel du quartier Al-Rifaa Nord, au centre d’Al-Hofuf, sur la route du Roi-Abdulaziz."
+body_fr: "Au centre d’Al-Hofuf, dans le quartier Al-Rifaa Nord, sur la route du Roi-Abdulaziz, se dresse le bâtiment du souk Al-Hamidiyah. Il a été restauré lors des projets d’aménagement du centre historique d’Al-Hofuf, qui ont aussi vu la reconstruction du souk Al-Qaisariyah et la création du souk des artisans, et il fait désormais partie de l’ensemble de souks traditionnels contigus au cœur de la ville.\n\nC’est aujourd’hui un site patrimonial, et non un souk en activité : il a cessé de fonctionner comme souk populaire, et son bâtiment abrite désormais le Sharq Restaurant."
+# @fr-apply:end page
 slug_ar: "سوق-الحميدية"
 slug_en: "hamidiyah-souq"
 category: historic
@@ -48,7 +54,7 @@ order: 66
 area: "الهفوف، حي الرفعة الشمالية"
 area_en: "Hofuf, North Al-Rifaa district"
 practical:
-  - { label: "الوضع الحالي", value: "معلم تراثي، لا يعمل سوقاً؛ النشاط القائم فيه مطعم شرق", label_en: "Current status", value_en: "A heritage landmark — no longer trading as a souq; Sharq Restaurant operates in it", label_ru: "Текущий статус", value_ru: "Историческая достопримечательность — как рынок не работает; в его здании действует ресторан «Шарк»", label_zh: "现状", value_zh: "遗产地标——不再作为集市营业；目前在其建筑内经营的是沙尔格餐厅", label_de: "Aktueller Status", value_de: "Sehenswürdigkeit, die zum kulturellen Erbe Hofufs gehört – als Souk nicht mehr in Betrieb; im Gebäude ist das Sharq-Restaurant", label_ur: "موجودہ حالت", value_ur: "ہفوف کے ورثے کی ایک یادگار، جو اب بازار کے طور پر نہیں چلتی۔ اس کی عمارت میں مطعم شرق نامی کھانے پینے کی جگہ چلتی ہے", label_tr: "Güncel durum", value_tr: "Tarihî bir yapı — artık çarşı olarak çalışmıyor; içinde Şark Restoranı hizmet veriyor", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-04", verified: true }
+  - { label: "الوضع الحالي", value: "معلم تراثي، لا يعمل سوقاً؛ النشاط القائم فيه مطعم شرق", label_en: "Current status", value_en: "A heritage landmark — no longer trading as a souq; Sharq Restaurant operates in it", label_ru: "Текущий статус", value_ru: "Историческая достопримечательность — как рынок не работает; в его здании действует ресторан «Шарк»", label_zh: "现状", value_zh: "遗产地标——不再作为集市营业；目前在其建筑内经营的是沙尔格餐厅", label_de: "Aktueller Status", value_de: "Sehenswürdigkeit, die zum kulturellen Erbe Hofufs gehört – als Souk nicht mehr in Betrieb; im Gebäude ist das Sharq-Restaurant", label_ur: "موجودہ حالت", value_ur: "ہفوف کے ورثے کی ایک یادگار، جو اب بازار کے طور پر نہیں چلتی۔ اس کی عمارت میں مطعم شرق نامی کھانے پینے کی جگہ چلتی ہے", label_tr: "Güncel durum", value_tr: "Tarihî bir yapı — artık çarşı olarak çalışmıyor; içinde Şark Restoranı hizmet veriyor", label_fr: "Situation actuelle", value_fr: "Site patrimonial qui ne fonctionne plus comme souk ; le bâtiment abrite le Sharq Restaurant", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-04", verified: true }
 answer: "سوق الحميدية مبنى تراثي في وسط الهفوف بحي الرفعة الشمالية على طريق الملك عبدالعزيز، رُمِّم ضمن مشاريع تطوير وسط الهفوف التاريخي إلى جانب سوق القيصرية وسوق الحرفيين. وهو اليوم معلم تراثي لا سوق عامل: توقّف نشاطه سوقاً شعبياً، والنشاط القائم في مبناه مطعم شرق."
 answer_en: "Al-Hamidiyah Souq is a heritage building in central Hofuf, in North Al-Rifaa on King Abdulaziz Road, restored as part of the historic downtown development alongside Qaisariyah Souq and Craftsmen Souq. Today it is a landmark rather than a working souq: Sharq Restaurant occupies the building."
 answer_ru: "Рынок Эль-Хамидия — историческое здание в центре Эль-Хуфуфа, в районе Эр-Рифаа аш-Шамалия, у дороги короля Абдул-Азиза. Его отреставрировали в рамках развития исторического центра города — наряду с рынком Эль-Кайсария и Рынком ремесленников. Сегодня это достопримечательность, а не действующий рынок: в здании работает ресторан «Шарк»."
@@ -84,6 +90,8 @@ faq:
     a_ur: "نہیں۔ یہ ہفوف کے ورثے کی ایک یادگار ہے، جہاں اب روایتی بازار کا کاروبار نہیں ہوتا۔ آج اس کی عمارت میں مطعم شرق نامی کھانے پینے کی جگہ چلتی ہے۔"
     q_tr: "El-Hamidiye Çarşısı hâlâ çalışan bir çarşı mı?"
     a_tr: "Hayır. Çarşı tarihî bir yapıdır; artık halk çarşısı olarak çalışmıyor. Binasında bugün Şark Restoranı hizmet veriyor."
+    q_fr: "Le souk Al-Hamidiyah est-il aujourd’hui un souk en activité ?"
+    a_fr: "Non. C’est un site patrimonial dont l’activité de souk populaire a cessé ; son bâtiment abrite aujourd’hui le Sharq Restaurant."
   - q: "أين يقع سوق الحميدية؟"
     a: "في وسط الهفوف، بحي الرفعة الشمالية على طريق الملك عبدالعزيز."
     q_en: "Where is Al-Hamidiyah Souq?"
@@ -98,6 +106,8 @@ faq:
     a_ur: "ہفوف کے وسط میں، محلہ شمالی الرفعہ میں، شاہ عبد العزیز سڑک پر۔"
     q_tr: "El-Hamidiye Çarşısı nerede?"
     a_tr: "Hüfuf'un merkezinde, Kuzey er-Rifa mahallesinde bulunur; Kral Abdülaziz Yolu üzerindedir."
+    q_fr: "Où se trouve le souk Al-Hamidiyah ?"
+    a_fr: "Au centre d’Al-Hofuf, dans le quartier Al-Rifaa Nord, sur la route du Roi-Abdulaziz."
   - q: "ما علاقة سوق الحميدية بالأسواق التراثية المجاورة؟"
     a: "رُمِّم ضمن تطوير وسط الهفوف التاريخي، إلى جانب إعادة بناء سوق القيصرية وإنشاء سوق الحرفيين."
     q_en: "How does Al-Hamidiyah Souq relate to the neighbouring heritage souqs?"
@@ -112,6 +122,8 @@ faq:
     a_ur: "ہفوف کے تاریخی مرکز کی ترقی کے منصوبے کے تحت اس کی مرمت کی گئی، اور اس کے ساتھ ساتھ سوق القیصریہ نامی بازار نئے سرے سے بنا اور دستکاروں کا بازار وجود میں آیا۔"
     q_tr: "El-Hamidiye Çarşısı'nın çevresindeki geleneksel çarşılarla bağlantısı nedir?"
     a_tr: "Çarşı, Hüfuf'un tarihî şehir merkezini geliştirme çalışmaları kapsamında restore edildi. Bu çalışmalarla birlikte El-Kaysariye Çarşısı yeniden inşa edildi, Zanaatkârlar Çarşısı da kuruldu."
+    q_fr: "Quel lien le souk Al-Hamidiyah a-t-il avec les souks traditionnels voisins ?"
+    a_fr: "Il a été restauré lors de l’aménagement du centre historique d’Al-Hofuf, qui a aussi vu la reconstruction du souk Al-Qaisariyah et la création du souk des artisans."
 ---
 
 في وسط الهفوف، بحي الرفعة الشمالية على طريق الملك عبدالعزيز، يقوم مبنى

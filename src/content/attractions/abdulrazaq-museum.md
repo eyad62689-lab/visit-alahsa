@@ -34,6 +34,11 @@ area_tr: "Hüfuf — El-Ahsa"
 title_fr: "Musée Abdulrazaq Al-Arab"
 summary_fr: "Un musée privé à Al-Hofuf, connu pour sa rare collection d’anciens manuels scolaires saoudiens."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, Al-Ahsa"
+description_fr: "Un musée privé à Al-Hofuf, connu pour sa rare collection d’anciens manuels scolaires saoudiens. Le musée expose des objets du patrimoine populaire local."
+body_fr: "À Al-Hofuf se trouve le musée Abdulrazaq Al-Arab, un musée privé qui rassemble le patrimoine populaire d’Al-Ahsa et doit sa renommée à sa spécialité documentée, l’histoire de l’enseignement dans le royaume : une rare collection des plus anciens manuels scolaires saoudiens et des premières fournitures scolaires. Ses collections ont suscité un intérêt officiel : en 2019, le bureau d’Al-Ahsa de la Commission du tourisme et du patrimoine national a lancé dans le musée un projet d’archivage électronique des manuels, qui a permis de numériser plus de 150 manuels anciens en quelque 750 heures de travail. Le musée expose des objets du patrimoine populaire local, à côté de son espace consacré à l’enseignement, et offre ainsi au visiteur une étape pour retracer les débuts de l’enseignement dans le royaume."
+# @fr-apply:end page
 slug_ar: "متحف-عبد-الرزاق-العرب"
 slug_en: "abdulrazaq-museum"
 category: museum
@@ -56,7 +61,7 @@ description_de: "In Hofuf liegt das Museum von Abdulrazaq Al-Arab, ein Privatmus
 featured: false
 order: 54
 practical:
-  - { label: "المواعيد", value: "الفترة المسائية: 4:30 م - 9:30 م (بالاتصال المسبق)", label_en: "Hours", value_en: "Evenings 4:30–9:30 pm; call ahead before visiting", label_zh: "开放时间", value_zh: "下午至晚间 16:30–21:30（需提前致电）", label_de: "Öffnungszeiten", value_de: "Abends 16:30–21:30 Uhr, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام 4:30 بجے سے رات 9:30 بجے تک، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları 16.30–21.30, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الفترة المسائية: 4:30 م - 9:30 م (بالاتصال المسبق)", label_en: "Hours", value_en: "Evenings 4:30–9:30 pm; call ahead before visiting", label_zh: "开放时间", value_zh: "下午至晚间 16:30–21:30（需提前致电）", label_de: "Öffnungszeiten", value_de: "Abends 16:30–21:30 Uhr, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام 4:30 بجے سے رات 9:30 بجے تک، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları 16.30–21.30, önceden randevuyla", label_fr: "Horaires", value_fr: "En soirée, 16 h 30 – 21 h 30 (sur appel préalable)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.360015, lng: 49.608017 }
 mapUrl: "https://goo.gl/maps/b9Sdf6HmKhbBXUNz7"
 ---

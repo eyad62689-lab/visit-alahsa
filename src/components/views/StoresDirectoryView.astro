@@ -37,6 +37,7 @@ const alt: AltLinks = {
   ...(has('ru') ? { ru: STORES_ALT.ru } : {}),
   ...(has('ur') ? { ur: STORES_ALT.ur } : {}),
   ...(has('tr') ? { tr: STORES_ALT.tr } : {}),
+  ...(has('fr') ? { fr: STORES_ALT.fr } : {}),
 };
 
 // السطر التعريفي: العدد محسوب من البيانات لا مكتوب يدوياً
@@ -64,7 +65,7 @@ const jsonLd = [
   ]),
 ];
 // عنوان التبويب العربي والإنجليزي يضيف أصناف الدليل الظاهرة في الصفحة (التمور والحرف والمنتجات المحلية) إلى title_tag (وهو تسمية رابط التذييل فلا يُمسّ)
-const seoCore = lang === 'ar' ? `${seo.title_tag}: تمور وحرف ومنتجات محلية` : lang === 'en' ? `${seo.title_tag}: dates, crafts, local products` : seo.title_tag;
+const seoCore = lang === 'ar' ? `${seo.title_tag}: تمور وحرف ومنتجات محلية` : lang === 'en' ? `${seo.title_tag}: dates, crafts, local products` : lang === 'fr' ? `${seo.title_tag} : dattes, artisanat et produits locaux` : seo.title_tag;
 const pageTitle = `${seoCore} ${titleSep(lang)} ${t('site.brand')}`;
 ---
 <Base title={pageTitle} description={seo.meta_description} lang={lang} alt={alt} jsonLd={jsonLd}>

@@ -9,6 +9,7 @@ import { EMERGENCY_DE } from './emergency.de';
 import { EMERGENCY_RU } from './emergency.ru';
 import { EMERGENCY_TR } from './emergency.tr';
 import { EMERGENCY_UR } from './emergency.ur';
+import { EMERGENCY_FR } from './emergency.fr';
 // @apply-imports
 
 export const EMERGENCY_PAGES: Partial<Record<Lang, EmergencyPage>> = {
@@ -19,6 +20,7 @@ export const EMERGENCY_PAGES: Partial<Record<Lang, EmergencyPage>> = {
   ru: EMERGENCY_RU,
   tr: EMERGENCY_TR,
   ur: EMERGENCY_UR,
+  fr: EMERGENCY_FR,
   // @apply-entries
 };
 

@@ -34,6 +34,11 @@ area_tr: "El-Faysal mahallesi — Müberrez"
 title_fr: "Parc Al-Moosa"
 summary_fr: "Un parc familial du quartier Al-Faisal, à Al-Mubarraz, qui fait partie de l’initiative « Jouons ensemble », avec des jeux inclusifs où les enfants en situation de handicap jouent aux côtés de leurs camarades."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Quartier Al-Faisal, Al-Mubarraz"
+description_fr: "Dans le quartier Al-Faisal, à Al-Mubarraz, se trouve le parc Al-Moosa, ouvert fin novembre 2019 comme deuxième parc de l’initiative « Jouons ensemble »."
+body_fr: "Dans le quartier Al-Faisal, à Al-Mubarraz, se trouve le parc Al-Moosa, ouvert fin novembre 2019 comme deuxième parc de l’initiative « Jouons ensemble », un partenariat communautaire entre Al-Muhaidib pour le service de la communauté et l’hôpital spécialisé Al-Moosa.\n\nLe parc repose sur une idée alors rare dans le royaume : des jeux conçus spécialement pour que les enfants en situation de handicap jouent côte à côte avec leurs camarades, si bien que les enfants vivent les valeurs de l’inclusion au lieu de simplement les apprendre. Il s’étend sur plus de 2 200 mètres carrés et compte plus de douze jeux spécialement conçus pour l’inclusion ; le premier parc de l’initiative l’avait précédé à Al-Khobar."
+# @fr-apply:end page
 slug_ar: "حديقة-الموسى"
 slug_en: "musa-park"
 category: parks
@@ -57,8 +62,8 @@ description_de: "Im Al-Faisal-Viertel von Al-Mubarraz liegt der Al-Moosa-Park. S
 district: mubarraz
 openSite: true
 practical:
-  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", label_fr: "Horaires", value_fr: "Ouvert en permanence (24 h/24)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.436352, lng: 49.573605 }
 mapUrl: "https://goo.gl/maps/Vp66QYY7itVeeV9n7"
 heroImage: /img/al-mousa-garden
