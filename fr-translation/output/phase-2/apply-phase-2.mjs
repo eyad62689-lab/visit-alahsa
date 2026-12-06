@@ -149,8 +149,11 @@ function lineOf(rel, re, fn, label) {
   const open = '\n  fr: {\n';
   const close = '  } as Record<string, string>,\n} as const;';
   const i = once(o, open, 'ui.ts fr block');
-  const j = once(o, close, 'ui.ts end');
+  let j = once(o, close, 'ui.ts end');
   if (j < i) throw new Error('ui.ts: fr block is not the last block');
+  // a later phase's region at the end of the block (phase-3/apply-attractions.mjs) is kept as it is
+  const later = o.s.indexOf('    // @fr-apply:begin ', i);
+  if (later >= 0 && later < j) j = later;
   o.s = o.s.slice(0, i + open.length) + body + o.s.slice(j);
   console.log(`ui.ts: ${seen.size + 1} keys in the fr block`);
 }
@@ -166,6 +169,16 @@ function lineOf(rel, re, fn, label) {
     if (!bySlug.has(m[1])) bySlug.set(m[1], {});
     bySlug.get(m[1])[m[2]] = get(k);
   }
+  // authorised edits of approved card text, shared with phase 3 (phase-3/card-overrides.json)
+  const ovFile = path.join(OUT, 'phase-3', 'card-overrides.json');
+  const overrides = fs.existsSync(ovFile) ? JSON.parse(fs.readFileSync(ovFile, 'utf8')) : {};
+  for (const [k, ov] of Object.entries(overrides)) {
+    const m = /^([a-z0-9-]+)\.(title|summary)$/.exec(k);
+    const c = m && bySlug.get(m[1]);
+    if (!c || !c[m[2]]) throw new Error(`card override ${k}: no such card text`);
+    if (c[m[2]].split(ov.from).length !== 2) throw new Error(`card override ${k}: «${ov.from}» not found once`);
+    c[m[2]] = c[m[2]].replace(ov.from, () => ov.to);
+  }
   const mdFiles = fs.readdirSync(path.join(REPO, dir)).filter((f) => f.endsWith('.md'));
   if (bySlug.size !== mdFiles.length) throw new Error(`cards for ${bySlug.size} attractions, ${mdFiles.length} files`);
   for (const [slug, c] of bySlug) {
@@ -174,7 +187,8 @@ function lineOf(rel, re, fn, label) {
     if (!fs.existsSync(path.join(REPO, rel))) throw new Error(`no attraction file for ${slug}`);
     const o = rd(rel);
     const fm = o.s.slice(0, o.s.indexOf('\n---', 4));
-    if (/^body_fr:/m.test(fm)) throw new Error(`${rel}: body_fr present (phase 3 only)`);
+    // body_fr and the other page fields belong to phase 3 (its `page` region); never written here
+    if (/^body_fr:/m.test(fm.replace(/# @fr-apply:begin page\n[\s\S]*?# @fr-apply:end page\n/, ''))) throw new Error(`${rel}: body_fr outside the phase-3 page region`);
     // outside the generated region no French card field may exist
     const outside = fm.replace(/# @fr-apply:begin card\n[\s\S]*?# @fr-apply:end card\n/, '');
     if (/^(title|summary)_fr:/m.test(outside)) throw new Error(`${rel}: title_fr/summary_fr outside the generated region`);

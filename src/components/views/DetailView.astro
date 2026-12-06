@@ -55,8 +55,8 @@ const summary = pick(a.summary, a.summary_en, a.summary_zh, a.summary_de, a.summ
 // edition-specific answer, description and hand-written title give way to offSeasonDescription and the
 // composed title, at the next build after endISO (single date source: the event's endISO).
 const offSeason = venueEditionOver(entry.id.replace(/\.md$/, ''));
-// ru/de: answer_ru/answer_de when the pipeline has delivered it (scaffold); zh/ur/tr have none.
-const answer = offSeason ? undefined : ar ? a.answer : lang === 'en' ? a.answer_en : ru ? a.answer_ru : de ? a.answer_de : undefined;
+// ru/de/fr: answer_ru/answer_de/answer_fr when the pipeline has delivered it (scaffold); zh/ur/tr have none.
+const answer = offSeason ? undefined : ar ? a.answer : lang === 'en' ? a.answer_en : ru ? a.answer_ru : de ? a.answer_de : fr ? a.answer_fr : undefined;
 // عنوان قسم الصور بلغة الصفحة بلا تراجع لغة أخرى: الغائب يعطي العنوان الافتراضي من قاموسها
 const galleryH = (ar ? a.galleryTitle : zh ? a.galleryTitle_zh : de ? a.galleryTitle_de : ru ? a.galleryTitle_ru : ur ? a.galleryTitle_ur : tr ? a.galleryTitle_tr : fr ? a.galleryTitle_fr : a.galleryTitle_en) ?? t('det.fromPlace');
 // زر الإجراء الخارجي: لا يظهر في لغة بلا نصّه (لا تراجع لنصّ لغة أخرى)؛ غير العربية تفتح الرابط الإنجليزي
@@ -67,14 +67,15 @@ const cta = a.cta && ctaLabel ? {
 } : undefined;
 // وصف الصفحة: description المخصّص (ar/en فقط، جمل حرفية من الإجابة أو النبذة) ثم الإجابة ثم النبذة.
 const customDescription = offSeason
-  ? (ar ? a.offSeasonDescription : lang === 'en' ? a.offSeasonDescription_en : undefined)
-  : (ar ? a.description : lang === 'en' ? a.description_en : ru ? a.description_ru : de ? a.description_de : undefined);
-// ru/de without description_ru/_de: the summary (the answer is far above the description limit, and is not cut)
-const description = customDescription ?? (ru || de ? summary : answer ?? summary);
+  ? (ar ? a.offSeasonDescription : lang === 'en' ? a.offSeasonDescription_en : fr ? a.offSeasonDescription_fr : undefined)
+  : (ar ? a.description : lang === 'en' ? a.description_en : ru ? a.description_ru : de ? a.description_de : fr ? a.description_fr : undefined);
+// ru/de/fr without their description field: the summary (the answer is far above the description limit, and is not cut)
+const description = customDescription ?? (ru || de || fr ? summary : answer ?? summary);
 // عنوان <title> المبنيّ بنية (الاسم في المكان: الفائدة) لـar/en، وللروسية من حقولها الروسية متى وُجدت
 // (بدونها = title كما كان)؛ بقية اللغات كما هي. H1 والفتات لا يتغيران.
 // de: the same from its de fields (title unchanged until the de benefit strings and/or seoTitle_de exist).
-const seoTitle = ar || lang === 'en' || ru || de ? attractionTitle(entry, lang, { editionOver: offSeason }) : title;
+// fr: the hand-written seoTitle_fr when present and no dated edition has ended (no French composer).
+const seoTitle = ar || lang === 'en' || ru || de ? attractionTitle(entry, lang, { editionOver: offSeason }) : fr ? ((!offSeason && a.seoTitle_fr) || title) : title;
 // المعلم الحامل لمعرّف مكوّن يونسكو يربط صفحة المكوّنات بلغة الصفحة (بلغاتها الخمس منذ المرحلة هـ)
 const unescoHref = a.unesco ? staticHref('unesco', lang) : undefined;
 // الشارة برقم المكوّن وشرحه حيث يحمل قاموس اللغة det.unescoNo؛ وإلا الصيغة السابقة (التسمية · الرقم)
@@ -223,8 +224,7 @@ const nearDining = Object.hasOwn(ui[lang], 'det.nearDining.h') ? await diningNea
 
 // «ضمن المسارات» (2026-09-26): المسارات المقترحة التي تمرّ بهذا المعلم، بلغة الصفحة.
 // الربط من src/lib/trails.ts (التلميح الحرفي + جدول صريح).
-// fr: falls back to English until its batch lands (no /fr/trails/ yet)
-const trailLang: TrailLang = lang === 'fr' ? 'en' : lang;
+const trailLang: TrailLang = lang;
 const inTrails = trailsForAttraction(a.slug_en, await getCollection('attractions'))
   .map((tr) => ({ href: trailHref(tr, trailLang), title: trailText(tr, trailLang).title, tagline: trailText(tr, trailLang).tagline, slug: tr.slug }));
 // Gallery rows: empty cells left in the last row are filled by stretching the last item over the free columns.
@@ -242,7 +242,7 @@ const galTailM = galN % 2 === 1 ? 2 : 0;
 const galFrame = 'min(100vw - 2rem, 1120px)';
 const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTailD === 3 ? galFrame : galTailD === 2 ? `calc(${galFrame} * .67)` : '33vw'}`;
 ---
-<Base title={`${seoTitle} ${titleSep(lang)} ${t('site.brand')}`} ogTitle={ar || lang === 'en' || ((ru || de) && seoTitle !== title) ? title : undefined} description={description} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={a.heroImage} noindex={thin}>
+<Base title={`${seoTitle} ${titleSep(lang)} ${t('site.brand')}`} ogTitle={ar || lang === 'en' || ((ru || de || fr) && seoTitle !== title) ? title : undefined} description={description} lang={lang} alt={alt} type="article" image={ogImage} jsonLd={jsonLd} preloadImage={a.heroImage} noindex={thin}>
   <Header lang={lang} alt={alt} />
   <div class="rbar" aria-hidden="true"></div>
   <main id="main">
@@ -369,7 +369,7 @@ const galTailSizes = `(max-width: 760px) ${galTailM ? '100vw' : '50vw'}, ${galTa
         <h2 class="gal-h">{galleryH}</h2>
         <div class:list={['gal-grid', { 'gal-grid--arch': galArch }]} data-tail-d={galTailD || undefined} data-tail-m={galTailM || undefined} data-tall-d={galTallD || undefined}>
           {a.gallery.map((g, i) => (
-            <Photo src={g} label={`${title}${ar ? '،' : ' —'} ${t('det.photo')} ${i + 1}`} class={i === 0 && galArch ? 'gal-item gal-item--arch' : 'gal-item'} sizes={i === 0 && galArch ? '(max-width: 760px) 50vw, calc(min(100vw - 2rem, 1120px) * .84)' : i === galN - 1 && galN > 1 ? galTailSizes : '(max-width: 760px) 50vw, 33vw'} />
+            <Photo src={g} label={`${title}${ar ? '،' : fr ? ' :' : ' —'} ${t('det.photo')} ${i + 1}`} class={i === 0 && galArch ? 'gal-item gal-item--arch' : 'gal-item'} sizes={i === 0 && galArch ? '(max-width: 760px) 50vw, calc(min(100vw - 2rem, 1120px) * .84)' : i === galN - 1 && galN > 1 ? galTailSizes : '(max-width: 760px) 50vw, 33vw'} />
           ))}
         </div>
       </section>

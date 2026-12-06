@@ -596,7 +596,7 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     arrow: '→',
     sep: ' ',
     // built under /fr/ in phase 2: the attractions index; the rest goes to English until its batch lands
-    paths: { attractions: '/fr/attractions/', map: '/en/map/', plan: '/en/plan-your-trip/', myTrip: '/en/plan/', trails: '/en/trails/' },
+    paths: { attractions: '/fr/attractions/', map: '/en/map/', plan: '/en/plan-your-trip/', myTrip: '/en/plan/', trails: '/fr/trails/' },
     gate: {
       title: "Al-Ahsa : la plus grande oasis du monde se dévoile à vous, chapitre après chapitre",
       lead: "Al-Ahsa, gouvernorat de la Province orientale d’Arabie saoudite, comprend Al-Hofuf et Al-Mubarraz. Son oasis, la plus grande du monde selon le Guinness World Records, est inscrite sur la Liste du patrimoine mondial de l’UNESCO depuis 2018.",

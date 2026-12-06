@@ -40,6 +40,13 @@ bestTime_tr: "Gün batımından hemen önce; beyaz kumlar suyun mavisine karşı
 title_fr: "Al-Uqair"
 summary_fr: "Le premier port maritime de l’est du royaume, là où les sables du désert touchent le bleu du golfe Arabique."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Côte du golfe Arabique, à l’est d’Al-Ahsa"
+bestTime_fr: "Peu avant le coucher du soleil, quand les sables blancs s’illuminent sur le bleu de l’eau."
+answer_fr: "Al-Uqair, port ancien d’Al-Ahsa sur le golfe Arabique, à l’est de l’oasis, voyait transiter dattes et marchandises par bateau avant les routes goudronnées. Aujourd’hui s’y côtoient sable blanc et fin, mer d’un bleu limpide, vestiges en terre crue et vieux fort. Accès libre et gratuit."
+description_fr: "Al-Uqair, port ancien d’Al-Ahsa sur le golfe Arabique, à l’est de l’oasis, voyait transiter dattes et marchandises par bateau avant les routes goudronnées."
+body_fr: "Avant que les routes ne soient goudronnées, Al-Uqair était la porte d’Al-Ahsa sur le monde. Ce port ancien de la côte du golfe Arabique voyait accoster les bateaux chargés de dattes et de marchandises, et c’est par lui que les nouvelles et le commerce gagnaient l’intérieur de la péninsule Arabique.\n\nAujourd’hui, deux tableaux rarement réunis se rencontrent à Al-Uqair : des sables blancs et fins qui s’étendent depuis le désert, et le bleu limpide du golfe Arabique, qui commence là où s’arrête le sable. Les vestiges des bâtiments en terre crue et du vieux fort gardent encore les lieux et rappellent au visiteur que ce rivage paisible fut jadis le cœur d’une activité incessante.\n\nUn lieu d’histoire et de contemplation à la fois, où vous marchez sur les traces des caravanes et où vous vous asseyez sur un sable qui touche la mer."
+# @fr-apply:end page
 slug_ar: العقير
 slug_en: al-uqair
 category: historic
@@ -78,7 +85,7 @@ bestTime: قبيل الغروب، حين تتوهّج الرمال البيضا�
 bestTime_en: "Just before sunset, when the white sands glow against the blue of the water."
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", label_fr: "Horaires et entrée", value_fr: "Site public ouvert, sans droit d’entrée", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-03", verified: true }
 tags: ["ساحل", "تاريخ", "بحر"]
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة 15 — السجل في zh-translation/memory/scores.csv).
 # أسئلة الروسية: معتمدة من خط ru-translation-pipeline بدرجة 91/100 (2026-09-05، الدفعة ru-attr-1 — السجل في ru-translation/memory/scores.csv).
@@ -99,6 +106,8 @@ faq:
     a_ur: "نہیں۔ العقیر ایک کھلا عوامی مقام ہے جہاں داخلے کی کوئی فیس نہیں۔"
     q_tr: "Ukayr'a giriş ücretli mi?"
     a_tr: "Hayır. Ukayr herkese açık bir alandır; giriş ücreti yoktur."
+    q_fr: "L’entrée à Al-Uqair est-elle payante ?"
+    a_fr: "Non, Al-Uqair est un site public ouvert, sans droit d’entrée."
   - q: "أين يقع العُقير؟"
     a: "على ساحل الخليج العربي في شرق الأحساء."
     q_en: "Where is Al-Uqair?"
@@ -113,6 +122,8 @@ faq:
     a_ur: "خلیج عرب کے ساحل پر، الاحساء کے مشرقی حصے میں۔"
     q_tr: "Ukayr nerede?"
     a_tr: "Arap Körfezi kıyısında, El-Ahsa'nın doğusunda."
+    q_fr: "Où se trouve Al-Uqair ?"
+    a_fr: "Sur la côte du golfe Arabique, à l’est d’Al-Ahsa."
   - q: "ما أفضل وقت لزيارة العُقير؟"
     a: "قبيل الغروب، حين تتوهّج الرمال البيضاء على زرقة الماء."
     q_en: "What is the best time to visit Al-Uqair?"
@@ -127,6 +138,8 @@ faq:
     a_ur: "غروب آفتاب سے ذرا پہلے کا وقت، جب سفید ریت پانی کی نیلاہٹ کے پس منظر میں دمک اٹھتی ہے۔"
     q_tr: "Ukayr'ı ziyaret etmek için en iyi zaman nedir?"
     a_tr: "Gün batımından hemen önce; beyaz kumlar suyun mavisine karşı parıldar."
+    q_fr: "Quel est le meilleur moment pour visiter Al-Uqair ?"
+    a_fr: "Peu avant le coucher du soleil, quand les sables blancs s’illuminent sur le bleu de l’eau."
   - q: "ماذا يمكن أن أرى في العُقير؟"
     a: "بقايا المباني الطينية والحصن القديم للميناء التاريخي، ورمالاً بيضاء ناعمة تلامس مياه الخليج."
     q_en: "What can I see at Al-Uqair?"
@@ -141,6 +154,8 @@ faq:
     a_ur: "پرانی بندرگاہ کی مٹی کی عمارتوں کے آثار اور اس کا قلعہ، اور نرم سفید ریت جو خلیج عرب کے پانی سے جا ملتی ہے۔"
     q_tr: "Ukayr'da neler görebilirim?"
     a_tr: "Eski limanın çamurdan yapılmış binalarının kalıntılarını, kalesini ve Arap Körfezi'nin sularıyla buluşan yumuşak beyaz kumları görebilirsiniz."
+    q_fr: "Que peut-on voir à Al-Uqair ?"
+    a_fr: "Les vestiges des bâtiments en terre crue et le vieux fort de ce port historique, ainsi que des sables blancs et fins qui touchent les eaux du golfe Arabique."
 ---
 
 قبل أن تُعبّد الطرق، كان العُقير بوّابة الأحساء إلى العالم. ميناءٌ قديمٌ على ساحل

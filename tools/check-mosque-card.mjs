@@ -18,12 +18,13 @@
 //       الزيارة المتاحة، منشورةً في البطاقة بكل لغة — فلا تعود البطاقة تعد بزيارة متاحة.
 
 // 11 بطاقة بصيغة الزيارة: المساجد الاثنا عشر عدا مسجد ميناء العقير (قيد الترميم، البند (د)).
-export const EXPECT = { minPages: 11, minBlogPages: 40, minRestoration: 1 };
+// fr: the same 11 cards once the fr pages are built (gate body_fr), so the French guard cannot go empty either.
+export const EXPECT = { minPages: 11, minPagesFr: 11, minBlogPages: 40, minRestoration: 1 };
 
 // حكم إياد 2026-10-02: بطاقة مسجد ميناء العقير تقول ترميم مجمّع الميناء لا «متاحة»، بتسمية «حالة
 // الموقع» لا «الزيارة» — وجملة الترميم في البطاقة وحدها، فخرجت من المتن (لا تُقرأ مرتين).
 // الأوردو: التسمية والقيمة من النص المعتمد في خط ترجمتها حرفياً (الحكم N55-site-status-row في معجمها).
-export const RESTORATION_LABEL = { ar: 'حالة الموقع', en: 'Site status', zh: '现场状况', de: 'Situation vor Ort', ru: 'Текущий статус', ur: 'مقام کی حالت' };
+export const RESTORATION_LABEL = { ar: 'حالة الموقع', en: 'Site status', zh: '现场状况', de: 'Situation vor Ort', ru: 'Текущий статус', ur: 'مقام کی حالت', fr: 'État du site' };
 export const UNDER_RESTORATION = {
   'uqair-mosque.md': {
     ar: 'يشهد مجمّع الميناء أعمال ترميم، وقد تكون بعض أجزائه مغلقة',
@@ -32,6 +33,8 @@ export const UNDER_RESTORATION = {
     de: 'Im Hafenkomplex von Al-Uqair laufen derzeit Restaurierungsarbeiten, und einige Bereiche können geschlossen sein',
     ru: 'В портовом комплексе идут реставрационные работы, и некоторые его участки могут быть закрыты',
     ur: 'بندرگاہ کے احاطے میں مرمت کا کام جاری ہے، اور ممکن ہے کہ اس کے کچھ حصے بند ہوں',
+    // fr: the reviewed text of fr-translation/output/phase-3/attr-02 (U+2019 as published)
+    fr: 'Le complexe portuaire fait l’objet de travaux de restauration, et certaines parties peuvent être fermées',
   },
 };
 
@@ -39,7 +42,7 @@ export const UNDER_RESTORATION = {
 // أوقات الصلاة» من البند ومن عبارة المدونة، وخرجت صفوف «المواعيد» (أوقات الصلوات) ووقت مسجد جواثا.
 // الأوردو: التسمية والقيمة من النص المعتمد في خط ترجمتها حرفياً. عبارة اللباس في القيمة الأوردية
 // حُسمت 2026-10-13 (الحكم VISITING-ROW في معجمها): سطر واحد لكل صفحات المساجد.
-export const VISIT_LABEL = { ar: 'الزيارة', en: 'Visiting', zh: '游览', de: 'Besuch', ru: 'Посещение', ur: 'زیارت' };
+export const VISIT_LABEL = { ar: 'الزيارة', en: 'Visiting', zh: '游览', de: 'Besuch', ru: 'Посещение', ur: 'زیارت', fr: 'Visite' };
 export const VISIT_VALUE = {
   ar: 'متاحة، مع اللباس المحتشم واحترام حرمة المكان',
   en: 'Open to visitors, with modest dress and respect for the sanctity of the place',
@@ -47,6 +50,8 @@ export const VISIT_VALUE = {
   de: 'Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes',
   ru: 'Открыто для посетителей; приходите в скромной одежде и уважайте святость места',
   ur: 'زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں',
+  // fr: rulings §1 of fr-translation/output/phase-3 (one value in every mosque card)
+  fr: 'Possible, en tenue décente et dans le respect du caractère sacré du lieu',
 };
 
 // عبارة الزيارة في المقالين (مفتاح المقال ← لغة ← العبارة كما تُنشر)
@@ -88,6 +93,7 @@ export const RETIRED_IN = {
     'يشهد الموقع أعمال ترميم', 'The site is undergoing restoration work', '遗址内正在开展修缮工作',
     'Derzeit laufen auf dem Gelände Restaurierungsarbeiten', 'Сейчас здесь идут реставрационные работы',
     'اس مقام پر مرمت کا کام جاری ہے',
+    'Le site fait l’objet de travaux de restauration',
   ],
 };
 
@@ -102,7 +108,10 @@ export const BLOG_RETIRED_SLOT = [
   'المحطة الأولى الطبيعية في أي زيارة', 'natural first stop of any visit',
 ];
 
-const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur'];
+const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'fr'];
+// page gate per language: title_<lang> for zh/de/ru/ur, body_fr for fr (attractionPagesBy('body_fr'))
+const GATE = { zh: 'title_zh:', de: 'title_de:', ru: 'title_ru:', ur: 'title_ur:', fr: 'body_fr:' };
+const built = (text, l) => l === 'ar' || l === 'en' || text.split(/\r?\n/).some((x) => x.startsWith(GATE[l]));
 const decode = (s) => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
   .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'").replace(/&amp;/g, '&');
@@ -142,7 +151,7 @@ export function checkMosqueCards(sources, pagesFor, allPages) {
       if (!f[l].label || !f[l].value) continue;
       if (f[l].label !== VISIT_LABEL[l] || f[l].value !== VISIT_VALUE[l]) { problems.push(`${file} [${l}]: البند في المصدر لا يطابق الصيغة المعتمدة`); continue; }
       // zh/de/ru: الصفحة لا تُبنى إلا بحقل title_<lang> (بوابة التوليد)
-      if (l !== 'ar' && l !== 'en' && !new RegExp(`^title_${l}:`, 'm').test(text)) continue;
+      if (!built(text, l)) continue;
       const html = pagesFor(file, l);
       if (!html) { problems.push(`${file} [${l}]: الصفحة غير منشورة`); continue; }
       const card = cardOf(html);
@@ -157,6 +166,7 @@ export function checkMosqueCards(sources, pagesFor, allPages) {
     for (const r of RETIRED) if (card.includes(r)) problems.push(`${rel}: البطاقة تنشر صيغة سابقة «${r}»`);
   }
   if (stats.ar < EXPECT.minPages) problems.push(`الحارس صار فارغاً: ${stats.ar} صفحة عربية تنشر البند — المتوقع ≥${EXPECT.minPages}`);
+  if (stats.fr < EXPECT.minPagesFr) problems.push(`الحارس الفرنسي صار فارغاً: ${stats.fr} صفحة فرنسية تنشر البند — المتوقع ≥${EXPECT.minPagesFr}`);
   // (د) مساجد قيد الترميم
   let restoration = 0;
   for (const [file, want] of Object.entries(UNDER_RESTORATION)) {
@@ -169,12 +179,12 @@ export function checkMosqueCards(sources, pagesFor, allPages) {
       // لغةٌ بلا صيغة ترميم معتمدة: لا تُفحص ما دامت صفحتها غير مبنية، وتُخفق يوم
       // يحمل الملف عنوانها بلا صيغة من خط ترجمتها — لا تفلت صامتة.
       if (want[l] === undefined || RESTORATION_LABEL[l] === undefined) {
-        if (new RegExp(`^title_${l}:`, 'm').test(src.text)) problems.push(`UNDER_RESTORATION.${file}.${l} غير معبّأ`);
+        if (l !== 'ar' && l !== 'en' && built(src.text, l)) problems.push(`UNDER_RESTORATION.${file}.${l} غير معبّأ`);
         continue;
       }
       if (/^__/.test(want[l]) || /^__/.test(RESTORATION_LABEL[l])) { problems.push(`UNDER_RESTORATION.${file}.${l} غير معبّأ`); continue; }
       if (f[l].label !== RESTORATION_LABEL[l] || f[l].value !== want[l]) { problems.push(`${file} [${l}]: صيغة الترميم في المصدر لا تطابق المعتمدة`); continue; }
-      if (l !== 'ar' && l !== 'en' && !new RegExp(`^title_${l}:`, 'm').test(src.text)) continue;
+      if (!built(src.text, l)) continue;
       const card = cardOf(pagesFor(file, l) ?? '');
       if (!card || !card.includes(`<dt>${RESTORATION_LABEL[l]}</dt><dd>${want[l]}</dd>`)) problems.push(`${file} [${l}]: صيغة الترميم غير منشورة في البطاقة`);
     }

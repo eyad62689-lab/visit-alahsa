@@ -28,7 +28,8 @@ const desc = (c: Comp) => (ar ? c.desc : tl ? tl.comps[c.id].desc : c.desc_en);
 const imgNote = (c: Comp) => (ar ? c.imgNote : tl ? tl.comps[c.id].imgNote : c.imgNote_en);
 // أرقام لاتينية بفواصل لغة الصفحة (8.544 · 63,35 بالألمانية والتركية)؛ ar/en على en-US كما نُشرتا
 const fmt = new Intl.NumberFormat(tl ? LANG_META[lang].code : 'en-US', { numberingSystem: 'latn' });
-const num = (n: number) => fmt.format(n);
+// fr-FR groups thousands with U+202F, missing in the site fonts: the French pages use U+00A0
+const num = (n: number) => (lang === 'fr' ? fmt.format(n).replace(/\u202f/g, '\u00a0') : fmt.format(n));
 
 const C = tl ? {
   ...tl.page,
@@ -102,7 +103,7 @@ const jsonLd = [
                   {c.imgNote && <span>{imgNote(c)}</span>}
                   {c.credit && (
                     <span>
-                      {C.photo}{lang === 'zh' ? '：' : ': '}<bdi lang="en" dir="ltr"><span>{c.credit.holder}</span>{c.credit.license && <> · <a href={c.credit.licenseUrl} rel="license noopener" target="_blank">{c.credit.license}</a></>}</bdi>
+                      {C.photo}{lang === 'zh' ? '：' : lang === 'fr' ? '\u00a0: ' : ': '}<bdi lang="en" dir="ltr"><span>{c.credit.holder}</span>{c.credit.license && <> · <a href={c.credit.licenseUrl} rel="license noopener" target="_blank">{c.credit.license}</a></>}</bdi>
                       {' · '}{C.via} <a href={c.credit.sourceUrl} rel="noopener" target="_blank">{{ unesco: C.viaUnesco, commons: C.viaCommons, eox: C.viaEox }[c.credit.source]}</a>
                     </span>
                   )}

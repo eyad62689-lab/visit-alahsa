@@ -57,8 +57,29 @@ export function uiBlocks(src) {
 // التراجع: السطر أو الذي قبله يحمل وسم «falls back to English»، أو القيمة معرّف إنجليزي (fr: EVENTS_EN)،
 // أو فرع يعيد 'en'، أو مسار تحت /en/.
 const FALLBACK_LINE = /falls back to English|\b[A-Z][A-Z\d_]*_EN\b|\?\s*['"]en['"]|['"]\/en\//;
+
+// Patterns accepted in coverage.json (frPattern / arPattern): [exact JSON text, literal regex].
+// No pattern is compiled at run time: one absent from this table is an error. A module with a new
+// pattern adds its literal here; the source check below fails on a literal that drifts from its text.
+const PATTERNS = new Map([
+  ['TEXT_FR\\b', /TEXT_FR\b/u],
+  ['LEGAL_SECTIONS_FR\\b', /LEGAL_SECTIONS_FR\b/u],
+  ['FRUIT_GROUPS_FR\\b', /FRUIT_GROUPS_FR\b/u],
+  ['DISH_GROUPS_FR\\b', /DISH_GROUPS_FR\b/u],
+  ['(?:\\bfr:\\s*(?:[{[]|[\'"`](?!\\/))|_FR\\b)', /(?:\bfr:\s*(?:[{[]|['"`](?!\/))|_FR\b)/u],
+  ['// @fr\\b', /\/\/ @fr\b/u],
+]);
+for (const [text, re] of PATTERNS) {
+  if (re.source !== text.replace(/(?<!\\)\//g, '\\/')) throw new Error(`check-fr-coverage: PATTERNS literal differs from its text: ${text}`);
+}
+function knownPattern(pattern) {
+  const re = PATTERNS.get(pattern);
+  if (!re) throw new Error(`check-fr-coverage: unknown pattern in coverage.json (add its literal to PATTERNS): ${pattern}`);
+  return re;
+}
+
 export function frPresentIn(src, pattern) {
-  const re = new RegExp(pattern, 'u');
+  const re = knownPattern(pattern);
   const lines = src.split(/\r?\n/);
   return lines.some((l, i) => re.test(l) && !FALLBACK_LINE.test(l) && !(i > 0 && FALLBACK_LINE.test(lines[i - 1])));
 }
@@ -82,6 +103,9 @@ function collectionUnits(dir, units) {
         if (!k.endsWith('_en')) continue;
         const base = k.slice(0, -3);
         if (base === 'slug' || typeof v !== 'string') continue;
+        // not visitor text: practical source names are internal data (never rendered), kicker is rendered by no
+        // component (an fr counterpart would be dead text)
+        if ((prefix.startsWith('practical.') && base === 'source') || (prefix === '' && base === 'kicker')) continue;
         // المصدر العربي: الحقل الأساس (title) أو جسم الملف لحقل body
         const ar = base === 'body' ? body : obj[base];
         if (typeof ar !== 'string' || !ar.trim()) continue;
@@ -136,8 +160,8 @@ export function collect() {
   for (const mod of conf.modules ?? []) {
     if (!existsSync(path.join(ROOT, mod.source))) { units.push({ id: `module:${mod.id}`, ar: '', fr: undefined, kind: 'module', note: `المصدر مفقود: ${mod.source}` }); continue; }
     const src = read(mod.source);
-    let arText = src;
-    if (mod.arPattern) { const m = new RegExp(mod.arPattern, 'u').exec(src); arText = m ? m[0] : src; }
+    let arText;
+    if (mod.arPattern) { const m = knownPattern(mod.arPattern).exec(src); arText = m ? m[0] : src; }
     else arText = src.split(/\r?\n/).filter(hasArabic).join('\n'); // الأسطر العربية وحدها: تعديل لغة أخرى لا يُقادِم الفرنسية
     let present = false;
     if (mod.frFile) present = existsSync(path.join(ROOT, mod.frFile));
@@ -165,7 +189,15 @@ export function collect() {
     units.push({ id: `page:${p}`, ar: '', fr: existsSync(path.join(frRoot, p)) ? 'x' : undefined, kind: 'page', noStale: true });
   }
 
-  const excluded = (id) => (conf.exclude ?? []).find((e) => id === e.id || (e.id.endsWith('*') && id.startsWith(e.id.slice(0, -1))));
+  // an exclude id holds at most one `*`: the part before it is a prefix and the part after it a suffix
+  // ("ui:guides.*" or "dining/*#name"); no regular expression is built from the configuration
+  const excluded = (id) => (conf.exclude ?? []).find((e) => {
+    if (id === e.id) return true;
+    const star = e.id.indexOf('*');
+    if (star < 0 || e.id.indexOf('*', star + 1) >= 0) return false;
+    const pre = e.id.slice(0, star), post = e.id.slice(star + 1);
+    return id.length >= pre.length + post.length && id.startsWith(pre) && id.endsWith(post);
+  });
   return { units: units.filter((u) => !excluded(u.id)), skipped: units.filter((u) => excluded(u.id)).length, orphans, conf };
 }
 
@@ -192,7 +224,8 @@ function byKind(list) {
 
 function main() {
   const args = process.argv.slice(2);
-  const lock = existsSync(LOCK_FILE) ? JSON.parse(readFileSync(LOCK_FILE, 'utf8')) : {};
+  let lock = {};
+  try { lock = JSON.parse(readFileSync(LOCK_FILE, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
   const col = collect();
 
   if (args[0] === 'record') {

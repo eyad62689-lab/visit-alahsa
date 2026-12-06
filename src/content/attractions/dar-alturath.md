@@ -34,6 +34,11 @@ area_tr: "El-Mansure — vahanın doğusu"
 title_fr: "Dar Al-Turath"
 summary_fr: "Une maison dans l’ancien style d’Al-Ahsa, au milieu des fermes d’Al-Mansurah ; elle abrite des objets patrimoniaux et historiques rares."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Localité d’Al-Mansurah, à l’est de l’oasis"
+description_fr: "Une maison dans l’ancien style d’Al-Ahsa, au milieu des fermes d’Al-Mansurah ; elle abrite des objets patrimoniaux et historiques rares."
+body_fr: "Au milieu des palmeraies de la localité d’Al-Mansurah, à l’est de l’oasis, se dresse Dar Al-Turath, ou Maison du patrimoine, un musée privé construit dans l’ancien style architectural d’Al-Ahsa. Son fondateur, Jafar Al-Khawaher, a réuni ses collections pendant plus de vingt-cinq ans, à Al-Ahsa et au-delà, dans le prolongement d’une tradition familiale de collection du patrimoine, et la maison a été inaugurée sous sa forme réaménagée en mai 2017. Ses collections comprennent des pièces patrimoniales et historiques rares : manuscrits, pièces de monnaie, photographies anciennes, ustensiles de cuisine, dallahs (cafetières arabes), armes, épées et casques militaires, dont certains ont plus de trois cents ans, ainsi que des animaux fossilisés. Le bâtiment lui-même, avec son ancien style local au milieu de la verdure, fait partie de l’exposition.\n\n## Autres musées du patrimoine à Al-Ahsa\n\nSi vous souhaitez explorer davantage le patrimoine d’Al-Ahsa, visitez le musée de la Maison d’Al-Ahsa à Al-Hofuf, une maison ancienne d’Al-Ahsa avec ses majlis (salons de réception), sa cuisine et sa chambre nuptiale ; le musée du patrimoine Al-Khalifa, au nord d’Al-Mubarraz, un souk populaire sur le modèle du souk Al-Qaisariyah ; et le musée d’Al-Ahsa à Al-Hofuf, le musée public officiel de l’oasis, qui présente l’histoire et les vestiges archéologiques d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "دار-التراث"
 slug_en: "dar-alturath"
 category: museum
@@ -55,8 +60,8 @@ description_en: "A house in the old Hasawi style amid Al-Mansurah's farms. The b
 featured: false
 order: 55
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:30 م", label_en: "Hours", value_en: "Daily 4:00–10:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–22:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/dar_alturath", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "20 ريال للفرد", label_en: "Fees", value_en: "SAR 20 per person", label_zh: "门票", value_zh: "每人 20 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "20 Saudi-Riyal (SAR) pro Person", label_ur: "فیس", value_ur: "فی کس 20 سعودی ریال", label_tr: "Ücretler", value_tr: "Kişi başı 20 Suudi riyali (SAR)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/dar_alturath", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 10:30 م", label_en: "Hours", value_en: "Daily 4:00–10:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–22:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–22:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 10:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–22.30", label_fr: "Horaires", value_fr: "Tous les jours, 16 h – 22 h 30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/dar_alturath", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "20 ريال للفرد", label_en: "Fees", value_en: "SAR 20 per person", label_zh: "门票", value_zh: "每人 20 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "20 Saudi-Riyal (SAR) pro Person", label_ur: "فیس", value_ur: "فی کس 20 سعودی ریال", label_tr: "Ücretler", value_tr: "Kişi başı 20 Suudi riyali (SAR)", label_fr: "Tarifs", value_fr: "20 SAR par personne", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://instagram.com/dar_alturath", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.397274, lng: 49.681173 }
 mapUrl: "https://goo.gl/maps/DvscYb4gtJNf3CGM7"
 ---

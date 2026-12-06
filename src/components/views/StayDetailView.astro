@@ -19,6 +19,9 @@ import { SITE, absUrl, breadcrumb } from '../../lib/schema';
 import { composeFacilityDescription, facilityTitleCore } from '../../lib/seo-title';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
+// kept before ShareButton: Astro orders a page's CSS by import position, and an import after it would move
+// ShareButton's rules ahead of this view's rules on every language
+import { frDecimal1, frInt } from '../../lib/fr-count';
 import ShareButton from '../ShareButton.astro';
 
 interface Props { entry: CollectionEntry<'stay'>; lang: Lang; alt: AltLinks; }
@@ -30,20 +33,21 @@ const ru = lang === 'ru';
 const ur = lang === 'ur';
 const tr = lang === 'tr';
 const zh = lang === 'zh';
+const fr = lang === 'fr';
 const d = entry.data;
 const { Content } = await render(entry);
 
 const name = ar ? d.name : d.name_en;
-const area = ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : d.area_en;
-const blurb = ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : d.blurb_en;
-const alTxt = ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : d.alt_en;
+const area = ar ? d.area : zh ? (d.area_zh ?? d.area_en) : de ? (d.area_de ?? d.area_en) : ru ? (d.area_ru ?? d.area_en) : ur ? (d.area_ur ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : tr ? (d.area_tr ?? d.area_en) : fr ? (d.area_fr ?? d.area_en) : d.area_en;
+const blurb = ar ? d.blurb : zh ? (d.blurb_zh ?? d.blurb_en) : de ? (d.blurb_de ?? d.blurb_en) : ru ? (d.blurb_ru ?? d.blurb_en) : ur ? (d.blurb_ur ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : tr ? (d.blurb_tr ?? d.blurb_en) : fr ? (d.blurb_fr ?? d.blurb_en) : d.blurb_en;
+const alTxt = ar ? d.alt : zh ? (d.alt_zh ?? d.alt_en) : de ? (d.alt_de ?? d.alt_en) : ru ? (d.alt_ru ?? d.alt_en) : ur ? (d.alt_ur ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : tr ? (d.alt_tr ?? d.alt_en) : fr ? (d.alt_fr ?? d.alt_en) : d.alt_en;
 
 // بيانات قوقل الحية — القارئ الموحّد في lib/places-live.ts، وغيابها يتدهور رشيقاً
 const lv = liveFor(d.img);
 // المتن الإنجليزي: فقرات مفصولة بسطر فارغ — كان يُحقن بـset:html مع استبدال
 // «\n\n» فلا يُهرَّب النصّ، والآن يُصيَّر نصاً عادياً فقرةً فقرة.
 // والصينية والألمانية والروسية من body_zh/body_de/body_ru بالبنية نفسها (صفحاتها لا تُولَّد بدونه).
-const bodyEnParas = ((zh ? d.body_zh : de ? d.body_de : ru ? d.body_ru : ur ? d.body_ur : tr ? d.body_tr : undefined) ?? d.body_en).split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+const bodyEnParas = ((zh ? d.body_zh : de ? d.body_de : ru ? d.body_ru : ur ? d.body_ur : tr ? d.body_tr : fr ? d.body_fr : undefined) ?? d.body_en).split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
 
 const C = localize(lang, {
   ar: {
@@ -141,6 +145,21 @@ const C = localize(lang, {
     noteH: 'Bu sayfa hakkında',
     noteP: 'Ad ve konum doğrudan Google Haritalar\'dan alınır; puan ise site her güncellendiğinde oradan alınır ve değişebilir. Fiyat ya da yıldız sınıflandırması yer almaz; bu sayfa öneri içermez, yalnızca oteli anlatır.',
   },
+  // @fr-apply:begin StayDetailView-C
+  fr: {
+    kindLabel: d.kind === 'heritage-inn' ? "Hôtel patrimonial" : "Hôtel",
+    backLabel: "Tous les hébergements",
+    indexName: "Où séjourner",
+    openMaps: t('det.openMaps'),
+    newWindow: "(s’ouvre dans Google Maps, dans une nouvelle fenêtre)",
+    ratingLabel: "Note sur Google Maps",
+    closedPerm: "Fermé définitivement, selon Google Maps",
+    closedTemp: "Fermé temporairement, selon Google Maps",
+    areaH: "Emplacement",
+    noteH: "À propos de cette page",
+    noteP: "Le nom et l’emplacement proviennent directement de Google Maps ; la note y est récupérée à chaque mise à jour du site et peut changer. Ni prix ni classement par étoiles ne sont indiqués, et cette page est descriptive : elle ne constitue pas une recommandation.",
+  },
+  // @fr-apply:end StayDetailView-C
 });
 
 const closed = lv?.status === 'CLOSED_PERMANENTLY' ? C.closedPerm
@@ -156,12 +175,12 @@ const seoTitleCore = seoLang ? facilityTitleCore(name, C.indexName, titleSep(lan
 const seoDescription = (ar ? d.description : lang === 'en' ? d.description_en : undefined)
   ?? (seoLang ? composeFacilityDescription(blurb, area, C.kindLabel) : blurb);
 
-const indexHref = ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : '/en/stay/';
+const indexHref = ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : fr ? '/fr/stay/' : '/en/stay/';
 const siteUrl = SITE;
 const selfUrl = absUrl(stayHref(d, lang), siteUrl);
 const jsonLd = [
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/' },
     { name: C.indexName, path: indexHref },
     { name, path: stayHref(d, lang) },
   ], siteUrl),
@@ -187,8 +206,8 @@ const jsonLd = [
       {closed && <p class="sd-closed">{closed}</p>}
       {lv?.rating && (
         <p class="sd-rating"><span class="sd-star" aria-hidden="true">★</span>
-          <strong>{lv.rating.toFixed(1)}</strong>
-          {lv.count && <span class="sd-count">({lv.count.toLocaleString('en-US')})</span>}
+          <strong>{lang === 'fr' ? frDecimal1(lv.rating) : lv.rating.toFixed(1)}</strong>
+          {lv.count && <span class="sd-count">({lang === 'fr' ? frInt(lv.count) : lv.count.toLocaleString('en-US')})</span>}
           <span class="sr-only">{C.ratingLabel}</span>
         </p>
       )}

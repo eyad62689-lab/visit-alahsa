@@ -34,6 +34,12 @@ area_tr: "El-Kilabiye — Hüfuf'un kuzeydoğusu"
 title_fr: "Parc touristique de Jawatha"
 summary_fr: "Un parc verdoyant à côté de la mosquée historique Jawatha, une destination pour les sorties en famille."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Kilabiyah, au nord-est d’Al-Hofuf"
+answer_fr: "Le parc touristique de Jawatha, parc familial verdoyant d’Al-Kilabiyah, jouxte la mosquée Jawatha, premier lieu où fut célébrée la prière du vendredi après la mosquée du Prophète, et le site archéologique homonyme. Chaque jour, 8 h – minuit. Entrée 10–15 SAR par personne, mosquée gratuite."
+description_fr: "Le parc touristique de Jawatha, parc familial verdoyant d’Al-Kilabiyah, jouxte la mosquée Jawatha. Chaque jour, 8 h – minuit."
+body_fr: "Ce vaste parc verdoyant du village d’Al-Kilabiyah allie nature et histoire : il jouxte la mosquée historique Jawatha, premier lieu où fut célébrée la prière du vendredi après la mosquée du Prophète, ainsi que le site archéologique de Jawatha.\n\nC’est une destination adaptée aux sorties en famille ; les horaires et les tarifs figurent dans la fiche de visite ci-dessous."
+# @fr-apply:end page
 slug_ar: "منتزه-جواثا-السياحي"
 slug_en: "jawatha-park"
 category: parks
@@ -47,8 +53,8 @@ order: 44
 area: "الكلابية، شمال شرق الهفوف"
 area_en: "Al-Kilabiyah — northeast of Hofuf"
 practical:
-  - { label: "المواعيد", value: "يومياً 8 ص – 12 منتصف الليل", label_en: "Hours", value_en: "Daily 8 am – 12 midnight", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–24:00", label_zh: "开放时间", value_zh: "每日 8:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–24:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–24.00", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
-  - { label: "الرسوم", value: "10–15 ريالاً للفرد · زيارة المسجد مجانية", label_en: "Fees", value_en: "SAR 10–15 per person · visiting the mosque is free", label_ru: "Стоимость входа", value_ru: "10–15 саудовских риялов (SAR) · посещение мечети бесплатно", label_zh: "门票", value_zh: "10–15 沙特里亚尔（SAR） · 参观清真寺免费", label_de: "Eintritt", value_de: "10–15 Saudi-Riyal (SAR) · Besuch der Moschee kostenlos", label_ur: "فیس", value_ur: "فی کس 10 سے 15 سعودی ریال · مسجد کی زیارت مفت ہے", label_tr: "Ücretler", value_tr: "Kişi başı 10–15 Suudi riyali (SAR) · camiyi ziyaret etmek ücretsiz", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
+  - { label: "المواعيد", value: "يومياً 8 ص – 12 منتصف الليل", label_en: "Hours", value_en: "Daily 8 am – 12 midnight", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–24:00", label_zh: "开放时间", value_zh: "每日 8:00–24:00", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–24:00 Uhr", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 12 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–24.00", label_fr: "Horaires", value_fr: "Tous les jours, 8 h – minuit", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
+  - { label: "الرسوم", value: "10–15 ريالاً للفرد · زيارة المسجد مجانية", label_en: "Fees", value_en: "SAR 10–15 per person · visiting the mosque is free", label_ru: "Стоимость входа", value_ru: "10–15 саудовских риялов (SAR) · посещение мечети бесплатно", label_zh: "门票", value_zh: "10–15 沙特里亚尔（SAR） · 参观清真寺免费", label_de: "Eintritt", value_de: "10–15 Saudi-Riyal (SAR) · Besuch der Moschee kostenlos", label_ur: "فیس", value_ur: "فی کس 10 سے 15 سعودی ریال · مسجد کی زیارت مفت ہے", label_tr: "Ücretler", value_tr: "Kişi başı 10–15 Suudi riyali (SAR) · camiyi ziyaret etmek ücretsiz", label_fr: "Tarifs", value_fr: "10–15 SAR par personne · visite de la mosquée gratuite", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
 hoursSpec:
   - { days: "Mo Tu We Th Fr Sa Su", opens: "08:00", closes: "23:59" }
 fee: { min: 10, max: 15, currency: SAR }
@@ -86,6 +92,8 @@ faq:
     a_ur: "روزانہ صبح 8 بجے سے رات 12 بجے تک۔"
     q_tr: "Cüvasa Parkı'nın ziyaret saatleri nedir?"
     a_tr: "Park her gün 08.00'den 24.00'e kadar açıktır."
+    q_fr: "Quels sont les horaires du parc touristique de Jawatha ?"
+    a_fr: "Tous les jours, de 8 h à minuit."
   - q: "كم رسوم دخول منتزه جواثا؟"
     a: "من 10 إلى 15 ريالاً للفرد، وزيارة المسجد مجانية."
     q_en: "How much is entry to Jawatha Park?"
@@ -100,6 +108,8 @@ faq:
     a_ur: "فی کس 10 سے 15 سعودی ریال، اور مسجد کی زیارت مفت ہے۔"
     q_tr: "Cüvasa Parkı'na giriş ücreti ne kadar?"
     a_tr: "Kişi başı 10–15 SAR; camiyi ziyaret etmek ücretsizdir."
+    q_fr: "Combien coûte l’entrée du parc touristique de Jawatha ?"
+    a_fr: "De 10 à 15 SAR par personne ; la visite de la mosquée est gratuite."
   - q: "ماذا يوجد بجوار منتزه جواثا؟"
     a: "مسجد جواثا الأثري، أوّل موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، وموقع جواثا الأثري."
     q_en: "What is next to Jawatha Park?"
@@ -114,6 +124,8 @@ faq:
     a_ur: "اس کے پہلو میں قدیم مسجد جواثا ہے: مدینہ منورہ کی مسجد نبوی کے بعد یہ پہلی جگہ ہے جہاں جمعہ کی نماز ادا کی گئی۔ جواثا کا آثار قدیمہ کا مقام بھی پارک کے ساتھ ہی ہے۔"
     q_tr: "Cüvasa Parkı'nın yanında ne var?"
     a_tr: "Parkın yanında tarihî Cüvasa Camii ile Cüvasa arkeolojik alanı bulunur. Cami, Medine'deki Mescid-i Nebevî'den sonra cuma namazının kılındığı ilk yerdir."
+    q_fr: "Qu’y a-t-il à côté du parc touristique de Jawatha ?"
+    a_fr: "La mosquée historique Jawatha, premier lieu où fut célébrée la prière du vendredi après la mosquée du Prophète, et le site archéologique de Jawatha."
   - q: "أين يقع منتزه جواثا؟"
     a: "في قرية الكلابية شمال شرق الهفوف."
     q_en: "Where is Jawatha Park?"
@@ -128,6 +140,8 @@ faq:
     a_ur: "الکلابیہ گاؤں میں، ہفوف کے شمال مشرق میں۔"
     q_tr: "Cüvasa Parkı nerede?"
     a_tr: "Hüfuf'un kuzeydoğusundaki El-Kilabiye köyünde."
+    q_fr: "Où se trouve le parc touristique de Jawatha ?"
+    a_fr: "Dans le village d’Al-Kilabiyah, au nord-est d’Al-Hofuf."
 ---
 
 منتزهٌ أخضر واسع في قرية الكلابية، يجمع الطبيعة بالتاريخ: فبجواره يقع **مسجد

@@ -34,6 +34,11 @@ area_tr: "Hüfuf'un güneyi — El-Ahsa"
 title_fr: "Musée Saleh Abdullatif Al-Dhafar"
 summary_fr: "Un musée du patrimoine au sud d’Al-Hofuf, connu pour sa collection unique consacrée au scoutisme, la première du genre dans le royaume."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Au sud d’Al-Hofuf, Al-Ahsa"
+description_fr: "Au sud d’Al-Hofuf se trouve le musée Saleh Abdullatif Al-Dhafar, un musée privé dont le propriétaire a réuni les collections pendant plus de trente-cinq ans."
+body_fr: "Au sud d’Al-Hofuf se trouve le musée Saleh Abdullatif Al-Dhafar, un musée privé dont le propriétaire a réuni les collections pendant plus de trente-cinq ans : des pièces rares réparties entre les sections de l’hospitalité et du café, de l’agriculture et de l’irrigation, des armes, des ustensiles de cuisine, ainsi que des vêtements et des bijoux traditionnels. Ce qui le distingue, c’est son musée du scoutisme, présenté comme le premier du genre dans le royaume : des pièces scoutes, uniformes, foulards, insignes, sifflets, boussoles, certificats et photographies documentaires, qui retracent des décennies du mouvement scout. Avec ses deux collections réunies, il est considéré comme l’un des musées privés les plus singuliers d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "متحف-صالح-عبد-اللطيف-الظفر"
 slug_en: "dhafar-museum"
 category: museum
@@ -55,8 +60,8 @@ description_en: "A heritage museum south of Hofuf famed for its unique scouting 
 featured: false
 order: 56
 practical:
-  - { label: "المواعيد", value: "الفترة المسائية (بالحجز والاتصال المسبق)", label_en: "Hours", value_en: "Evenings; call ahead to book", label_zh: "开放时间", value_zh: "晚间（需提前致电预约）", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Buchung und Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے اور جگہ محفوظ کرا کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden rezervasyon ve randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "15 ريال", label_en: "Fees", value_en: "SAR 15", label_zh: "门票", value_zh: "15 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "15 Saudi-Riyal (SAR)", label_ur: "فیس", value_ur: "15 سعودی ریال", label_tr: "Ücretler", value_tr: "15 Suudi riyali (SAR)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الفترة المسائية (بالحجز والاتصال المسبق)", label_en: "Hours", value_en: "Evenings; call ahead to book", label_zh: "开放时间", value_zh: "晚间（需提前致电预约）", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Buchung und Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے اور جگہ محفوظ کرا کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden rezervasyon ve randevuyla", label_fr: "Horaires", value_fr: "En soirée (sur réservation et appel préalable)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "15 ريال", label_en: "Fees", value_en: "SAR 15", label_zh: "门票", value_zh: "15 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "15 Saudi-Riyal (SAR)", label_ur: "فیس", value_ur: "15 سعودی ریال", label_tr: "Ücretler", value_tr: "15 Suudi riyali (SAR)", label_fr: "Tarifs", value_fr: "15 SAR", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.33304, lng: 49.57921 }
 mapUrl: "https://goo.gl/maps/62qJWimkfPshjqnMA"
 ---

@@ -13,6 +13,8 @@ import { fillCount } from '../../lib/ru-count';
 import { TRAILS, trailAttribution, trailText, trailUnescoNote, trailsSeoDesc } from '../../data/trails';
 import { ui } from '../../i18n/ui';
 import { trailHref, type TrailLang } from '../../lib/trails';
+import { frList } from '../../lib/fr-count';
+import { FR_AND } from '../../data/fr-nouns';
 import { absUrl, breadcrumb } from '../../lib/schema';
 import { arCount, arNumWord, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
@@ -47,7 +49,11 @@ const durCounts = (['half-day', 'full-day'] as const)
 const DUR_AR = { 'half-day': 'لنصف يوم', 'full-day': 'ليوم كامل' } as const;
 const DUR_RU = { 'half-day': '{n} на полдня', 'full-day': '{n} на целый день' } as const;
 const DUR_DE = { 'half-day': '{n} halbtägige', 'full-day': '{n} ganztägige' } as const;
-const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : lang === 'ru' ? 'Маршруты по Аль-Ахсе' : lang === 'de' ? 'Routen in Al-Ahsa' : title;
+// @fr-apply:begin TrailsIndexView-fr
+const DUR_FR = {"half-day":"pour une demi-journée","full-day":"pour une journée entière"} as const;
+const FR_HERO_TITLE = "Itinéraires d’Al-Ahsa";
+// @fr-apply:end TrailsIndexView-fr
+const heroTitle = ar ? 'مسارات الأحساء' : lang === 'en' ? 'Al-Ahsa Trails' : lang === 'ru' ? 'Маршруты по Аль-Ахсе' : lang === 'de' ? 'Routen in Al-Ahsa' : lang === 'fr' ? FR_HERO_TITLE : title;
 const heroLead = ar
   ? `اختر من ${arCount(TRAILS.length, AR_NOUNS.trail)} مقترحة: ${durCounts.map((x) => `${arNumWord(x.n, 'm')} ${DUR_AR[x.d]}`).join(' و')}، بمحطات مرتّبة ومصادر لكل محطة.`
   : lang === 'en'
@@ -56,7 +62,9 @@ const heroLead = ar
       ? `На этой странице — ${ruCount(TRAILS.length, RU_NOUNS.suggestedTrail)} по Аль-Ахсе: ${joinRu(durCounts.map((x) => DUR_RU[x.d].replace('{n}', String(x.n))))}. Точки каждого маршрута даны по порядку, и у каждой указан источник сведений.`
       : lang === 'de'
         ? `Hier finden Sie ${deNum(TRAILS.length, DE_HUB_NOUNS.suggestedTrail)} durch Al-Ahsa: ${joinDe(durCounts.map((x) => DUR_DE[x.d].replace('{n}', String(x.n))))}, jede mit Stationen in fester Folge und Quellenangabe je Station.`
-        : t('trails.lead');
+        : lang === 'fr'
+          ? `Choisissez parmi ${TRAILS.length} itinéraires suggérés : ${frList(durCounts.map((x) => `${x.n} ${DUR_FR[x.d]}`), FR_AND)}, avec des étapes ordonnées et des sources pour chaque étape.`
+          : t('trails.lead');
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المسارات المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.trails.title');
 const headTitle = hasMeta ? t('meta.trails.title') : title;

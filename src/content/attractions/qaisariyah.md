@@ -39,6 +39,13 @@ bestTime_tr: "Sabah ya da akşam; dükkânlar öğle vakti kapanır."
 title_fr: "Souk Al-Qaisariyah"
 summary_fr: "Vieux de plus de deux siècles, ce souk compte parmi les plus anciens souks populaires et traditionnels d’Al-Ahsa ; on y vient pour l’artisanat et les produits locaux."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, quartier Al-Rifaa"
+bestTime_fr: "Le matin ou le soir, car les boutiques ferment en milieu de journée. Le vendredi, prévoyez votre visite en soirée."
+answer_fr: "Le souk Al-Qaisariyah, dans le quartier Al-Rifaa d’Al-Hofuf, compte parmi les plus anciens souks de la région du golfe Arabique. Ouvert samedi–jeudi, 8 h – 11 h 30 et 16 h – 23 h, vendredi 16 h – 23 h seulement. Entrée gratuite."
+description_fr: "Le souk Al-Qaisariyah, dans le quartier Al-Rifaa d’Al-Hofuf, compte parmi les plus anciens souks de la région du golfe Arabique. Entrée gratuite."
+body_fr: "Depuis plus de deux siècles, le souk Al-Qaisariyah est établi à Al-Hofuf ; il compte parmi les plus anciens et les plus prestigieux souks de la région du golfe Arabique. Son architecture est singulière, et ses boutiques serrées les unes contre les autres vous mènent dans des allées où se mêlent les senteurs d’épices, de cuivre et de parfums. Ici se trouve le cœur du commerce traditionnel d’Al-Ahsa.\n\nOn vient au souk pour acquérir le célèbre bisht Hasawi, manteau d’apparat traditionnel porté lors des grandes occasions. La « couture Hasawi » se distingue par la finesse de sa broderie à la main, réalisée avec des fils « zari » recouverts d’or ou d’argent, et des familles d’Al-Ahsa se transmettent ce métier de génération en génération. Outre le bisht, vous trouverez l’artisanat local de vannerie en feuilles de palmier et de poterie, des dattes de différentes variétés, du café et des épices.\n\n## Horaires du souk Al-Qaisariyah\n\nLes horaires et les tarifs figurent dans la fiche de visite ci-dessous ; les meilleurs moments pour venir sont le matin ou le soir. Le vendredi, prévoyez votre visite en soirée."
+# @fr-apply:end page
 slug_ar: "سوق-القيصرية"
 slug_en: "qaisariyah"
 category: market
@@ -54,8 +61,8 @@ area_en: "Hofuf, Al-Rifaa district"
 bestTime: "الصباح أو المساء، فالمتاجر تغلق ظهراً."
 bestTime_en: "The morning or the evening, as the shops close at midday."
 practical:
-  - { label: "المواعيد", value: "السبت–الخميس 8–11:30 ص و4–11 م · الجمعة 4–11 م", label_en: "Hours", value_en: "Sat–Thu 8–11:30 am & 4–11 pm · Fri 4–11 pm", label_ru: "Часы работы", value_ru: "Сб–чт 8:00–11:30 и 16:00–23:00 · пт 16:00–23:00", label_zh: "开放时间", value_zh: "周六–周四 8:00–11:30、16:00–23:00 · 周五 16:00–23:00", label_de: "Öffnungszeiten", value_de: "Sa.–Do. 8:00–11:30 und 16:00–23:00 Uhr · Fr. 16:00–23:00 Uhr", label_ur: "اوقات", value_ur: "ہفتہ تا جمعرات صبح 8 بجے سے صبح 11:30 بجے تک اور شام 4 بجے سے رات 11 بجے تک · جمعہ شام 4 بجے سے رات 11 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Cumartesi–Perşembe 08.00–11.30 ve 16.00–23.00 · Cuma 16.00–23.00", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=13646273377499432341", verifiedAt: "2026-11-17", verified: true }
-  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_zh: "费用", value_zh: "免费", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
+  - { label: "المواعيد", value: "السبت–الخميس 8–11:30 ص و4–11 م · الجمعة 4–11 م", label_en: "Hours", value_en: "Sat–Thu 8–11:30 am & 4–11 pm · Fri 4–11 pm", label_ru: "Часы работы", value_ru: "Сб–чт 8:00–11:30 и 16:00–23:00 · пт 16:00–23:00", label_zh: "开放时间", value_zh: "周六–周四 8:00–11:30、16:00–23:00 · 周五 16:00–23:00", label_de: "Öffnungszeiten", value_de: "Sa.–Do. 8:00–11:30 und 16:00–23:00 Uhr · Fr. 16:00–23:00 Uhr", label_ur: "اوقات", value_ur: "ہفتہ تا جمعرات صبح 8 بجے سے صبح 11:30 بجے تک اور شام 4 بجے سے رات 11 بجے تک · جمعہ شام 4 بجے سے رات 11 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Cumartesi–Perşembe 08.00–11.30 ve 16.00–23.00 · Cuma 16.00–23.00", label_fr: "Horaires", value_fr: "Du samedi au jeudi, 8 h – 11 h 30 et 16 h – 23 h · vendredi, 16 h – 23 h", source: "قائمة المكان في خرائط قوقل", source_en: "Google Maps place listing", sourceUrl: "https://www.google.com/maps?cid=13646273377499432341", verifiedAt: "2026-11-17", verified: true }
+  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_zh: "费用", value_zh: "免费", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Entrée gratuite", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", verifiedAt: "2026-06-21", verified: true }
 hoursSpec:
   - { days: "Mo Tu We Th Sa Su", opens: "08:00", closes: "11:30" }
   - { days: "Mo Tu We Th Fr Sa Su", opens: "16:00", closes: "23:00" }
@@ -101,6 +108,8 @@ faq:
     a_ur: "ہفتہ تا جمعرات صبح 8 بجے سے صبح 11:30 بجے تک اور شام 4 بجے سے رات 11 بجے تک، اور جمعہ کو صرف شام 4 بجے سے رات 11 بجے تک۔"
     q_tr: "El-Kaysariye Çarşısı'nın ziyaret saatleri nedir?"
     a_tr: "Cumartesi–Perşembe günleri 08.00'den 11.30'a ve 16.00'dan 23.00'e kadar, Cuma günü ise yalnızca 16.00'dan 23.00'e kadar açıktır."
+    q_fr: "Quels sont les horaires du souk Al-Qaisariyah ?"
+    a_fr: "Du samedi au jeudi, de 8 h à 11 h 30 et de 16 h à 23 h ; le vendredi, de 16 h à 23 h seulement."
   - q: "هل دخول سوق القيصرية برسوم؟"
     a: "لا، الدخول مجاني."
     q_en: "Is there an entry fee at Qaisariyah Souq?"
@@ -115,6 +124,8 @@ faq:
     a_ur: "نہیں، داخلہ مفت ہے۔"
     q_tr: "El-Kaysariye Çarşısı'na giriş ücretli mi?"
     a_tr: "Hayır, giriş ücretsizdir."
+    q_fr: "L’entrée du souk Al-Qaisariyah est-elle payante ?"
+    a_fr: "Non, l’entrée est gratuite."
   - q: "ماذا أشتري من سوق القيصرية؟"
     a: "البشت الحساوي الشهير، والحرف المحلية من الخوص والفخار، والتمور بأصنافها، والقهوة والبهارات."
     q_en: "What can I buy at Qaisariyah Souq?"
@@ -129,6 +140,8 @@ faq:
     a_ur: "مشہور حساوی چوغہ، کھجور کے پتوں سے بنی مقامی دستکاریاں، مٹی کے برتن، ہر قسم کی کھجوریں، قہوہ اور مسالے۔"
     q_tr: "El-Kaysariye Çarşısı'ndan neler satın alabilirim?"
     a_tr: "Ünlü El-Ahsa bişti, hurma yaprağı ve çömlek işi yerel zanaatlar, her çeşit hurma, kahve ve baharat."
+    q_fr: "Qu’acheter au souk Al-Qaisariyah ?"
+    a_fr: "Le célèbre bisht Hasawi, l’artisanat local de vannerie en feuilles de palmier et de poterie, des dattes de différentes variétés, du café et des épices."
   - q: "ما أفضل وقت لزيارة سوق القيصرية؟"
     a: "الصباح أو المساء، فالمتاجر تغلق ظهراً."
     q_en: "What is the best time to visit Qaisariyah Souq?"
@@ -143,6 +156,8 @@ faq:
     a_ur: "صبح یا شام، کیونکہ دوپہر کو دکانیں بند ہو جاتی ہیں۔"
     q_tr: "El-Kaysariye Çarşısı'nı ziyaret etmek için en iyi zaman nedir?"
     a_tr: "Sabah ya da akşam; dükkânlar öğle vakti kapanır."
+    q_fr: "Quel est le meilleur moment pour visiter le souk Al-Qaisariyah ?"
+    a_fr: "Le matin ou le soir, car les boutiques ferment en milieu de journée. Le vendredi, prévoyez votre visite en soirée."
   - q: "كم عمر سوق القيصرية؟"
     a: "يعود لأكثر من قرنين، وهو من أقدم أسواق الخليج وأعرقها."
     q_en: "How old is Qaisariyah Souq?"
@@ -157,6 +172,8 @@ faq:
     a_ur: "اس کی تاریخ دو صدیوں سے زیادہ پرانی ہے، اور یہ خلیج عرب کے خطے کے قدیم ترین اور مشہور ترین بازاروں میں سے ایک ہے۔"
     q_tr: "El-Kaysariye Çarşısı kaç yıllıktır?"
     a_tr: "Çarşının geçmişi iki yüzyıldan fazla geriye uzanır; çarşı, Arap Körfezi bölgesinin en eski ve en köklü çarşıları arasındadır."
+    q_fr: "Quel âge a le souk Al-Qaisariyah ?"
+    a_fr: "Il remonte à plus de deux siècles et compte parmi les plus anciens et les plus prestigieux souks de la région du golfe Arabique."
 ---
 
 منذ أكثر من قرنين وسوق القيصرية قائم في الهفوف، من أقدم أسواق الخليج وأعرقها. طرازه المعماري فريد، ومتاجره

@@ -39,6 +39,13 @@ bestTime_tr: "Sabahın erken saatleri ya da öğleden sonranın geç saatlerinde
 title_fr: "Plage d’Al-Uqair"
 summary_fr: "Une plage aux eaux peu profondes et limpides et au sable blanc, l’un des plus anciens lieux de villégiature estivale au bord du golfe Arabique."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Côte d’Al-Uqair, est d’Al-Ahsa"
+bestTime_fr: "Tôt le matin, ou à partir de la fin d’après-midi, en évitant les heures les plus chaudes."
+answer_fr: "La plage historique d’Al-Uqair, sur le golfe Arabique à l’est d’Al-Ahsa, aux eaux calmes et peu profondes, au sable blanc et aux dunes, est l’un des plus anciens lieux de villégiature estivale du golfe Arabique. Adaptée aux familles, elle jouxte le port historique d’Al-Uqair."
+description_fr: "La plage historique d’Al-Uqair, sur le golfe Arabique à l’est d’Al-Ahsa, aux eaux calmes et peu profondes, au sable blanc et aux dunes."
+body_fr: "Des eaux calmes et peu profondes, du sable blanc et des dunes : ainsi s’étend, sur la côte du golfe Arabique, la plage historique d’Al-Uqair. L’un des plus anciens lieux de villégiature estivale du golfe Arabique, elle jouxte le port historique d’Al-Uqair, qui fut la porte maritime d’Al-Ahsa.\n\nLa plage est adaptée aux familles et aux amateurs de photographie, et se trouve à proximité d’ombrières et d’équipements destinés aux visiteurs."
+# @fr-apply:end page
 slug_ar: "شاطئ-العقير"
 slug_en: "uqair-beach"
 category: nature
@@ -77,7 +84,7 @@ gallery:
 # الرسمي عن الخدمة؛ والصيغة مقصورة على ما أعلنه: موقعٌ مخصّص بمواقف ونقاط
 # تزويد بالمياه وتصريف وحجز إلكتروني — بلا أعداد ولا رسوم ولا مواعيد.
 practical:
-  - { label: "عربات الكرفان", value: "للشاطئ موقعٌ مخصّص لعربات الكرفان أنشأته أمانة الأحساء، فيه مواقف ونقاط تزويد بالمياه وتصريف، ويُحجز إلكترونياً", label_en: "Caravans", value_en: "The beach has a dedicated caravan site set up by Al-Ahsa Municipality, with bays, fresh-water and waste-disposal points, booked online", label_ru: "Дома на колёсах", value_ru: "Муниципалитет Аль-Ахсы устроил на пляже площадку для домов на колёсах — места для стоянки, точки заправки водой и точки слива, бронирование онлайн", label_zh: "房车", value_zh: "海滩设有一处专用房车营地，由哈萨市政局设立，配有营位、供水点和排污点，可在线预订", label_de: "Caravans", value_de: "Der Strand hat einen eigenen Caravanstellplatz mit Stellflächen, Frischwasser- und Entsorgungsstationen, den die Kommunalverwaltung von Al-Ahsa eingerichtet hat; der Platz lässt sich online buchen", source_zh: "哈萨县关于房车营地服务的官方公告", source_de: "Offizielle Bekanntmachung des Gouvernorats al-Ahsa zum Serviceangebot des Caravanstellplatzes", verified: true, label_ur: "گھر نما گاڑیاں", value_ur: "اس ساحل پر گھر نما گاڑیوں کے لیے ایک مخصوص جگہ ہے جو الاحساء کی بلدیہ نے بنائی ہے۔ یہاں گاڑی کھڑی کرنے کی جگہیں، صاف پانی بھرنے اور گندے پانی کی نکاسی کے مقامات ہیں، اور جگہ آن لائن محفوظ کرائی جاتی ہے", label_tr: "Karavanlar", value_tr: "Plajda, El-Ahsa Belediyesinin kurduğu, karavanlara ayrılmış bir alan vardır; alanda park yerleri ile tatlı su ve atık boşaltma noktaları bulunur; rezervasyon çevrim içi yapılır", source: "إعلان محافظة الأحساء الرسمي عن خدمة موقع الكرفانات", source_en: "Al-Ahsa Governorate's official announcement of the caravan-site service", source_ru: "Официальное сообщение мухафазы Аль-Ахса о площадке для домов на колёсах", verifiedAt: "2026-09-01" }
+  - { label: "عربات الكرفان", value: "للشاطئ موقعٌ مخصّص لعربات الكرفان أنشأته أمانة الأحساء، فيه مواقف ونقاط تزويد بالمياه وتصريف، ويُحجز إلكترونياً", label_en: "Caravans", value_en: "The beach has a dedicated caravan site set up by Al-Ahsa Municipality, with bays, fresh-water and waste-disposal points, booked online", label_ru: "Дома на колёсах", value_ru: "Муниципалитет Аль-Ахсы устроил на пляже площадку для домов на колёсах — места для стоянки, точки заправки водой и точки слива, бронирование онлайн", label_zh: "房车", value_zh: "海滩设有一处专用房车营地，由哈萨市政局设立，配有营位、供水点和排污点，可在线预订", label_de: "Caravans", value_de: "Der Strand hat einen eigenen Caravanstellplatz mit Stellflächen, Frischwasser- und Entsorgungsstationen, den die Kommunalverwaltung von Al-Ahsa eingerichtet hat; der Platz lässt sich online buchen", label_fr: "Caravanes", value_fr: "La plage dispose d’une aire réservée aux caravanes, aménagée par la municipalité d’Al-Ahsa, avec des emplacements et des points d’approvisionnement en eau et de vidange ; réservation en ligne", source_zh: "哈萨县关于房车营地服务的官方公告", source_de: "Offizielle Bekanntmachung des Gouvernorats al-Ahsa zum Serviceangebot des Caravanstellplatzes", verified: true, label_ur: "گھر نما گاڑیاں", value_ur: "اس ساحل پر گھر نما گاڑیوں کے لیے ایک مخصوص جگہ ہے جو الاحساء کی بلدیہ نے بنائی ہے۔ یہاں گاڑی کھڑی کرنے کی جگہیں، صاف پانی بھرنے اور گندے پانی کی نکاسی کے مقامات ہیں، اور جگہ آن لائن محفوظ کرائی جاتی ہے", label_tr: "Karavanlar", value_tr: "Plajda, El-Ahsa Belediyesinin kurduğu, karavanlara ayrılmış bir alan vardır; alanda park yerleri ile tatlı su ve atık boşaltma noktaları bulunur; rezervasyon çevrim içi yapılır", source: "إعلان محافظة الأحساء الرسمي عن خدمة موقع الكرفانات", source_en: "Al-Ahsa Governorate's official announcement of the caravan-site service", source_ru: "Официальное сообщение мухафазы Аль-Ахса о площадке для домов на колёсах", verifiedAt: "2026-09-01" }
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 92/100 (2026-09-05، الدفعة 17 — السجل في zh-translation/memory/scores.csv).
 # أسئلة الروسية: معتمدة من خط ru-translation-pipeline بدرجة 91/100 (2026-09-07، الدفعة ru-attr-6 — السجل في ru-translation/memory/scores.csv).
 # أسئلة الأوردو: معتمدة من خط ur-translation-pipeline بدرجة 91/100 (2026-10-15، الدفعة b16 — السجل في ur-translation/memory/scores.csv).
@@ -97,6 +104,8 @@ faq:
     a_ur: "جی ہاں۔ اس ساحل پر گھر نما گاڑیوں کے لیے ایک مخصوص جگہ ہے جو الاحساء کی بلدیہ نے بنائی ہے۔ یہاں گاڑی کھڑی کرنے کی جگہیں، صاف پانی بھرنے اور گندے پانی کی نکاسی کے مقامات ہیں، اور جگہ آن لائن محفوظ کرائی جاتی ہے۔"
     q_tr: "Ukayr Plajı'nda karavanda konaklayabilir miyim?"
     a_tr: "Evet. Plajda, El-Ahsa Belediyesinin kurduğu, karavanlara ayrılmış bir alan vardır; alanda park yerleri ile tatlı su ve atık boşaltma noktaları bulunur; rezervasyon çevrim içi yapılır."
+    q_fr: "Peut-on passer la nuit en caravane à la plage d’Al-Uqair ?"
+    a_fr: "Oui, la plage dispose d’une aire réservée aux caravanes, aménagée par la municipalité d’Al-Ahsa, avec des emplacements et des points d’approvisionnement en eau et de vidange ; elle se réserve en ligne."
   - q: "ما أفضل وقت لزيارة شاطئ العقير؟"
     a: "الصباح الباكر أو العصر وما بعده، بعيداً عن ذروة الحرّ."
     q_en: "What is the best time to visit Al-Uqair Beach?"
@@ -111,6 +120,8 @@ faq:
     a_ur: "صبح سویرے، یا سہ پہر ڈھلنے کے بعد، جب گرمی اپنے عروج پر نہ ہو۔"
     q_tr: "Ukayr Plajı'nı ziyaret etmek için en iyi zaman nedir?"
     a_tr: "Sabahın erken saatleri ya da öğleden sonranın geç saatlerinden itibaren; günün en sıcak saatlerinden uzak."
+    q_fr: "Quel est le meilleur moment pour visiter la plage d’Al-Uqair ?"
+    a_fr: "Tôt le matin, ou à partir de la fin d’après-midi, en évitant les heures les plus chaudes."
   - q: "هل شاطئ العقير مناسب للعائلات؟"
     a: "نعم، الشاطئ مناسب للعائلات وهواة التصوير، ويجاور مظلّات ومرافق مخصّصة للزوّار."
     q_en: "Is Al-Uqair Beach suitable for families?"
@@ -125,6 +136,8 @@ faq:
     a_ur: "جی ہاں۔ یہ ساحل خاندان کے ساتھ آنے والوں اور تصویر کشی کے شوقین لوگوں کے لیے موزوں ہے، اور اس کے برابر میں سیاحوں کے لیے مخصوص سائبان اور سہولتیں ہیں۔"
     q_tr: "Ukayr Plajı ailelere uygun mu?"
     a_tr: "Evet. Plaj, ailelere ve fotoğraf meraklılarına uygundur; ziyaretçilere ayrılmış gölgeliklere ve tesislere bitişiktir."
+    q_fr: "La plage d’Al-Uqair est-elle adaptée aux familles ?"
+    a_fr: "Oui, la plage est adaptée aux familles et aux amateurs de photographie, et se trouve à proximité d’ombrières et d’équipements destinés aux visiteurs."
   - q: "أين يقع شاطئ العقير؟"
     a: "على ساحل العقير في شرق الأحساء، بجوار ميناء العقير التاريخي."
     q_en: "Where is Al-Uqair Beach?"
@@ -139,6 +152,8 @@ faq:
     a_ur: "الاحساء کے مشرقی حصے میں العقیر کے ساحل پر، العقیر کی تاریخی بندرگاہ کے پہلو میں۔"
     q_tr: "Ukayr Plajı nerede?"
     a_tr: "El-Ahsa'nın doğusundaki Ukayr kıyısında, tarihî Ukayr Limanı'nın yanında."
+    q_fr: "Où se trouve la plage d’Al-Uqair ?"
+    a_fr: "Sur la côte d’Al-Uqair, à l’est d’Al-Ahsa, à côté du port historique d’Al-Uqair."
 ---
 
 مياهٌ هادئة ضحلة ورمالٌ بيضاء وكثبان: هكذا يمتدّ شاطئ العقير التاريخي على ساحل

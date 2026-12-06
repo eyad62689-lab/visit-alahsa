@@ -15,23 +15,31 @@ import { breadcrumb } from '../../lib/schema';
 import { loadLive, hoursFor, hoursData, fetchedLabel } from '../../lib/places-live';
 import { MARKETS, PAGE, mapsUrl, type MarketsLang } from '../../data/farmers-markets';
 import { arCount, arNumWord, enCount, AR_NOUNS } from '../../lib/ar-count';
+import { frCount } from '../../lib/fr-count';
+import { FR_NOUNS } from '../../data/fr-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: MarketsLang = lang === 'ar' ? 'ar' : 'en';
+const L: MarketsLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
 const t = useTranslations(lang);
 const C = PAGE[L];
 const selfPath = MARKETS_ALT[L];
 const fetched = fetchedLabel(lang);
-const openTxt = ar ? 'مفتوح الآن' : 'Open now';
-const shutTxt = ar ? 'مغلق الآن' : 'Closed now';
+// @fr-apply:begin FarmersMarketsView-fr
+const FR_OPEN = "Ouvert maintenant";
+const FR_SHUT = "Fermé maintenant";
+// @fr-apply:end FarmersMarketsView-fr
+const openTxt = ar ? 'مفتوح الآن' : L === 'fr' ? FR_OPEN : 'Open now';
+const shutTxt = ar ? 'مغلق الآن' : L === 'fr' ? FR_SHUT : 'Closed now';
 
 // The opening answer counts the markets and their towns from the data (the H1 stays the menu label).
 const nHofuf = MARKETS.filter((m) => m.area.ar.includes('الهفوف')).length;
 const nMubarraz = MARKETS.filter((m) => m.area.ar.includes('المبرز')).length;
 const heroLead = ar
   ? `ثبت قيام ${arCount(MARKETS.length, AR_NOUNS.market)} في الأحساء، ${arNumWord(nHofuf, 'm')} منها في الهفوف و${arNumWord(nMubarraz, 'm')} في المبرز: أسواق للمزارعين وأخرى يومية وشعبية، بمواقعها في خرائط قوقل.`
+  : L === 'fr'
+    ? `Al-Ahsa compte ${frCount(MARKETS.length, FR_NOUNS.market)} dont l’activité est confirmée, ${nHofuf} à Al-Hofuf et ${nMubarraz} à Al-Mubarraz : des marchés de producteurs et d’autres, quotidiens et populaires, avec leur emplacement sur Google Maps.`
   : `${enCount(MARKETS.length, 'market')} in Al-Ahsa ${MARKETS.length === 1 ? 'is' : 'are'} confirmed as running, ${nHofuf} in Hofuf and ${nMubarraz} in Al-Mubarraz: growers’ markets for the oasis harvest and the daily and popular souqs locals shop at, each with its Google Maps location.`;
 
 const cards = MARKETS.map((m) => {
@@ -47,7 +55,7 @@ const cards = MARKETS.map((m) => {
 // لا يُصدَّر التقييم ولا عدد المراجعات في JSON-LD (الحارس C10).
 const jsonLd = [
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : L === 'fr' ? '/fr/' : '/en/' },
     { name: t('nav.markets'), path: selfPath },
   ]),
   { '@context': 'https://schema.org', '@type': 'ItemList', name: t('nav.markets'), itemListElement:

@@ -34,6 +34,11 @@ area_tr: "El-Uyun'un batısı — El-Ahsa'nın kuzeyi"
 title_fr: "Montagne Al-Thulaim"
 summary_fr: "Le premier site d’Al-Ahsa que l’on rencontre en arrivant par le nord, à l’ouest de la ville d’Al-Oyoun."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "À l’ouest de la ville d’Al-Oyoun, au nord d’Al-Ahsa"
+description_fr: "Le premier site d’Al-Ahsa que l’on rencontre en arrivant par le nord. C’est une destination facile pour les sorties dans le désert et la marche."
+body_fr: "À l’entrée nord d’Al-Ahsa, à environ un kilomètre à l’ouest de la ville d’Al-Oyoun, se dresse la montagne Al-Thulaim, premier site que l’on rencontre en arrivant dans l’oasis par le nord. Cette formation rocheuse isolée fait partie des collines sédimentaires désertiques disséminées en bordure de l’oasis. C’est une destination facile pour les sorties dans le désert et la marche, grâce à sa situation près d’Al-Oyoun et de la route nord de l’oasis ; des habitants ont proposé de l’aménager en porte d’entrée touristique nord d’Al-Ahsa, mais ces propositions en restent au stade des idées."
+# @fr-apply:end page
 slug_ar: "جبل-الثليم"
 slug_en: "thulaim"
 category: nature
@@ -56,9 +61,9 @@ featured: false
 order: 37
 openSite: true
 practical:
-  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
-  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد والدخول", value: "موقع عام مفتوح، بلا رسوم دخول", label_en: "Hours & entry", value_en: "Open public site — no entry fee", label_ru: "Часы работы и вход", value_ru: "Открытая общедоступная территория — вход свободный", label_de: "Öffnungszeiten und Eintritt", value_de: "Frei zugängliches Gelände – kein Eintrittsgeld", label_zh: "开放时间与门票", value_zh: "开放的公共区域，免收门票", label_ur: "اوقات اور داخلہ", value_ur: "کھلا عوامی مقام، داخلے کی کوئی فیس نہیں", label_tr: "Ziyaret saatleri ve giriş", value_tr: "Herkese açık alan — giriş ücretsiz", label_fr: "Horaires et entrée", value_fr: "Site public ouvert, sans droit d’entrée", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", source_zh: "本站编辑团队确认", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "مفتوح على مدار الساعة (24 ساعة)", label_en: "Hours", value_en: "Open 24 hours", label_zh: "开放时间", value_zh: "24 小时开放", label_de: "Öffnungszeiten", value_de: "24 Stunden geöffnet", label_ur: "اوقات", value_ur: "24 گھنٹے کھلا رہتا ہے", label_tr: "Ziyaret saatleri", value_tr: "24 saat açık", label_fr: "Horaires", value_fr: "Ouvert en permanence (24 h/24)", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "مجاني", label_en: "Fees", value_en: "Free entry", label_zh: "门票", value_zh: "免费入场", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Gratuit", source: "تحقق مباشر من أمانة الأحساء", source_en: "Verified directly with Al-Ahsa Municipality", sourceUrl: "https://alhasa.gov.sa", verifiedAt: "2026-09-08", verified: true }
 fee: { free: true }
 location: { lat: 25.60932, lng: 49.531818 }
 mapUrl: "https://maps.app.goo.gl/MUgsdWiBE6LNA5mY7"

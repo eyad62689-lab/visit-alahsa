@@ -13,7 +13,7 @@ import PageHero from '../PageHero.astro';
 import Photo from '../Photo.astro';
 import DataTable from '../DataTable.astro';
 import { fruitsTable } from '../../lib/tables';
-import { FRUIT_GROUPS_AR, FRUIT_GROUPS_EN, FRUIT_GROUPS_ZH, FRUIT_GROUPS_DE, FRUIT_GROUPS_RU, FRUIT_GROUPS_UR, FRUIT_GROUPS_TR } from '../../data/fruits';
+import { FRUIT_GROUPS_AR, FRUIT_GROUPS_EN, FRUIT_GROUPS_ZH, FRUIT_GROUPS_DE, FRUIT_GROUPS_RU, FRUIT_GROUPS_UR, FRUIT_GROUPS_TR, FRUIT_GROUPS_FR } from '../../data/fruits';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
 import { OASIS_FACTS } from '../../data/oasis-facts';
@@ -22,6 +22,8 @@ import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS } from '../../data/ru-nouns';
 import { deNum } from '../../lib/de-count';
 import { DE_HUB_NOUNS } from '../../data/de-nouns';
+import { frCount } from '../../lib/fr-count';
+import { FR_NOUNS } from '../../data/fr-nouns';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -43,7 +45,16 @@ const RU_HEADS = { fruit: 'Плод', season: 'Сезон', group: 'Группа
 const UR_HEADS = { fruit: 'پھل', season: 'موسم', group: 'زمرہ' };
 // رؤوس جدول المواسم التركية — من خط tr-translation-pipeline (دفعة tr-leisure-fruits-1)
 const TR_HEADS = { fruit: 'Meyve', season: 'Mevsim', group: 'Grup' };
-const fruitHeads = ar ? { fruit: 'الثمرة', season: 'الموسم', group: 'المجموعة' } : de ? DE_HEADS : ru ? RU_HEADS : ur ? UR_HEADS : tr ? TR_HEADS : { fruit: 'Fruit', season: 'Season', group: 'Group' };
+// @fr-apply:begin FruitsView-consts
+const FR_HEADS = {
+  "fruit": "Fruit",
+  "season": "Saison",
+  "group": "Groupe"
+};
+const FR_SEO_CORE = "Fruits de saison d’Al-Ahsa : dattes, lomi, melon et figues";
+const FR_DESCRIPTION = "Fruits de l’oasis d’Al-Ahsa saison par saison : dattes et routab, lomi d’Al-Ahsa, melon jaune, figues, kanar et autres, d’après des sources officielles.";
+// @fr-apply:end FruitsView-consts
+const fruitHeads = ar ? { fruit: 'الثمرة', season: 'الموسم', group: 'المجموعة' } : de ? DE_HEADS : ru ? RU_HEADS : ur ? UR_HEADS : tr ? TR_HEADS : lang === 'fr' ? FR_HEADS : { fruit: 'Fruit', season: 'Season', group: 'Group' };
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة fruits 2026-09-02، الحاكم 94/100)
 const ZH = {
@@ -289,10 +300,43 @@ const C = localize(lang, {
   ru: RU,
   ur: UR,
   tr: TR,
+  // @fr-apply:begin FruitsView-C
+  fr: {
+    heroEyebrow: "Richesses de l’oasis",
+    title: "Fruits de saison d’Al-Ahsa",
+    heroSum: `L’oasis d’Al-Ahsa compte plus de ${OASIS_FACTS.palms.short.fr} de palmiers. Cette page présente ${frCount(nFruits, FR_NOUNS.fruit)} saison par saison, des dattes fraîches (routab) de l’été jusqu’au kanar (fruit du jujubier) de l’hiver et au lomi de l’oasis (citron vert d’Al-Ahsa).`,
+    stats: [
+      { n: OASIS_FACTS.palms.short.fr, l: "palmiers dans l’oasis" },
+      { n: OASIS_FACTS.fruitTrees.short.fr, l: "arbres fruitiers aux côtés des palmiers" },
+    ],
+    statsSrc: OASIS_FACTS.fruitsStatsSrc.fr,
+    frEyebrow: "Parcours des fruits",
+    frH: "Un fruit pour chaque saison",
+    frLead: "Choisissez la saison de votre visite pour afficher ses fruits :",
+    chipsAria: "Filtrer les fruits par saison",
+    chips: [
+      { f: 'all', l: "Toutes les saisons" },
+      { f: 'winter', l: "Hiver" },
+      { f: 'spring', l: "Printemps" },
+      { f: 'summer', l: "Été" },
+      { f: 'autumn', l: "Automne" },
+    ],
+    pending: "En attente de confirmation",
+    rare: "Presque disparue",
+    more: "Lire la présentation",
+    less: "Masquer la présentation",
+    emptyMsg: "Aucun fruit n’est encore enregistré pour cette saison.",
+    countPrefix: "Fruits affichés : ",
+    methodH: "À propos de l’exactitude des informations",
+    methodP1: "Cette page s’appuie sur des sources officielles et agricoles fiables, et nous avons veillé à vérifier chaque information avant de la publier.",
+    methodP2: "Les dates de maturité varient légèrement d’une saison à l’autre selon les conditions météorologiques.",
+    groups: FRUIT_GROUPS_FR,
+  },
+  // @fr-apply:end FruitsView-C
 });
 
 // عنوان التبويب العربي والإنجليزي أطول من H1 (أسماء الثمار المعروضة في الصفحة نفسها)؛ اللغات الأخرى: العنوان نفسه.
-const seoCore = ar ? 'ثمار الأحساء الموسمية: التمور واللومي والبطيخ والتين' : lang === 'en' ? 'Seasonal Fruits of Al-Ahsa: Dates, Lime, Melon and Figs' : C.title;
+const seoCore = ar ? 'ثمار الأحساء الموسمية: التمور واللومي والبطيخ والتين' : lang === 'en' ? 'Seasonal Fruits of Al-Ahsa: Dates, Lime, Melon and Figs' : lang === 'fr' ? FR_SEO_CORE : C.title;
 const pageTitle = `${seoCore} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? 'جولة على ثمار واحة الأحساء بمواسمها: التمور والرطب، اللومي الأحسائي، البطيخ الأصفر، التين، الكنار وغيرها، بمعلومات موثقة من مصادر رسمية.'
@@ -302,13 +346,13 @@ const description = ar
       ? 'Die Früchte der Al-Ahsa-Oase Saison für Saison: Datteln und Rutab, Hasawi-Limette, gelbe Melone, Feigen, Kanar und mehr – nach offiziellen Quellen geprüft.'
     : ru
       ? 'Плоды оазиса Аль-Ахса по сезонам: финики и рутаб, лайм Аль-Ахсы, жёлтая дыня, инжир, канар и другие — с проверенными сведениями из официальных источников.'
-      : ur ? 'الاحساء کے نخلستان کے پھلوں کا موسم بہ موسم تعارف: کھجوریں اور رطب، الاحساء کے لیموں، پیلا خربوزہ، انجیر، کنار اور دوسرے پھل، سرکاری ذرائع سے تصدیق شدہ معلومات کے ساتھ۔' : tr ? 'El-Ahsa Vahası meyveleri mevsim mevsim: hurma ve rutab, misket limonu, sarı kavun, incir, sidr meyvesi (kanar) ve dahası. Resmî kaynaklarla doğrulanmıştır.' : 'A season-by-season tour of Al-Ahsa Oasis fruits: dates and rutab, Hasawi lime, yellow melon, figs, kanar and more — verified from official sources.';
+      : ur ? 'الاحساء کے نخلستان کے پھلوں کا موسم بہ موسم تعارف: کھجوریں اور رطب، الاحساء کے لیموں، پیلا خربوزہ، انجیر، کنار اور دوسرے پھل، سرکاری ذرائع سے تصدیق شدہ معلومات کے ساتھ۔' : tr ? 'El-Ahsa Vahası meyveleri mevsim mevsim: hurma ve rutab, misket limonu, sarı kavun, incir, sidr meyvesi (kanar) ve dahası. Resmî kaynaklarla doğrulanmıştır.' : lang === 'fr' ? FR_DESCRIPTION : 'A season-by-season tour of Al-Ahsa Oasis fruits: dates and rutab, Hasawi lime, yellow melon, figs, kanar and more — verified from official sources.';
 
 const siteUrl = 'https://visit-alahsa.com';
-const selfPath = ar ? '/ثمار/' : zh ? '/zh/fruits/' : de ? '/de/fruits/' : ru ? '/ru/fruits/' : ur ? '/ur/fruits/' : lang === 'tr' ? '/tr/fruits/' : '/en/fruits/';
+const selfPath = ar ? '/ثمار/' : zh ? '/zh/fruits/' : de ? '/de/fruits/' : ru ? '/ru/fruits/' : ur ? '/ur/fruits/' : lang === 'tr' ? '/tr/fruits/' : lang === 'fr' ? '/fr/fruits/' : '/en/fruits/';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : lang === 'tr' ? '/tr/' : '/en/', siteUrl).href },
+    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : lang === 'tr' ? '/tr/' : lang === 'fr' ? '/fr/' : '/en/', siteUrl).href },
     { '@type': 'ListItem', position: 2, name: C.title, item: new URL(selfPath, siteUrl).href },
   ] },
   // الثمار كما تُعرض في البطاقات: الاسم بلغة الصفحة، بلا url لأن البطاقة لا صفحة لها ولا مرساة

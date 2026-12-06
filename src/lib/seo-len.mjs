@@ -23,3 +23,7 @@ export const ANSWER_WORDS_RU = { min: 35, max: 45 };
  *  35–45 as ar/en/ru. Words = whitespace-separated tokens (a hyphenated or closed compound is one word,
  *  as in English); no lower bound is relaxed for German. */
 export const ANSWER_WORDS_DE = { min: 35, max: 45 };
+
+/** Word bounds of the French answer paragraph (answer_fr), read by the content schema and C24: the same
+ *  35–45 as ar/en/ru/de. Words = whitespace-separated tokens (U+00A0 counts as whitespace). */
+export const ANSWER_WORDS_FR = { min: 35, max: 45 };

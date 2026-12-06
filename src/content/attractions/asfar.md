@@ -39,6 +39,13 @@ bestTime_tr: "Gün batımında; su parıldar ve kuş sürüleri geri döner."
 title_fr: "Lac Al-Asfar"
 summary_fr: "L’une des plus grandes étendues d’eau de la région du golfe Arabique, qui attire oiseaux migrateurs et amoureux de la nature."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Au nord-est de la palmeraie de l’oasis"
+bestTime_fr: "Au coucher du soleil, quand la surface de l’eau s’illumine et que les volées d’oiseaux reviennent."
+answer_fr: "Le lac Al-Asfar, au nord-est de l’oasis d’Al-Ahsa, est l’une des plus grandes étendues d’eau de la région du golfe Arabique et l’un des douze éléments constitutifs du site UNESCO. Halte migratoire en plein désert, il est plus beau au couchant. Site naturel public gratuit."
+description_fr: "Le lac Al-Asfar, au nord-est de l’oasis d’Al-Ahsa, est l’une des plus grandes étendues d’eau de la région du golfe Arabique. Halte migratoire en plein désert."
+body_fr: "Le lac Al-Asfar est l’un des douze éléments constitutifs du site de l’oasis d’Al-Ahsa inscrit sur la Liste du patrimoine mondial de l’UNESCO, et une étendue d’eau rare en plein désert, devenue une destination pour qui recherche le calme et les vastes horizons. Le lac est une halte pour les oiseaux migrateurs, qui le traversent deux fois par an lors de leurs voyages entre le nord et le sud. Les oiseaux migrateurs y séjournent du début de l’hiver jusqu’en mai. En 2019, le ministère de l’Environnement, de l’Eau et de l’Agriculture a annoncé sa transformation en réserve naturelle.\n\nLe lac se trouve au nord-est de la palmeraie de l’oasis. C’est au coucher du soleil qu’il est le plus beau, quand la surface de l’eau se teinte d’une lumière dorée, moment préféré des photographes et des amateurs de nature."
+# @fr-apply:end page
 slug_ar: "بحيرة-الأصفر"
 slug_en: "asfar"
 category: nature
@@ -55,8 +62,8 @@ bestTime: "عند الغروب، حين يتوهّج سطح الماء وتعو�
 bestTime_en: "At sunset, when the water glows and the flocks of birds return."
 openSite: true
 practical:
-  - { label: "الرسوم", value: "بلا رسوم، موقع طبيعي عام", label_en: "Fees", value_en: "No fee — open natural site", label_ru: "Стоимость входа", value_ru: "Вход свободный — открытая природная территория", label_zh: "门票", value_zh: "免收门票，开放的公共自然景点", label_de: "Eintritt", value_de: "Kostenlos – frei zugängliches Naturgelände", label_ur: "فیس", value_ur: "کوئی فیس نہیں، کھلا قدرتی مقام", label_tr: "Ücretler", value_tr: "Ücretsiz — herkese açık doğal alan", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-03", verified: true }
-  - { label: "الوصول", value: "بسيارات الدفع الرباعي فقط", label_en: "Access", label_de: "Zufahrt", value_de: "Nur mit Allradfahrzeug", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", label_zh: "交通", value_zh: "只能乘坐四驱车前往", source_zh: "本站编辑团队确认", value_en: "Four-wheel-drive vehicles only", label_ru: "Подъезд к озеру", value_ru: "Только на полноприводных автомобилях", source_ru: "Подтверждено редакцией этого сайта", label_ur: "رسائی", value_ur: "صرف فور وہیل ڈرائیو گاڑی سے", label_tr: "Ulaşım", value_tr: "Yalnızca dört çekerli araçlarla", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-10-01", verified: true }
+  - { label: "الرسوم", value: "بلا رسوم، موقع طبيعي عام", label_en: "Fees", value_en: "No fee — open natural site", label_ru: "Стоимость входа", value_ru: "Вход свободный — открытая природная территория", label_zh: "门票", value_zh: "免收门票，开放的公共自然景点", label_de: "Eintritt", value_de: "Kostenlos – frei zugängliches Naturgelände", label_ur: "فیس", value_ur: "کوئی فیس نہیں، کھلا قدرتی مقام", label_tr: "Ücretler", value_tr: "Ücretsiz — herkese açık doğal alan", label_fr: "Tarifs", value_fr: "Sans droit d’entrée ; site naturel public", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-03", verified: true }
+  - { label: "الوصول", value: "بسيارات الدفع الرباعي فقط", label_en: "Access", label_de: "Zufahrt", value_de: "Nur mit Allradfahrzeug", label_fr: "Accès", value_fr: "En véhicule 4x4 uniquement", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", label_zh: "交通", value_zh: "只能乘坐四驱车前往", source_zh: "本站编辑团队确认", value_en: "Four-wheel-drive vehicles only", label_ru: "Подъезд к озеру", value_ru: "Только на полноприводных автомобилях", source_ru: "Подтверждено редакцией этого сайта", label_ur: "رسائی", value_ur: "صرف فور وہیل ڈرائیو گاڑی سے", label_tr: "Ulaşım", value_tr: "Yalnızca dört çekerli araçlarla", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-10-01", verified: true }
 fee: { free: true }
 answer: "بحيرة الأصفر شمال شرق نخيل واحة الأحساء من أكبر التجمعات المائية في منطقة الخليج العربي، وأحد المكوّنات الاثني عشر المدرجة ضمن موقع الواحة على قائمة اليونسكو للتراث العالمي. مسطّح مائي وسط الصحراء صار محطةً للطيور المهاجرة، وأجمل أوقاتها عند الغروب. موقع طبيعي عام بلا رسوم."
 answer_en: "Al-Asfar Lake, northeast of the oasis palm groves, is among the Arabian Gulf region's largest bodies of water and one of the twelve components of the Al-Ahsa Oasis UNESCO World Heritage site: a desert lake and stopover for migratory birds. Finest at sunset; no fee."
@@ -98,6 +105,8 @@ faq:
     a_ur: "نہیں۔ جھیل الاصفر ایک کھلا قدرتی مقام ہے جہاں کوئی فیس نہیں۔"
     q_tr: "El-Asfar Gölü'nü ziyaret etmek ücretli mi?"
     a_tr: "Hayır. El-Asfar Gölü herkese açık bir doğal alandır; giriş ücreti yoktur."
+    q_fr: "La visite du lac Al-Asfar est-elle payante ?"
+    a_fr: "Non, le lac Al-Asfar est un site naturel public, sans droit d’entrée."
   - q: "أين تقع بحيرة الأصفر؟"
     a: "شمال شرق نخيل واحة الأحساء؛ ولموقعها الدقيق استخدم زر «افتح في خرائط قوقل» في بطاقة معلومات الزيارة."
     q_en: "Where is Al-Asfar Lake?"
@@ -112,6 +121,8 @@ faq:
     a_ur: "الاحساء کے نخلستان کے کھجور کے باغات کے شمال مشرق میں۔ بالکل درست جگہ دیکھنے کے لیے “سیاحوں کے لیے معلومات” والے حصے میں “گوگل میپس پر دیکھیں” کا لنک کھولیں۔"
     q_tr: "El-Asfar Gölü nerede?"
     a_tr: "El-Ahsa Vahası'ndaki hurmalıkların kuzeydoğusunda; tam konum için ziyaret bilgileri kartındaki “Google Haritalar'da açın” düğmesini kullanın."
+    q_fr: "Où se trouve le lac Al-Asfar ?"
+    a_fr: "Au nord-est de la palmeraie de l’oasis d’Al-Ahsa ; pour sa localisation exacte, utilisez le bouton « Ouvrir dans Google Maps » de la fiche de visite."
   - q: "هل بحيرة الأصفر ضمن موقع اليونسكو؟"
     a: "نعم، هي أحد المكوّنات الاثني عشر المُدرجة ضمن موقع واحة الأحساء على قائمة اليونسكو للتراث العالمي."
     q_en: "Is Al-Asfar Lake part of the UNESCO site?"
@@ -126,6 +137,8 @@ faq:
     a_ur: "جی ہاں۔ الاحساء کا نخلستان یونیسکو کی عالمی ورثے کی فہرست میں درج ہے، اور یہ جھیل اس کے بارہ حصوں میں سے ایک ہے۔"
     q_tr: "El-Asfar Gölü, UNESCO alanının bir parçası mı?"
     a_tr: "Evet. El-Asfar Gölü, UNESCO Dünya Mirası Listesi'ne alınan El-Ahsa Vahası alanının on iki bileşeninden biridir."
+    q_fr: "Le lac Al-Asfar fait-il partie du site UNESCO ?"
+    a_fr: "Oui, c’est l’un des douze éléments constitutifs du site de l’oasis d’Al-Ahsa inscrit sur la Liste du patrimoine mondial de l’UNESCO."
   - q: "ما أفضل وقت لزيارة بحيرة الأصفر؟"
     a: "عند الغروب، حين يتوهّج سطح الماء وتعود أسراب الطيور."
     q_en: "What is the best time to visit Al-Asfar Lake?"
@@ -140,6 +153,8 @@ faq:
     a_ur: "غروب آفتاب کا وقت، جب پانی دمک اٹھتا ہے اور پرندوں کے جھنڈ لوٹ آتے ہیں۔"
     q_tr: "El-Asfar Gölü'nü ziyaret etmek için en iyi zaman nedir?"
     a_tr: "Gün batımında; su parıldar ve kuş sürüleri geri döner."
+    q_fr: "Quel est le meilleur moment pour visiter le lac Al-Asfar ?"
+    a_fr: "Au coucher du soleil, quand la surface de l’eau s’illumine et que les volées d’oiseaux reviennent."
 ---
 
 بحيرة الأصفر أحد **المكوّنات الاثني عشر** المُدرجة ضمن موقع واحة الأحساء

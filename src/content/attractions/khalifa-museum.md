@@ -34,6 +34,11 @@ area_tr: "Müberrez'in kuzeyi — Eş-Şube ile El-Kureyn arası"
 title_fr: "Musée du patrimoine Al-Khalifa"
 summary_fr: "Un musée privé aménagé comme un souk populaire sur le modèle du souk Al-Qaisariyah ; ses collections patrimoniales couvrent les métiers et la vie d’autrefois à Al-Ahsa."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Au nord d’Al-Mubarraz, entre Al-Shu’bah et Al-Qurain"
+description_fr: "Un musée privé aménagé comme un souk populaire sur le modèle du souk Al-Qaisariyah. Au nord d’Al-Mubarraz, entre les localités d’Al-Shu’bah et d’Al-Qurain."
+body_fr: "Au nord d’Al-Mubarraz, entre les localités d’Al-Shu’bah et d’Al-Qurain, se dresse le musée du patrimoine Al-Khalifa, l’un des principaux musées privés d’Al-Ahsa, agréé par la Commission des musées. Son fondateur, Hussain Ali Al-Khalifa, l’a d’abord installé dans le jardin de sa maison, dans le quartier Al-Shurufiyah à Al-Mubarraz, et a réuni ses collections pendant une vingtaine d’années, jusqu’à ce que le musée prenne sa forme actuelle : un souk populaire sur le modèle du souk Al-Qaisariyah, avec plus de vingt échoppes qui représentent les métiers et artisanats historiques. Ses collections se répartissent entre des espaces consacrés aux armes, aux dallahs (cafetières arabes), aux ustensiles de cuisine, aux outils agricoles, aux vêtements et bijoux féminins et au matériel scolaire ancien, des sections dédiées à la maison traditionnelle d’Al-Ahsa, au travail des champs, à la vie bédouine et aux marins, un espace consacré à l’époque d’Aramco, et un majlis (salon de réception) qui reproduit la diwaniya (salle de réunion) d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "متحف-الخليفة-التراثي"
 slug_en: "khalifa-museum"
 category: museum
@@ -57,7 +62,7 @@ featured: false
 order: 53
 district: mubarraz
 practical:
-  - { label: "المواعيد", value: "يومياً: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily 4:00–9:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–21:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–21:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "يومياً: 4:00 م - 9:30 م", label_en: "Hours", value_en: "Daily 4:00–9:30 pm", label_zh: "开放时间", value_zh: "每日 16:00–21:30", label_de: "Öffnungszeiten", value_de: "Täglich 16:00–21:30 Uhr", label_ur: "اوقات", value_ur: "روزانہ شام 4 بجے سے رات 9:30 بجے تک", label_tr: "Ziyaret saatleri", value_tr: "Her gün 16.00–21.30", label_fr: "Horaires", value_fr: "Tous les jours, 16 h – 21 h 30", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.4859689, lng: 49.6140298 }
 mapUrl: "https://www.google.com/maps?cid=9365823654325324539"
 ---

@@ -11,11 +11,11 @@ import type { Lang } from '../../i18n/ui';
 import { TOOLS_ALT } from '../../lib/routes';
 import { VISA_LANGS, visaHref } from '../../lib/visa-guide.mjs';
 import { SITE, breadcrumb } from '../../lib/schema';
-import { CITIES, CURRENCIES, PAGE, RUNTIME, TOOL_IDS, type ToolsLang } from '../../data/travel-tools';
+import { CITIES, CITIES_FR, CURRENCIES, PAGE, RUNTIME, TOOL_IDS, type ToolsLang } from '../../data/travel-tools';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: ToolsLang = lang === 'ar' ? 'ar' : 'en';
+const L: ToolsLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
 const t = useTranslations(lang);
 const C = PAGE[L];
@@ -25,7 +25,7 @@ const planHref = ar ? '/خطط/' : '/en/plan-your-trip/';
 const curName = new Intl.DisplayNames([L], { type: 'currency' });
 const currencies = CURRENCIES.map((c) => [c, `${curName.of(c) ?? c} · ${c}`] as const)
   .sort((a, b) => (a[0] === 'SAR' ? -1 : b[0] === 'SAR' ? 1 : a[1].localeCompare(b[1], L)));
-const cities = CITIES.map(([zone, a, e]) => [zone, ar ? a : e] as const).sort((a, b) => a[1].localeCompare(b[1], L));
+const cities = CITIES.map(([zone, a, e]) => [zone, ar ? a : L === 'fr' ? CITIES_FR[zone] : e] as const).sort((a, b) => a[1].localeCompare(b[1], L));
 const payload = JSON.stringify({ lang: L, R: RUNTIME[L], cities: Object.fromEntries(cities), ahsa: C.time.ahsa }).replace(/</g, '\\u003c');
 
 const jsonLd = [
@@ -38,7 +38,7 @@ const jsonLd = [
     inLanguage: L,
   },
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : L === 'fr' ? '/fr/' : '/en/' },
     { name: t('nav.plan'), path: planHref },
     { name: C.title, path: selfPath },
   ]),

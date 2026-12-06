@@ -34,6 +34,12 @@ area_tr: "Ukayr Limanı — El-Ahsa'nın doğusundaki Arap Körfezi kıyısı"
 title_fr: "Forteresse d’Al-Uqair"
 summary_fr: "Une forteresse historique qui garde le port et remonte à l’époque où Al-Uqair prospérait grâce au commerce."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Port d’Al-Uqair, côte du golfe Arabique, à l’est d’Al-Ahsa"
+answer_fr: "La forteresse d’Al-Uqair, à l’est d’Al-Ahsa, appartient au port historique d’Al-Uqair, premier port de l’est du royaume. Y subsistent forteresse, khan, bâtiment de l’émirat, douane et mosquée. Le protocole d’Al-Uqair y fut signé en 1341 de l’hégire (1922). Site en restauration, parties pouvant être fermées."
+description_fr: "La forteresse d’Al-Uqair, à l’est d’Al-Ahsa, appartient au port historique d’Al-Uqair. Y subsistent forteresse, khan, bâtiment de l’émirat, douane et mosquée."
+body_fr: "Sur la côte du golfe Arabique, à l’est d’Al-Ahsa, la forteresse d’Al-Uqair se dresse parmi les bâtiments du port historique d’Al-Uqair, premier port maritime de l’est du royaume et autrefois porte du Najd sur la mer, où les découvertes archéologiques attestent une activité commerciale remontant à des époques très reculées. Les bâtiments encore debout comprennent la forteresse, le khan (caravansérail), le bâtiment de l’émirat, la douane et la mosquée, et c’est sur le terrain du port qu’a été signé en 1341 de l’hégire (1922) le protocole d’Al-Uqair, qui délimitait des frontières. Le rôle du port a décliné après la création du port de Dammam, au milieu du XXe siècle, et ses bâtiments sont restés comme un vestige de cette époque. Ils ont été restaurés à la fin des années 1990. Le site fait l’objet de travaux de restauration, et certaines parties peuvent être fermées."
+# @fr-apply:end page
 slug_ar: "قلعة-العقير"
 slug_en: "uqair-castle"
 category: historic
@@ -61,8 +67,8 @@ description: "قلعة العقير شرقي الأحساء ضمن مباني م
 description_en: "Al-Uqair Castle stands among the buildings of Al-Uqair’s historic port in eastern Al-Ahsa. The castle, khan, emirate, customs house and mosque survive."
 description_de: "Die Al-Uqair-Festung steht im Gebäudekomplex des historischen Hafens Al-Uqair östlich von Al-Ahsa, des ersten Seehafens an der Ostküste Saudi-Arabiens."
 practical:
-  - { label: "المواعيد", value: "متاح للزيارة الخارجية", label_en: "Hours", value_en: "Open for exterior visits", label_zh: "开放时间", value_zh: "开放外部参观", label_de: "Öffnungszeiten", value_de: "Von außen zu besichtigen", label_ur: "اوقات", value_ur: "باہر سے دیکھا جا سکتا ہے", label_tr: "Ziyaret saatleri", value_tr: "Dışarıdan ziyarete açık", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "لا دخول إلى الداخل", label_en: "Fees", value_en: "No entry inside", label_zh: "门票", value_zh: "不可进入内部", label_de: "Eintritt", value_de: "Kein Zutritt ins Innere", label_ur: "فیس", value_ur: "اندر داخلہ نہیں", label_tr: "Ücretler", value_tr: "İçeri girilemiyor", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "متاح للزيارة الخارجية", label_en: "Hours", value_en: "Open for exterior visits", label_zh: "开放时间", value_zh: "开放外部参观", label_de: "Öffnungszeiten", value_de: "Von außen zu besichtigen", label_ur: "اوقات", value_ur: "باہر سے دیکھا جا سکتا ہے", label_tr: "Ziyaret saatleri", value_tr: "Dışarıdan ziyarete açık", label_fr: "Horaires", value_fr: "Visite possible de l’extérieur", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "لا دخول إلى الداخل", label_en: "Fees", value_en: "No entry inside", label_zh: "门票", value_zh: "不可进入内部", label_de: "Eintritt", value_de: "Kein Zutritt ins Innere", label_ur: "فیس", value_ur: "اندر داخلہ نہیں", label_tr: "Ücretler", value_tr: "İçeri girilemiyor", label_fr: "Tarifs", value_fr: "Pas d’accès à l’intérieur", source: "تحقق مباشر من هيئة التراث", source_en: "Verified directly with the Heritage Commission", sourceUrl: "https://heritage.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.644409, lng: 50.214729 }
 mapUrl: "https://maps.app.goo.gl/pQj9N6Dq75yekPTK8"
 ---

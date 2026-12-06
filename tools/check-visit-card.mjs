@@ -13,13 +13,15 @@
 //   ٤. حين يحمل المعلم operatorUrl تصير كلمة المشغّل رابطاً إليه (target=_blank rel=noopener)،
 //      ولا رابط داخل السطر في غيره.
 
-// fr joins LANGS with its first attraction page carrying title_fr: C13 requires the notice line in >0
-// pages of every language listed here, and the fr core builds no attraction page yet.
-export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'];
+// fr: its attraction pages are built behind body_fr (attractionPagesBy('body_fr')), so its page gate here is
+// body_fr, not title_fr (title_fr is on every card since phase 2).
+export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'];
+const PAGE_GATE = { zh: 'title_zh:', de: 'title_de:', ru: 'title_ru:', ur: 'title_ur:', tr: 'title_tr:', fr: 'body_fr:' };
 // لغاتٌ لم تمرّ دفعة واجهتها بخط ترجمتها بعد: الموقع ينشر فيها السطر بنصّه الإنجليزي (تراجع
 // useTranslations: اللغة ← en)، فالمتوقَّع فيها مفتاح قاموسها إن وُجد وإلا الإنجليزي. بقية
 // اللغات تبقى ملزمة بمفتاحَيها في قاموسها نفسه — غيابهما هناك إخفاق لا تراجع.
-export const EN_FALLBACK_LANGS = ['ur', 'tr', 'fr'];
+// fr left this list with its detail-page ui batch (det.hoursNotice and .op in its own block).
+export const EN_FALLBACK_LANGS = ['ur', 'tr'];
 // أدنى عدد لمعالم openSite (المفتوحة للعموم بلا رسوم أو على مدار الساعة)
 export const MIN_OPEN_SITES = 10;
 
@@ -33,7 +35,7 @@ export const ATTRIBUTION_PHRASES = [
 ];
 // تسميات «المصدر:» تُفحص داخل البطاقة وحدها: المتن العربي قد يُسند فقرةً إلى مرجعها (ويكيبيديا مثلاً)،
 // وذلك استشهادٌ في المتن لا سطر إسناد لبطاقة الزيارة.
-export const CARD_LABELS = ['المصدر:', 'Source:', '来源：', '来源:', 'Quelle:', 'Источник:'];
+export const CARD_LABELS = ['المصدر:', 'Source:', '来源：', '来源:', 'Quelle:', 'Источник:', 'Source\u00a0:', 'Source :'];
 
 const decodeEntities = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -79,7 +81,10 @@ export function noticeStrings(uiText) {
     const b = l.match(/^ {2}(ar|en|zh|de|ru|ur|tr|fr): \{$/);
     if (b) { cur = b[1]; out[cur] = {}; continue; }
     const m = cur && l.match(/^ {4}'(det\.hoursNotice(?:\.op)?)': '((?:[^'\\]|\\.)*)',$/);
-    if (m) out[cur][m[1]] = m[2].replace(/\\(.)/g, '$1');
+    if (m) { out[cur][m[1]] = m[2].replace(/\\(.)/g, '$1'); continue; }
+    // a value written by an apply script as a JSON string literal (double quotes)
+    const j = cur && l.match(/^ {4}'(det\.hoursNotice(?:\.op)?)': ("(?:[^"\\]|\\.)*"),$/);
+    if (j) out[cur][j[1]] = JSON.parse(j[2]);
   }
   for (const l of EN_FALLBACK_LANGS) out[l] = { ...out.en, ...out[l] };
   return out;
@@ -112,7 +117,7 @@ export function expectFromSource(raw) {
   return {
     slugAr: val('slug_ar'),
     slugEn: val('slug_en'),
-    langs: LANGS.filter((l) => l === 'ar' || l === 'en' || new RegExp(`^title_${l}:`, 'm').test(fm)),
+    langs: LANGS.filter((l) => l === 'ar' || l === 'en' || fm.split('\n').some((x) => x.startsWith(PAGE_GATE[l]))),
     shows,
     operatorUrl: val('operatorUrl'),
     openSite,
@@ -173,7 +178,8 @@ export function checkVisitCards(expects, pages, strings) {
         stats.notice[lang]++;
         const inner = notes[0][1];
         const expectedText = (s['det.hoursNotice'] ?? '').replace('{op}', s['det.hoursNotice.op'] ?? '');
-        const got = decodeEntities(stripTags(inner)).replace(/\s+/g, ' ').trim();
+        // ASCII whitespace only: a no-break space in the dictionary (fr typography) must survive on both sides
+        const got = decodeEntities(stripTags(inner)).replace(/[ \t\r\n\f]+/g, ' ').trim();
         if (got !== expectedText) notice.push(`${key}: نصّ السطر «${got}» لا يطابق القاموس «${expectedText}»`);
         const links = [...inner.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
         if (e.operatorUrl) {

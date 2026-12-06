@@ -34,6 +34,12 @@ area_tr: "Hüfuf — tarihî şehir merkezi"
 title_fr: "Souk des artisans"
 summary_fr: "Un souk au cœur du centre historique d’Al-Hofuf qui réunit les artisans, leurs boutiques et une académie de formation aux métiers artisanaux, sous la supervision de la municipalité d’Al-Ahsa."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Al-Hofuf, centre historique"
+answer_fr: "Le souk des artisans, au centre historique d’Al-Hofuf, a ouvert en mars 2020. Sur plus de 12 000 m², il réunit 112 boutiques et une académie des métiers. Ouvert de 7 h 30 à minuit (dès 7 h dimanche et lundi, 14 h 30 vendredi)."
+description_fr: "Le souk des artisans, au centre historique d’Al-Hofuf, a ouvert en mars 2020. Ouvert de 7 h 30 à minuit (dès 7 h dimanche et lundi, 14 h 30 vendredi)."
+body_fr: "Le souk des artisans se trouve au cœur d’Al-Hofuf historique. Il a ouvert en mars 2020 pour soutenir l’artisanat et les arts populaires. Il s’étend sur plus de 12 000 mètres carrés et compte 112 boutiques d’artisans, ainsi qu’une cour ouverte, un café populaire, une boulangerie au tannour (four traditionnel) et un espace événementiel.\n\nLe souk abrite une académie de formation aux métiers artisanaux, dirigée par des artisans expérimentés qui transmettent leur savoir-faire aux nouvelles générations, en lien avec l’entrée d’Al-Ahsa dans le Réseau des villes créatives de l’UNESCO. Sa création fait partie des projets d’aménagement du centre historique d’Al-Hofuf, et il est placé sous la supervision de la municipalité d’Al-Ahsa."
+# @fr-apply:end page
 slug_ar: "سوق-الحرفيين"
 slug_en: "craftsmen-souq"
 category: market
@@ -47,8 +53,8 @@ order: 59
 area: "الهفوف، وسط المدينة التاريخي"
 area_en: "Hofuf — the historic town centre"
 practical:
-  - { label: "المواعيد", value: "يومياً 7:30 ص – 12 منتصف الليل (الأحد والاثنين من 7 ص · الجمعة من 2:30 م)", label_en: "Hours", value_en: "Daily 7:30 am – midnight (Sunday & Monday from 7:00 am · Friday from 2:30 pm)", label_ru: "Часы работы", value_ru: "Ежедневно 7:30–24:00 (по воскресеньям и понедельникам с 7:00 · по пятницам с 14:30)", label_zh: "开放时间", value_zh: "每日 7:30–24:00（周日、周一 7:00 起；周五 14:30 起）", label_de: "Öffnungszeiten", value_de: "Täglich 7:30–24:00 Uhr (sonntags und montags ab 7:00 Uhr · freitags ab 14:30 Uhr)", label_ur: "اوقات", value_ur: "روزانہ صبح 7:30 بجے سے رات 12 بجے تک (اتوار اور پیر صبح 7 بجے سے · جمعہ دوپہر 2:30 بجے سے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 07.30–24.00 (Pazar ve Pazartesi 07.00'den · Cuma 14.30'dan)", source: "خرائط قوقل — ساعات حدّثتها المؤسسة", source_en: "Google Maps — hours updated by the business", source_ru: "Google Карты — часы работы, обновлённые самим рынком", source_zh: "谷歌地图（营业时间由商家更新）", source_de: "Google Maps – vom Betrieb selbst aktualisierte Öffnungszeiten", sourceUrl: "https://maps.app.goo.gl/Sm86zgpMPBcqcWVAA", verifiedAt: "2026-09-03", verified: true }
-  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_zh: "费用", value_zh: "免费", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-10-30", verified: true }
+  - { label: "المواعيد", value: "يومياً 7:30 ص – 12 منتصف الليل (الأحد والاثنين من 7 ص · الجمعة من 2:30 م)", label_en: "Hours", value_en: "Daily 7:30 am – midnight (Sunday & Monday from 7:00 am · Friday from 2:30 pm)", label_ru: "Часы работы", value_ru: "Ежедневно 7:30–24:00 (по воскресеньям и понедельникам с 7:00 · по пятницам с 14:30)", label_zh: "开放时间", value_zh: "每日 7:30–24:00（周日、周一 7:00 起；周五 14:30 起）", label_de: "Öffnungszeiten", value_de: "Täglich 7:30–24:00 Uhr (sonntags und montags ab 7:00 Uhr · freitags ab 14:30 Uhr)", label_ur: "اوقات", value_ur: "روزانہ صبح 7:30 بجے سے رات 12 بجے تک (اتوار اور پیر صبح 7 بجے سے · جمعہ دوپہر 2:30 بجے سے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 07.30–24.00 (Pazar ve Pazartesi 07.00'den · Cuma 14.30'dan)", label_fr: "Horaires", value_fr: "Tous les jours, 7 h 30 – minuit (dimanche et lundi dès 7 h · vendredi dès 14 h 30)", source: "خرائط قوقل — ساعات حدّثتها المؤسسة", source_en: "Google Maps — hours updated by the business", source_ru: "Google Карты — часы работы, обновлённые самим рынком", source_zh: "谷歌地图（营业时间由商家更新）", source_de: "Google Maps – vom Betrieb selbst aktualisierte Öffnungszeiten", sourceUrl: "https://maps.app.goo.gl/Sm86zgpMPBcqcWVAA", verifiedAt: "2026-09-03", verified: true }
+  - { label: "الرسوم", value: "الدخول مجاني", label_en: "Fees", value_en: "Free entry", label_ru: "Стоимость входа", value_ru: "Вход свободный", label_zh: "费用", value_zh: "免费", label_de: "Eintritt", value_de: "Kostenlos", label_ur: "فیس", value_ur: "داخلہ مفت", label_tr: "Ücretler", value_tr: "Giriş ücretsiz", label_fr: "Tarifs", value_fr: "Entrée gratuite", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-10-30", verified: true }
 hoursSpec:
   - { days: "Tu We Th Sa", opens: "07:30", closes: "23:59" }
   - { days: "Su Mo", opens: "07:00", closes: "23:59" }
@@ -88,6 +94,8 @@ faq:
     a_ur: "روزانہ صبح 7:30 بجے سے رات 12 بجے تک۔ اتوار اور پیر کو یہ صبح 7 بجے سے، اور جمعہ کو دوپہر 2:30 بجے سے کھلتا ہے۔ یہ وہ اوقات ہیں جو بازار کی انتظامیہ نے گوگل میپس پر تازہ کیے ہیں۔"
     q_tr: "Zanaatkârlar Çarşısı'nın ziyaret saatleri nedir?"
     a_tr: "Her gün 07.30'dan 24.00'e kadar açıktır; Pazar ve Pazartesi günleri 07.00'de, Cuma günü ise 14.30'da açılır. Bu bilgiler, işletmenin Google Haritalar'da güncellediği saatlere göredir."
+    q_fr: "Quels sont les horaires du souk des artisans ?"
+    a_fr: "Tous les jours de 7 h 30 à minuit ; le dimanche et le lundi dès 7 h, et le vendredi dès 14 h 30, selon les horaires mis à jour par l’établissement sur Google Maps."
   - q: "ماذا يوجد في سوق الحرفيين؟"
     a: "112 متجراً للحرفيين، وفناء مفتوح، وقهوة شعبية، ومخبز تنور، وساحة للفعاليات، وأكاديمية لتعليم الحرف اليدوية يديرها حرفيون ذوو خبرة."
     q_en: "What is inside the Craftsmen Souq?"
@@ -102,6 +110,8 @@ faq:
     a_ur: "دستکاروں کی 112 دکانیں، ایک کھلا صحن، ایک روایتی قہوہ خانہ، روٹی کا تندور، تقریبات کا میدان، اور ایک تربیت گاہ جہاں تجربہ کار دستکار اپنا ہنر سکھاتے ہیں۔"
     q_tr: "Zanaatkârlar Çarşısı'nın içinde neler var?"
     a_tr: "Çarşıda zanaatkârlar için 112 dükkân, açık bir avlu, geleneksel bir kahvehane, bir tandır fırını, bir etkinlik meydanı ve deneyimli ustaların mesleklerini öğrettiği bir akademi bulunur."
+    q_fr: "Que trouve-t-on au souk des artisans ?"
+    a_fr: "112 boutiques d’artisans, une cour ouverte, un café populaire, une boulangerie au tannour, un espace événementiel et une académie de formation aux métiers artisanaux, dirigée par des artisans expérimentés."
   - q: "أين يقع سوق الحرفيين ومن يشرف عليه؟"
     a: "في قلب الهفوف التاريخية، ضمن مشاريع تطوير وسط المدينة التاريخي، وتشرف عليه أمانة الأحساء."
     q_en: "Where is the Craftsmen Souq, and who runs it?"
@@ -116,6 +126,8 @@ faq:
     a_ur: "ہفوف کے تاریخی مرکز میں۔ یہ اس تاریخی مرکز کی ترقی کے منصوبوں کے تحت بنایا گیا، اور اس کا انتظام الاحساء کی بلدیہ سنبھالتی ہے۔"
     q_tr: "Zanaatkârlar Çarşısı nerede ve kim yönetiyor?"
     a_tr: "Çarşı, Hüfuf'un tarihî merkezindedir. Tarihî şehir merkezini geliştirme projeleri kapsamında kurulmuştur; çarşıyı El-Ahsa Belediyesi yönetir."
+    q_fr: "Où se trouve le souk des artisans et qui le supervise ?"
+    a_fr: "Au centre historique d’Al-Hofuf ; il fait partie des projets d’aménagement du centre historique et il est placé sous la supervision de la municipalité d’Al-Ahsa."
   - q: "متى افتُتح سوق الحرفيين؟"
     a: "في مارس 2020م."
     q_en: "When did the Craftsmen Souq open?"
@@ -130,6 +142,8 @@ faq:
     a_ur: "مارچ 2020 میں۔"
     q_tr: "Zanaatkârlar Çarşısı ne zaman açıldı?"
     a_tr: "Mart 2020'de."
+    q_fr: "Quand le souk des artisans a-t-il ouvert ?"
+    a_fr: "En mars 2020."
 ---
 
 في قلب الهفوف التاريخية يقع سوق الحرفيين، الذي افتُتح في مارس 2020م دعماً

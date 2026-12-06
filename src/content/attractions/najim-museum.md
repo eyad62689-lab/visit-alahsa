@@ -34,6 +34,11 @@ area_tr: "El-Cefr kasabası — El-Ahsa'nın doğusu"
 title_fr: "Musée Walid Al-Najim"
 summary_fr: "Un musée privé à Al-Jafr, dont les collections, réparties en vingt-six espaces thématiques, restituent la vie d’autrefois à Al-Ahsa."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Localité d’Al-Jafr, à l’est d’Al-Ahsa"
+description_fr: "Dans la localité d’Al-Jafr, à l’est de l’oasis, se trouve le musée Walid Al-Najim, l’un des principaux musées privés de la région."
+body_fr: "Dans la localité d’Al-Jafr, à l’est de l’oasis, se trouve le musée Walid Al-Najim, l’un des principaux musées privés de la région. Ses collections s’étendent sur environ 400 mètres carrés et se répartissent en vingt-six espaces thématiques. Agréé par le ministère de la Culture, le musée restitue dans ses espaces des scènes entières de la vie d’autrefois à Al-Ahsa : une vieille épicerie, une chambre nuptiale, une salle de classe historique, un majlis (salon de réception) pour les hommes et un autre pour les femmes, des espaces consacrés aux métiers de forgeron, de menuisier et d’orfèvre, ainsi que d’anciennes pièces de monnaie saoudiennes, des timbres, du mobilier et des vêtements d’antan et les premières machines. Des responsables de la Commission du tourisme et du patrimoine ont salué le musée comme un lieu d’une grande valeur patrimoniale parmi les musées privés."
+# @fr-apply:end page
 slug_ar: "متحف-وليد-الناجم"
 slug_en: "najim-museum"
 category: museum
@@ -56,8 +61,8 @@ description_de: "Im Ort Al-Jafr, östlich der Oase, liegt das Museum von Walid A
 featured: false
 order: 57
 practical:
-  - { label: "المواعيد", value: "الفترة المسائية (بالاتصال والتنسيق المسبق)", label_en: "Hours", value_en: "Evenings; call ahead to arrange your visit", label_zh: "开放时间", value_zh: "晚间（需提前致电安排参观）", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden randevuyla", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
-  - { label: "الرسوم", value: "15 ريال", label_en: "Fees", value_en: "SAR 15", label_zh: "门票", value_zh: "15 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "15 Saudi-Riyal (SAR)", label_ur: "فیس", value_ur: "15 سعودی ریال", label_tr: "Ücretler", value_tr: "15 Suudi riyali (SAR)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "المواعيد", value: "الفترة المسائية (بالاتصال والتنسيق المسبق)", label_en: "Hours", value_en: "Evenings; call ahead to arrange your visit", label_zh: "开放时间", value_zh: "晚间（需提前致电安排参观）", label_de: "Öffnungszeiten", value_de: "Abends, nach vorheriger Absprache", label_ur: "اوقات", value_ur: "شام کے وقت، پیشگی رابطہ کر کے", label_tr: "Ziyaret saatleri", value_tr: "Akşamları, önceden randevuyla", label_fr: "Horaires", value_fr: "En soirée (sur appel et rendez-vous préalables)", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
+  - { label: "الرسوم", value: "15 ريال", label_en: "Fees", value_en: "SAR 15", label_zh: "门票", value_zh: "15 沙特里亚尔（SAR）", label_de: "Eintritt", value_de: "15 Saudi-Riyal (SAR)", label_ur: "فیس", value_ur: "15 سعودی ریال", label_tr: "Ücretler", value_tr: "15 Suudi riyali (SAR)", label_fr: "Tarifs", value_fr: "15 SAR", source: "تحقق مباشر من إدارة المتحف", source_en: "Verified directly with the museum’s management", sourceUrl: "https://museums.moc.gov.sa", verifiedAt: "2026-09-08", verified: true }
 location: { lat: 25.376243, lng: 49.715393 }
 mapUrl: "https://goo.gl/maps/D7TWfsPXagcZHpAY9"
 ---

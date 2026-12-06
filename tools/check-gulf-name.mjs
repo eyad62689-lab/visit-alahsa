@@ -15,7 +15,8 @@
 //
 // الأنماط الروسية بـ[а-яё] وراية u لا \w ولا \b: آسكيّان في JS فلا يطابقان السيريلية.
 
-export const EXPECT = { en: 23, zh: 23, de: 23, ru: 24, tr: 0, fr: 0 }; // المقيس عند الدفعة 2026-10-27؛ en 23 منذ 2026-11-08 وzh/de/ru بعدها بواحد: صفحة unesco صارت تعريفاً بالمكوّنات من ملف الترشيح بلا نبذ المعالم (نبذة الأصفر كانت تحمل الاسم)
+// fr 17: measured at the phase-3 build (2026-12-06), the first French pages carrying the name
+export const EXPECT = { en: 23, zh: 23, de: 23, ru: 24, tr: 0, fr: 17 }; // المقيس عند الدفعة 2026-10-27؛ en 23 منذ 2026-11-08 وzh/de/ru بعدها بواحد: صفحة unesco صارت تعريفاً بالمكوّنات من ملف الترشيح بلا نبذ المعالم (نبذة الأصفر كانت تحمل الاسم)
 
 // كلمة الخليج في كل لغة. الروسية بلا «заливает(ся)» (فعل «يغمر»: «вода заливается золотым светом»)
 export const GULF_WORD = {
@@ -34,9 +35,15 @@ export const QUALIFIED = {
   // وسمة البحث في دليل المتاجر بأحرف صغيرة («арабского залива»)
   ru: (t, i) => /[Аа]рабск[а-яё]{1,4}\s+$/u.test(t.slice(Math.max(0, i - 14), i)),
   tr: (t, i) => t.slice(i - 5, i) === 'Arap ',
-  // الصفة بعد الاسم: «golfe Arabique»
-  fr: (t, i) => /^[Gg]olfe\s+Arabique/.test(t.slice(i, i + 24)),
+  // الصفة بعد الاسم: «golfe Arabique». And, as ru, the lower-case form inside the online-store search attribute
+  // (data-search, lower-cased by the page): only there; the visible text keeps the capital.
+  fr: (t, i) => /^[Gg]olfe\s+Arabique/.test(t.slice(i, i + 24)) || (/^golfe\s+arabique/.test(t.slice(i, i + 24)) && inSearchAttr(t, i)),
 };
+/** Index i lies inside a data-search="…" attribute value (the search text of a store card). */
+function inSearchAttr(t, i) {
+  const a = t.lastIndexOf(' data-search="', i);
+  return a !== -1 && t.indexOf('"', a + 14) > i;
+}
 // المستثنى: علم الشارع والاسم الرسمي لمجلس التعاون
 export const KEEP = {
   en: (t, i) => t.startsWith('Gulf Cooperation Council', i),

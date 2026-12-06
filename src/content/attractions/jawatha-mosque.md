@@ -35,6 +35,13 @@ area_tr: "El-Kilabiye köyü — Hüfuf'un kuzeydoğusu"
 title_fr: "Mosquée Jawatha"
 summary_fr: "L’une des plus anciennes mosquées d’Al-Ahsa et de l’islam, et le premier lieu, après la mosquée du Prophète, où une prière du vendredi a été célébrée."
 # @fr-apply:end card
+# @fr-apply:begin page
+area_fr: "Village d’Al-Kilabiyah, au nord-est d’Al-Hofuf"
+answer_fr: "La mosquée Jawatha, à Al-Kilabiyah, serait le premier lieu, après la mosquée du Prophète, où les Banu Abd al-Qais célébrèrent la prière du vendredi. C’est l’une des plus anciennes de l’islam. Entrée gratuite ; parc voisin de 8 h à minuit, 10–15 SAR par personne."
+description_fr: "La mosquée Jawatha, à Al-Kilabiyah, serait le premier lieu, après la mosquée du Prophète, où les Banu Abd al-Qais célébrèrent la prière du vendredi."
+seoTitle_fr: "Mosquée Jawatha, Al-Ahsa : une des plus anciennes de l’islam"
+body_fr: "La mosquée Jawatha occupe une place à part : elle compte parmi les plus anciennes mosquées de l’islam, et l’on rapporte qu’elle fut le premier lieu, après la mosquée du Prophète, où la tribu des Banu Abd al-Qais, qui habitait cette terre, célébra la prière du vendredi.\n\nCe qui subsiste de son modeste édifice en terre crue dégage une dignité qui dépasse sa taille. Debout devant ses arcs et ses murs, vous évoquez en pensée des siècles de prière et de rassemblement dans une oasis dont les habitants furent parmi les premiers à embrasser l’islam.\n\nLa mosquée historique Jawatha a été restaurée grâce au projet du prince Mohammed bin Salman pour le développement des mosquées historiques, tout comme les mosquées Al-Jalaniyah, du cheikh Muhammad bin Abi Bakr Al-Mulla et Al-Hubaish, à Al-Ahsa.\n\nÀ côté de la mosquée s’étend le parc touristique de Jawatha, un espace verdoyant où les familles viennent se promener.\n\nVisiter la mosquée, c’est moins découvrir un bâtiment que voyager à travers les siècles : un moment où vous vous reliez à une racine profonde de l’histoire du lieu."
+# @fr-apply:end page
 slug_ar: مسجد-جواثا
 slug_en: jawatha-mosque
 category: religious
@@ -74,10 +81,10 @@ mapUrl: https://goo.gl/maps/NfRxmGxvUnTatBzJ8
 featured: true
 order: 4
 practical:
-  - { label: "مواعيد المنتزه المجاور", value: "8 ص–12 منتصف الليل", label_en: "Adjacent park hours", value_en: "8 am – 12 midnight", label_ru: "Часы работы соседнего парка", value_ru: "8:00–24:00", label_de: "Öffnungszeiten des benachbarten Parks", value_de: "8–24 Uhr", label_zh: "相邻公园开放时间", value_zh: "8:00–24:00", label_ur: "ساتھ والے پارک کے اوقات", value_ur: "صبح 8 بجے سے رات 12 بجے تک", label_tr: "Yandaki parkın ziyaret saatleri", value_tr: "08.00–24.00", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
-  - { label: "الرسوم", value: "المسجد مجاناً · دخول المنتزه 10–15 ريالاً للفرد", label_en: "Fees", value_en: "Mosque: free · park entry: SAR 10–15 per person", label_ru: "Стоимость входа", value_ru: "Мечеть: бесплатно · вход в парк: 10–15 саудовских риялов (SAR)", label_de: "Eintritt", value_de: "Moschee: kostenlos · Park: 10–15 SAR", label_zh: "门票", value_zh: "清真寺免费 · 公园入场 10–15 沙特里亚尔（SAR）", label_ur: "فیس", value_ur: "مسجد: مفت · پارک میں داخلہ: فی کس 10 سے 15 سعودی ریال", label_tr: "Ücretler", value_tr: "Cami: ücretsiz · park girişi: kişi başı 10–15 Suudi riyali (SAR)", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
+  - { label: "مواعيد المنتزه المجاور", value: "8 ص–12 منتصف الليل", label_en: "Adjacent park hours", value_en: "8 am – 12 midnight", label_ru: "Часы работы соседнего парка", value_ru: "8:00–24:00", label_de: "Öffnungszeiten des benachbarten Parks", value_de: "8–24 Uhr", label_zh: "相邻公园开放时间", value_zh: "8:00–24:00", label_ur: "ساتھ والے پارک کے اوقات", value_ur: "صبح 8 بجے سے رات 12 بجے تک", label_tr: "Yandaki parkın ziyaret saatleri", value_tr: "08.00–24.00", label_fr: "Horaires du parc voisin", value_fr: "8 h – minuit", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
+  - { label: "الرسوم", value: "المسجد مجاناً · دخول المنتزه 10–15 ريالاً للفرد", label_en: "Fees", value_en: "Mosque: free · park entry: SAR 10–15 per person", label_ru: "Стоимость входа", value_ru: "Мечеть: бесплатно · вход в парк: 10–15 саудовских риялов (SAR)", label_de: "Eintritt", value_de: "Moschee: kostenlos · Park: 10–15 SAR", label_zh: "门票", value_zh: "清真寺免费 · 公园入场 10–15 沙特里亚尔（SAR）", label_ur: "فیس", value_ur: "مسجد: مفت · پارک میں داخلہ: فی کس 10 سے 15 سعودی ریال", label_tr: "Ücretler", value_tr: "Cami: ücretsiz · park girişi: kişi başı 10–15 Suudi riyali (SAR)", label_fr: "Tarifs", value_fr: "Mosquée : entrée gratuite · parc : 10–15 SAR par personne", source: "مسودة دليل الأحساء السياحي المعتمدة", source_en: "Approved draft of the Al-Ahsa tourist guide", source_ru: "Утверждённый проект путеводителя по Аль-Ахсе", source_de: "Genehmigter Entwurf des Al-Ahsa-Reiseführers", verifiedAt: "2026-06-21", verified: true }
   # بند الزيارة: الصيغة نفسها في صفحات المساجد بلغاتها الخمس.
-  - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-10", verified: true }
+  - { label: "الزيارة", value: "متاحة، مع اللباس المحتشم واحترام حرمة المكان", label_en: "Visiting", value_en: "Open to visitors, with modest dress and respect for the sanctity of the place", label_ru: "Посещение", value_ru: "Открыто для посетителей; приходите в скромной одежде и уважайте святость места", label_zh: "游览", value_zh: "开放参观，请注意衣着端庄，尊重场所的神圣", label_de: "Besuch", value_de: "Für Besucher offen – bitte in bedeckender Kleidung und mit Respekt vor der Heiligkeit des Ortes", label_ur: "زیارت", value_ur: "زائرین کے لیے کھلی ہے۔ مناسب لباس پہن کر آئیں اور اس مقام کے تقدس کا خیال رکھیں", label_fr: "Visite", value_fr: "Possible, en tenue décente et dans le respect du caractère sacré du lieu", source: "تأكيد فريق «زوروا الأحساء»", source_en: "Confirmed by the Visit Al-Ahsa team", source_ru: "Подтверждено редакцией этого сайта", source_zh: "本站编辑团队确认", source_de: "Bestätigung durch das Redaktionsteam von Visit Al-Ahsa", verifiedAt: "2026-09-10", verified: true }
 tags: ["تاريخ إسلامي", "تراث", "عمارة"]
 # أسئلة الصينية: معتمدة من خط zh-translation-pipeline بدرجة 91/100 (2026-09-05، الدفعة 16 — السجل في zh-translation/memory/scores.csv).
 # أسئلة الروسية: معتمدة من خط ru-translation-pipeline بدرجة 91/100 (2026-09-05، الدفعة ru-attr-1 — السجل في ru-translation/memory/scores.csv).
@@ -98,6 +105,8 @@ faq:
     a_ur: "نہیں۔ مسجد کی زیارت مفت ہے۔ ساتھ والے پارک میں داخلے کی فیس فی کس 10 سے 15 سعودی ریال ہے۔"
     q_tr: "Cüvasa Camii'ni ziyaret etmek ücretli mi?"
     a_tr: "Hayır. Camiyi ziyaret etmek ücretsizdir; yandaki parka giriş kişi başı 10–15 SAR."
+    q_fr: "L’entrée de la mosquée Jawatha est-elle payante ?"
+    a_fr: "Non, la visite de la mosquée est gratuite ; l’entrée du parc voisin coûte en revanche de 10 à 15 SAR par personne."
   - q: "ما مواعيد المنتزه المجاور لمسجد جواثا؟"
     a: "يُفتح المنتزه المجاور للمسجد من 8 ص إلى 12 منتصف الليل."
     q_en: "What are the opening hours of the park beside Jawatha Mosque?"
@@ -112,6 +121,8 @@ faq:
     a_ur: "مسجد کے ساتھ والا پارک صبح 8 بجے سے رات 12 بجے تک کھلا رہتا ہے۔"
     q_tr: "Cüvasa Camii'nin yanındaki parkın ziyaret saatleri nedir?"
     a_tr: "Caminin yanındaki park 08.00'den 24.00'e kadar açıktır."
+    q_fr: "Quels sont les horaires du parc voisin de la mosquée Jawatha ?"
+    a_fr: "Le parc voisin de la mosquée est ouvert de 8 h à minuit."
   - q: "لماذا يُعدّ مسجد جواثا مهماً؟"
     a: "هو من أقدم المساجد في الإسلام، ويُذكر أنّه أوّل موضع أُقيمت فيه صلاة الجمعة بعد المسجد النبوي، على يد بني عبد القيس."
     q_en: "Why is Jawatha Mosque significant?"
@@ -126,6 +137,8 @@ faq:
     a_ur: "یہ اسلام کی قدیم ترین مساجد میں سے ایک ہے، اور کہا جاتا ہے کہ مدینہ منورہ کی مسجد نبوی کے بعد یہ پہلی جگہ ہے جہاں جمعہ کی نماز ادا کی گئی۔ بتایا جاتا ہے کہ یہ نماز قبیلہ بنو عبد القیس کے لوگوں نے ادا کی۔"
     q_tr: "Cüvasa Camii neden önemlidir?"
     a_tr: "İslam'ın en eski camileri arasındadır. Rivayete göre Medine'deki Mescid-i Nebevî'den sonra cuma namazının kılındığı ilk yerdir ve namazı Abdülkays kabilesi kılmıştır."
+    q_fr: "Pourquoi la mosquée Jawatha est-elle importante ?"
+    a_fr: "Elle compte parmi les plus anciennes mosquées de l’islam, et l’on rapporte qu’elle fut le premier lieu, après la mosquée du Prophète, où les Banu Abd al-Qais célébrèrent la prière du vendredi."
   - q: "أين يقع مسجد جواثا؟"
     a: "في قرية الكلابية شمال شرق الهفوف."
     q_en: "Where is Jawatha Mosque?"
@@ -140,6 +153,8 @@ faq:
     a_ur: "الکلابیہ گاؤں میں، ہفوف کے شمال مشرق میں۔"
     q_tr: "Cüvasa Camii nerede?"
     a_tr: "Hüfuf'un kuzeydoğusundaki El-Kilabiye köyünde."
+    q_fr: "Où se trouve la mosquée Jawatha ?"
+    a_fr: "Dans le village d’Al-Kilabiyah, au nord-est d’Al-Hofuf."
   - q: "هل رُمّم مسجد جواثا؟"
     a: "نعم، ضمن مشروع الأمير محمد بن سلمان لتطوير المساجد التاريخية، مع مساجد الجعلانية والشيخ محمد بن أبي بكر الملا والحبيش في الأحساء."
     q_en: "Has Jawatha Mosque been restored?"
@@ -154,6 +169,8 @@ faq:
     a_ur: "جی ہاں، “شہزادہ محمد بن سلمان منصوبے” کے تحت۔ یہ تاریخی مساجد کے لیے ایک ترقیاتی منصوبہ ہے، اور اسی کے تحت الاحساء کی مسجد الجعلانیہ، مسجد شیخ محمد بن ابی بکر الملا اور مسجد الحبیش کی بھی مرمت ہوئی۔"
     q_tr: "Cüvasa Camii restore edildi mi?"
     a_tr: "Evet. “Prens Muhammed bin Selman Tarihî Camileri Geliştirme Projesi” kapsamında, El-Ahsa'daki El-Calaniye Camii, Şeyh Muhammed bin Ebu Bekir el-Mulla Camii ve El-Hubeyş Camii ile birlikte restore edildi."
+    q_fr: "La mosquée Jawatha a-t-elle été restaurée ?"
+    a_fr: "Oui, grâce au projet du prince Mohammed bin Salman pour le développement des mosquées historiques, tout comme les mosquées Al-Jalaniyah, du cheikh Muhammad bin Abi Bakr Al-Mulla et Al-Hubaish, à Al-Ahsa."
 ---
 
 لمسجد جواثا مكانةٌ خاصة: فهو من **أقدم المساجد في الإسلام**،

@@ -47,7 +47,7 @@ import { createRouterScriptCheck } from './check-router-scripts.mjs';
 import { createHashCollector } from './csp-hashes.mjs';
 import { checkCspHashes } from './check-csp-hashes.mjs';
 import { checkRobotsYandex } from './check-robots-yandex.mjs';
-import { ANSWER_WORDS_RU, ANSWER_WORDS_DE } from '../src/lib/seo-len.mjs';
+import { ANSWER_WORDS_RU, ANSWER_WORDS_DE, ANSWER_WORDS_FR } from '../src/lib/seo-len.mjs';
 import { checkDrift, driftReport } from './translation/drift.mjs';
 import { readAttractions as readLockAttractions, loadLock, LOCK_PATH } from './translation/lock.mjs';
 
@@ -115,7 +115,9 @@ const SYNONYM_PAIRS = [
   // واقترانه الموثّق «Dattelbrot» في سطر المخابز وسؤال الخبز الأحمر.
   // والأوردية كذلك (ur-dining-1/2 2026-10-21): الاسم اللاتيني نفسه على البطاقة، وقرينه «کھجور کی روٹی»
   // في سطر المخابز وسؤال الخبز الأحمر وملخّص الصفحة.
-  { alias: 'red bread', canonicals: ['date bread', '椰枣面包', 'Финиковый хлеб', 'Dattelbrot', 'کھجور کی روٹی', /[Hh]urma ekmeğ/] },
+  // And French (phase 3 dining, 2026-12-06): the same Latin bakery name on its card (search attribute), and its
+  // glossary pair «pain aux dattes» (termbase date-bread) in the bakeries line and the red-bread question.
+  { alias: 'red bread', canonicals: ['date bread', '椰枣面包', 'Финиковый хлеб', 'Dattelbrot', 'کھجور کی روٹی', /[Hh]urma ekmeğ/, 'pain aux dattes'] },
   { alias: '红面包', canonicals: ['椰枣面包'] },
   // الروسية تصرّف الاسم بست حالات («красным хлебом» في المتن) فالمرساة على
   // **العبارة** بجذعيها لا على الصفة وحدها — «красные» وحدها تطابق أي أحمر آخر.
@@ -1055,6 +1057,8 @@ async function main() {
         slugEn: fmField(head, 'slug_en'),
         slugAr: fmField(head, 'slug_ar'),
         hasZh: /^title_zh:/m.test(head), hasDe: /^title_de:/m.test(head), hasRu: /^title_ru:/m.test(head), hasUr: /^title_ur:/m.test(head),
+        // fr: the page gate is body_fr (attractionPagesBy('body_fr')), not title_fr
+        hasFr: /^body_fr:/m.test(head),
       });
     }
     let pagesChecked = 0, questions = 0;
@@ -1066,6 +1070,7 @@ async function main() {
         ...(e.hasDe ? [['_de', path.join(DIST, 'de', 'attractions', e.slugEn, 'index.html')]] : []),
         ...(e.hasRu ? [['_ru', path.join(DIST, 'ru', 'attractions', e.slugEn, 'index.html')]] : []),
         ...(e.hasUr ? [['_ur', path.join(DIST, 'ur', 'attractions', e.slugEn, 'index.html')]] : []),
+        ...(e.hasFr ? [['_fr', path.join(DIST, 'fr', 'attractions', e.slugEn, 'index.html')]] : []),
       ];
       for (const [sfx, p] of pages) {
         const want = e.items.filter((it) => it['q' + sfx] && it['a' + sfx]).map((it) => ({ q: it['q' + sfx], a: it['a' + sfx] }));
@@ -1429,17 +1434,21 @@ async function main() {
       // ru (answer_ru / description_ru / seoTitle_ru, ru-translation-pipeline): read the same way and held to the
       // same rules on the ru page; each only beside its ar/en pair (also enforced by the content schema).
       // de (answer_de / description_de / seoTitle_de, de-translation-pipeline): the same rules as ru, on the de page.
-      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^answer_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^answer_de:\s*"(.*)"\s*$/m)?.[1] };
+      let src = { ar: head.match(/^answer:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^answer_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^answer_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^answer_de:\s*"(.*)"\s*$/m)?.[1], fr: head.match(/^answer_fr:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(src.ar) !== Boolean(src.en)) problems.push(`${f}: answer بلغة واحدة`);
       if (src.ru && !src.en) problems.push(`${f}: answer_ru بلا answer/answer_en`);
       if (src.de && !src.en) problems.push(`${f}: answer_de بلا answer/answer_en`);
-      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^description_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^description_de:\s*"(.*)"\s*$/m)?.[1] };
+      if (src.fr && !src.en) problems.push(`${f}: answer_fr بلا answer/answer_en`);
+      let dsrc = { ar: head.match(/^description:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^description_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^description_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^description_de:\s*"(.*)"\s*$/m)?.[1], fr: head.match(/^description_fr:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(dsrc.ar) !== Boolean(dsrc.en)) problems.push(`${f}: description بلغة واحدة`);
       if (dsrc.ru && !dsrc.en) problems.push(`${f}: description_ru بلا description/description_en`);
       if (dsrc.de && !dsrc.en) problems.push(`${f}: description_de بلا description/description_en`);
-      const osrc = { ar: head.match(/^offSeasonDescription:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^offSeasonDescription_en:\s*"(.*)"\s*$/m)?.[1] };
+      if (dsrc.fr && !dsrc.en) problems.push(`${f}: description_fr بلا description/description_en`);
+      // fr (answer_fr / description_fr / seoTitle_fr / offSeasonDescription_fr, fr line): the same rules on the fr page
+      const osrc = { ar: head.match(/^offSeasonDescription:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^offSeasonDescription_en:\s*"(.*)"\s*$/m)?.[1], fr: head.match(/^offSeasonDescription_fr:\s*"(.*)"\s*$/m)?.[1] };
       if (Boolean(osrc.ar) !== Boolean(osrc.en)) problems.push(`${f}: offSeasonDescription بلغة واحدة`);
-      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^seoTitle_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^seoTitle_de:\s*"(.*)"\s*$/m)?.[1] };
+      if (osrc.fr && !osrc.en) problems.push(`${f}: offSeasonDescription_fr بلا offSeasonDescription/offSeasonDescription_en`);
+      const tsrc = { ar: head.match(/^seoTitle:\s*"(.*)"\s*$/m)?.[1], en: head.match(/^seoTitle_en:\s*"(.*)"\s*$/m)?.[1], ru: head.match(/^seoTitle_ru:\s*"(.*)"\s*$/m)?.[1], de: head.match(/^seoTitle_de:\s*"(.*)"\s*$/m)?.[1], fr: head.match(/^seoTitle_fr:\s*"(.*)"\s*$/m)?.[1] };
       const fileId = f.replace(/\.md$/, '');
       const dated = Object.entries(evMeta ?? {}).filter(([, m]) => m?.venue === fileId && typeof m?.endISO === 'string');
       if (dated.length > 1) problems.push(`${f}: ${dated.length} نسخ فعاليات مؤرَّخة في المعلم نفسه (${dated.map(([id]) => id).join('، ')})`);
@@ -1449,7 +1458,7 @@ async function main() {
       const over = Boolean(edition) && checkDay > edition[1].endISO;
       const answerSrc = src;
       // after the edition: no answer in any language; ru/de have no offSeason pair, so their pages fall back to the summary
-      if (over) { src = { ar: undefined, en: undefined, ru: undefined, de: undefined }; dsrc = osrc; }
+      if (over) { src = { ar: undefined, en: undefined, ru: undefined, de: undefined, fr: undefined }; dsrc = osrc; }
       // Advisor knowledge card (dist/data/advisor-kb.json): carries the answer as its ar/en summary while the
       // edition runs, and no trace of it after endISO.
       if (edition && answerSrc.ar) {
@@ -1466,7 +1475,7 @@ async function main() {
           }
         }
       }
-      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ['ru', `/ru/attractions/${slugEn}/`], ['de', `/de/attractions/${slugEn}/`]]) {
+      for (const [l, p] of [['ar', `/${AR_ATTRACTIONS_DIR}/${slugAr}/`], ['en', `/en/attractions/${slugEn}/`], ['ru', `/ru/attractions/${slugEn}/`], ['de', `/de/attractions/${slugEn}/`], ['fr', `/fr/attractions/${slugEn}/`]]) {
         if (!edition || !tsrc[l]) continue;
         const fp = path.join(DIST, decodeURIComponent(p), 'index.html');
         if (!existsSync(fp)) continue;
@@ -1480,8 +1489,8 @@ async function main() {
       for (const [l, p, fp] of pages) {
         const html = await readText(fp);
         const found = [...html.matchAll(/<p class="answer"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => unesc(stripTags(m[1], ' ')).trim());
-        const want = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? src[l] : undefined;
-        const dWant = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' ? dsrc[l] : undefined;
+        const want = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' || l === 'fr' ? src[l] : undefined;
+        const dWant = l === 'ar' || l === 'en' || l === 'ru' || l === 'de' || l === 'fr' ? dsrc[l] : undefined;
         if (dWant) {
           descPages++;
           const metaDesc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
@@ -1502,17 +1511,17 @@ async function main() {
         }
         // Before endISO the offSeasonDescription pair is not published yet: its sentences are held to the published
         // summary and body now, so an invented one fails today rather than at the first build after endISO.
-        if (!over && (l === 'ar' || l === 'en') && osrc[l]) { offSeasonPrePages++; problems.push(...descFromPage(p, html, osrc[l], 'offSeasonDescription')); }
+        if (!over && (l === 'ar' || l === 'en' || l === 'fr') && osrc[l]) { offSeasonPrePages++; problems.push(...descFromPage(p, html, osrc[l], 'offSeasonDescription')); }
         if (!want) { if (found.length) problems.push(`${p}: فقرة إجابة بلا answer بلغتها في المصدر`); continue; }
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
         const words = wc(want);
-        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : [35, 45];
+        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : l === 'fr' ? [ANSWER_WORDS_FR.min, ANSWER_WORDS_FR.max] : [35, 45];
         if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
         // ru/de without description_ru/_de: the meta description is the published summary (DetailView), never the answer
         const ahSumD = unesc(stripTags(html.match(/<p class="ah-sum"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', ' ')).trim();
-        const sumDesc = l === 'ru' || l === 'de';
+        const sumDesc = l === 'ru' || l === 'de' || l === 'fr';
         if (!dWant && !sumDesc && desc !== want) problems.push(`${p}: وصف الصفحة ليس فقرة الإجابة`);
         if (!dWant && sumDesc && (!ahSumD || desc !== ahSumD)) problems.push(`${p}: وصف الصفحة ليس الملخص المنشور (لا description_${l})`);
         const prose = (html.match(/<article\b[^>]*\bclass="prose"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<p class="answer"[^>]*>[\s\S]*?<\/p>/, '');
@@ -1661,7 +1670,10 @@ async function main() {
       // the de page likewise (reverse index only)
       const deDining = `/de/restaurants-cafes/${slugEn}/`;
       const builtDe = existsSync(path.join(DIST, deDining, 'index.html')) ? { de: deDining } : {};
-      diningRecs.push({ dist, near, built: { ...Object.fromEntries(pages.map(([l, p]) => [l, p])), ...builtRu, ...builtDe } });
+      // the fr page likewise (reverse index only)
+      const frDining = `/fr/restaurants-cafes/${slugEn}/`;
+      const builtFr = existsSync(path.join(DIST, frDining, 'index.html')) ? { fr: frDining } : {};
+      diningRecs.push({ dist, near, built: { ...Object.fromEntries(pages.map(([l, p]) => [l, p])), ...builtRu, ...builtDe, ...builtFr } });
       for (const [l, p, fp] of pages) {
         diningChecked++;
         const html = await readText(fp);
@@ -1683,7 +1695,9 @@ async function main() {
     const ruBlock = uiSrc.slice(uiSrc.indexOf('\n  ru: {'), uiSrc.indexOf('\n  ur: {'));
     // de the same, once ui.de carries det.nearDining.h (block: from «de: {» to «ru: {»)
     const deBlock = uiSrc.slice(uiSrc.indexOf('\n  de: {'), uiSrc.indexOf('\n  ru: {'));
-    const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : []), ...(deBlock.includes("'det.nearDining.h'") ? ['de'] : [])]);
+    // fr the same, once ui.fr carries det.nearDining.h (the last block: from «fr: {» to the end of the file)
+    const frBlock = uiSrc.slice(uiSrc.indexOf('\n  fr: {'));
+    const nearLangs = new Set(['ar', 'en', ...(ruBlock.includes("'det.nearDining.h'") ? ['ru'] : []), ...(deBlock.includes("'det.nearDining.h'") ? ['de'] : []), ...(frBlock.includes("'det.nearDining.h'") ? ['fr'] : [])]);
     let nearDiningPages = 0, nearDiningLinks = 0;
     for (const [id, meta] of attrMeta) {
       const pagesA = [['ar', `/${AR_ATTRACTIONS_DIR}/${meta.slugAr}/`], ['en', `/en/attractions/${meta.slugEn}/`], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((l) => [l, `/${l}/attractions/${meta.slugEn}/`])]

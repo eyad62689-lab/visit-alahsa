@@ -4,7 +4,7 @@ import { defineCollection } from 'astro:content';
 import { DISTRICTS, DISTRICT_MENTION } from './data/districts';
 import { GUIDE_SPECIALTIES, GUIDE_LANGUAGES } from './data/guides';
 import { SEO_BENEFIT_KEYS, SEO_BENEFITS } from './data/seo-benefits';
-import { titleLen, SEO_LIMITS, ANSWER_WORDS_RU, ANSWER_WORDS_DE } from './lib/seo-len.mjs';
+import { titleLen, SEO_LIMITS, ANSWER_WORDS_RU, ANSWER_WORDS_DE, ANSWER_WORDS_FR } from './lib/seo-len.mjs';
 // z من astro/zod لا astro:content: التصدير القديم مهمل في Astro 7 (38 تحذيراً في astro check)
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
@@ -51,6 +51,14 @@ const descriptionSourceOkDe = (a: { description_de?: string; answer_de?: string;
   if (!d) return true;
   if (a.answer_de) return sentencesOf(d).every((x) => a.answer_de!.includes(x));
   const src = [a.summary_de, a.body_de].filter((t): t is string => Boolean(t));
+  return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
+};
+// French: the same rule on the fr fields.
+const descriptionSourceOkFr = (a: { description_fr?: string; answer_fr?: string; summary_fr?: string; body_fr?: string }): boolean => {
+  const d = a.description_fr;
+  if (!d) return true;
+  if (a.answer_fr) return sentencesOf(d).every((x) => a.answer_fr!.includes(x));
+  const src = [a.summary_fr, a.body_fr].filter((t): t is string => Boolean(t));
   return src.length > 0 && sentencesOf(d).every((x) => src.some((t) => t.includes(x)));
 };
 
@@ -252,6 +260,9 @@ const attractions = defineCollection({
     // only beside answer/answer_en and title_de, ANSWER_WORDS_DE words, rendered first in the de body; C24
     // guards its numbers against the de page body and visit card.
     answer_de: z.string().optional(),
+    // answer_fr: the French answer paragraph (fr line only), on the answer_de precedent: only beside
+    // answer/answer_en and body_fr (the fr page gate), ANSWER_WORDS_FR words, rendered first in the fr body.
+    answer_fr: z.string().optional(),
     // ── بنية العنوان والوصف لـSEO (ar/en فقط) ──
     // seo: «[العنوان] في [المكان]: [الفائدة]» يُركَّب في src/lib/seo-title.ts. المكان وارد حرفياً في
     // area/title (أو «الأحساء») والفائدة من معجم src/data/seo-benefits.ts بشرط دليلها على المدخل نفسه —
@@ -276,6 +287,9 @@ const attractions = defineCollection({
     seoTitle_ru: z.string().optional(),
     // seoTitle_de: hand-written de <title> core (de-translation-pipeline), same rules as seoTitle_ru.
     seoTitle_de: z.string().optional(),
+    // seoTitle_fr: hand-written fr <title> core (fr line), same rules as seoTitle_de; dropped once a dated
+    // edition held here ends.
+    seoTitle_fr: z.string().optional(),
     // description: وصف الصفحة (120–158 نقطة ترميز)، جمل حرفية من answer إن وُجد وإلا من summary ومتن الصفحة
     // (descriptionSourceOk أدناه؛ المتن العربي يحرسه C24 على dist). عربي وإنجليزي معاً أو لا شيء.
     // بدونه يبقى الوصف = answer ثم summary كما كان.
@@ -288,12 +302,17 @@ const attractions = defineCollection({
     // description_de: de meta description (de-translation-pipeline), same rules as description_ru
     // (descriptionSourceOkDe); without it the de page keeps its summary as the description.
     description_de: z.string().optional(),
+    // description_fr: fr meta description (fr line), same rules as description_de (descriptionSourceOkFr).
+    description_fr: z.string().optional(),
     // offSeasonDescription: the page description once the dated event edition held at this attraction has
     // ended (EVENT_META venue = this file, endISO passed). Same length bounds as description; its sentences
     // come from summary or the page body only (never from answer, which is withdrawn with the edition).
     // Both languages or neither; C24 requires it exactly where a dated edition is linked.
     offSeasonDescription: z.string().optional(),
     offSeasonDescription_en: z.string().optional(),
+    // offSeasonDescription_fr: fr counterpart, only beside offSeasonDescription_en, same bounds, sentences
+    // literal from summary_fr or body_fr (never from answer_fr).
+    offSeasonDescription_fr: z.string().optional(),
     hoursSpec: z.array(z.object({
       days: z.string().regex(/^(Mo|Tu|We|Th|Fr|Sa|Su)( (Mo|Tu|We|Th|Fr|Sa|Su))*$/),
       opens: z.string().regex(/^\d{2}:\d{2}$/),
@@ -371,6 +390,23 @@ const attractions = defineCollection({
     message: 'seoTitle_de only with title_de, between 30 and 60 code points (C72 bounds)',
   }).refine((a) => !a.seo?.place_de || (Boolean(a.seo.place_en) && (a.seo.place_de === 'Al-Ahsa' || `${a.area_de ?? ''} ${a.title_de ?? ''}`.includes(a.seo.place_de))), {
     message: 'seo.place_de only beside seo.place_en, literally in area_de or title_de, or equal to "Al-Ahsa"',
+  // ── French SEO fields: the same rules on the fr fields; the fr page gate is body_fr ──
+  }).refine((a) => !a.answer_fr || (Boolean(a.answer_en) && Boolean(a.body_fr)), {
+    message: 'answer_fr only beside answer/answer_en and body_fr',
+  }).refine((a) => !a.answer_fr || (wc(a.answer_fr) >= ANSWER_WORDS_FR.min && wc(a.answer_fr) <= ANSWER_WORDS_FR.max), {
+    message: `answer_fr between ${ANSWER_WORDS_FR.min} and ${ANSWER_WORDS_FR.max} words`,
+  }).refine((a) => !a.description_fr || (Boolean(a.description_en) && Boolean(a.body_fr)), {
+    message: 'description_fr only beside description/description_en and body_fr',
+  }).refine((a) => !a.description_fr || (cp(a.description_fr) >= DESC_MIN && cp(a.description_fr) <= DESC_MAX), {
+    message: `description_fr between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => descriptionSourceOkFr(a), {
+    message: 'every description_fr sentence is a literal part of answer_fr if present, else of summary_fr or body_fr',
+  }).refine((a) => !a.seoTitle_fr || (Boolean(a.body_fr) && titleLen(a.seoTitle_fr) >= SEO_LIMITS.titleMin && titleLen(a.seoTitle_fr) <= SEO_LIMITS.titleMax), {
+    message: 'seoTitle_fr only with body_fr, between 30 and 60 code points (C72 bounds)',
+  }).refine((a) => !a.offSeasonDescription_fr || (Boolean(a.offSeasonDescription_en) && cp(a.offSeasonDescription_fr) >= DESC_MIN && cp(a.offSeasonDescription_fr) <= DESC_MAX), {
+    message: `offSeasonDescription_fr only beside offSeasonDescription_en, between ${DESC_MIN} and ${DESC_MAX} code points`,
+  }).refine((a) => !a.offSeasonDescription_fr || descriptionSourceOkFr({ description_fr: a.offSeasonDescription_fr, summary_fr: a.summary_fr, body_fr: a.body_fr }), {
+    message: 'every offSeasonDescription_fr sentence is a literal part of summary_fr or body_fr (not of answer_fr)',
   }),
 });
 
