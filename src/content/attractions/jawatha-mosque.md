@@ -31,6 +31,10 @@ title_tr: "Cüvasa Camii"
 summary_tr: "El-Ahsa'nın ve İslam'ın en eski camilerinden biri; Medine'den sonra cuma namazının kılındığı ilk yer."
 body_tr: "Cüvasa Camii, pek az yapıda görülen bir saygınlığa sahiptir: İslam'ın en eski camileri arasındadır. Rivayete göre Medine'deki Mescid-i Nebevî'den sonra cuma namazının kılındığı ilk yerdir ve namazı, bu toprakları yurt edinen Abdülkays kabilesi kılmıştır. Sade çamur yapısından geriye kalanlar, boyutlarını aşan bir vakar taşır. Kemerlerinin ve duvarlarının önünde durduğunuzda, yüzyıllar boyunca süren namazları ve toplanmaları gözünüzde canlandırırsınız. Burası, halkı İslam'ı ilk kabul edenler arasında olan bir vahadır. Tarihî Cüvasa Camii, “Prens Muhammed bin Selman Tarihî Camileri Geliştirme Projesi” kapsamında, El-Ahsa'daki El-Calaniye Camii, Şeyh Muhammed bin Ebu Bekir el-Mulla Camii ve El-Hubeyş Camii ile birlikte restore edildi. Caminin yanında Cüvasa Parkı bulunur: yeşil bir park ve ailelerin gezmeye gittiği bir yer. Camiyi ziyaret etmek, bir yapıyı görmekten çok bir zaman yolculuğudur; sizi bu yerin tarihinin derin köklerine bağlayan bir andır."
 area_tr: "El-Kilabiye köyü — Hüfuf'un kuzeydoğusu"
+# @fr-apply:begin card
+title_fr: "Mosquée Jawatha"
+summary_fr: "L’une des plus anciennes mosquées d’Al-Ahsa et de l’islam, et le premier lieu, après la mosquée du Prophète, où une prière du vendredi a été célébrée."
+# @fr-apply:end card
 slug_ar: مسجد-جواثا
 slug_en: jawatha-mosque
 category: religious

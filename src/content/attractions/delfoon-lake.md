@@ -30,6 +30,10 @@ title_tr: "Ed-Dilfun Gölü"
 summary_tr: "El-Hubeyl Gölü'nün yakınında, yağışlı dönemlerde oluşan küçük mevsimlik göller; çöl gezileri için sevilen bir yer."
 body_tr: "Ed-Dilfun, El-Hubeyl Gölü'nün yakınındaki küçük mevsimlik göllerden oluşan bir kümedir. Küme, El-Ahsa'nın kuzeyindedir. Göller, yağmur suları arazinin alçak yerlerinde toplandığında oluşur. Yağışlı dönemlerde göller, çöl gezileri ve gezintiler için güzel bir gezi noktası olur. Daha fazla ayrıntı, güvenilir kaynaklardan teyit edilmeyi bekliyor."
 area_tr: "El-Hubeyl Gölü yakınları — El-Ahsa'nın kuzeyi"
+# @fr-apply:begin card
+title_fr: "Lac Delfoon"
+summary_fr: "De petits lacs saisonniers près du lac Al-Hubail, qui se forment en période de pluies ; une destination appréciée pour les sorties dans le désert."
+# @fr-apply:end card
 slug_ar: "بحيرة-الديلفوون"
 slug_en: "delfoon-lake"
 category: nature

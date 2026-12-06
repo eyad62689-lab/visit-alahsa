@@ -30,6 +30,10 @@ title_tr: "Cebel Kanzan"
 summary_tr: "Vahanın kuzeydoğusunda bir dağ kütlesi; tarih kitaplarında Kanzan adıyla bilinir ve 1915 Kanzan Muharebesi'ne sahne olmuştur."
 body_tr: "Kuzey vahasının doğu kenarında, Hüfuf'un yaklaşık on beş kilometre kuzeydoğusunda Cebel Kanzan kütlesi uzanır. Tarih kitaplarında bu adla geçen kütle, bugün çoğunlukla Cebel eş-Şube diye anılır. Dağ, tortul ve kumlu tepelerden oluşan bir zincirdir ve Eş-Şube, El-Kilabiye, El-Battaliye ve El-Curn köyleriyle komşudur. Dağın batı yanı, tarihî Cüvasa Camii'nin çevresine bitişir. Kanzan bölgesinde, Hicri 1333 (1915) yılında, ünlü Kanzan Muharebesi verildi. Kral Abdülaziz döneminde yaşanan bu muharebede Kral yaralandı, kardeşi Prens Saad ise hayatını kaybetti. Dağın temiz, yumuşak kumları onu gezintiye çıkmak, kum tepelerinde araç sürmek ve hurmalıkları seyretmek için gözde bir yer yaptı. El-Ahsa Belediyesi de dağ kütlesinde büyük bir dinlenme ve eğlence parkı geliştiriyor."
 area_tr: "Hüfuf'un kuzeydoğusu — Eş-Şube ve El-Kilabiye köylerinin yakınları"
+# @fr-apply:begin card
+title_fr: "Montagne Kanzan"
+summary_fr: "Un massif montagneux au nord-est de l’oasis, que les livres d’histoire nomment Kanzan ; la bataille de Kanzan s’y est déroulée en 1915."
+# @fr-apply:end card
 slug_ar: "جبل-كنزان"
 slug_en: "kanzan"
 category: nature

@@ -28,9 +28,12 @@ const ru = lang === 'ru';
 const ur = lang === 'ur';
 // التركية: فهرس المعالم وحده مبنيّ تحت /tr/ (النواة)، وكل رابط آخر إلى الإنجليزية.
 const tr = lang === 'tr';
+// fr: the home, the attractions index, the policies, the error report and the about page are built under /fr/;
+// every other link goes to English until its batch lands.
+const fr = lang === 'fr';
 // دليل المرشدين: عربي/إنجليزي فقط، ولا يُربط إلا متى وُجد مرشد منشور واحد على الأقل
 const showGuides = (ar || lang === 'en') && (await guidesListed());
-const listBase = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : '/en/attractions/';
+const listBase = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/';
 const leisureBase = ar ? '/أسواق-ومنتزهات-ومزارع/' : zh ? '/zh/souqs-parks-farms/' : de ? '/de/souqs-parks-farms/' : ru ? '/ru/souqs-parks-farms/' : ur ? '/ur/souqs-parks-farms/' : lang === 'tr' ? '/tr/souqs-parks-farms/' : '/en/souqs-parks-farms/';
 const planTrip = ar ? '/خطط/' : zh ? '/zh/plan-your-trip/' : de ? '/de/plan-your-trip/' : ru ? '/ru/plan-your-trip/' : ur ? '/ur/plan-your-trip/' : lang === 'tr' ? '/tr/plan-your-trip/' : '/en/plan-your-trip/';
 const cols = [
@@ -46,14 +49,14 @@ const cols = [
       { label: t('nav.dine'), href: ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : '/en/restaurants-cafes/' },
       { label: t('nav.stay'), href: ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : '/en/stay/' },
       { label: t('foot.l.events'), href: ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : '/en/events/' },
-      { label: t('nav.trails'), href: ar ? '/trails/' : `/${lang}/trails/` },
+      { label: t('nav.trails'), href: ar ? '/trails/' : fr ? '/en/trails/' : `/${lang}/trails/` },
       // دليل المتاجر الإلكترونية (أُعلن 2026-10-09) — في التذييل لا الترويسة: الشريط مقيس إلى حدّه.
       // التسمية عنوان الصفحة المعتمد (title_tag) بلغتها، فلا نصّ جديد يُكتب لـzh/de/ru خارج الخطوط.
       ...(storesLangs.includes(lang) ? [{ label: storesPage(lang).seo.title_tag, href: storesHref(lang) }] : []),
       // المدونة في التذييل لا الهيدر: الشريط مقيس على ثمانية روابط بلا التفاف (2026-08-22)
       { label: t('nav.blog'), href: ar ? '/مدونة/' : zh ? '/zh/blog/' : de ? '/de/blog/' : ru ? '/ru/blog/' : ur ? '/ur/blog/' : tr ? '/tr/blog/' : '/en/blog/' },
       // عن المكان لا عن الموقع: نُقلا من عمود «الموقع» (حكم إياد 2026-10-04)
-      { label: t('foot.l.about'), href: ar ? '/#name' : zh ? '/zh/#name' : de ? '/de/#name' : ru ? '/ru/#name' : ur ? '/ur/#name' : '/en/#name' },
+      { label: t('foot.l.about'), href: ar ? '/#name' : zh ? '/zh/#name' : de ? '/de/#name' : ru ? '/ru/#name' : ur ? '/ur/#name' : fr ? '/fr/#name' : '/en/#name' },
       // صفحة مكوّنات اليونسكو بلغاتها الخمس منذ المرحلة هـ (2026-09-26)
       { label: t('foot.l.unesco'), href: staticHref('unesco', lang) },
     ],
@@ -83,7 +86,7 @@ const cols = [
     links: [
       // «عن زوروا الأحساء» عربي/إنجليزي فقط (2026-09-27) — لا تُربط من zh/de/ru كالمسارات:
       // تسميتها الإنجليزية ترفع نسبة الكتل غير المترجمة فوق عتبة C22 (قيست 21–25%)
-      ...(ar || lang === 'en' ? [{ label: t('foot.l.aboutSite'), href: aboutHref(lang) }] : []),
+      ...(ar || lang === 'en' || fr ? [{ label: t('foot.l.aboutSite'), href: aboutHref(lang) }] : []),
       { label: t('foot.l.privacy'), href: staticHref('legal', lang) },
       { label: t('foot.l.report'), href: staticHref('report', lang) },
       { label: t('foot.l.contact'), href: `mailto:${ORG_EMAIL}` },
@@ -144,7 +147,7 @@ const social = orgSocialLinks();
 
   {/* أُزيل نموذج «النشرة البريدية» بطلب إياد (2026-07-13) — لا تجميع للإيميلات */}
   {/* سطر الاستقلالية: يقود إلى «عن زوروا الأحساء» (ar/en)، وإلى السياسات بلغة الصفحة لبقية اللغات */}
-  <p class="container ft-indep"><a href={ar || lang === 'en' ? aboutHref(lang) : staticHref('legal', lang)}>{t('foot.independence')}</a></p>
+  <p class="container ft-indep"><a href={ar || lang === 'en' || fr ? aboutHref(lang) : staticHref('legal', lang)}>{t('foot.independence')}</a></p>
 
   {/* data-nosnippet: سطر الحقوق والبريد لا يصلح مقتطفاً في نتائج البحث (السمة تُعتمد على div/span/section). */}
   <div class="container ft-bar" data-nosnippet>

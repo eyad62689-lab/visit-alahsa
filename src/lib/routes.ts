@@ -6,13 +6,13 @@
 // الأمر بنيوياً: من يبني رابط معلم يستدعيها ولا يركّب المسار بنفسه.
 import type { Lang } from '../i18n/ui';
 
-type AttractionSlugs = { slug_ar: string; slug_en: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string };
+type AttractionSlugs = { slug_ar: string; slug_en: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string; body_fr?: string };
 
 /** لغة المسار لما لم يُبنَ بالأوردو بعد: تحت /ur/ اليوم الرئيسية وفهرس المعالم وصفحات
  *  المعالم الحاملة title_ur وحدها، وكل ما عداها (الصفحات الثابتة، دليل المتاجر، وأقسام
  *  الترويسة والتذييل) يقصد نظيره الإنجليزي — لا رابط إلى صفحة أوردية غير مبنية.
  *  يُحذف استعمالها من كل دالة يوم يُبنى مسارها تحت /ur/. */
-export const builtLang = (lang: Lang): Exclude<Lang, 'ur' | 'tr'> => (lang === 'ur' || lang === 'tr' ? 'en' : lang);
+export const builtLang = (lang: Lang): Exclude<Lang, 'ur' | 'tr' | 'fr'> => (lang === 'ur' || lang === 'tr' || lang === 'fr' ? 'en' : lang);
 
 /** رابط صفحة المعلم بلغة الطلب — بشرطة ختامية دائماً (تطابق canonical).
  *  zh وde وru وur تشارك الإنجليزية الـslug اللاتيني تحت بادئة لغتها. */
@@ -23,7 +23,7 @@ export const attractionHref = (d: AttractionSlugs, lang: Lang): string =>
  *  zh يُدرج فقط حين يحمل المعلم ترجمة صينية معتمدة (title_zh)، وde حين يحمل
  *  ترجمة ألمانية معتمدة (title_de)، وru حين يحمل title_ru، وur حين يحمل title_ur —
  *  فلا يظهر hreflang أو خيار في المبدّل لصفحة غير موجودة. */
-export const attractionAlt = (d: AttractionSlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string } => ({
+export const attractionAlt = (d: AttractionSlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string } => ({
   ar: attractionHref(d, 'ar'),
   en: attractionHref(d, 'en'),
   ...(d.title_zh ? { zh: attractionHref(d, 'zh') } : {}),
@@ -31,9 +31,11 @@ export const attractionAlt = (d: AttractionSlugs): { ar: string; en: string; zh?
   ...(d.title_ru ? { ru: attractionHref(d, 'ru') } : {}),
   ...(d.title_ur ? { ur: attractionHref(d, 'ur') } : {}),
   ...(d.title_tr ? { tr: attractionHref(d, 'tr') } : {}),
+  // fr: the page gate is body_fr (attractionPagesBy('body_fr')); title_fr/summary_fr feed the cards only
+  ...(d.body_fr ? { fr: attractionHref(d, 'fr') } : {}),
 });
 
-type DiningSlugs = { slug_ar: string; slug_en: string; body_zh?: string; body_ru?: string; body_de?: string; body_ur?: string; body_tr?: string };
+type DiningSlugs = { slug_ar: string; slug_en: string; body_zh?: string; body_ru?: string; body_de?: string; body_ur?: string; body_tr?: string; body_fr?: string };
 
 /** رابط صفحة المنشأة (مطعم/مقهى) — بشرطة ختامية دائماً، للسبب نفسه أعلاه. */
 export const diningHref = (d: DiningSlugs, lang: Lang): string =>
@@ -42,7 +44,7 @@ export const diningHref = (d: DiningSlugs, lang: Lang): string =>
 /** روابط المنشأة بلغاتها — مصدر hreflang ومبدّل اللغة. الصينية والألمانية والروسية
  *  تُدرج كلٌّ منها متى حملت المنشأة body_zh/body_de/body_ru المعتمد (بوابة صفحتها،
  *  على سابقة stayAlt) — فلا يقود المبدّل إلى 404. */
-export const diningAlt = (d: DiningSlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string } => ({
+export const diningAlt = (d: DiningSlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string } => ({
   ar: diningHref(d, 'ar'),
   en: diningHref(d, 'en'),
   ...(d.body_zh?.trim() ? { zh: diningHref(d, 'zh') } : {}),
@@ -53,9 +55,11 @@ export const diningAlt = (d: DiningSlugs): { ar: string; en: string; zh?: string
   ...(d.body_ur?.trim() ? { ur: diningHref(d, 'ur') } : {}),
   // والتركية body_tr بالبوابة نفسها (مسار /tr/restaurants-cafes/<slug>/ قائم منذ tr-stay-dining-1)
   ...(d.body_tr?.trim() ? { tr: diningHref(d, 'tr') } : {}),
+  // fr: same gate; its /fr/restaurants-cafes/<slug>/ route lands with its batch (check-links fails before that)
+  ...(d.body_fr?.trim() ? { fr: diningHref(d, 'fr') } : {}),
 });
 
-type StaySlugs = { slug_ar: string; slug_en: string; body_zh?: string; body_ru?: string; body_de?: string; body_ur?: string; body_tr?: string };
+type StaySlugs = { slug_ar: string; slug_en: string; body_zh?: string; body_ru?: string; body_de?: string; body_ur?: string; body_tr?: string; body_fr?: string };
 
 /** رابط صفحة مكان الإقامة — بشرطة ختامية دائماً، للسبب نفسه أعلاه. */
 export const stayHref = (d: StaySlugs, lang: Lang): string =>
@@ -64,7 +68,7 @@ export const stayHref = (d: StaySlugs, lang: Lang): string =>
 /** روابط مكان الإقامة بلغاتها — مصدر hreflang ومبدّل اللغة. الصينية والألمانية
  *  والروسية تُدرج كلٌّ منها متى حمل المكان body_zh/body_de/body_ru المعتمد (بوابة
  *  صفحته، على سابقة title_de/title_ru) — فلا يقود المبدّل إلى 404. */
-export const stayAlt = (d: StaySlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string } => ({
+export const stayAlt = (d: StaySlugs): { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string } => ({
   ar: stayHref(d, 'ar'),
   en: stayHref(d, 'en'),
   ...(d.body_zh?.trim() ? { zh: stayHref(d, 'zh') } : {}),
@@ -73,6 +77,7 @@ export const stayAlt = (d: StaySlugs): { ar: string; en: string; zh?: string; de
   // بوابة الأوردو body_ur، ومسار /ur/stay/<slug>/ يُبنى مع دفعته (كما في diningAlt)
   ...(d.body_ur?.trim() ? { ur: stayHref(d, 'ur') } : {}),
   ...(d.body_tr?.trim() ? { tr: stayHref(d, 'tr') } : {}),
+  ...(d.body_fr?.trim() ? { fr: stayHref(d, 'fr') } : {}),
 });
 
 type PostSlugs = { lang: string; slug: string };
@@ -105,8 +110,9 @@ export type StaticPage = keyof typeof STATIC_AR;
 
 /** صفحة «عن زوروا الأحساء» (2026-09-27) — عربي/إنجليزي فقط، فلا تدخل STATIC_AR
  *  (نظائرها الخمس ستعلن zh/de/ru غير مبنية). تُترجم عبر خطوط الترجمة متى قُرّر. */
-export const ABOUT_ALT = { ar: '/من-نحن/', en: '/en/about/' } as const;
-export const aboutHref = (lang: Lang): string => (lang === 'ar' ? ABOUT_ALT.ar : ABOUT_ALT.en);
+// fr: built since phase 2 (src/pages/fr/about/); every other language links to English
+export const ABOUT_ALT = { ar: '/من-نحن/', en: '/en/about/', fr: '/fr/about/' } as const;
+export const aboutHref = (lang: Lang): string => (lang === 'ar' ? ABOUT_ALT.ar : lang === 'fr' ? ABOUT_ALT.fr : ABOUT_ALT.en);
 
 /** دليل المتاجر الإلكترونية (أُعلن 2026-10-09) — النظائر الخمس؛ المبنيّ منها فعلاً
  *  يقرّره وجود ملف الترجمة (src/lib/stores.ts storesLangs)، وهو ما يدخل الخريطة وhreflang. */
@@ -114,7 +120,8 @@ export const STORES_ALT = {
   ar: '/متاجر-الأحساء-الإلكترونية/', en: '/en/online-stores/', zh: '/zh/online-stores/', de: '/de/online-stores/', ru: '/ru/online-stores/', ur: '/ur/online-stores/', tr: '/tr/online-stores/',
 } as const;
 export const STORES_AR = STORES_ALT.ar;
-export const storesHref = (lang: Lang = 'ar'): string => STORES_ALT[lang];
+// fr: falls back to English until its batch lands
+export const storesHref = (lang: Lang = 'ar'): string => STORES_ALT[lang === 'fr' ? 'en' : lang];
 
 /** دليل المرشدين السياحيين المرخّصين — عربي/إنجليزي فقط (كصفحة «عن زوروا الأحساء»)،
  *  فلا يدخل STATIC_AR. اللغات الأخرى تقصد الفهرس الإنجليزي حيث يلزم رابط، ولا رابط
@@ -172,16 +179,21 @@ const UR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco',
  *  والخريطة التضاريسية منذ tr-static-1، والسياسات منذ tr-legal-1؛ ما ليس هنا يقصد الإنجليزية. */
 const TR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco', 'report', 'reportThanks', 'terrainMap', 'legal']);
 
+/** Static pages built in French (fr-translation pipeline, batch by batch): the policies, the error report and its
+ *  thank-you page since phase 2; any page not listed here links to English. */
+const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks']);
+
 /** رابط صفحة ثابتة بلغة — بشرطة ختامية دائماً. الأوردو تقصد نسختها متى بُنيت (UR_STATIC) وإلا الإنجليزية،
  *  والتركية كذلك (TR_STATIC). */
 export const staticHref = (page: StaticPage, lang: Lang): string =>
   lang === 'ar' ? STATIC_AR[page]
-  : (lang === 'ur' && !UR_STATIC.has(page)) || (lang === 'tr' && !TR_STATIC.has(page)) ? `/en/${STATIC_LATIN[page]}`
+  : (lang === 'ur' && !UR_STATIC.has(page)) || (lang === 'tr' && !TR_STATIC.has(page)) || (lang === 'fr' && !FR_STATIC.has(page)) ? `/en/${STATIC_LATIN[page]}`
   : `/${lang}/${STATIC_LATIN[page]}`;
 
 /** نظائر الصفحة الثابتة بلغاتها — مصدر hreflang ومبدّل اللغة؛ الأوردو متى بُنيت (UR_STATIC) والتركية متى بُنيت (TR_STATIC). */
-export const staticAlt = (page: StaticPage): { ar: string; en: string; zh: string; de: string; ru: string; ur?: string; tr?: string } => ({
+export const staticAlt = (page: StaticPage): { ar: string; en: string; zh: string; de: string; ru: string; ur?: string; tr?: string; fr?: string } => ({
   ar: staticHref(page, 'ar'), en: staticHref(page, 'en'), zh: staticHref(page, 'zh'), de: staticHref(page, 'de'), ru: staticHref(page, 'ru'),
   ...(UR_STATIC.has(page) ? { ur: staticHref(page, 'ur') } : {}),
   ...(TR_STATIC.has(page) ? { tr: staticHref(page, 'tr') } : {}),
+  ...(FR_STATIC.has(page) ? { fr: staticHref(page, 'fr') } : {}),
 });

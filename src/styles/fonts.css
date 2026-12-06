@@ -141,36 +141,38 @@
    تحمل ı ç ö ü)، وملفات latin-ext تحملها. هنا وجوه latin-ext نفسها (نُسخت من مجلد files في الحزم
    الثلاث إلى public/fonts) بنطاق **الحروف التركية الخمسة وحدها** لا نطاق latin-ext الكامل: فلا تُنزَّل
    إلا في صفحة تُصيِّر واحداً منها، ولا يتغيّر ما تنزّله صفحات اللغات الأخرى (النطاق الكامل يشمل
-   ā وī وū ورموز عملات قد ترد فيها). على سابقة السيريلية أعلاه. */
+   ā وī وū ورموز عملات قد ترد فيها). على سابقة السيريلية أعلاه.
+   French: Ÿ (U+0178) is missing from the latin files and present in these latin-ext ones, so it joins the
+   same narrow range (every other French letter, « », U+2019 and U+00A0 are in latin). */
 @font-face {
   font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('/fonts/playfair-display-latin-ext-400-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 @font-face {
   font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap;
   src: url('/fonts/playfair-display-latin-ext-700-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 @font-face {
   font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('/fonts/lora-latin-ext-400-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 @font-face {
   font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap;
   src: url('/fonts/lora-latin-ext-600-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 @font-face {
   font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('/fonts/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 @font-face {
   font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap;
   src: url('/fonts/cormorant-garamond-latin-ext-600-normal.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+0178;
 }
 
 /* ---------- النستعليق (ur-PK) — Noto Nastaliq Urdu، وجه واحد مشذَّب ----------

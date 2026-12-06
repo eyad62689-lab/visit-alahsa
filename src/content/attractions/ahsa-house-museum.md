@@ -30,6 +30,10 @@ title_tr: "El-Ahsa Evi Müzesi"
 summary_tr: "“En-Naasil” müzesi — meclis salonları, mutfağı ve gelin odasıyla eski bir El-Ahsa evi; kurucusu Süleyman el-Macid."
 body_tr: "Hüfuf'taki El-Ahsa Evi Müzesi, eski bir El-Ahsa evini oda oda yeniden canlandırır. Müze, En-Naasil Müzesi adıyla da bilinir. Müzeyi Süleyman bin Muhammed el-Macid, kendi evinin dış avlusunda kurdu. Müzenin alanı yaklaşık 180 metrekaredir. Odalar geleneksel yaşamın düzenini izler. Erkeklerin meclis salonunda El-Ahsa kahve ibrikleri ve kahve kavurma aletleri, kadınların meclis salonunda eski mobilyalar bulunur. Mutfakta taş el değirmenleri ve bakır kaplar, gelin odasında giysi ve takılar, çocuk odasında eski oyuncaklar yer alır. Bunların yanında el yazmaları, sikkeler, eski fotoğraflar ve tarım aletleri de sergilenir. Müze ayrıca kültürel miras buluşmalarına ve atölye çalışmalarına ev sahipliği yapar; böylece eski ev yalnızca sergilenmekle kalmaz, yaşatılır."
 area_tr: "Hüfuf — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Musée de la Maison d’Al-Ahsa"
+summary_fr: "Le musée « Al-Na’athil », fondé par Sulaiman Al-Majed : une maison ancienne d’Al-Ahsa, avec ses majlis, sa cuisine et sa chambre nuptiale."
+# @fr-apply:end card
 slug_ar: "متحف-البيت-الأحسائي"
 slug_en: "ahsa-house-museum"
 category: museum

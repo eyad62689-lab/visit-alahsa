@@ -30,6 +30,10 @@ title_tr: "Eş-Şeybani / Muşakkar Parkı"
 summary_tr: "El-Kare köyünün yakınında, İslam öncesi dönemin Muşakkar Kalesi'nin adını taşıyan geniş bir park; merkezinde kaleyi örnek alarak yapılmış bir saray bulunur."
 body_tr: "Vahanın doğu yanında, El-Kare köyünün yakınında Muşakkar Parkı (önceki adı Eş-Şeybani Parkı) uzanır. Park, sık bitki örtüsünün içinde açık çimenlikleri, bir halk çarşısını ve ailelere yönelik oyun alanlarını barındıran yeşil bir dinlenme alanıdır. Yerin adı, İslam öncesi dönemin ünlü Muşakkar Kalesi'nden gelir. Kale, erken dönem Arapça kaynaklarda “Hecer Kalesi” olarak geçer ve Arabistan'ın ünlü savaş günlerinin anlatılarında anılır. Kalenin komşusu, İslam öncesi Arap panayırlarından biri olan Muşakkar Pazarı'ydı. Ancak araştırmacılar asıl kalenin yerini hâlâ tartışıyor: görüşler El-Battaliye, Cüvasa ve El-Kare arasında ayrılıyor. Parkın merkezinde “Muşakkar Sarayı” bulunur. Bu modern yapı, o eski kaleye bir saygı ifadesi olarak yapıldı; bugün parkın odak noktasıdır ve parkla özdeşleşmiştir."
 area_tr: "El-Kare köyü yakınları — El-Ahsa'nın doğusu"
+# @fr-apply:begin card
+title_fr: "Al-Mushaqar"
+summary_fr: "Un vaste parc près du village d’Al-Qarah, qui porte le nom du fort préislamique Al-Mushaqar ; en son centre se dresse un palais inspiré de ce fort."
+# @fr-apply:end card
 slug_ar: "المشقر"
 slug_en: "mushaqar"
 category: parks

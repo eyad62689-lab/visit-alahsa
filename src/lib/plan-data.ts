@@ -4,20 +4,22 @@
 import { getCollection } from 'astro:content';
 import { attractionHref } from './routes';
 import type { Lang } from '../i18n/ui';
-import { TRAILS, trailText } from '../data/trails';
+import { TRAILS, trailText, type TrailLang } from '../data/trails';
 import { TEMPLATES, COMPANION_TIPS, type Stop } from '../data/home-chapters';
 import { HOME_COPY, type HomeLang } from '../data/home-copy';
 
-type Loc = { title: string; title_en?: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string };
+type Loc = { title: string; title_en?: string; title_zh?: string; title_de?: string; title_ru?: string; title_ur?: string; title_tr?: string; title_fr?: string };
 
 const FRIDAY_TRAIL = 'historic-hofuf';
 // the word for Friday as each language's trail intro writes it (a match key, never rendered)
-const FRIDAY_WORD: Record<HomeLang, string> = { ar: 'الجمعة', en: 'Friday', zh: '周五', de: 'Freitag', ru: 'пятниц', ur: 'جمعہ', tr: 'Cuma' };
+const FRIDAY_WORD: Record<HomeLang, string> = { ar: 'الجمعة', en: 'Friday', zh: '周五', de: 'Freitag', ru: 'пятниц', ur: 'جمعہ', tr: 'Cuma', fr: "vendredi" };
 
 export async function planData(lang: HomeLang) {
   const H = HOME_COPY[lang];
   const L = lang as Lang;
-  const xl = (d: Loc): string | undefined => (L === 'zh' ? d.title_zh : L === 'de' ? d.title_de : L === 'ru' ? d.title_ru : L === 'ur' ? d.title_ur : L === 'tr' ? d.title_tr : undefined);
+  // fr: no French trail texts yet, so trail names and the Friday sentence fall back to English
+  const trailLang: TrailLang = lang === 'fr' ? 'en' : lang;
+  const xl = (d: Loc): string | undefined => (L === 'zh' ? d.title_zh : L === 'de' ? d.title_de : L === 'ru' ? d.title_ru : L === 'ur' ? d.title_ur : L === 'tr' ? d.title_tr : L === 'fr' ? d.title_fr : undefined);
   const own = (d: Loc) => L === 'ar' || L === 'en' || xl(d) !== undefined;
   const locTitle = (d: Loc) => (L === 'ar' ? d.title : xl(d) ?? d.title_en ?? d.title);
   // المحفوظات قد تشمل معلماً لم يُترجم بعد: يتراجع للإنجليزية نصاً ورابطاً
@@ -30,7 +32,7 @@ export async function planData(lang: HomeLang) {
     if ('trail' in s) {
       const tr = trails.get(s.trail);
       if (!tr) throw new Error(`plan-data: مسار غير موجود: ${s.trail}`);
-      return { name: trailText(tr, lang).title, href: `${H.paths.trails}${s.trail}/`, kind: 'trail' as const };
+      return { name: trailText(tr, trailLang).title, href: `${H.paths.trails}${s.trail}/`, kind: 'trail' as const };
     }
     const d = bySlugEn.get(s.place);
     if (!d) throw new Error(`plan-data: معلم غير موجود في المجموعة: ${s.place}`);
@@ -42,8 +44,8 @@ export async function planData(lang: HomeLang) {
   // verbatim in the page language (no new copy). A reworded intro that drops or splits it fails the build.
   const fridayTrail = trails.get(FRIDAY_TRAIL);
   if (!fridayTrail) throw new Error(`plan-data: trail not found: ${FRIDAY_TRAIL}`);
-  const fridayHits = trailText(fridayTrail, lang).intro.split(/(?<=[.。۔])\s*/).filter((s) => s.includes(FRIDAY_WORD[lang]));
-  if (fridayHits.length !== 1) throw new Error(`plan-data: expected one Friday sentence in the ${FRIDAY_TRAIL} intro (${lang}), found ${fridayHits.length}`);
+  const fridayHits = trailText(fridayTrail, trailLang).intro.split(/(?<=[.。۔])\s*/).filter((s) => s.includes(FRIDAY_WORD[trailLang]));
+  if (fridayHits.length !== 1) throw new Error(`plan-data: expected one Friday sentence in the ${FRIDAY_TRAIL} intro (${trailLang}), found ${fridayHits.length}`);
   const friday = fridayHits[0].trim();
   const templates = Object.fromEntries(Object.entries(TEMPLATES).map(([k, v]) => {
     const tplTrails = v.days.flatMap((d) => d.stops.flatMap((s) => ('trail' in s ? [s.trail] : [])));

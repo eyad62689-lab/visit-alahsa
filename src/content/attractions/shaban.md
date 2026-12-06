@@ -30,6 +30,10 @@ title_tr: "Cebel eş-Şaban"
 summary_tr: "Et-Tuveysir yakınında, tek başına duran kayalık bir dağ; “Eba el-Kabari” adıyla da anılır. Eski kaynaklar Eş-Şaban adını Cebel el-Kare için kullanmıştır."
 body_tr: "Bugün Eş-Şaban adıyla bilinen dağ, Cebel el-Kare'den ayrı duran kayalık bir yükseltidir. Dağ, Hüfuf'un doğusundaki Et-Tuveysir köyünün yakınındadır; yerel bir adı daha vardır: “Eba el-Kabari”. Ancak eski tarih kaynaklarında “Eş-Şaban”, Cebel el-Kare'nin kendi adlarından biriydi. Coğrafyacı Yakut el-Hamevi, Eş-Şaban'ı “Bahreyn'de [tarihî doğu kıyı bölgesi], mağaralarında serinlik aranan bir dağ” diye kaydetmiştir. Eş-Şaban “doymuş olan” demektir. Bu adın, bir zamanlar Cebel el-Kare'yi çevreleyen hurma ağaçlarından ve sulardan geldiği söylenir. Ünlü dağ için “El-Kare” adı yaygınlaşınca, Eş-Şaban adı komşudaki bu yükseltiye yerleşti. Ünlü dağın mağaraları ve ziyaret ayrıntıları için Cebel el-Kare sayfasına bakın."
 area_tr: "Et-Tuveysir yakınları — Hüfuf'un doğusu"
+# @fr-apply:begin card
+title_fr: "Montagne Al-Shaban"
+summary_fr: "Une montagne rocheuse isolée près d’Al-Tuwaither, aussi appelée « Aba Al-Kabari » ; son nom désignait autrefois le Jabal Al-Qarah."
+# @fr-apply:end card
 slug_ar: "جبل-الشبعان"
 slug_en: "shaban"
 category: nature

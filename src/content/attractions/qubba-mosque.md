@@ -30,6 +30,10 @@ title_tr: "El-Kubbe Camii"
 summary_tr: "Kasr İbrahim'in içindeki kubbeli cami; kalenin en dikkat çekici mimari özelliklerinden biri."
 body_tr: "Kasr İbrahim, Hüfuf'un El-Kut mahallesindedir. Kalenin surları içinde El-Kubbe Camii yükselir; cami, kalenin en dikkat çekici mimari unsuru ve tarihî El-Ahsa'yı tanımlayan görüntülerden biridir. Cami, Hicri 979 (1571) yılında, yaklaşık beş yıl süren inşaatın ardından kuruldu. Bir külliyenin parçasıydı; külliyede İslami ilimler okulu ile Kur'an öğretimine ayrılmış bir yer de vardı. Camiyi, yaklaşık 13 metre çapında yarım küre biçimli bir merkez kubbe taçlandırır; köşelerdeki küçük kubbeler bu kubbeye eşlik eder. Camiden ayrı duran, silindir biçimli bir minare ise taş sarmal bir merdivenin çevresinde 19 metre yükselir. Caminin girişinin üzerindeki alçı levhada kuruluş tarihi sülüs hattıyla yazılıdır. Cami, vaha tarihinin bütün bir dönemine tanıklık eder."
 area_tr: "Kasr İbrahim'in içi, El-Kut mahallesi — Hüfuf"
+# @fr-apply:begin card
+title_fr: "Mosquée Al-Qubba"
+summary_fr: "La mosquée à coupole située à l’intérieur du Qasr Ibrahim, dont elle est l’un des éléments architecturaux les plus remarquables."
+# @fr-apply:end card
 slug_ar: "مسجد-القبة"
 slug_en: "qubba-mosque"
 category: religious

@@ -30,6 +30,10 @@ title_tr: "Abdürrezzak el-Arab Müzesi"
 summary_tr: "Hüfuf'ta, Suudi Arabistan'ın eski okul müfredatlarından oluşan nadir koleksiyonuyla ünlü özel müze."
 body_tr: "Hüfuf'ta Abdürrezzak el-Arab'ın müzesi bulunur. Burası, El-Ahsa'nın halk kültürü mirasını bir araya getiren özel bir müzedir. Müze, belgelenmiş uzmanlık alanıyla en çok tanınır: Suudi Arabistan'da eğitimin tarihi. Müzede, Suudi Arabistan'ın en eski okul müfredatlarından ve öğretim gereçlerinden oluşan nadir bir koleksiyon yer alır. Müzenin koleksiyonu resmî ilgi gördü. Suudi Arabistan'ın turizm ve millî miras otoritesinin El-Ahsa ofisi, 2019'da müzenin içinde bir elektronik arşivleme projesi başlattı. Projede 150'den fazla eski müfredat, yaklaşık 750 saatlik çalışmayla sayısallaştırıldı. Eğitim koleksiyonunun yanında müzede yerel halk kültüründen parçalar da sergilenir. Bu da müzeyi, Suudi Arabistan'da öğrenimin nasıl başladığının izini sürmek isteyen ziyaretçiler için kendine özgü bir durak yapar."
 area_tr: "Hüfuf — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Musée Abdulrazaq Al-Arab"
+summary_fr: "Un musée privé à Al-Hofuf, connu pour sa rare collection d’anciens manuels scolaires saoudiens."
+# @fr-apply:end card
 slug_ar: "متحف-عبد-الرزاق-العرب"
 slug_en: "abdulrazaq-museum"
 category: museum

@@ -31,6 +31,10 @@ title_tr: "El-Cebri Camii"
 summary_tr: "El-Kut mahallesinde, Cebriler dönemine ait bir cami; on beşinci yüzyıldan bu yana cemaatiyle canlılığını koruyor."
 body_tr: "El-Kut mahallesi, tarihî Hüfuf'un en eski semtidir ve Kasr İbrahim'e yakındır. Bu mahallede El-Cebri Camii yükselir; El-Ahsa'nın en eski ve en ünlü camilerinden biridir. Camiyi Cebriler Devleti döneminde, yaklaşık Hicri 850 (1446) yılında Seyf bin Zamil el-Cebri yaptırdı. Camiye çiftlikler ve hurmalıklar vakfetti; cami, ibadetin yanı sıra ders ve fetva verilen bir ilim merkezi de oldu. Çamur ve kireç taşından yapılan cami, kesişen tonozları, çok sayıdaki revakları ve kubbeleriyle öne çıkar. Silindir biçimli bir minaresi vardır; yaklaşık 1.600 kişi namaz kılabilir. Cami yüzyıllar boyunca defalarca onarıldı. Son onarım, tarihî camilerin bakım programı kapsamında, Hicri 1437 (2016) yılında özgün malzemelerle yapıldı. Cami bugün de ibadete açık, yaşayan bir camidir."
 area_tr: "El-Kut mahallesi — Hüfuf"
+# @fr-apply:begin card
+title_fr: "Mosquée Al-Jabri"
+summary_fr: "Une mosquée de l’époque des Jabrides, dans le quartier Al-Koot, toujours fréquentée par les fidèles depuis le IXe siècle de l’hégire."
+# @fr-apply:end card
 slug_ar: "جامع-الجبري"
 slug_en: "jabri-mosque"
 category: religious

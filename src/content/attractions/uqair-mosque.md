@@ -30,6 +30,10 @@ title_tr: "Ukayr Limanı Camii"
 summary_tr: "Ukayr Limanı'nın yapıları arasında yer alan tarihî cami; Kral Abdülaziz döneminde geliştirilen liman tesislerinden biri."
 body_tr: "Tarihî Ukayr Limanı, El-Ahsa'nın doğusundaki Arap Körfezi kıyısındadır; Suudi Arabistan'ın doğu kıyısındaki ilk deniz limanıdır. Limanın yapıları arasında tarihî bir cami bulunur. Necid'in denize açılan eski kapısında denizciler, tüccarlar ve yolcular bir zamanlar bu camide namaz kılardı. Cami, Kral Abdülaziz döneminde inşa edilen ve geliştirilen liman tesisleri arasında sayılır; kale, han, emirlik binası ve gümrük binası da bu tesislerdendir. Ukayr, o günlerde El-Ahsa'nın ticaret damarıydı. Cami, tarihî camilerin restorasyon programı kapsamında restore edildi. Bu çalışmayı Cübeyl ve Yenbu Kraliyet Komisyonu destekledi. Cami, programın kapsadığı El-Ahsa camilerinden biriydi. Bugün cami, tarihî liman alanının içindedir. Eski liman, ziyaretçilerine bütün hikâyesini anlatır; cami bu hikâyenin bir parçasıdır."
 area_tr: "Ukayr Limanı — El-Ahsa'nın doğusundaki Arap Körfezi kıyısı"
+# @fr-apply:begin card
+title_fr: "Mosquée du port d’Al-Uqair"
+summary_fr: "La mosquée historique du complexe portuaire d’Al-Uqair, l’une des installations aménagées par le roi Abdulaziz."
+# @fr-apply:end card
 slug_ar: "مسجد-ميناء-العقير"
 slug_en: "uqair-mosque"
 category: religious

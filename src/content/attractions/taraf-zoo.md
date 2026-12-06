@@ -30,6 +30,10 @@ title_tr: "Et-Taraf Hayvanat Bahçesi"
 summary_tr: "Hüfuf'un doğusundaki Et-Taraf kasabasında aileler için bir hayvanat bahçesi."
 body_tr: "Et-Taraf kasabası, Hüfuf'un doğusunda, vahanın köyleri arasında yer alır. Kasabada Et-Taraf Hayvanat Bahçesi bulunur. Hayvanat bahçesi, çocukların çeşitli hayvanları yakından görebildiği bir aile gezi noktasıdır. Bölgenin sade ve telaşsız aile gezilerinden biridir; yakındaki Et-Taraf kırsalını ve vahanın güney kesimlerini ziyaret etmekle kolayca birleştirilebilir. Geziyi planlamadan önce yerinde teyit edin."
 area_tr: "Et-Taraf kasabası — Hüfuf'un doğusu"
+# @fr-apply:begin card
+title_fr: "Zoo d’Al-Taraf"
+summary_fr: "Un zoo familial dans la localité d’Al-Taraf, à l’est d’Al-Hofuf."
+# @fr-apply:end card
 slug_ar: "حديقة-حيوانات-الطرف"
 slug_en: "taraf-zoo"
 category: parks

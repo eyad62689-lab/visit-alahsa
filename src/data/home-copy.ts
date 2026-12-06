@@ -3,7 +3,7 @@
 // من خط ترجمتها حصراً ثم تُضمّ إلى HOME_LANGS. أوصاف الأماكن ليست هنا: تأتي من مجموعاتها.
 import type { Lang } from '../i18n/ui';
 
-export const HOME_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const;
+export const HOME_LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const;
 export type HomeLang = (typeof HOME_LANGS)[number];
 
 type Pair = readonly [string, string];
@@ -585,6 +585,81 @@ export const HOME_COPY: Record<HomeLang, HomeCopy> = {
     },
     saved: { count: 'Kayıtlı yerleriniz:', build: 'Bu yerlerden rota oluşturun' },
   },
+  // @fr-apply:begin home-copy
+  fr: {
+    seo: {
+      title: "Tourisme à Al-Ahsa : guide de la plus grande oasis du monde | Visit Al-Ahsa",
+      description: "Tourisme à Al-Ahsa : Jabal Al-Qarah, Qasr Ibrahim, souk Al-Qaisariyah, Al-Uqair. Cartes, itinéraires, événements, restaurants ; oasis classée par l’UNESCO.",
+      place: "Al-Ahsa",
+      country: "Arabie saoudite",
+    },
+    arrow: '→',
+    sep: ' ',
+    // built under /fr/ in phase 2: the attractions index; the rest goes to English until its batch lands
+    paths: { attractions: '/fr/attractions/', map: '/en/map/', plan: '/en/plan-your-trip/', myTrip: '/en/plan/', trails: '/en/trails/' },
+    gate: {
+      title: "Al-Ahsa : la plus grande oasis du monde se dévoile à vous, chapitre après chapitre",
+      lead: "Al-Ahsa, gouvernorat de la Province orientale d’Arabie saoudite, comprend Al-Hofuf et Al-Mubarraz. Son oasis, la plus grande du monde selon le Guinness World Records, est inscrite sur la Liste du patrimoine mondial de l’UNESCO depuis 2018.",
+      begin: "Commencez le récit",
+      skip: "Passez à la préparation",
+    },
+    rail: {
+      label: "Chapitres de la page",
+      items: [['ch-gate', "La porte"], ['ch-water', "L’eau sous le sable"], ['ch-qarah', "Jabal Al-Qarah"], ['ch-map', "La carte vivante"], ['ch-memory', "Mémoire de la terre crue et du souk"], ['ch-plan', "Préparez votre voyage"], ['ch-finale', "Épilogue"]],
+    },
+    water: {
+      title: "L’eau sous le sable",
+      lead: "Une immense nappe souterraine alimente l’oasis, qui verdit au cœur du désert.",
+      springsL: "sources artésiennes irriguent l’oasis",
+      srcLabel: "Sources : ",
+      srcGuinness: "Guinness World Records, record de la « plus grande oasis »",
+      srcMid: " (palmiers et sources) ; statistiques du ministère de l’Environnement, de l’Eau et de l’Agriculture (palmiers) ; et la ",
+      srcUnesco: "Liste du patrimoine mondial de l’UNESCO",
+      srcEnd: " (2018).",
+      link: "Découvrez les sites naturels",
+    },
+    qarah: {
+      title: "Jabal Al-Qarah : faites défiler la journée",
+      drag: "Faites glisser le curseur de l’aube au coucher du soleil.",
+      timeLabel: "Moment de la journée",
+      times: ["Aube", "Milieu de matinée", "Fin d’après-midi", "Coucher du soleil"],
+      link: "Page du Jabal Al-Qarah",
+    },
+    map: {
+      title: "Choisissez votre destination",
+      lead: "Les sites apparaissent à leur emplacement réel. Sélectionnez-en un pour le voir et enregistrez-le pour votre voyage.",
+      svgLabel: "Carte interactive d’Al-Ahsa avec l’emplacement des sites",
+      km: "10 km",
+      legend: "Sites de la carte",
+      empty: "Choisissez un site sur la carte pour voir sa photo et sa description.",
+      more: "Page du lieu",
+      link: "Carte complète",
+    },
+    memory: {
+      title: "Mémoire de la terre crue et du souk",
+      lead: "Des forts en terre crue, des mosquées des premiers temps de l’islam et des souks où se sont succédé les générations.",
+      track: "Sites du patrimoine, défilement horizontal",
+      link: "Sites du patrimoine",
+    },
+    plan: {
+      title: "Préparez votre voyage en trois questions",
+      lead: "Répondez, et votre itinéraire s’affiche aussitôt, avec les lieux que vous avez enregistrés sur la carte.",
+      link: "Guide complet pour préparer votre voyage",
+      int: { legend: "Qu’est-ce qui vous attire ?", opts: [['heritage', "Patrimoine et histoire"], ['nature', "Nature et eau"], ['markets', "Souks et artisanat"]] },
+      dur: { legend: "De combien de jours disposez-vous ?", opts: [['1', "Un jour"], ['2', "Deux jours"], ['3', "Trois jours"]] },
+      com: { legend: "Avec qui voyagez-vous ?", opts: [['family', "En famille"], ['friends', "Entre amis"], ['solo', "En solo"]] },
+      L: { wait: "Répondez aux trois questions pour voir votre itinéraire ici.", title: "Votre itinéraire", days: ["Premier jour", "Deuxième jour", "Troisième jour"], trail: "Itinéraire", place: "Site", saved: "Parmi vos lieux enregistrés" },
+    },
+    finale: {
+      title: "L’oasis vous attend",
+      lead: "Des sables d’Al-Asfar à l’ombre des palmiers, votre voyage commence ici.",
+      plan: "Préparez votre visite",
+      open: "Ouvrir mon voyage",
+      replay: "Revoir le récit",
+    },
+    saved: { count: "Mes lieux :", build: "Créer mon voyage à partir de ces lieux" },
+  },
+  // @fr-apply:end home-copy
 };
 
 export const isHomeLang = (l: Lang): l is HomeLang => (HOME_LANGS as readonly string[]).includes(l);

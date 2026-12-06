@@ -30,6 +30,10 @@ title_tr: "Duğa el-Garaş Çömlek Atölyesi"
 summary_tr: "Cebel el-Kare'nin yanında geleneksel bir çömlek atölyesi; El-Garaş ailesinde kuşaktan kuşağa aktarılmıştır. Atölye, Suudi Arabistan'ın çömlekçilikteki en bilinen merkezlerinden biridir."
 body_tr: "Cebel el-Kare'nin eteğindeki El-Kare köyünde Duğa el-Garaş bulunur. Duğa el-Garaş, geleneksel bir çömlek atölyesidir; çömlek kapları burada hâlâ eski yöntemle, elle kilden şekillendirilir ve atölyenin fırınlarında pişirilir. Bu zanaat, El-Garaş ailesinde kuşaktan kuşağa aktarılmıştır. Basın haberleri, çömlekçiliğin bu yerde altı yüz yıldan fazla süredir sürdüğünü kaydeder. Bu da atölyeyi, Suudi Arabistan'daki halk zanaatının en ünlü merkezlerinden biri hâline getirir. Atölyenin çömlekçileri çalışmalarını Fransa, Amerika Birleşik Devletleri ve Kanada'daki sergilerde sunmuştur. Duğa el-Garaş bugün turistik bir duraktır; ziyaretçiler kilin yoğrulmasından çömlekçi çarkına ve fırına kadar zanaatın aşamalarını izler ve atölyenin ürünlerini eve götürür."
 area_tr: "El-Kare köyü — Cebel el-Kare'nin yanı, El-Ahsa'nın doğusu"
+# @fr-apply:begin card
+title_fr: "Dougha Al-Gharash"
+summary_fr: "Un atelier de poterie traditionnel près du Jabal Al-Qarah, transmis de génération en génération dans la famille Al-Gharash ; l’un des lieux les plus connus du royaume pour cet artisanat."
+# @fr-apply:end card
 slug_ar: "دوقة-الغراش"
 slug_en: "duqat-algharash"
 category: market

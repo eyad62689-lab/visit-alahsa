@@ -30,6 +30,10 @@ title_tr: "Dar et-Turas"
 summary_tr: "El-Mansure'nin çiftlikleri arasında, El-Ahsa'nın eski üslubuyla yapılmış bir ev; nadir miras eserleri ve tarihî parçalar barındırıyor."
 body_tr: "Vahanın doğusunda, El-Mansure'deki hurma çiftlikleri arasında Dar et-Turas (Miras Evi) yer alır. Dar et-Turas, El-Ahsa'nın eski mimari üslubuyla yapılmış özel bir müzedir. Kurucusu Cafer el-Havaher, koleksiyonunu yirmi beş yıldan uzun bir sürede El-Ahsa'nın içinden ve dışından topladı. Bunu, ailesinden devraldığı kültürel miras biriktirme geleneğini sürdürerek yaptı. Ev, geliştirilmiş hâliyle Mayıs 2017'de açıldı. Koleksiyonda nadir miras eserleri ve tarihî parçalar bulunur: el yazmaları, sikkeler, eski fotoğraflar, yemek pişirme kapları, kahve ibrikleri ve silahlar. Silahlar arasında kılıçlar ve askerî miğferler vardır; bazılarının geçmişi üç yüz yıldan fazla geriye uzanır. Koleksiyona fosilleşmiş hayvanlar da dâhildir. Binanın kendisi de sergiden sayılır; eski yerel üslubuyla yeşilliklerin arasında durur.\n\n## El-Ahsa'daki başka miras müzeleri\n\nEl-Ahsa'da başka miras müzeleri de vardır. Hüfuf'taki El-Ahsa Evi Müzesi, meclis salonları, mutfağı ve gelin odasıyla eski bir El-Ahsa evidir. Müberrez'in kuzeyindeki El-Halife Miras Müzesi, El-Kaysariye Çarşısı'nı andıran bir halk çarşısıdır. Hüfuf'taki El-Ahsa Müzesi ise vahanın resmî devlet müzesidir; bölgenin tarihini ve eski eserlerini sergiler."
 area_tr: "El-Mansure — vahanın doğusu"
+# @fr-apply:begin card
+title_fr: "Dar Al-Turath"
+summary_fr: "Une maison dans l’ancien style d’Al-Ahsa, au milieu des fermes d’Al-Mansurah ; elle abrite des objets patrimoniaux et historiques rares."
+# @fr-apply:end card
 slug_ar: "دار-التراث"
 slug_en: "dar-alturath"
 category: museum

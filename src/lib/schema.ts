@@ -29,6 +29,8 @@ const ORG_DESC: Record<Lang, string> = {
   ru: useTranslations('ru')('foot.independence'),
   ur: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
   tr: 'An independent initiative: a digital travel guide to Al-Ahsa Governorate, Saudi Arabia — not a government body and not affiliated with any official authority.',
+  // French: the independence line every fr page shows in its footer (ui foot.independence), reused verbatim
+  fr: useTranslations('fr')('foot.independence'),
 };
 export const ORG_EMAIL = 'info@visit-alahsa.com';
 /** واتساب الموقع — الرقم لا يُعرض نصاً في أي صفحة، يُضمَّن في الرابط فقط. */
@@ -100,6 +102,7 @@ const OASIS_NAME: Record<Lang, string> = {
   ar: 'واحة الأحساء', en: 'Al-Ahsa Oasis', zh: '哈萨绿洲', de: 'Al-Ahsa-Oase', ru: 'оазис Аль-Ахса', ur: 'الاحساء کا نخلستان',
   // التركية من خط tr-translation-pipeline — الدفعة tr-ui-1 بدرجة 91/100 (2026-10-28)
   tr: 'El-Ahsa Vahası',
+  fr: "Oasis d’Al-Ahsa",
 };
 
 /** عقدة الواحة كموقع تراث عالمي — تُدرج في isPartOf لكل معلم يحمل معرّف مكوّن. */

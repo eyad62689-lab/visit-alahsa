@@ -30,6 +30,10 @@ title_tr: "Beyt el-Biat"
 summary_tr: "El-Kut mahallesindeki, El-Mulla ailesine ait tarihî ev. El-Ahsa kadısı bu evi Hicri 1203 (1788) yılında yaptırdı; El-Ahsa halkı 1913'te burada Kral Abdülaziz'e biat etti ve ev, bölgenin Suudi devletine katılışının simgesi oldu."
 body_tr: "Beyt el-Biat, Hüfuf'un kalbindeki El-Kut mahallesinde bulunur; Kasr İbrahim'e ve El-Kaysariye Çarşısı'na birkaç adım uzaklıktadır. Adı “Biat Evi” anlamına gelir; Beyt el-Mulla olarak da bilinir. 705 metrekarelik bir evdir. Evi Hicri 1203 (1788) yılında El-Ahsa kadısı Şeyh Abdurrahman bin Ömer bin Muhammed el-Mulla yaptırdı; yapı sonradan El-Mulla ailesinin büyüğü, fakih ve kadı Abdüllatif bin Abdurrahman el-Mulla'ya (1853–1921) geçti. Kral Abdülaziz, El-Ahsa'ya geldiği Hicri 28 Cemaziyelevvel 1331 (4 Mayıs 1913) günü ilk olarak bu eve girdi. El-Ahsa halkı da burada ona biat ederek Suudi devletine katıldı. Böylece ev, El-Ahsa'nın modern Suudi devletine katılışının simgesi ve bu devletin tarihî ve siyasi açıdan en önemli yerlerinden biri oldu. Eski Eserler ve Müzeler Ajansı evi 2005–2007 yıllarında restore etti; o tarihten bu yana El-Ahsa'nın Suudi Arabistan Millî Günü kutlamaları burada yapılıyor. Ev bugün bir müze: odalarında, evin hikâyesini anlatan eserler, aletler, el yazmaları ve fotoğraflar sergileniyor. Beyaz renkli, ahşap pencereli yapı iki katlıdır. Zemin kat, iç balkonların baktığı geniş bir karşılama avlusundan oluşur; burada misafirler için oturma alanlarının yanı sıra giysi ve kişisel eşya sergileri bulunur. Üst katta, çoğu yatma ve yaşam alanı olarak ayrılmış odalar var; odaların duvarları tarihî ve bilgilendirici fotoğraflarla kaplı."
 area_tr: "El-Kut mahallesi — Hüfuf merkezi"
+# @fr-apply:begin card
+title_fr: "Bayt Al-Bay’ah"
+summary_fr: "La maison historique de la famille Al-Mulla, dans le quartier Al-Koot, construite par le cadi d’Al-Ahsa en 1203 de l’hégire (1788). Les habitants d’Al-Ahsa y ont prêté allégeance au roi Abdulaziz en 1913, et la maison est ainsi devenue un symbole du rattachement d’Al-Ahsa à l’État saoudien."
+# @fr-apply:end card
 slug_ar: "بيت-البيعة"
 slug_en: "baiah"
 category: historic

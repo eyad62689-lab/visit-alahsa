@@ -30,6 +30,10 @@ title_tr: "El-Ahsa Misket Limonu Çiftliği"
 summary_tr: "Bir narenciye çiftliği; ziyaretçiler ünlü El-Ahsa misket limonunu (lomi) mevsiminde burada toplar."
 body_tr: "Bir narenciye çiftliği; ziyaretçiler ünlü El-Ahsa misket limonunu (lomi) mevsiminde burada toplar."
 bestTime_tr: "Haziran ortasından ağustos ayına kadar, misket limonu toplama mevsimi."
+# @fr-apply:begin card
+title_fr: "Ferme du citron vert Hasawi"
+summary_fr: "Une ferme d’agrumes où l’on vient cueillir, en saison, le célèbre citron vert d’Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "مزرعة-الليمون-الحساوي"
 slug_en: "lemon-farm"
 category: farm

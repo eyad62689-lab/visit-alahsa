@@ -1,0 +1,30 @@
+{
+  "source_lang": "ar",
+  "reference_lang": "en",
+  "reference_rule": "تُستشار الإنجليزية عند غموض العبارة العربية فقط؛ عند التعارض العربية حاكمة ويُسجَّل التعارض في memory/flagged.md.",
+  "target_lang": "fr-FR",
+  "html_lang": "fr",
+  "dir": "ltr",
+  "url_prefix": "/fr/",
+  "content_field_suffix": "_fr",
+  "address_form": "vous في الموقع كله؛ دعوة الزائر بالأمر، وإجراء الواجهة بالمصدر.",
+  "typography": {
+    "nbsp": "U+00A0 قبل : ; ! ? وداخل « » وبين العدد ووحدته وخانات الآلاف",
+    "apostrophe": "U+2019",
+    "quotes": "« »",
+    "em_dash": "ممنوعة",
+    "decimal": ",",
+    "time": "16 h 30",
+    "date": "6 décembre 2026"
+  },
+  "external_eval": {
+    "evaluators": ["ChatGPT", "Gemini", "Mistral Le Chat"],
+    "criteria": ["exactitude", "naturel", "terminologie", "style", "langue_typographie", "completude"],
+    "scale": 10,
+    "pass_threshold": 8.5,
+    "score_rule": "متوسط الدرجات النهائية للمقيّمين المتاحين",
+    "min_sample_pages": 5
+  },
+  "batch_size_pages": 5,
+  "stages": ["01-traducteur", "02-reviseur", "fr-typo", "eval-externe (بوابات)", "integration", "build"]
+}

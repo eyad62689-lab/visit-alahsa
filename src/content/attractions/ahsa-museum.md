@@ -30,6 +30,10 @@ title_tr: "El-Ahsa Müzesi"
 summary_tr: "Resmî bölge müzesi; El-Ahsa'nın tarihini ve eski eserlerini çağlar boyunca sergiliyor."
 body_tr: "Hüfuf'ta, vahanın resmî devlet müzesi olan El-Ahsa Arkeoloji ve Halk Kültürü Müzesi bulunur. Müze, 1980'lerin başında (Hicri 1404) yaklaşık dört bin metrekarelik bir alanda açıldı. Müzedeki arkeolojik ve tarihî eserler bölgenin hikâyesini kronolojik sırayla anlatır. Bu hikâye, Ayn Kannas gibi alanlardan çıkan Taş Devri buluntularıyla başlar; Dilmun ve Cerha medeniyetlerinden geçerek İslami dönemlere, İlk ve İkinci Suudi Devleti'ne uzanır. Ana sergi salonunun yanı sıra müzede bir karşılama salonu, bir konferans salonu ve bir restorasyon bölümü bulunur. Karşılama salonunda arkeolojik alanların haritaları ile El-Ahsa'nın 1930'lu ve 1940'lı yıllarına ait tarihî fotoğraflar sergilenir. Müze, gezilecek yerleri dolaşmadan önce vahanın derinliğini kavramak için ideal bir başlangıç noktasıdır."
 area_tr: "Hüfuf — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Musée d’Al-Ahsa"
+summary_fr: "Le musée régional officiel, qui présente l’histoire et les vestiges archéologiques d’Al-Ahsa à travers les époques."
+# @fr-apply:end card
 slug_ar: "متحف-الأحساء"
 slug_en: "ahsa-museum"
 category: museum

@@ -35,6 +35,10 @@ summary_tr: "İki yüzyıldan eski tarihî bir çarşı; El-Ahsa'nın en eski ha
 body_tr: "Hüfuf'taki El-Kaysariye Çarşısı, Arap Körfezi bölgesinin en eski ve en köklü çarşılarından biridir; geçmişi iki yüzyıldan fazla geriye uzanır. Çarşının mimarisi kendine özgüdür. Sıkı sıkıya dizilmiş dükkânlar sizi geçitlerden geçirir. Bu geçitler baharat ve parfüm kokar, bakırla parıldar. El-Ahsa'da geleneksel alışverişin kalbi burada atar. Çarşı, ünlü El-Ahsa biştini, yani itibarın ve büyük günlerin pelerinini satın almak için ideal bir yerdir. “El-Ahsa el işçiliği”, altın ya da gümüş kaplamalı sırma ipliklerle yapılan el işlemesinin titizliğiyle ayırt edilir. Bu zanaatı El-Ahsa aileleri kuşaktan kuşağa aktarmıştır. Biştin yanı sıra hurma yaprağı ve çömlek işi yerel zanaatlar, her çeşit hurma, kahve ve baharat bulabilirsiniz.\n\n## El-Kaysariye Çarşısı ziyaret saatleri\n\nZiyaret saatleri ve ücretler aşağıdaki ziyaret bilgileri kartında yer alır; çarşının en iyi saatleri sabah ve akşamdır."
 area_tr: "Hüfuf, Er-Rifa mahallesi"
 bestTime_tr: "Sabah ya da akşam; dükkânlar öğle vakti kapanır."
+# @fr-apply:begin card
+title_fr: "Souk Al-Qaisariyah"
+summary_fr: "Vieux de plus de deux siècles, ce souk compte parmi les plus anciens souks populaires et traditionnels d’Al-Ahsa ; on y vient pour l’artisanat et les produits locaux."
+# @fr-apply:end card
 slug_ar: "سوق-القيصرية"
 slug_en: "qaisariyah"
 category: market

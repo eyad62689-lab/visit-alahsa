@@ -30,6 +30,10 @@ title_tr: "Et-Tahimiye Doğu Camii"
 summary_tr: "Et-Tahimiye'de çamurdan yapılmış eski bir cami; köy bir zamanlar kırk camisiyle ünlüydü."
 body_tr: "Et-Tahimiye köyü, El-Ahsa'nın doğu köylerinden biridir ve Hüfuf'a yaklaşık on iki kilometre uzaklıktadır. Köyde Et-Tahimiye Doğu Camii bulunur; cami Et-Tahimiye Birinci Camii adıyla da bilinir, eskiden ise Ebu en-Nuuş Camii denirdi. Cenazeler yakındaki mezarlığa defnedilmeden önce cenaze namazı burada kılınırdı. Caminin tarihi yüzyıllar öncesine uzanır. Köy eskiden “kırk caminin köyü” olarak ünlüydü; bugün bu camilerden ancak on bir kadarı ayakta. Cami, iç avlunun çevresinde üç revaktan oluşan mütevazı bir çamur yapıdır. Dış duvarla çevrilidir, çatısı hurma ağacı gövdelerinden yapılmıştır ve camide yaklaşık elli kişi namaz kılabilir. Eski Ez-Züheyri deresinin kıyısında inşa edilmiştir; Cebel el-Kare'nin yamaçları hemen yakındadır. 2017'de cami, El-Ahsa'nın resmen tescil edilmiş tarihî camileri arasına alındı. Cebel el-Kare'ye yakın konumu, camiyi bölgeyi gezenler için uğraması kolay bir durak yapar."
 area_tr: "Et-Tahimiye köyü — El-Ahsa'nın doğu köyleri"
+# @fr-apply:begin card
+title_fr: "Mosquée orientale d’Al-Tahimiyah"
+summary_fr: "Une mosquée ancienne en terre crue dans le village d’Al-Tahimiyah, autrefois connu sous le nom de « village des quarante mosquées »."
+# @fr-apply:end card
 slug_ar: "مسجد-التهيمية-الشرقي"
 slug_en: "tahimiyah-e"
 category: religious

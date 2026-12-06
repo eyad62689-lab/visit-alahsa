@@ -1,0 +1,53 @@
+// Adds the approved pairs of a batch to the French translation memory.
+//   node tools/fr-tm-add.mjs <batch-name>
+// Reads fr-translation/output/<batch>/<page>/ar.json and final.json and merges
+// { page, key, ar, fr } into fr-translation/memory/tm.json (an existing page+key is replaced).
+// The argument is a batch name, not a path.
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', 'fr-translation');
+const TM_FILE = path.join(root, 'memory', 'tm.json');
+
+const batch = process.argv[2];
+if (!/^[a-z0-9-]{1,60}$/.test(batch ?? '')) {
+  console.error('usage: node tools/fr-tm-add.mjs <batch-name>');
+  process.exit(2);
+}
+const batchDir = path.join(root, 'output', batch);
+if (!existsSync(batchDir)) {
+  console.error(`no batch ${batch}`);
+  process.exit(2);
+}
+
+const tm = existsSync(TM_FILE) ? JSON.parse(readFileSync(TM_FILE, 'utf8')) : { pairs: [] };
+if (!Array.isArray(tm.pairs)) tm.pairs = [];
+const index = new Map(tm.pairs.map((p, i) => [`${p.page}\u0000${p.key}`, i]));
+
+let added = 0;
+let replaced = 0;
+for (const page of readdirSync(batchDir).sort()) {
+  const arFile = path.join(batchDir, page, 'ar.json');
+  const frFile = path.join(batchDir, page, 'final.json');
+  if (!existsSync(arFile) || !existsSync(frFile)) continue;
+  const ar = JSON.parse(readFileSync(arFile, 'utf8'));
+  const fr = JSON.parse(readFileSync(frFile, 'utf8'));
+  const arKeys = Object.keys(ar);
+  if (arKeys.join('\n') !== Object.keys(fr).join('\n')) throw new Error(`${page}: ar.json and final.json keys differ`);
+  for (const key of arKeys) {
+    const pair = { page, key, ar: ar[key], fr: fr[key] };
+    const id = `${page}\u0000${key}`;
+    if (index.has(id)) {
+      tm.pairs[index.get(id)] = pair;
+      replaced++;
+    } else {
+      index.set(id, tm.pairs.length);
+      tm.pairs.push(pair);
+      added++;
+    }
+  }
+}
+writeFileSync(TM_FILE, JSON.stringify(tm, null, 1) + '\n', 'utf8');
+console.log(`fr-tm-add ${batch}: ${added} added, ${replaced} replaced, ${tm.pairs.length} pairs in tm.json`);

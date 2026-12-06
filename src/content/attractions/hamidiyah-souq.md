@@ -31,6 +31,10 @@ title_tr: "El-Hamidiye Çarşısı"
 summary_tr: "Hüfuf'un merkezindeki geleneksel çarşı binası, tarihî şehir merkezini geliştirme çalışmaları kapsamında restore edildi. Artık çarşı olarak çalışmıyor; bugün binada Şark Restoranı hizmet veriyor."
 body_tr: "El-Hamidiye Çarşısı, Hüfuf'un merkezinde bir binadır. Bina, Kuzey er-Rifa mahallesinde, Kral Abdülaziz Yolu üzerindedir. Hüfuf'un tarihî şehir merkezini geliştirme çalışmaları kapsamında restore edildi. Bu çalışmalarla birlikte El-Kaysariye Çarşısı yeniden inşa edildi, Zanaatkârlar Çarşısı da kuruldu. Böylece bina, şehrin kalbindeki geleneksel çarşı binaları kümesine katıldı. Günümüzde bina çalışan bir çarşı değil, tarihî bir yapıdır: artık halk çarşısı olarak çalışmıyor; içinde Şark Restoranı hizmet veriyor. Binaya ve tarihine dair daha fazla ayrıntı, burada yayımlanmadan önce güvenilir kaynaklardan teyit edilmeyi bekliyor."
 area_tr: "Hüfuf, Kuzey er-Rifa mahallesi"
+# @fr-apply:begin card
+title_fr: "Souk Al-Hamidiyah"
+summary_fr: "Le bâtiment du souk traditionnel, dans le centre d’Al-Hofuf, restauré lors de l’aménagement de la ville historique. Le souk n’y est plus en activité ; le bâtiment abrite aujourd’hui le Sharq Restaurant."
+# @fr-apply:end card
 slug_ar: "سوق-الحميدية"
 slug_en: "hamidiyah-souq"
 category: historic

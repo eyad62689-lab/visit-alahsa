@@ -35,6 +35,10 @@ summary_tr: "Arap Körfezi bölgesindeki en büyük su kütlelerinden biri; gö�
 body_tr: "El-Asfar Gölü, UNESCO Dünya Mirası Listesi'ne alınan El-Ahsa Vahası alanının on iki bileşeninden biridir. Göl, çölün ortasında nadir görülen geniş bir su kütlesidir; sakinlik ve açık bir ufuk arayan herkes için bir gezi noktası hâline gelmiştir. Göl, göçmen kuşlar için bir mola yeridir; kuşlar yılda iki kez, kuzey ile güney arasındaki yolculuklarında buradan geçer. Göçmen kuşlar kış başından mayıs ayına kadar burada kalır. Suudi Arabistan'ın Çevre, Su ve Tarım Bakanlığı 2019'da gölün doğa koruma alanına dönüştürülmesini duyurdu. Göl, vahadaki hurmalıkların kuzeydoğusundadır. Gölün en güzel saati gün batımıdır: suyun yüzeyi altın sarısı bir ışıkla renklenir. Fotoğrafçıların ve doğa tutkunlarının en sevdiği zaman da budur."
 area_tr: "Vahadaki hurmalıkların kuzeydoğusu"
 bestTime_tr: "Gün batımında; su parıldar ve kuş sürüleri geri döner."
+# @fr-apply:begin card
+title_fr: "Lac Al-Asfar"
+summary_fr: "L’une des plus grandes étendues d’eau de la région du golfe Arabique, qui attire oiseaux migrateurs et amoureux de la nature."
+# @fr-apply:end card
 slug_ar: "بحيرة-الأصفر"
 slug_en: "asfar"
 category: nature

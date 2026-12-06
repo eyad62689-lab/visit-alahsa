@@ -1,6 +1,10 @@
 ---
 title: "قرية النخيل"
 title_en: "Palm Village"
+# @fr-apply:begin card
+title_fr: "Village des palmiers"
+summary_fr: "Une destination saisonnière mise en place par l’Autorité de développement d’Al-Ahsa et la municipalité d’Al-Ahsa au milieu des palmiers de l’oasis : boutiques de dattes, restaurants, cafés, pavillons d’artisanat et musée du Palmier."
+# @fr-apply:end card
 slug_ar: "قرية-النخيل"
 slug_en: "palm-village"
 category: experience

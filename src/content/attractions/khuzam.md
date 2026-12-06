@@ -30,6 +30,10 @@ title_tr: "Huzam Sarayı"
 summary_tr: "Hüfuf'un batısında, İlk Suudi Devleti döneminden kalma bir kale; UNESCO Dünya Mirası Listesi'ndeki El-Ahsa Vahası alanının parçası."
 body_tr: "Huzam Sarayı (Kasr Huzam), Hüfuf'un batısında, El-Mezruiye mahallesinin kenarında yükselir. İlk Suudi Devleti'nin üçüncü imamı Suud bin Abdülaziz, bu kaleyi Hicri 1220 (1805) yılında yaptırdı. Kale, savunma yapıları zincirinin bir halkasıdır; bu yapılar El-Ahsa'yı korumak ve batıdan gelen yolları gözetlemek için kuruldu. Adı, “zimam” sözcüğünden gelir; zimam, develeri yönlendirmeye yarayan yulardır. Bu ad, kalenin bölgeye hâkim olduğunu gösterir. Yaklaşık 70 × 80 metrelik dikdörtgen sur, altı kuleyle korunur; kulelerin çoğu konik biçimlidir. Surun içinde açık bir avlu, bir cami, bir meclis salonu, bir kuyu ve bir ahır bulunur. Kale sonradan bedevi işlerinin yürütüldüğü bir merkez olarak kullanıldı; su kaynakları yüzünden çıkan anlaşmazlıklar da burada çözülüyordu. 2017'de restore edilerek ziyaretçilere açıldı. Bugün, 2018'de UNESCO Dünya Mirası Listesi'ne alınan El-Ahsa Vahası alanının on iki bileşeninden biridir."
 area_tr: "El-Mezruiye mahallesi — Hüfuf'un batısı"
+# @fr-apply:begin card
+title_fr: "Palais Khuzam"
+summary_fr: "Une forteresse du premier État saoudien, à l’ouest d’Al-Hofuf, intégrée au site de l’oasis d’Al-Ahsa classé par l’UNESCO."
+# @fr-apply:end card
 slug_ar: "قصر-خزام"
 slug_en: "khuzam"
 category: historic

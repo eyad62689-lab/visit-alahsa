@@ -30,6 +30,10 @@ title_tr: "Kadınlar Çarşısı"
 summary_tr: "Hüfuf'un merkezindeki Güney er-Rifa mahallesinde geleneksel, tezgâhlı bir çarşı. Satıcıları El-Ahsalı kadınlardır; çarşı adını da bundan alır. Şehirde geleneksel esnaf ticaretinin hâlâ canlı olduğu yerlerden biridir."
 body_tr: "Kadınlar Çarşısı, Hüfuf'taki Güney er-Rifa mahallesinde bulunur. Geleneksel, tezgâhlı bir çarşıdır ve Es-Süveyk adlı eski çarşı bölgesinin kalbindedir. Çarşı adını satıcılarından alır: buradaki satıcılar El-Ahsalı kadınlardır, hem yerleşik hem bedevi kadınlar. Çeşitli ürünler sunarlar; bir kısmı kendi el işleridir. Çarşı herkese açıktır, kadınlara da erkeklere de. Hüfuf'un merkezinde, Kral Abdülaziz Yolu üzerindedir. El-Ahsa Belediyesi çarşıda geliştirme çalışmaları yürüttü. Çarşı, Hüfuf'ta geleneksel esnaf ticaretinin hâlâ canlı olduğu yerlerden biridir; burada giysi, sadeyağ, akit (kurutulmuş yoğurt) ve başka ürünler satılır."
 area_tr: "Hüfuf, Güney er-Rifa mahallesi"
+# @fr-apply:begin card
+title_fr: "Souk populaire des femmes"
+summary_fr: "Un souk traditionnel composé d’étals, dans le quartier Al-Rifaa Sud, au centre d’Al-Hofuf ; ses vendeuses sont des femmes d’Al-Ahsa, d’où son nom, et il offre un aperçu vivant du commerce populaire de la ville."
+# @fr-apply:end card
 slug_ar: "سوق-النساء-الشعبي"
 slug_en: "women-souq"
 category: market

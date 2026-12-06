@@ -33,10 +33,12 @@ const { lang, alt } = Astro.props;
 const t = useTranslations(lang);
 const ar = lang === 'ar';
 const H = HOME_COPY[lang];
-type Loc = { title: string; summary: string; title_en?: string; summary_en?: string; title_zh?: string; summary_zh?: string; title_de?: string; summary_de?: string; title_ru?: string; summary_ru?: string; title_ur?: string; summary_ur?: string; title_tr?: string; summary_tr?: string };
+type Loc = { title: string; summary: string; title_en?: string; summary_en?: string; title_zh?: string; summary_zh?: string; title_de?: string; summary_de?: string; title_ru?: string; summary_ru?: string; title_ur?: string; summary_ur?: string; title_tr?: string; summary_tr?: string; title_fr?: string; summary_fr?: string; body_fr?: string };
 // حقل اللغة المترجمة (لغير العربية والإنجليزية)؛ يُضاف فرع لكل لغة تنضمّ إلى HOME_LANGS
 const L = lang as Lang;
-const xl = (d: Loc, k: 'title' | 'summary'): string | undefined => (L === 'zh' ? d[`${k}_zh`] : L === 'de' ? d[`${k}_de`] : L === 'ru' ? d[`${k}_ru`] : L === 'ur' ? d[`${k}_ur`] : L === 'tr' ? d[`${k}_tr`] : undefined);
+const xl = (d: Loc, k: 'title' | 'summary'): string | undefined => (L === 'zh' ? d[`${k}_zh`] : L === 'de' ? d[`${k}_de`] : L === 'ru' ? d[`${k}_ru`] : L === 'ur' ? d[`${k}_ur`] : L === 'tr' ? d[`${k}_tr`] : L === 'fr' ? d[`${k}_fr`] : undefined);
+// fr: cards carry title_fr/summary_fr before the pages exist (gate body_fr), so their links target English until then
+const hrefLangOf = (d: Loc): Lang => (L === 'fr' && !d.body_fr ? 'en' : L);
 const own = (d: Loc) => L === 'ar' || L === 'en' || xl(d, 'title') !== undefined;
 const locTitle = (d: Loc) => (ar ? d.title : xl(d, 'title') ?? d.title_en ?? d.title);
 const locSummary = (d: Loc) => (ar ? d.summary : xl(d, 'summary') ?? d.summary_en ?? d.summary);
@@ -54,6 +56,7 @@ const pick = (slugEn: string) => {
     slug_ar: d.slug_ar, slug_en: d.slug_en, heroImage: d.heroImage,
     title: locTitle(d),
     summary: locSummary(d),
+    hrefLang: hrefLangOf(d),
     lat: d.location?.lat, lng: d.location?.lng,
   };
 };

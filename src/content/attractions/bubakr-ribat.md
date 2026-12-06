@@ -31,6 +31,10 @@ title_tr: "Ebu Bekir el-Mulla Ailesi Ribatı"
 summary_tr: "Ebu Bekir el-Mulla ailesinin ribatı; ilim öğrencilerini barındırmak için Hicri 1280 yılında kurulan ilmî bir vakıf, bugün de işlevini sürdürüyor."
 body_tr: "Er-Ruveyde kesimi, Hüfuf'taki El-Kut mahallesinin bir parçasıdır. Burada El-Bubekir Ribatı yükselir; asıl adı Ebu Bekir el-Mulla Ailesi Ribatı'dır. Ribat, ilmî bir vakıftır; Şeyh Abdullah bin Ebu Bekir el-Mulla onu Hicri 1280 (yaklaşık 1863) yılında kurdu. Ribat, kuşaklar boyunca İslami ilimler öğrencilerine ve yolculara ücretsiz barınma, yiyecek ve içecek sağladı. Öğrenciler El-Ahsa'dan da, çok daha uzak yerlerden de gelirdi; ribat nesillerce âlim ve kadı yetiştirdi. Yapı alçı, çakıl, ahşap ve hurma ağacı gövdelerinden yapılmıştır; odalar, revaklarla çevrili açık bir avlunun etrafında iki kat halinde sıralanır. Doğu kanadında bir kuyu ve mutfaklar bulunur. Ribat, Hicri 1430 (yaklaşık 2009) yılında kapsamlı biçimde restore edildi ve eski tarzını korudu. Bugün de El-Mulla ailesinin gözetiminde işlevini sürdürüyor; vahadaki ilmin derinliğine tanıklık ediyor."
 area_tr: "Er-Ruveyde kesimi, El-Kut mahallesi — Hüfuf"
+# @fr-apply:begin card
+title_fr: "Ribat de la famille Al Abi Bakr Al-Mulla"
+summary_fr: "Le ribat de la famille Al Abi Bakr Al-Mulla : une fondation pieuse vouée au savoir, créée en 1280 de l’hégire pour héberger les étudiants, et toujours en activité."
+# @fr-apply:end card
 slug_ar: "رباط-البوبكر"
 slug_en: "bubakr-ribat"
 category: religious

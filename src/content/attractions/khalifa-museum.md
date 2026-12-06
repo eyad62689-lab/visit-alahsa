@@ -30,6 +30,10 @@ title_tr: "El-Halife Miras Müzesi"
 summary_tr: "El-Kaysariye Çarşısı'nı andıran bir halk çarşısı biçiminde kurulmuş özel müze; geleneksel sergileri El-Ahsa'nın eski zanaatlarını ve gündelik yaşamını kapsıyor."
 body_tr: "Müberrez'in kuzeyinde, Eş-Şube ile El-Kureyn köyleri arasında El-Halife Miras Müzesi bulunur. Müze, El-Ahsa'nın en öne çıkan özel müzelerinden biridir ve Suudi Arabistan'ın Müzeler Kurumundan ruhsat almıştır. Kurucusu Hüseyin Ali el-Halife, müzeyi evinin bahçesinde kurmaya başladı. Ev, Müberrez'in Eş-Şurufiye mahallesindedir. Kurucu, koleksiyonu yaklaşık yirmi yılda biriktirdi; müze bu sürede büyüyerek bugünkü biçimini aldı: El-Kaysariye Çarşısı'nın eski hâlini andıran bir halk çarşısı. Çarşıda tarihî zanaatları ve meslekleri yeniden canlandıran yirmiden fazla küçük dükkân bulunur. Müzede silahlar, kahve ibrikleri, yemek pişirme kapları, tarım aletleri, kadın giysileri ve takıları, eski öğretim gereçleri sergilenir. Müzede ayrıca El-Ahsa evi, çiftçilik, çöl yaşamı ve denizcilik konulu bölümler ve Aramco dönemine ayrılmış bir köşe vardır. Bir meclis salonu da geleneksel El-Ahsa tarzında düzenlenmiştir."
 area_tr: "Müberrez'in kuzeyi — Eş-Şube ile El-Kureyn arası"
+# @fr-apply:begin card
+title_fr: "Musée du patrimoine Al-Khalifa"
+summary_fr: "Un musée privé aménagé comme un souk populaire sur le modèle du souk Al-Qaisariyah ; ses collections patrimoniales couvrent les métiers et la vie d’autrefois à Al-Ahsa."
+# @fr-apply:end card
 slug_ar: "متحف-الخليفة-التراثي"
 slug_en: "khalifa-museum"
 category: museum

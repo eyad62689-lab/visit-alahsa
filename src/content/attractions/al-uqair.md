@@ -36,6 +36,10 @@ summary_tr: "Suudi Arabistan'ın doğu kıyısındaki ilk deniz limanı; çöl k
 body_tr: "Yollar asfaltlanmadan önce Ukayr, El-Ahsa'nın dünyaya açılan kapısıydı. Arap Körfezi kıyısındaki bu eski limana hurma ve mal yüklü gemiler demir atardı, haberler ve ticaret de buradan yarımadanın kalbine girerdi. Bugün Ukayr'da iki nadir manzara buluşuyor: çölden uzanıp gelen yumuşak beyaz kumlar ve kumun bittiği yerde başlayan Arap Körfezi'nin berrak mavisi. Çamurdan binaların kalıntıları ve eski kale hâlâ burada nöbet tutar; ziyaretçiye bu sakin kıyının bir zamanlar durmak bilmeyen bir hareketliliğin merkezi olduğunu hatırlatır. Hem tarihe hem de düşüncelere dalmak için bir yer — kervanların izinden yürürsünüz, denize değen kumda oturursunuz."
 area_tr: "Arap Körfezi kıyısı — El-Ahsa'nın doğusu"
 bestTime_tr: "Gün batımından hemen önce; beyaz kumlar suyun mavisine karşı parıldar."
+# @fr-apply:begin card
+title_fr: "Al-Uqair"
+summary_fr: "Le premier port maritime de l’est du royaume, là où les sables du désert touchent le bleu du golfe Arabique."
+# @fr-apply:end card
 slug_ar: العقير
 slug_en: al-uqair
 category: historic

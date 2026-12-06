@@ -3,7 +3,7 @@
 // بلا اسم شخص ولا جهة. أُنشئت بعد تدقيق الظهور في ستة محركات إجابة توليدية: كانت
 // النماذج تُرجّح المصادر مجهولة الهوية بحذر في أسئلة «ما هذا الموقع؟» و«الأفضل».
 // كل ما هنا مستمدّ من قواعد المستودع (CLAUDE.md) والصفحات القائمة — لا وعد بما لا يُنفَّذ.
-// عربي/إنجليزي فقط؛ zh/de/ru عبر خطوط الترجمة متى قُرّر.
+// عربي/إنجليزي، والفرنسية منذ المرحلة 2 (كتلتها يكتبها fr-translation/output/phase-2/apply-phase-2.mjs)؛ zh/de/ru عبر خطوط الترجمة متى قُرّر.
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
@@ -17,7 +17,7 @@ const { lang, alt } = Astro.props;
 const t = useTranslations(lang);
 const ar = lang === 'ar';
 const email = 'info@visit-alahsa.com';
-const selfPath = ar ? '/من-نحن/' : '/en/about/';
+const selfPath = ar ? '/من-نحن/' : lang === 'fr' ? '/fr/about/' : '/en/about/';
 
 const C = localize(lang, {
   ar: {
@@ -118,6 +118,59 @@ const C = localize(lang, {
     contactPre: 'The initiative’s official email: ',
     copyright: '© 2026 Visit Al-Ahsa. All rights reserved. | visit-alahsa.com',
   },
+  // @fr-apply:begin about
+  fr: {
+    title: "À propos de Visit Al-Ahsa",
+    seoTitle: "À propos de Visit Al-Ahsa : une initiative indépendante",
+    seoDesc: "Visit Al-Ahsa, initiative indépendante, non gouvernementale et sans mandat officiel : guide numérique d’Al-Ahsa. Vérification, rubriques, langues, contact.",
+    lead: "Visit Al-Ahsa est une initiative indépendante : un guide touristique numérique consacré au gouvernorat d’Al-Ahsa, la plus grande oasis du monde, inscrite sur la Liste du patrimoine mondial de l’UNESCO depuis 2018 et située dans la Province orientale d’Arabie saoudite. L’initiative n’est pas un organisme gouvernemental, ne représente aucune autorité officielle et ne vend rien.",
+    sections: [
+      {
+        h: "Présentation de l’initiative",
+        ps: [
+          "C’est un guide en ligne qui réunit en un seul endroit ce dont le visiteur d’Al-Ahsa a besoin : les sites à visiter, les souks, parcs et fermes, les événements et les saisons, les fruits de l’oasis, la cuisine d’Al-Ahsa, les restaurants et cafés, l’hébergement, des itinéraires suggérés, une carte interactive et une page pour préparer le voyage.",
+          "Le site est indépendant : il ne relève ni du ministère du Tourisme, ni de l’Autorité de développement d’Al-Ahsa, ni de la municipalité d’Al-Ahsa, ni d’aucun autre organisme officiel, et ne parle pas en leur nom. Les sources officielles sur lesquelles le site s’appuie sont citées, avec un lien ; pour toute visite, les annonces de l’organisateur lui-même font foi.",
+        ],
+      },
+      {
+        h: "Comment nous vérifions les informations",
+        ps: [
+          "Une seule règle s’applique à chaque page : aucune information n’est publiée sans source.",
+        ],
+        list: [
+          "Les horaires, les tarifs, les distances et les dates ne sont publiés qu’après vérification auprès d’une source reconnue ; ce qui n’est pas confirmé porte la mention « en attente de confirmation » et reste automatiquement masqué sur la page jusqu’à confirmation.",
+          "Les dates de chaque édition d’un événement ne sont publiées qu’une fois confirmées officiellement ; on indique la saison, sans hasarder de date.",
+          "Les restaurants, cafés et hébergements sont désignés par le nom qu’ils se donnent eux-mêmes sur Google Maps, et leurs fiches sont descriptives : ni prix ni jugement sur la qualité.",
+          "Les noms d’usage courant sont associés, sur la même page, aux noms attestés, et à chaque fait correspond un seul chiffre sur l’ensemble du site.",
+          "Les pages des lieux indiquent la date et la source de leur dernière vérification, et les horaires et tarifs qu’elles affichent sont intégrés automatiquement aux données de la page elle-même.",
+        ],
+      },
+      {
+        h: "Langues",
+        ps: [
+          "La version arabe est l’original ; elle est suivie d’une version anglaise complète. Les versions en chinois, en allemand, en russe, en ourdou et en turc sont partielles et paraissent page par page, après avoir atteint le seuil de validation d’une relecture linguistique ; aucune page n’est affichée dans une langue tant qu’elle n’y a pas réellement été traduite.",
+        ],
+      },
+      {
+        h: "Corrigez-nous",
+        ps: [
+          "Si vous constatez qu’un horaire a changé, qu’un tarif est différent ou qu’un lieu a fermé, cette page est la plus importante du site : signalez-le-nous via la page « Signaler une erreur » ou par e-mail ; nous corrigeons après vérification et datons la correction.",
+        ],
+        report: "Signaler une erreur",
+      },
+      {
+        h: "Utilisation et droits",
+        ps: [
+          "Le contenu de Visit Al-Ahsa est protégé par le droit d’auteur. Les courtes citations mentionnant la source et le lien sont les bienvenues ; l’extraction automatisée en masse est interdite sans autorisation. Les moteurs de recherche et les moteurs de réponse qui sont au service d’un visiteur réel sont en revanche les bienvenus, et le fichier llms.txt est mis à leur disposition. Les détails figurent sur la page « Politiques et conditions ».",
+        ],
+        legal: "Politiques et conditions",
+      },
+    ],
+    contactH: "Contact",
+    contactPre: "Adresse e-mail officielle de l’initiative : ",
+    copyright: "© 2026 Visit Al-Ahsa. Tous droits réservés. | visit-alahsa.com",
+  },
+  // @fr-apply:end about
 });
 
 const jsonLd = [

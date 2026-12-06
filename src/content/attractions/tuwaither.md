@@ -30,6 +30,10 @@ title_tr: "Cebel Ebu Huseys"
 summary_tr: "Serin mağaraları ve kaya oluşumları olan bir dağ; Et-Tuveysir'in kuzeyinde, doğu köylerinin arasında."
 body_tr: "Et-Tuveysir köyünün kuzeyindeki El-Ku mahallesinde Cebel Ebu Huseys yükselir. Dağ, Hüfuf'un yaklaşık yirmi kilometre doğusunda, El-Ahsa'nın doğu köyleri kuşağının ortasındadır. Dağın batı yanı Et-Tuveysir ve El-Kare hurmalıklarına bitişiktir. Dağ, dar mağaralarıyla ünlüdür; bu mağaralardan yıl boyunca serin esintiler eser, bu da El-Ahsa'nın tortul tepelerinin ortak özelliğidir. Dağ, rüzgârın oyduğu kaya oluşumları ve hafif tırmanışa elverişli yamaçlarıyla da tanınır. 2024'te El-Ahsa Belediyesi, dağı 100.000 metrekarelik bir alanda, çevre dostu kırsal konaklama birimleri olan turistik bir tesis olarak geliştirmek ve işletmek için yatırım sözleşmesi imzaladı."
 area_tr: "Et-Tuveysir köyü — El-Ahsa'nın doğu köyleri"
+# @fr-apply:begin card
+title_fr: "Montagne Abu Husais"
+summary_fr: "Une montagne aux grottes fraîches et aux formations rocheuses, au nord d’Al-Tuwaither, au milieu de la ceinture des villages de l’est."
+# @fr-apply:end card
 slug_ar: "جبل-أبو-حصيص"
 slug_en: "tuwaither"
 category: nature

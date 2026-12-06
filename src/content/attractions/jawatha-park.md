@@ -30,6 +30,10 @@ title_tr: "Cüvasa Parkı"
 summary_tr: "Tarihî Cüvasa Camii'nin yanındaki yeşil park; ailece gezintiler için bir gezi noktası."
 body_tr: "El-Kilabiye köyündeki Cüvasa Parkı, doğayı tarihle buluşturan geniş ve yeşil bir parktır. Parkın yanında tarihî Cüvasa Camii ile Cüvasa arkeolojik alanı bulunur. Cami, Medine'deki Mescid-i Nebevî'den sonra cuma namazının kılındığı ilk yerdir. Park, ailece gezintiler için uygun bir gezi noktasıdır. Ziyaret saatleri ve ücretler aşağıdaki ziyaret bilgileri kartında yer alır."
 area_tr: "El-Kilabiye — Hüfuf'un kuzeydoğusu"
+# @fr-apply:begin card
+title_fr: "Parc touristique de Jawatha"
+summary_fr: "Un parc verdoyant à côté de la mosquée historique Jawatha, une destination pour les sorties en famille."
+# @fr-apply:end card
 slug_ar: "منتزه-جواثا-السياحي"
 slug_en: "jawatha-park"
 category: parks

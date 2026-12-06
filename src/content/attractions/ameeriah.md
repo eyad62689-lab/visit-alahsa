@@ -30,6 +30,10 @@ title_tr: "El-Emiriye Okulu"
 summary_tr: "El-Ahsa'nın 1937'de açılan, örgün eğitim veren ilk devlet okulu; tarihî binası bugün kültür evi olarak hizmet veriyor."
 body_tr: "El-Emiriye Okulu, En-Naasil mahallesindeki Ümm el-Hubeysi yükseltisinde bulunur; eski Hüfuf'un doğusunda, El-Kaysariye Çarşısı'nın yakınındadır. El-Ahsa'nın örgün eğitim veren ilk devlet okuludur. Dersler Hicri 1356 (1937) yılında kiralık bir binada başladı. Kalıcı binası ise Hicri 1360 (1941) yılında Arap-İslam üslubunda, kemerli girişi ve revaklarla çevrili iç avlusuyla açıldı. Bölgenin evlatları kuşaklar boyunca burada okudu. Bina “Beyt es-Sekafe” (Kültür Evi) olarak restore edildi; El-Ahsa'nın eğitimdeki uyanışının anısını yaşatan bir yapıdır."
 area_tr: "En-Naasil mahallesi — eski Hüfuf'un doğusu"
+# @fr-apply:begin card
+title_fr: "École Amiriah"
+summary_fr: "La première école publique d’enseignement formel à Al-Ahsa, ouverte en 1356 de l’hégire (1937) ; son bâtiment historique est aujourd’hui une maison de la culture."
+# @fr-apply:end card
 slug_ar: "المدرسة-الأميرية"
 slug_en: "ameeriah"
 category: historic

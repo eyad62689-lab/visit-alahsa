@@ -30,6 +30,10 @@ title_tr: "Ümm Zureynik Camii"
 summary_tr: "El-Uveymiriye mahallesinde tarihî bir cami; adını bitişiğindeki mezarlıktan alır ve tarihî camiler projesi kapsamında restore edildi."
 body_tr: "El-Uveymiriye mahallesi, Hüfuf merkezinin en eski semtlerinden biridir. Mahallede Ümm Zureynik Camii bulunur. Yüz yıldan eski, küçük, tarihî bir camidir ve adını yanındaki eski mezarlıktan alır. Cami, geleneksel yöntemle çamur, alçı ve hurma ağacı gövdelerinden yapılmıştır. Silindir biçimli, ahşap balkonlu minaresiyle öne çıkar; bu minare, Suudi Arabistan'ın Doğu Bölgesi'ndeki cami mimarisinin ayırt edici bir özelliğidir. Ayrıca iç mekânda duvarlar, pencereler ve kemerler alçı süslemelerle bezelidir. Bir süre namaz kılınmayan cami, “Prens Muhammed bin Selman Tarihî Camileri Geliştirme Projesi” kapsamında, projenin ikinci aşamasında rehabilite edildi. Cami, yalnızca otuz metrekarelik bir alandan yaklaşık 214 metrekareye genişletildi; yaklaşık 94 kişi namaz kılabilir. Böylece mahalle, ibadete açık bir camiye yeniden kavuştu."
 area_tr: "El-Uveymiriye mahallesi — Hüfuf'un merkezi"
+# @fr-apply:begin card
+title_fr: "Mosquée Umm Zurainiq"
+summary_fr: "Une mosquée historique du quartier Al-Uwaimriyah, qui doit son nom au cimetière voisin ; elle a été restaurée grâce au projet des mosquées historiques."
+# @fr-apply:end card
 slug_ar: "مسجد-مقبرة-أم-زرينيق"
 slug_en: "umzurainiq"
 category: religious

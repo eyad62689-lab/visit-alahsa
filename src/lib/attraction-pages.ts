@@ -4,7 +4,8 @@
 import { getCollection } from 'astro:content';
 import { attractionAlt } from './routes';
 
-type TitleGate = 'title_zh' | 'title_de' | 'title_ru' | 'title_ur' | 'title_tr';
+// fr gates on body_fr: its card fields (title_fr/summary_fr) land before its pages, so the title cannot be the gate.
+type TitleGate = 'title_zh' | 'title_de' | 'title_ru' | 'title_ur' | 'title_tr' | 'body_fr';
 
 export async function attractionPagesBy(gate: TitleGate) {
   const items = await getCollection('attractions', ({ data }) => Boolean(data[gate]));

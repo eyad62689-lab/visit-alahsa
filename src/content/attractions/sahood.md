@@ -30,6 +30,10 @@ title_tr: "Sahud Sarayı"
 summary_tr: "Müberrez'in kalbinde yedi kuleli, devasa bir savunma kalesi; UNESCO Dünya Mirası Listesi'ndeki El-Ahsa Vahası alanının bileşenlerinden biri."
 body_tr: "Sahud Sarayı (Kasr Sahud), Müberrez'in kalbinde yükselir: yaklaşık 10.000 metrekareye yayılan devasa bir kaledir. Altı metrelik surlarını yedi gözetleme kulesi korur; bir zamanlar etrafı savunma hendeğiyle çevriliydi. Kale, Hicri on ikinci yüzyılın sonlarında yapıldı; Ali Paşa'nın seferine karşı El-Ahsa'nın direnişi sırasında yaşanan bazı olaylara tanık oldu. Surlarının içinde bir cami, bir kuyu, depolar, askerlerin odaları ve ahırlar vardı; kuşatma zamanlarında kent halkına da sığınak olurdu. Miras Kurumu kaleyi restore etti. Bugün kale, 2018'de UNESCO Dünya Mirası Listesi'ne alınan El-Ahsa Vahası alanını oluşturan on iki bileşenden biridir."
 area_tr: "Müberrez merkezi — El-Ahsa"
+# @fr-apply:begin card
+title_fr: "Palais Sahood"
+summary_fr: "Une imposante forteresse défensive à sept tours, au centre d’Al-Mubarraz ; l’un des éléments constitutifs du site de l’oasis d’Al-Ahsa classé par l’UNESCO."
+# @fr-apply:end card
 slug_ar: "قصر-صاهود"
 slug_en: "sahood"
 category: historic

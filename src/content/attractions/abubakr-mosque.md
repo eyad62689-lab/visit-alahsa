@@ -31,6 +31,10 @@ title_tr: "Şeyh Muhammed bin Ebu Bekir el-Mulla Camii"
 summary_tr: "El-Kut mahallesinin kalbinde, yaklaşık üç yüzyıllık tarihî bir cami; ilim ehli El-Mulla ailesiyle bağlantılı."
 body_tr: "Hüfuf'un tarihî El-Kut mahallesinin kalbinde Şeyh Muhammed bin Ebu Bekir el-Mulla Camii bulunur. Caminin yakınında El-Mulla ailesinin evi ve dinî okulları vardır. Cami Doğu Camii adıyla da bilinir. El-Ahsa'nın en eski tarihî camilerinden biridir ve geçmişi yaklaşık üç yüzyıl öncesine uzanır. Çamur, çakıl ve hurma ağacı gövdelerinden yapılan cami, uzun süre bir ilim merkezi olarak görev yaptı; burada fıkıh, Kur'an tefsiri ve dil bilgisi dersleri verilirdi. Caminin imamları kuşaktan kuşağa ilim ehli El-Mulla ailesinden geldi. Cami, “Prens Muhammed bin Selman Tarihî Camileri Geliştirme Projesi” kapsamında, projenin ilk aşamasında rehabilite edildi; bu aşama Hicri 1441 (2020) yılında tamamlandı. Geleneksel karakteri korundu; camide yaklaşık 125 kişi namaz kılabilir."
 area_tr: "El-Kut mahallesi — Hüfuf"
+# @fr-apply:begin card
+title_fr: "Mosquée du cheikh Muhammad bin Abi Bakr Al-Mulla"
+summary_fr: "Une mosquée patrimoniale vieille d’environ trois siècles, au cœur du quartier Al-Koot, liée à la famille de savants Al Abi Bakr Al-Mulla."
+# @fr-apply:end card
 slug_ar: "مسجد-الشيخ-أبو-بكر"
 slug_en: "abubakr-mosque"
 category: religious

@@ -47,10 +47,11 @@ const deHref = listed?.de ? new URL(listed.de, site).href : null;
 const ruHref = listed?.ru ? new URL(listed.ru, site).href : null;
 const urHref = listed?.ur ? new URL(listed.ur, site).href : null;
 const trHref = listed?.tr ? new URL(listed.tr, site).href : null;
-const OG_LOCALE: Record<string, string> = { ar: 'ar_SA', en: 'en_US', zh: 'zh_CN', de: 'de_DE', ru: 'ru_RU', ur: 'ur_PK', tr: 'tr_TR' };
+const frHref = listed?.fr ? new URL(listed.fr, site).href : null;
+const OG_LOCALE: Record<string, string> = { ar: 'ar_SA', en: 'en_US', zh: 'zh_CN', de: 'de_DE', ru: 'ru_RU', ur: 'ur_PK', tr: 'tr_TR', fr: 'fr_FR' };
 const ogLocale = OG_LOCALE[lang];
-const ogLocaleAlts = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const)
-  .filter((l) => l !== lang && (l !== 'zh' || zhHref) && (l !== 'de' || deHref) && (l !== 'ru' || ruHref) && (l !== 'ur' || urHref) && (l !== 'tr' || trHref))
+const ogLocaleAlts = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const)
+  .filter((l) => l !== lang && (l !== 'zh' || zhHref) && (l !== 'de' || deHref) && (l !== 'ru' || ruHref) && (l !== 'ur' || urHref) && (l !== 'tr' || trHref) && (l !== 'fr' || frHref))
   .map((l) => OG_LOCALE[l]);
 ---
 {!notFound && <link rel="canonical" href={canonical} />}
@@ -63,6 +64,7 @@ const ogLocaleAlts = (['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const)
 {ruHref && <link rel="alternate" hreflang="ru" href={ruHref} />}
 {urHref && <link rel="alternate" hreflang="ur" href={urHref} />}
 {trHref && <link rel="alternate" hreflang="tr" href={trHref} />}
+{frHref && <link rel="alternate" hreflang="fr" href={frHref} />}
 {arHref && <link rel="alternate" hreflang="x-default" href={arHref} />}
 
 <meta property="og:type" content={type} />

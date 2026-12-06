@@ -30,6 +30,10 @@ title_tr: "Ed-Dibs Camii"
 summary_tr: "Ed-Dibs Camii adıyla da bilinen tarihî El-Fatih Camii, El-Kut mahallesinin en eski camilerinden biri; Osmanlı döneminde, Hicri 962 (1555) yılında inşa edildi."
 body_tr: "Ed-Dibs Camii, eski Hüfuf'un El-Kut mahallesindedir. Doğusunda Kasr İbrahim yer alır; cami, El-Cebri Camii'ne ve Beyt el-Biat'a kısa bir yürüyüş mesafesindedir. Asıl adı El-Fatih Camii'dir; Osmanlı valisi Mehmed Ferruh Paşa camiyi Hicri 962 (1555) yılında yaptırdı. Halk arasındaki adı, hurma depolarından ve dibs (hurma pekmezi) ticaretinden gelir. Bunlar bir zamanlar caminin yanındaki sokağı doldururdu. Caminin alanı yaklaşık 350 metrekaredir; erken Osmanlı camilerinin tarzında yapılmıştır: ortada büyük bir kubbe yükselir, çevresini ışık alan küçük kubbeler sarar. Cami uzun süre eğitim de veren bir camiydi; burada Kur'an, fıkıh ve hadis Şafii mezhebine göre okutulurdu. Doğudaki minaresi, El-Kut Caddesi açılırken Hicri 1391 (1971) yılında kaldırıldı. Hicri 1406 (1986) yılında caminin bir bölümü çöktü; ardından eski mimari tarzı korunarak onarıldı. Bugün de ibadete açık bir camidir."
 area_tr: "El-Kut mahallesi — Hüfuf"
+# @fr-apply:begin card
+title_fr: "Mosquée Al-Dibs"
+summary_fr: "La mosquée historique Al-Fatih, l’une des plus anciennes du quartier Al-Koot, construite à l’époque ottomane, en 962 de l’hégire (1555)."
+# @fr-apply:end card
 slug_ar: "مسجد-الدبس"
 slug_en: "dibs"
 category: religious

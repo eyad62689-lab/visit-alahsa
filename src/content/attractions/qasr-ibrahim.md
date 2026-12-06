@@ -35,6 +35,10 @@ summary_tr: "Duvarları çamurdan, çatıları hurma ağacı gövdelerinden bir 
 body_tr: "Hüfuf'un kalbinde duran Kasr İbrahim (İbrahim Sarayı), yüzyıllar boyunca yaşanan değişimin tanığıdır. Gösterişli bir saray değil, bir kaledir; tek bir surun içinde, nadiren bir arada bulunan yapıları toplamıştır: zarif kubbeli bir cami (El-Kubbe Camii), askerî kışlalar, gözetleme kuleleri, ahırlar ve depolar. Arap Körfezi bölgesinin geleneksel yöntemiyle inşa edilmiştir: duvarları samanla karıştırılmış çamurdan, çatıları hurma ağacı gövdelerinden, şandal ağacından (eskiden bölgeye dışarıdan getirilen bir kereste) ve taştan yapılmıştır. Minaresine taştan sarmal bir merdivenle çıkılır. Kalenin geniş avlusunda dolaşıp kubbenin mihrabı nasıl gölgelediğini izlerseniz, kuşaktan kuşağa biriken tarih katmanlarını okursunuz. Bugün kale hem El-Ahsa'nın önde gelen miras yapılarından biri hem de vahanın 2018'de UNESCO Dünya Mirası Listesi'ne girmesini sağlayan kentsel dokunun bir parçasıdır."
 area_tr: "Hüfuf merkezi — El-Ahsa"
 bestTime_tr: "Gündüz saatleri; mimari ayrıntıları ve iç avlunun ışığını görmek için."
+# @fr-apply:begin card
+title_fr: "Qasr Ibrahim"
+summary_fr: "Murs de terre crue et toits en troncs de palmier, dans un fort qui réunit mosquée, casernes et tours."
+# @fr-apply:end card
 slug_ar: قصر-إبراهيم
 slug_en: qasr-ibrahim
 category: historic

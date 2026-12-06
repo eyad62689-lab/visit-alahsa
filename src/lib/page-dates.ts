@@ -26,7 +26,7 @@ import type { Lang } from '../i18n/ui';
 // pages, or the page shows its own editorial "last reviewed/updated" date): a sitemap hint only, never a
 // page's dateModified. dates: each blog file's own date by path. urlDates: each URL's own lastmod, replacing
 // the pair's lastmod for every URL of the pair (attraction pages: per-language date, see attraction-dates.ts).
-export type Pair = { ar: string; en?: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; lastmod?: string; image?: string; perPage?: false; dates?: Record<string, string>; urlDates?: Record<string, string> };
+export type Pair = { ar: string; en?: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string; lastmod?: string; image?: string; perPage?: false; dates?: Record<string, string>; urlDates?: Record<string, string> };
 
 let cached: Promise<Pair[]> | null = null;
 /** Every listed page, grouped by language versions, with its lastmod (see git-dates.ts). */
@@ -54,7 +54,7 @@ async function buildPairs(): Promise<Pair[]> {
   // وإلا حملت /ur/stay/<slug>/ hreflang="ur" وغابت عن الخريطة (يحرسه C75).
   const facilityPairs = (
     e: { body?: string; filePath?: string; data: { blurb: string; blurb_en: string; body_en: string } },
-    a: { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string },
+    a: { ar: string; en: string; zh?: string; de?: string; ru?: string; ur?: string; tr?: string; fr?: string },
   ): Pair[] => {
     const w = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
     const bodyAr = (e.body ?? '').trim();
@@ -62,10 +62,10 @@ async function buildPairs(): Promise<Pair[]> {
     const okEn = w(e.data.body_en) >= 100 && e.data.body_en.trim() !== e.data.blurb_en;
     if (!okAr && !okEn) return [];
     const lastmod = e.filePath ? dateOf(e.filePath) : undefined;
-    if (okAr && okEn) return [{ ar: a.ar, en: a.en, ...(a.zh ? { zh: a.zh } : {}), ...(a.de ? { de: a.de } : {}), ...(a.ru ? { ru: a.ru } : {}), ...(a.ur ? { ur: a.ur } : {}), ...(a.tr ? { tr: a.tr } : {}), lastmod }];
+    if (okAr && okEn) return [{ ar: a.ar, en: a.en, ...(a.zh ? { zh: a.zh } : {}), ...(a.de ? { de: a.de } : {}), ...(a.ru ? { ru: a.ru } : {}), ...(a.ur ? { ur: a.ur } : {}), ...(a.tr ? { tr: a.tr } : {}), ...(a.fr ? { fr: a.fr } : {}), lastmod }];
     const out: Pair[] = [{ ar: okAr ? a.ar : a.en, lastmod }];
     // لغات zh/de/ru/ur لا تحتاج العتبة العربية: متى عبر الإنجليزي بنيت فتدخل منفردةً (غير المعلَن في unlisted.ts يُستبعد)
-    if (okEn) for (const l of ['zh', 'de', 'ru', 'ur', 'tr'] as const) if (a[l] && !isUnlisted(a[l]!)) out.push({ ar: a[l]!, lastmod });
+    if (okEn) for (const l of ['zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const) if (a[l] && !isUnlisted(a[l]!)) out.push({ ar: a[l]!, lastmod });
     return out;
   };
 
@@ -74,8 +74,8 @@ async function buildPairs(): Promise<Pair[]> {
   // التركية: فهرس المعالم وصفحات المعالم الحاملة title_tr وحدها (النواة)؛ ولا رئيسية /tr/ بعد.
   // الأوردو: الرئيسية وفهرسا المعالم والأسواق وصفحات الثمار والمطبخ والخريطة والفعاليات (وصفحاتها المفردة) لها صفّ ur هنا؛ وما عداها بلا صفحة أوردية فلا يُعلَن.
   const pairs: Pair[] = [
-    { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/tr/', lastmod: dateOf(`${V}HomeChaptersView.astro`, 'src/data/home-copy.ts', 'src/data/home-chapters.ts', 'src/i18n/ui.ts', ...attractionFiles), perPage: false },
-    { ar: '/معالم/', en: '/en/attractions/', zh: '/zh/attractions/', de: '/de/attractions/', ru: '/ru/attractions/', ur: '/ur/attractions/', tr: '/tr/attractions/', lastmod: dateOf(`${V}AttractionsView.astro`, ...attractionFiles) },
+    { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/tr/', fr: '/fr/', lastmod: dateOf(`${V}HomeChaptersView.astro`, 'src/data/home-copy.ts', 'src/data/home-chapters.ts', 'src/i18n/ui.ts', ...attractionFiles), perPage: false },
+    { ar: '/معالم/', en: '/en/attractions/', zh: '/zh/attractions/', de: '/de/attractions/', ru: '/ru/attractions/', ur: '/ur/attractions/', tr: '/tr/attractions/', fr: '/fr/attractions/', lastmod: dateOf(`${V}AttractionsView.astro`, ...attractionFiles) },
     // صفحة الأسواق والمنتزهات تستخدم AttractionsView نفسه بنطاق leisure
     { ar: '/أسواق-ومنتزهات-ومزارع/', en: '/en/souqs-parks-farms/', zh: '/zh/souqs-parks-farms/', de: '/de/souqs-parks-farms/', ru: '/ru/souqs-parks-farms/', ur: '/ur/souqs-parks-farms/', tr: '/tr/souqs-parks-farms/', lastmod: dateOf(`${V}AttractionsView.astro`, ...attractionFiles) },
     { ar: '/خريطة/', en: '/en/map/', zh: '/zh/map/', de: '/de/map/', ru: '/ru/map/', ur: '/ur/map/', tr: '/tr/map/', lastmod: dateOf(`${V}MapView.astro`, ...attractionFiles) },
@@ -162,7 +162,7 @@ async function buildPairs(): Promise<Pair[]> {
   // الصفحات غير المعلَنة (src/i18n/unlisted.ts) تُحذف من أزواجها: لا تدخل الخريطة
   // ولا تُذكر بديلاً لنظيراتها (الخطوة 5 من خطة التفاعل العالمي)
   for (const p of pairs) {
-    for (const k of ['zh', 'de', 'ru', 'ur', 'tr'] as const) if (p[k] && isUnlisted(p[k]!)) delete p[k];
+    for (const k of ['zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const) if (p[k] && isUnlisted(p[k]!)) delete p[k];
   }
   return pairs;
 }
@@ -175,7 +175,7 @@ export async function pageDateModified(pathname: string): Promise<string | undef
     const m = new Map<string, string>();
     for (const p of pairs) {
       if (p.perPage === false || !p.lastmod) continue;
-      for (const k of ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as const satisfies readonly Lang[]) {
+      for (const k of ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const satisfies readonly Lang[]) {
         const path = p[k];
         const date = path && (p.urlDates ? p.urlDates[path] : (p.dates?.[path] ?? p.lastmod));
         if (path && date) m.set(path, date);

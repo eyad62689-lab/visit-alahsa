@@ -25,6 +25,10 @@ body_ur: "چہل قدمی اور خاندان کے ساتھ گھومنے پھر�
 title_tr: "Kral Abdullah Çevre Parkı"
 summary_tr: "Yürüyüş ve ailece gezintiler için geniş bir çevre parkı."
 body_tr: "Yürüyüş ve ailece gezintiler için geniş bir çevre parkı."
+# @fr-apply:begin card
+title_fr: "Parc environnemental Roi-Abdullah"
+summary_fr: "Un vaste parc environnemental dédié à la marche et aux promenades en famille."
+# @fr-apply:end card
 slug_ar: "منتزه-الملك-عبدالله-البيئي"
 slug_en: "king-abdullah-park"
 category: parks

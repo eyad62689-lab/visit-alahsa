@@ -29,24 +29,27 @@ const allAttractions = () => (attractions ??= getCollection('attractions'));
 export async function nearbyAttractions(entry: CollectionEntry<'attractions'>, lang: Lang): Promise<NearbyAttraction[]> {
   const a = entry.data;
   if (!a.location) return [];
-  const zh = lang === 'zh', de = lang === 'de', ru = lang === 'ru', ur = lang === 'ur', tr = lang === 'tr', ar = lang === 'ar';
+  const zh = lang === 'zh', de = lang === 'de', ru = lang === 'ru', ur = lang === 'ur', tr = lang === 'tr', fr = lang === 'fr', ar = lang === 'ar';
   return (await allAttractions())
     .filter((e) => e.data.slug_ar !== a.slug_ar && e.data.location)
     .map((e) => {
       // العنوان المتراجع للإنجليزية يُوسم lang="en" فيقرؤه قارئ الشاشة بلغته،
       // ويستثنيه الحارس C18 (تهجئة Souk الألمانية) من نصّ الصفحة الألماني.
-      const fallback = (zh && !e.data.title_zh) || (de && !e.data.title_de) || (ru && !e.data.title_ru) || (ur && !e.data.title_ur) || (tr && !e.data.title_tr);
+      const fallback = (zh && !e.data.title_zh) || (de && !e.data.title_de) || (ru && !e.data.title_ru) || (ur && !e.data.title_ur) || (tr && !e.data.title_tr) || (fr && !e.data.title_fr);
+      // fr: the page gate is body_fr, so a French card title can still link to the English page
+      const linkEn = fallback || (fr && !e.data.body_fr);
       return {
         // البطاقة القريبة بلغة الصفحة، وعنوانها يتراجع للإنجليزية إن غابت
         // ترجمته — لكن رابطها يقصد صفحة اللغة الحالية إن وُجدت،
         // وإلا فالإنجليزية (لا رابط لصفحة /zh/ غير مولّدة).
-        href: attractionHref(e.data, fallback ? 'en' : lang),
+        href: attractionHref(e.data, linkEn ? 'en' : lang),
         title: ar ? e.data.title
           : zh ? (e.data.title_zh ?? e.data.title_en ?? e.data.title)
           : de ? (e.data.title_de ?? e.data.title_en ?? e.data.title)
           : ru ? (e.data.title_ru ?? e.data.title_en ?? e.data.title)
           : ur ? (e.data.title_ur ?? e.data.title_en ?? e.data.title)
           : tr ? (e.data.title_tr ?? e.data.title_en ?? e.data.title)
+          : fr ? (e.data.title_fr ?? e.data.title_en ?? e.data.title)
           : (e.data.title_en ?? e.data.title),
         cat: catLabel(e.data.category, lang),
         titleLang: fallback ? ('en' as const) : undefined,

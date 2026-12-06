@@ -25,6 +25,10 @@ body_ur: "العقیر جانے والی سڑک پر اسٹرابیری کا ا�
 title_tr: "Çilek Çiftliği"
 summary_tr: "Ukayr yolu üzerinde bir çilek çiftliği; mevsimlik çilek toplama imkânı sunar."
 body_tr: "Ukayr yolu üzerinde bir çilek çiftliği; mevsimlik çilek toplama imkânı sunar."
+# @fr-apply:begin card
+title_fr: "Ferme aux fraises"
+summary_fr: "Une ferme aux fraises sur la route d’Al-Uqair, où l’on peut cueillir les fruits en saison."
+# @fr-apply:end card
 slug_ar: "مزرعة-الفراولة"
 slug_en: "strawberry-farm"
 category: farm

@@ -1,0 +1,378 @@
+{
+ "_doc": "بيان تغطية الفرنسية لـtools/check-fr-coverage.mjs. modules: وحدات بيانات وواجهات مضمّنة (الفرنسية حاضرة بملف frFile أو بنمط frPattern في المصدر). exclude: ما يبقى خارج الفرنسية بقرار، بسببه — id ينتهي بـ* بادئة.",
+ "exclude": [
+  {
+   "id": "ui:guides.*",
+   "why": "دليل المرشدين عربي/إنجليزي فقط بقرار قائم (CLAUDE.md) — معروض على المالك"
+  },
+  {
+   "id": "page:tour-guides/*",
+   "why": "دليل المرشدين عربي/إنجليزي فقط بقرار قائم — معروض على المالك"
+  },
+  {
+   "id": "module:guides",
+   "why": "دليل المرشدين عربي/إنجليزي فقط بقرار قائم — معروض على المالك"
+  },
+  {
+   "id": "module:view:GuideView",
+   "why": "دليل المرشدين"
+  },
+  {
+   "id": "module:view:GuidesView",
+   "why": "دليل المرشدين"
+  }
+ ],
+ "modules": [
+  {
+   "id": "emergency",
+   "source": "src/data/emergency.ts",
+   "frFile": "src/data/emergency.fr.ts"
+  },
+  {
+   "id": "transport",
+   "source": "src/data/transport.ts",
+   "frFile": "src/data/transport.fr.ts"
+  },
+  {
+   "id": "asfar-wildlife",
+   "source": "src/data/asfar-wildlife.ts",
+   "frFile": "src/data/asfar-wildlife.fr.ts"
+  },
+  {
+   "id": "visa-guide",
+   "source": "src/data/visa-guide.ts",
+   "frFile": "src/data/visa-guide.fr.ts"
+  },
+  {
+   "id": "stores-directory",
+   "source": "src/data/stores-directory.ar.json",
+   "frFile": "src/data/stores-directory.fr.json"
+  },
+  {
+   "id": "trails",
+   "source": "src/data/trails.json",
+   "frFile": "src/data/trails.fr.json"
+  },
+  {
+   "id": "events",
+   "source": "src/data/events.ts",
+   "frPattern": "TEXT_FR\\b"
+  },
+  {
+   "id": "legal",
+   "source": "src/data/legal.ts",
+   "frPattern": "LEGAL_SECTIONS_FR\\b"
+  },
+  {
+   "id": "fruits",
+   "source": "src/data/fruits.ts",
+   "frPattern": "FRUIT_GROUPS_FR\\b"
+  },
+  {
+   "id": "dishes",
+   "source": "src/data/dishes.ts",
+   "frPattern": "DISH_GROUPS_FR\\b"
+  },
+  {
+   "id": "home-copy",
+   "source": "src/data/home-copy.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "home-chapters",
+   "source": "src/data/home-chapters.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "unesco-components",
+   "source": "src/data/unesco-components.ts",
+   "frPattern": "// @fr\\b",
+   "frIn": "src/data/unesco-components-i18n.ts"
+  },
+  {
+   "id": "oasis-facts",
+   "source": "src/data/oasis-facts.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "districts",
+   "source": "src/data/districts.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "travel-tools",
+   "source": "src/data/travel-tools.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "farmers-markets",
+   "source": "src/data/farmers-markets.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "play",
+   "source": "src/data/play.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "play-alwan",
+   "source": "src/data/play-alwan.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "play-blocks",
+   "source": "src/data/play-blocks.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "play-explorer",
+   "source": "src/data/play-explorer.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "play-merge",
+   "source": "src/data/play-merge.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "guides",
+   "source": "src/data/guides.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "seo-benefits",
+   "source": "src/data/seo-benefits.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "categories",
+   "source": "src/lib/categories.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "tables",
+   "source": "src/lib/tables.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "distance",
+   "source": "src/lib/distance.ts",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:AboutView",
+   "source": "src/components/views/AboutView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:AttractionsView",
+   "source": "src/components/views/AttractionsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:BlogIndexView",
+   "source": "src/components/views/BlogIndexView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:BlogPostView",
+   "source": "src/components/views/BlogPostView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:DetailView",
+   "source": "src/components/views/DetailView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:DiningDetailView",
+   "source": "src/components/views/DiningDetailView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:DiningView",
+   "source": "src/components/views/DiningView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:EmergencyView",
+   "source": "src/components/views/EmergencyView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:EventDetailView",
+   "source": "src/components/views/EventDetailView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:EventsView",
+   "source": "src/components/views/EventsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:FarmersMarketsView",
+   "source": "src/components/views/FarmersMarketsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:FoodView",
+   "source": "src/components/views/FoodView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:FruitsView",
+   "source": "src/components/views/FruitsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:GuideView",
+   "source": "src/components/views/GuideView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:GuidesView",
+   "source": "src/components/views/GuidesView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:HomeChaptersView",
+   "source": "src/components/views/HomeChaptersView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:LegalView",
+   "source": "src/components/views/LegalView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:MapView",
+   "source": "src/components/views/MapView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlanTripView",
+   "source": "src/components/views/PlanTripView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlanView",
+   "source": "src/components/views/PlanView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlayAlwanView",
+   "source": "src/components/views/PlayAlwanView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlayBlocksView",
+   "source": "src/components/views/PlayBlocksView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlayExplorerView",
+   "source": "src/components/views/PlayExplorerView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlayHubView",
+   "source": "src/components/views/PlayHubView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:PlayMergeView",
+   "source": "src/components/views/PlayMergeView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:ReportThanksView",
+   "source": "src/components/views/ReportThanksView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:ReportView",
+   "source": "src/components/views/ReportView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:StayDetailView",
+   "source": "src/components/views/StayDetailView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:StayView",
+   "source": "src/components/views/StayView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:StoresDirectoryView",
+   "source": "src/components/views/StoresDirectoryView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:TerrainMapView",
+   "source": "src/components/views/TerrainMapView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:TrailView",
+   "source": "src/components/views/TrailView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:TrailsIndexView",
+   "source": "src/components/views/TrailsIndexView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:TransportView",
+   "source": "src/components/views/TransportView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:TravelToolsView",
+   "source": "src/components/views/TravelToolsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:UnescoComponentsView",
+   "source": "src/components/views/UnescoComponentsView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "view:VisaGuideView",
+   "source": "src/components/views/VisaGuideView.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "cmp:Header",
+   "source": "src/components/Header.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "cmp:Footer",
+   "source": "src/components/Footer.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "cmp:Advisor",
+   "source": "src/components/Advisor.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "cmp:Search",
+   "source": "src/components/Search.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "cmp:LangSuggest",
+   "source": "src/components/LangSuggest.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  },
+  {
+   "id": "page:404",
+   "source": "src/pages/404.astro",
+   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+  }
+ ]
+}

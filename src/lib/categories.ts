@@ -94,6 +94,20 @@ export const CATEGORY_LABELS: Partial<Record<Lang, Record<string, string>>> & { 
     taste: 'El-Ahsa mutfağı',
     events: 'Etkinlikler',
   },
+  // @fr-apply:begin category-labels
+  fr: {
+    historic: "Sites historiques",
+    museum: "Musées",
+    religious: "Mosquées et sites religieux",
+    nature: "Nature",
+    parks: "Parcs et jardins",
+    market: "Souks traditionnels",
+    farm: "Fermes",
+    experience: "Expériences et artisanat",
+    taste: "Cuisine d’Al-Ahsa",
+    events: "Événements",
+  },
+  // @fr-apply:end category-labels
 };
 
 export const CATEGORY_ORDER = ['historic', 'museum', 'religious', 'nature', 'parks', 'market', 'farm', 'experience', 'taste', 'events'];
