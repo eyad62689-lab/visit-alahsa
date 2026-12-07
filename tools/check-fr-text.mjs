@@ -13,8 +13,12 @@
 //   (ج) لا U+2014 في العنوان (title وog/twitter) وسطر الحقوق في كل صفحة /fr/ (يُركَّبان بفاصل اللغة)، ولا في
 //       الأوصاف (description وog/twitter) في الصفحات المعلَنة (غير المعلَنة تحمل وصفها الإنجليزي حتى دفعتها)،
 //       ولا U+202F في أي نص. وتحذير (لا إخفاق) عند فاصلة عليا ASCII بين حرفين في النص المرئي (الطباعة ’).
+//   (د) No /fr/ page links (a[href], or url/item/@id in JSON-LD) to an /en/… URL whose /fr/… counterpart is built
+//       in dist: a language branch that omits fr sends the French reader to English (souqs-parks-farms, 2026-12-07).
+//       Language switches are excluded: <link rel="alternate"> (not an <a>), and an <a> carrying hreflang or a
+//       lang other than fr (language switcher items, language suggestion banner).
 //   حارس إيجابي: كل صفحات /fr/ في dist مفحوصة وعددها لا ينزل عن MIN_FR_PAGES، وكتلة fr في 404 موجودة،
-//   وعدد المعلَن المفحوص في (ب) يساوي عدد صفوف /fr/ في sitemap.xml.
+//   وعدد المعلَن المفحوص في (ب) يساوي عدد صفوف /fr/ في sitemap.xml، والبند (د) رأى روابط في كل صفحة.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { cutBlocks } from './check-visit-card.mjs';
@@ -134,6 +138,40 @@ export function notFoundFrBlock(html) {
   return html.slice(s, ends.length ? Math.min(...ends) : html.length);
 }
 
+const SITE_ORIGIN = /^https:\/\/visit-alahsa\.com(?=\/)/;
+const safeDecodeUri = (s) => { try { return decodeURI(s); } catch { return s; } };
+/** The /fr/ counterpart of an /en/ href when it is among the built /fr/ paths, else null. */
+export function frTwinOf(href, frBuilt) {
+  const u = safeDecodeUri(decode(href).replace(SITE_ORIGIN, '')).split(/[?#]/)[0];
+  if (!u.startsWith('/en/')) return null;
+  const fr = `/fr/${u.slice(4)}`;
+  return frBuilt.has(fr) ? fr : null;
+}
+/** Links of a page to /en/ URLs that have a built /fr/ counterpart: a[href] outside language switches, and JSON-LD url/item/@id. */
+export function enLinksWithFrTwin(html, frBuilt) {
+  const out = [];
+  let anchors = 0;
+  for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const href = /\shref="([^"]*)"/i.exec(attrs)?.[1];
+    if (href === undefined) continue;
+    anchors++;
+    // a language switch names its target language: hreflang, or lang other than fr
+    if (/\shreflang="/i.test(attrs)) continue;
+    const lang = /\slang="([^"]*)"/i.exec(attrs)?.[1];
+    if (lang !== undefined && lang.split('-')[0].toLowerCase() !== 'fr') continue;
+    const fr = frTwinOf(href, frBuilt);
+    if (fr) out.push({ kind: 'a', href, fr });
+  }
+  for (const s of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const m of s[1].matchAll(/"(?:url|item|@id)"\s*:\s*"([^"]+)"/g)) {
+      const fr = frTwinOf(m[1].replace(/\\\//g, '/'), frBuilt);
+      if (fr) out.push({ kind: 'json-ld', href: m[1], fr });
+    }
+  }
+  return { links: out, anchors };
+}
+
 /**
  * @param {{
  *   pages: { path: string, html: string }[],       صفحات /fr/ (path بصيغة /fr/…/)
@@ -209,13 +247,25 @@ export function checkFrText(ctx) {
     else if (title.includes(EM_DASH)) problems.push(`404.html#fr: U+2014 في العنوان ⇐ «${title}»`);
   }
 
+  // (d) /en/ links with a built /fr/ counterpart
+  const frBuilt = new Set(ctx.pages.map((pg) => pg.path));
+  let enTwinLinks = 0, anchorless = 0;
+  for (const { path: p, html } of ctx.pages) {
+    const { links, anchors } = enLinksWithFrTwin(html, frBuilt);
+    if (anchors === 0) anchorless++;
+    if (!links.length) continue;
+    enTwinLinks += links.length;
+    problems.push(`${p}: ${links.length} رابطاً إلى /en/ ونظيره الفرنسي مبنيّ ⇐ ${links[0].kind} ${links[0].href} ← ${links[0].fr}`);
+  }
+
   // الحرّاس الإيجابية
+  if (anchorless) problems.push(`${anchorless} صفحة /fr/ بلا أي رابط <a href> — فحص الروابط الإنجليزية (د) صار فارغاً`);
   if (ctx.pages.length !== ctx.distFrCount) problems.push(`فُحصت ${ctx.pages.length} صفحة /fr/ من ${ctx.distFrCount} في dist`);
   if (ctx.pages.length < MIN_FR_PAGES) problems.push(`${ctx.pages.length} صفحة /fr/ فقط (الحدّ الأدنى ${MIN_FR_PAGES}) — الحارس صار فارغاً`);
   if (listed < MIN_FR_LISTED) problems.push(`${listed} صفحة /fr/ معلَنة فقط (الحدّ الأدنى ${MIN_FR_LISTED}) — الفحص (ب) صار فارغاً`);
   if (listed < ctx.sitemapFr) problems.push(`فُحصت ${listed} صفحة /fr/ معلَنة و${ctx.sitemapFr} في sitemap.xml`);
   if (footers < ctx.pages.length) problems.push(`سطر الحقوق في ${footers} صفحة /fr/ من ${ctx.pages.length} — حارس التذييل صار فارغاً`);
-  return { problems, warnings, stats: { pages: ctx.pages.length, listed, blocks: blocksSeen, foreign, footers } };
+  return { problems, warnings, stats: { pages: ctx.pages.length, listed, blocks: blocksSeen, foreign, footers, enTwinLinks } };
 }
 
 function listHtml(dir) {

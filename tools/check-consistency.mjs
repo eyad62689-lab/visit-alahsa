@@ -442,14 +442,14 @@ async function main() {
       else pass('C77', `أحكام المعايرة التركية في ${tr.stats.fields} حقلاً تركياً (الحدّ الأدنى ${TR_MIN_FIELDS}): ${tr.stats.suffixes} لاحقة بعلامة U+0027 وحدها، و«El-Ahsa» و«Arap Körfezi» والأوقات «08.00»، ولا i بنقطة مركّبة`);
     }
     // ── C88: نصّ الصفحات الفرنسية المبنية — لا عربي خارج عنصر موسوم، ولا كتلة إنجليزية في صفحة /fr/ معلَنة،
-    // ولا U+2014 في العنوان والأوصاف وسطر الحقوق ولا U+202F في أي نص، بحرّاس إيجابية. المنطق في
+    // ولا U+2014 في العنوان والأوصاف وسطر الحقوق ولا U+202F في أي نص، ولا رابط /en/ له نظير /fr/ مبنيّ، بحرّاس إيجابية. المنطق في
     // tools/check-fr-text.mjs، وحلقة كسره tools/test-fr-text.mjs.
     {
       const fr = checkFrText(loadFrContext(ROOT, DIST));
       const s = fr.stats;
       for (const w of fr.warnings.slice(0, 3)) warn('C88', `فاصلة عليا ASCII في نصّ فرنسي (الطباعة ’): ${w}`);
       if (fr.problems.length) fail('C88', `النص الفرنسي: ${fr.problems.length} مشكلة — ${fr.problems.slice(0, 4).join(' · ')}`);
-      else pass('C88', `${s.pages} صفحة /fr/ وكتلة fr في 404 بلا حرف عربي خارج ${s.foreign} عنصراً موسوماً، ولا U+2014 في العناوين والأوصاف وسطر الحقوق (${s.footers})، ولا U+202F؛ و${s.listed} صفحة معلَنة بلا كتلة إنجليزية (الحدّ الأدنى ${FR_MIN_PAGES} صفحة)`);
+      else pass('C88', `${s.pages} صفحة /fr/ وكتلة fr في 404 بلا حرف عربي خارج ${s.foreign} عنصراً موسوماً، ولا U+2014 في العناوين والأوصاف وسطر الحقوق (${s.footers})، ولا U+202F؛ و${s.listed} صفحة معلَنة بلا كتلة إنجليزية، ولا رابط /en/ له نظير فرنسي مبنيّ (الحدّ الأدنى ${FR_MIN_PAGES} صفحة)`);
     }
     // ── C78: رؤوس HTTP مصدرها public/_headers وحده — لا [[headers]] في netlify.toml، وdist/_headers
     // يحمل رؤوس التخزين والأمان وCSP كاملةً بلا تكرار. المنطق في tools/check-headers.mjs (دالة نقية

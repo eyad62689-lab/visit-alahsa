@@ -85,7 +85,7 @@ const frenchOnly = (c) => {
   c.pages[0].html = '<!DOCTYPE html><html lang="fr"><head><title>Sites | Visit Al-Ahsa</title>'
     + '<meta name="description" content="Les forts, les palais et les sources de la plus grande oasis du monde.">'
     + '<link rel="alternate" hreflang="en" href="https://visit-alahsa.com/en/attractions/"></head>'
-    + '<body><main id="main"><h1>Les sites de la plus grande oasis du monde</h1><p>Découvrez les forts et les palais.</p></main>'
+    + '<body><main id="main"><h1>Les sites de la plus grande oasis du monde</h1><p>Découvrez les forts et les palais.</p><a href="/fr/">Accueil</a></main>'
     + '<footer><div class="container ft-bar"><span>© 2026 Visit Al-Ahsa | visit-alahsa.com</span></div></footer></body></html>';
 };
 run('noindex page made listed, carrying English blocks', advertise, { needle: 'كتلة إنجليزية' });
@@ -101,6 +101,25 @@ run('U+2014 in meta description of a listed page', (c) => { frenchOnly(c); page0
 run('control: listed page, French text only', frenchOnly, pass);
 run('control: U+2014 in description of a noindex page', (c) => pageAt(c, '/fr/report/', (h) => h.replace(/(<meta name="description" content=")/, '$1Oasis — ')), pass);
 run('U+2014 in description of a listed page', (c) => pageAt(c, '/fr/attractions/', (h) => h.replace(/(<meta name="description" content=")/, '$1Oasis — ')), DASH);
+
+// (d) /en/ links whose /fr/ counterpart is built
+const EN_TWIN = { needle: 'رابطاً إلى /en/' };
+const LEISURE_PAGE = '/fr/attractions/qaisariyah/';
+run('regression: leisure attraction back button and breadcrumb to /en/souqs-parks-farms/',
+  (c) => pageAt(c, LEISURE_PAGE, (h) => h.replaceAll('/fr/souqs-parks-farms/', '/en/souqs-parks-farms/')), EN_TWIN);
+run('regression: leisure hub JSON-LD breadcrumb to /en/souqs-parks-farms/',
+  (c) => pageAt(c, '/fr/souqs-parks-farms/', (h) => h.replace(/("item":"https:\/\/visit-alahsa\.com)\/fr\/souqs-parks-farms\//, '$1/en/souqs-parks-farms/')), EN_TWIN);
+run('a[href] to /en/attractions/ in body', (c) => page0(c, intoMain('<a href="/en/attractions/">Sites</a>')), EN_TWIN);
+run('absolute a[href] with fragment', (c) => page0(c, intoMain('<a href="https://visit-alahsa.com/en/souqs-parks-farms/#cat-market">Souks</a>')), EN_TWIN);
+run('JSON-LD breadcrumb item to /en/', (c) => page0(c, intoMain('<script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":2,"name":"Souks","item":"https://visit-alahsa.com/en/souqs-parks-farms/"}]}</script>')), EN_TWIN);
+run('JSON-LD url with escaped slashes', (c) => page0(c, intoMain('<script type="application/ld+json">{"url":"https:\\/\\/visit-alahsa.com\\/en\\/attractions\\/"}</script>')), EN_TWIN);
+run('a[href] with lang="fr" to /en/', (c) => page0(c, intoMain('<a lang="fr" href="/en/attractions/">Sites</a>')), EN_TWIN);
+run('control: /en/ page with no /fr/ counterpart (tour guides)', (c) => page0(c, intoMain('<a href="/en/tour-guides/">Guides</a>')), pass);
+run('control: language switcher item (lang="en")', (c) => page0(c, intoMain('<a class="lang-item" href="/en/attractions/" lang="en" dir="ltr">English</a>')), pass);
+run('control: language suggestion link (hreflang="en")', (c) => page0(c, intoMain('<a class="ls-cta" href="/en/attractions/" hreflang="en">English</a>')), pass);
+run('control: <link rel="alternate"> to /en/', (c) => page0(c, (h) => h.replace('</head>', '<link rel="alternate" hreflang="en" href="https://visit-alahsa.com/en/attractions/"></head>')), pass);
+run('control: JSON-LD url to /fr/', (c) => page0(c, intoMain('<script type="application/ld+json">{"url":"https://visit-alahsa.com/fr/attractions/"}</script>')), pass);
+run('positive: a /fr/ page without any link', (c) => page0(c, (h) => h.replace(/<a\b[^>]*>/gi, '<span>')), { needle: 'بلا أي رابط' });
 
 // الحرّاس الإيجابية
 run('positive: sitemap lists a /fr/ page not checked', (c) => { c.sitemapFr = listedCount + 1; }, { needle: 'sitemap' });
