@@ -28,6 +28,7 @@ const index = new Map(tm.pairs.map((p, i) => [`${p.page}\u0000${p.key}`, i]));
 
 let added = 0;
 let replaced = 0;
+let frOnly = 0;
 for (const page of readdirSync(batchDir).sort()) {
   const arFile = path.join(batchDir, page, 'ar.json');
   const frFile = path.join(batchDir, page, 'final.json');
@@ -35,7 +36,14 @@ for (const page of readdirSync(batchDir).sort()) {
   const ar = JSON.parse(readFileSync(arFile, 'utf8'));
   const fr = JSON.parse(readFileSync(frFile, 'utf8'));
   const arKeys = Object.keys(ar);
-  if (arKeys.join('\n') !== Object.keys(fr).join('\n')) throw new Error(`${page}: ar.json and final.json keys differ`);
+  // final.json may add French-only SEO fields (phase 4 blog: fm.seoTitle / fm.seoDescription where the
+  // Arabic has none); they have no Arabic side, so they are not memory pairs. Any other difference fails.
+  const frKeys = Object.keys(fr).filter((k) => {
+    if (k in ar || !/::fm\.seo(?:Title|Description)$/.test(k)) return true;
+    frOnly++;
+    return false;
+  });
+  if (arKeys.join('\n') !== frKeys.join('\n')) throw new Error(`${page}: ar.json and final.json keys differ`);
   for (const key of arKeys) {
     const pair = { page, key, ar: ar[key], fr: fr[key] };
     const id = `${page}\u0000${key}`;
@@ -50,4 +58,5 @@ for (const page of readdirSync(batchDir).sort()) {
   }
 }
 writeFileSync(TM_FILE, JSON.stringify(tm, null, 1) + '\n', 'utf8');
-console.log(`fr-tm-add ${batch}: ${added} added, ${replaced} replaced, ${tm.pairs.length} pairs in tm.json`);
+const frOnlyNote = frOnly ? `, ${frOnly} French-only SEO fields skipped` : '';
+console.log(`fr-tm-add ${batch}: ${added} added, ${replaced} replaced${frOnlyNote}, ${tm.pairs.length} pairs in tm.json`);

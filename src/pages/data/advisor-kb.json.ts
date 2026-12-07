@@ -17,7 +17,7 @@ import { ui, type Lang } from '../../i18n/ui';
 import { LANGS } from '../../i18n/langs';
 import manifest from '../../data/image-widths.json';
 import { isUnlisted } from '../../i18n/unlisted';
-import { attractionHref, diningHref, blogHref, staticHref, storesHref, guidesHref, aboutHref } from '../../lib/routes';
+import { attractionHref, diningHref, blogHref, staticHref, storesHref, guidesHref, aboutHref, MARKETS_ALT } from '../../lib/routes';
 import { isThinAttraction, hasDiningPage } from '../../lib/publish';
 import { eventsFor, eventAlt, evView, venueEditionOver } from '../../data/events';
 import { TRAILS, trailText, stopText, type TrailLang } from '../../data/trails';
@@ -31,7 +31,6 @@ import type { Para as TransportPara } from '../../data/transport';
 import { EMERGENCY_PAGES, EMERGENCY_ALT } from '../../data/emergency-i18n';
 import { VISA_GUIDE, type Rich } from '../../data/visa-guide';
 import { MARKETS, PAGE as MARKETS_PAGE } from '../../data/farmers-markets';
-import { MARKETS_ALT } from '../../lib/routes';
 
 /** نصّ بلغات متعددة — المفاتيح الموجودة وحدها (لا قيمة فارغة ولا تراجع هنا؛ التراجع في الدالة). */
 type L = Partial<Record<Lang, string>>;
@@ -185,7 +184,8 @@ function stayEntry(e: CollectionEntry<'stay'>): KbEntry {
 function postEntries(posts: CollectionEntry<'blog'>[]): KbEntry[] {
   const byKey = new Map<string, CollectionEntry<'blog'>[]>();
   for (const p of posts) {
-    if (p.data.draft) continue;
+    // a language outside L_ALL (fr) stays out of the knowledge base with the rest of its pages
+    if (p.data.draft || !L_ALL.includes(p.data.lang as Lang)) continue;
     const list = byKey.get(p.data.key) ?? [];
     list.push(p);
     byKey.set(p.data.key, list);
@@ -315,8 +315,12 @@ function storesPageSummary(n: number): L {
 // نصوص هذه الصفحات تُنقل كما تُنشر (بلغة كل نسخة من ملفها المعتمد)، فلا يقول المستشار إن الموقع
 // لم ينشر ما هو منشور فيها. لا رقم هنا من خارج ملفات البيانات نفسها.
 const langsOf = <T,>(rec: Partial<Record<Lang, T>>): Lang[] => L_ALL.filter((l) => rec[l] !== undefined);
+const transportPart = (x: Exclude<TransportPara, string>[number]): string => {
+  if (typeof x === 'string') return x;
+  return 'tel' in x ? x.tel : x.t;
+};
 const transportPara = (p: TransportPara): string =>
-  typeof p === 'string' ? p : p.map((x) => (typeof x === 'string' ? x : 'tel' in x ? x.tel : x.t)).join('');
+  typeof p === 'string' ? p : p.map(transportPart).join('');
 const rich = (r: Rich): string => r.map((x) => (typeof x === 'string' ? x : x.t)).join('');
 
 function transportEntries(): KbEntry[] {
@@ -328,7 +332,7 @@ function transportEntries(): KbEntry[] {
     for (const l of langs) {
       const base = (TRANSPORT_ALT as Partial<Record<Lang, string>>)[l];
       const s = flat(l)[i];
-      if (!base || !s || s.id !== sec.id || isUnlisted(base)) continue;
+      if (!base || s?.id !== sec.id || isUnlisted(base)) continue;
       href[l] = `${base}#${s.id}`;
       name[l] = s.h;
       summary[l] = [...s.paras.map(transportPara), ...(s.after ?? [])].join(' ');

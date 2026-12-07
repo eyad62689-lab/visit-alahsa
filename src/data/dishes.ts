@@ -195,3 +195,30 @@ export const DISH_GROUPS_TR: DishGroup[] = [
     ],
   },
 ];
+// @fr-apply:begin dishes-fr
+// French block (fr-translation phase 4, apply-food.mjs): text from output/sample-1/guide-food/final.json, the
+// images and their order those of DISH_GROUPS_AR.
+export const DISH_GROUPS_FR: DishGroup[] = [
+  {
+    title: '',
+    dishes: [
+      { img: "/img/food/hasawi-rice-v2", alt: "Riz Hasawi remué dans sa marmite sur un feu de bois", k: "Plat principal", name: "Riz Hasawi",
+        pre: "L’un des plats les plus connus d’Al-Ahsa : du riz Hasawi local, cuit avec de la viande ou du poulet, une sauce tomate et des épices (lomi, cannelle, cardamome) jusqu’à prendre sa couleur brun rougeâtre et développer sa saveur riche. Il se sert lors des grandes occasions et des repas offerts aux invités." },
+      { img: "/img/food/mandi-v2", alt: "Plat de mandi à côté de l’ouverture rougeoyante du tannour", k: "Plat principal", name: "Mandi",
+        pre: "À Al-Ahsa, le mandi ne se cuit pas… on le confie aux entrailles de la terre, comme on confie un secret. Plus simplement, il cuit dans un tannour, four traditionnel enterré dans une fosse. La viande s’imprègne pendant de longues heures du souffle du tannour en argile, le riz garde le parfum des palmiers et de la fumée, puis on vous sert un plat qui raconte l’histoire d’une oasis qui connaissait la générosité avant que les mots ne la nomment." },
+      { img: "/img/food/harees-v3", alt: "Harees remué dans sa marmite sur un feu de bois", k: "Plat principal", name: "Harees",
+        pre: "Quand le blé et la viande se mêlent jusqu’à ne plus faire qu’un, le harees voit le jour. C’est le plat de la générosité par excellence aux banquets et aux fêtes d’Al-Ahsa, et il accompagne depuis fort longtemps les tables du ramadan." },
+      { img: "/img/food/mufallaq-v2", alt: "Mufallaq au blé concassé et aux dattes cuisant dans sa marmite sur un feu de bois, dans l’oasis", k: "Plat principal", name: "Mufallaq",
+        pre: "Un plat traditionnel d’Al-Ahsa : du blé concassé, le jareesh, cuit avec des épices et parfumé au lomi, puis garni de dattes et d’œufs durs. Un plat riche qui réunit les saveurs de l’oasis." },
+      { img: "/img/food/balaleet-v2", alt: "Vermicelles de balaleet que l’on fait dorer sur un feu de bois, à côté de la poêle à omelette", k: "Dessert", name: "Balaleet au sirop de dattes",
+        pre: "Des vermicelles dorés parfumés au safran et à la cardamome, sucrés au sirop de dattes à la manière d’Al-Ahsa : sur une terre qui est la capitale du palmier, la douceur vient de la datte elle-même. Le balaleet se sert avec une omelette." },
+      { img: "/img/food/date-asida-v2", alt: "Assiette d’asida aux dattes, son creux central rempli de sirop de dattes, avec des dattes et une dallah (cafetière arabe)", k: "Dessert", name: "Asida aux dattes",
+        pre: "Les dattes d’Al-Ahsa elles-mêmes fondent avec la farine de blé à feu doux, et l’on remue patiemment l’asida jusqu’à ce qu’elle prenne. On la couronne ensuite de beurre clarifié, qui la fait briller, et d’une pincée de poivre noir qui en réveille la chaleur. Cette asida souple se sert à la louche ; c’est le dessert d’hiver d’Al-Ahsa, autour duquel la famille se réunit par les nuits froides." },
+      { img: "/img/food/sago", alt: "Sagou garni de noix et de pistaches", k: "Dessert", name: "Sagou",
+        pre: "De petites perles cuites à l’eau et au sucre, qui fondent sur le feu jusqu’à devenir un joyau translucide où scintillent le safran et la cardamome. Dessert d’Al-Ahsa de longue tradition, à la texture délicate, il tient la première place sur les tables du ramadan, et les habitants de l’oasis se transmettent sa préparation." },
+      { img: "/img/food/date-bread-v2", alt: "Pain aux dattes sur un saj, plaque de cuisson bombée, devant un four en argile allumé", k: "Pain", name: "Pain aux dattes",
+        pre: "Un pain local pétri ou fourré à la pâte de dattes, puis parsemé de graines de nigelle, dites aussi graines noires. Il allie la saveur du pain à la douceur de la datte. Il accompagne le café arabe. On l’appelle aussi « pain rouge »." },
+    ],
+  },
+];
+// @fr-apply:end dishes-fr

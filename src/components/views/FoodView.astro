@@ -9,7 +9,7 @@ import Footer from '../Footer.astro';
 import NextStep from '../NextStep.astro';
 import Photo from '../Photo.astro';
 import PageHero from '../PageHero.astro';
-import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_DE, DISH_GROUPS_RU, DISH_GROUPS_UR, DISH_GROUPS_TR } from '../../data/dishes';
+import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_DE, DISH_GROUPS_RU, DISH_GROUPS_UR, DISH_GROUPS_TR, DISH_GROUPS_FR } from '../../data/dishes';
 import { localize, titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
 import { DINING_INDEX_ALL } from '../../lib/routes';
@@ -23,6 +23,7 @@ const de = lang === 'de';
 const ru = lang === 'ru';
 const ur = lang === 'ur';
 const tr = lang === 'tr';
+const fr = lang === 'fr';
 
 // الكتلة الصينية — خط zh-translation-pipeline (دفعة food-map 2026-09-02، الحاكم 94/100).
 // dineHref يقصد فهرس المطاعم الصيني منذ صدوره (دفعة indexes 2026-09-02).
@@ -114,6 +115,27 @@ const TR = {
   dineHref: '/tr/restaurants-cafes/',
   groups: DISH_GROUPS_TR,
 };
+// @fr-apply:begin FoodView-fr
+// French block: output/sample-1/guide-food/final.json (fr-translation phase 4, apply-food.mjs).
+// dineHref is the French dining index; the tab title and description have their own reviewed keys.
+const FR = {
+  heroEyebrow: "À la table de l’oasis",
+  title: "Cuisine d’Al-Ahsa",
+  heroSum: "La cuisine d’Al-Ahsa repose sur les richesses de l’oasis : le riz Hasawi (riz local cultivé à Al-Ahsa), le sirop de dattes, le lomi (citron vert séché) et le blé concassé. De là naissent des plats réconfortants, transmis de génération en génération, du harees et du mufallaq, plats populaires de la région, jusqu’au pain aux dattes d’Al-Ahsa.",
+  listEyebrow: "Tour des saveurs",
+  listH: "Quels sont les plats populaires les plus connus d’Al-Ahsa ?",
+  more: "Lire la présentation",
+  less: "Masquer la présentation",
+  methodH: "À propos de cette page",
+  methodP1: "Ces descriptions présentent les plats populaires et leurs ingrédients habituels ; ce ne sont pas des recettes précises, car les quantités et les noms varient d’une maison à l’autre et d’une région à l’autre.",
+  methodP2: "Les plats de cette page sont servis toute l’année dans les restaurants d’Al-Ahsa. Les quatre fiches qui mentionnent une occasion ou une saison (le ramadan, les nuits d’hiver, les banquets de mariage ou les repas offerts aux invités) décrivent la place du plat dans les traditions de table d’Al-Ahsa, et non le moment où il est servi au visiteur.",
+  dineCta: "Vous cherchez où goûter ces plats ? Consultez le guide des restaurants et cafés →",
+  dineHref: DINING_INDEX_ALL.fr,
+  groups: DISH_GROUPS_FR,
+};
+const FR_SEO_TITLE = "Cuisine d’Al-Ahsa : 8 spécialités, du riz au pain aux dattes";
+const FR_DESCRIPTION = "Tour d’horizon de la cuisine d’Al-Ahsa : riz Hasawi, mandi, harees, mufallaq, balaleet au sirop de dattes, asida aux dattes, sagou et pain aux dattes.";
+// @fr-apply:end FoodView-fr
 const C = localize(lang, {
   ar: {
     heroEyebrow: 'من موائد الواحة',
@@ -150,10 +172,11 @@ const C = localize(lang, {
   ru: RU,
   ur: UR,
   tr: TR,
+  fr: FR,
 });
 
 // عنوان التبويب العربي أطول من H1 عمداً (كلمات البحث)؛ يبقى H1 قصيراً. اللغات الأخرى: العنوان نفسه.
-const seoCore = ar ? 'المطبخ الأحسائي: 8 أكلات شعبية من الأرز إلى خبز التمر' : lang === 'en' ? 'Al-Ahsa Cuisine: 8 Traditional Dishes, Rice to Date Bread' : C.title;
+const seoCore = ar ? 'المطبخ الأحسائي: 8 أكلات شعبية من الأرز إلى خبز التمر' : lang === 'en' ? 'Al-Ahsa Cuisine: 8 Traditional Dishes, Rice to Date Bread' : fr ? FR_SEO_TITLE : C.title;
 const pageTitle = `${seoCore} ${titleSep(lang)} ${t('site.brand')}`;
 const description = ar
   ? 'جولة في المطبخ الأحسائي: الأرز الأحسائي، المندي، الهريس، المفلق، البلاليط بالدبس، عصيدة التمر، الساقو، وخبز التمر.'
@@ -163,13 +186,13 @@ const description = ar
       ? 'Eine Tour durch die Küche aus Al-Ahsa: Hasawi-Reis, Mandi, Harees, Mufallaq, Balaleet mit Dattelsirup, Dattel-Asida, Sago und Dattelbrot.'
     : ru
       ? 'Кухня Аль-Ахсы в восьми блюдах: рис Аль-Ахсы, манди, хариса из пшеницы, муфаллак, балалит с финиковой патокой, финиковая асида, саго и финиковый хлеб.'
-      : ur ? 'الاحساء کے پکوانوں کی سیر: الاحساء کا پلاؤ، مندی، ہریس، مفلق، کھجور کے شیرے کے ساتھ بلالیط، کھجور کا عصیدہ، ساگودانہ اور کھجور کی روٹی۔' : tr ? 'El-Ahsa mutfağında bir gezinti: El-Ahsa pilavı, mandi, haris, mufallak, hurma pekmezli balalit, hurmalı aside, sagu ve hurma ekmeği.' : 'A tour of Al-Ahsa’s cuisine: Hasawi rice, mandi, harees, mufallaq, balaleet with date syrup, date asida, sago and date bread.';
+      : ur ? 'الاحساء کے پکوانوں کی سیر: الاحساء کا پلاؤ، مندی، ہریس، مفلق، کھجور کے شیرے کے ساتھ بلالیط، کھجور کا عصیدہ، ساگودانہ اور کھجور کی روٹی۔' : tr ? 'El-Ahsa mutfağında bir gezinti: El-Ahsa pilavı, mandi, haris, mufallak, hurma pekmezli balalit, hurmalı aside, sagu ve hurma ekmeği.' : fr ? FR_DESCRIPTION : 'A tour of Al-Ahsa’s cuisine: Hasawi rice, mandi, harees, mufallaq, balaleet with date syrup, date asida, sago and date bread.';
 
 const siteUrl = 'https://visit-alahsa.com';
-const selfPath = ar ? '/أكلات/' : zh ? '/zh/food/' : de ? '/de/food/' : ru ? '/ru/food/' : ur ? '/ur/food/' : tr ? '/tr/food/' : '/en/food/';
+const selfPath = ar ? '/أكلات/' : zh ? '/zh/food/' : de ? '/de/food/' : ru ? '/ru/food/' : ur ? '/ur/food/' : tr ? '/tr/food/' : fr ? '/fr/food/' : '/en/food/';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/', siteUrl).href },
+    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/', siteUrl).href },
     { '@type': 'ListItem', position: 2, name: C.title, item: new URL(selfPath, siteUrl).href },
   ] },
   // الأطباق كما تُعرض في البطاقات: الاسم بلغة الصفحة، بلا url لأن البطاقة لا صفحة لها ولا مرساة

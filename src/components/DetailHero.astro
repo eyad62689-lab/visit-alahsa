@@ -76,7 +76,7 @@ const long = [...title].reduce((n, ch) => n + (wide.test(ch) ? 2 : 1), 0) > 48;
   /* الأوردو: حبر النستعليق يعلو صندوق الخط — القياس في DetailView */
   :global([lang='ur'] .dhero .dh-title) { line-height: 1.6; }
   :global([lang='ur'] .dhero :is(.dh-sum, .ah-sum, .ph-desc)) { line-height: 2.2; }
-  :global(:is([lang='de'], [lang='ru'], [lang='tr']) .dhero .dh-title) { hyphens: auto; }
+  :global(:is([lang='de'], [lang='ru'], [lang='tr'], [lang='fr']) .dhero .dh-title) { hyphens: auto; }
   /* long title: the current-page crumb repeats it, so it is cut to one line (visually only; assistive tech reads it whole) */
   :global(.dhero--long .dh-crumbs) { max-inline-size: 100%; }
   :global(.dhero--long .dh-crumbs [aria-current]) { flex: 1 1 100%; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

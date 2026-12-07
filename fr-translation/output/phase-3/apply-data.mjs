@@ -182,7 +182,9 @@ for (const f of fs.readdirSync(path.join(REPO, 'src/content/attractions')).filte
   if (slug && /^body_fr:/m.test(s)) ATTRACTIONS_FR.add(slug.replace(/^["']|["']$/g, ''));
 }
 const FR_BUILT = new Set(['attractions', 'souqs-parks-farms', 'events', 'fruits', 'restaurants-cafes', 'stay', 'trails', 'unesco',
-  'visa-guide', 'getting-around', 'emergency', 'online-stores', 'farmers-markets', 'travel-tools', 'about', 'legal', 'report']);
+  'visa-guide', 'getting-around', 'emergency', 'online-stores', 'farmers-markets', 'travel-tools', 'about', 'legal', 'report',
+  // built in phase 4 (fr-translation/output/phase-4/apply-food.mjs)
+  'food']);
 /** An internal English path (`/en/<seg>/…`) in its French form when that page is built in French. */
 function frHref(href) {
   if (/^(?:https?:|tel:|mailto:|#)/.test(href)) return href;

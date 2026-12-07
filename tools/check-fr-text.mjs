@@ -21,9 +21,9 @@ import { cutBlocks } from './check-visit-card.mjs';
 import { stripLangElements } from './check-ur-text.mjs';
 
 /** الحدّ الأدنى لصفحات /fr/ المبنية — يرتفع مع كل دفعة ولا ينزل (حارس فارغ يمرّ بصمت). */
-export const MIN_FR_PAGES = 113; // phase 3 (2026-12-06): 113 built
+export const MIN_FR_PAGES = 127; // phase 4 (2026-12-06): 127 built (+ blog index, 12 articles, food)
 /** الحدّ الأدنى لصفحات /fr/ المعلَنة المفحوصة في (ب) — يمنع أن يمرّ الفحص لأن كل الصفحات صارت غير معلَنة. */
-export const MIN_FR_LISTED = 106; // phase 3 (2026-12-06): 106 advertised
+export const MIN_FR_LISTED = 120; // phase 4 (2026-12-06): 120 advertised
 
 /** أعلام لاتينية مشتركة بين الفرنسية والإنجليزية بالتصميم (تُضاف إليها أسماء المصدر وقت التحميل). */
 export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-alahsa.com', 'Ctrl K', 'Esc', 'OpenStreetMap',
@@ -35,7 +35,19 @@ export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-ala
   // phase 3 (Al-Asfar wildlife credits, UNESCO photo credits): the name of the photo source site, with and without its link arrow
   'Wikimedia Commons', 'Wikimedia Commons ↗',
   // phase 3 (Al-Asfar wildlife): a short citation, the press agency's acronym and the year (sources.spa.label)
-  'SPA, 2021'];
+  'SPA, 2021',
+  // phase 4 (blog): place and product names kept as in English (glossary forms)
+  'Bayt Al-Bay’ah', 'Dougha Al-Gharash', 'Bin Zuhairi',
+  // phase 4 (blog): authors, publications, archives and organisations, and their short citations with a year
+  'Jawad Ali', 'Andrew Watson', 'Al-Mu’jam Al-Wasit', 'Akhbaar 24', 'NC State Extension', 'APS Journals',
+  'Internet Archive', 'Al-Maktaba Al-Shamela', 'Aramco World', 'Asian Journal of Earth Sciences', 'Umm Al-Qura',
+  'Patronato de la Alhambra y Generalife', 'BirdLife International, Key Biodiversity Areas',
+  'Aramco World, 1970', 'Aramco World, 1978', 'Al-Eqtisadiah, 2009', 'Al-Madina, 2019', 'Al-Yaum, 2018',
+  'Al-Watan, 2020', 'Sabq, 2026', 'Al-Dakheel et al., Asian Journal of Earth Sciences, 2009',
+  // phase 4 (blog): English-language works cited under their original titles (source lists)
+  'Wu, G. A. et al., Genomics of the origin and evolution of Citrus, Nature 554 (2018).',
+  'The Citrus Route Revealed: From Southeast Asia into the Mediterranean (2017).',
+  'Andrew M. Watson, Agricultural Innovation in the Early Islamic World (700 to 1100).'];
 /** مقادير بوحدة دولية تُكتب بالفرنسية والإنجليزية حرفاً واحداً (مقياس الخريطة في الرئيسية): نصّ متطابق بالتصميم لا متراجَع إليه. */
 export const FR_INVARIANT = ['10 km',
   // phase 3: the area of Al-Asfar (wildlife facts), the Saudi socket type and its rating (travel tools)
@@ -50,7 +62,8 @@ const isNumberedName = (t, names) => [NUMBERED_NAME, COUNTED_NAME, SOCIAL_NAME].
 
 export const ARABIC_CHAR = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
 // لغات تُكتب بالحرف العربي: عنصر موسوم بإحداها يحمل العربي بالتصميم
-const ARABIC_SCRIPT_LANGS = new Set(['ar', 'ur', 'fa', 'ps', 'sd', 'ug', 'ku']);
+// (exported: tools/fr-typo.mjs skips the same elements in normalizeFr/lintFr)
+export const ARABIC_SCRIPT_LANGS = new Set(['ar', 'ur', 'fa', 'ps', 'sd', 'ug', 'ku']);
 const EM_DASH = '—';
 const NNBSP = ' ';
 // سطر الحقوق في التذييل: «© <سنة> <العلامة> <فاصل اللغة> visit-alahsa.com»
@@ -70,7 +83,7 @@ const stripUntilStable = (html, re) => {
 const ENT = { '&amp;': '&', '&quot;': '"', '&#39;': "'", '&#x27;': "'", '&apos;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' };
 const decode = (s) => s.replace(/&(?:amp|quot|#39|#x27|apos|lt|gt|nbsp);|&#(\d+);|&#x([\da-f]+);/gi, (e, d, h) => {
   if (d) return String.fromCodePoint(Number(d));
-  if (h) return String.fromCodePoint(parseInt(h, 16));
+  if (h) return String.fromCodePoint(Number.parseInt(h, 16));
   return ENT[e.toLowerCase()] ?? e;
 });
 const textAttrs = (html) => [...html.matchAll(/\s(?:alt|title|aria-label|placeholder|content)="([^"]*)"/g)].map((m) => m[1]);
@@ -260,7 +273,7 @@ export function loadFrContext(root, dist) {
   const smPath = path.join(dist, 'sitemap.xml');
   const sitemapFr = existsSync(smPath) ? [...readLf(smPath).matchAll(/<loc>https:\/\/visit-alahsa\.com\/fr\//g)].length : 0;
   const enHtml = (href) => {
-    if (!/^\/en\//.test(href)) return null;
+    if (!href.startsWith('/en/')) return null;
     const f = path.join(dist, decodeURIComponent(href), 'index.html');
     return f.startsWith(path.join(dist, 'en')) && existsSync(f) ? readLf(f) : null;
   };

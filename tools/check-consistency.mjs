@@ -1516,7 +1516,7 @@ async function main() {
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
         const words = wc(want);
-        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : l === 'fr' ? [ANSWER_WORDS_FR.min, ANSWER_WORDS_FR.max] : [35, 45];
+        const { min: wMin, max: wMax } = { ru: ANSWER_WORDS_RU, de: ANSWER_WORDS_DE, fr: ANSWER_WORDS_FR }[l] ?? { min: 35, max: 45 };
         if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
         // ru/de without description_ru/_de: the meta description is the published summary (DetailView), never the answer
@@ -2024,6 +2024,18 @@ async function main() {
     else {
       pass('C72', `رأس ${de.stats.pages} صفحة de مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة ولا مدرجة ازدادت سوءاً`);
       if (de.stats.tolerated) warn('C72', `${de.stats.tolerated} صفحة de مدرجة في seo-head-baseline.de.json خارج الحدود (عنوان قصير ${de.stats.titleShort} · طويل ${de.stats.titleLong} · وصف قصير ${de.stats.descShort} · طويل ${de.stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
+    }
+    // fr (since fr-translation phase 4): the same rules on the indexable /fr/ pages, own ratchet file
+    // (tools/seo-head-baseline.fr.json); a /fr/blog/ page is never tolerated
+    const frRows = auditSeoMeta(DIST, 'fr');
+    const fr = checkSeoMeta(frRows, loadSeoBaseline('fr'));
+    const frBlog = frRows.filter((r) => r.path.startsWith('/fr/blog/')).length;
+    // the index and the 12 articles of phase 4: fewer means the strict blog check went empty
+    if (frBlog < 13) fr.problems.push(`صفحات المدونة الفرنسية المفحوصة ${frBlog} — الحدّ الأدنى 13`);
+    if (fr.problems.length) fail('C72', `رأس الصفحة (fr): ${fr.problems.length} مشكلة — ${fr.problems.slice(0, 4).join(' · ')}`);
+    else {
+      pass('C72', `رأس ${fr.stats.pages} صفحة fr مفهرسة: لا عنوان مكرّر ولا وصف مكرّر، وH1 واحد في كلٍّ، ولا مخالفة جديدة ولا مدرجة ازدادت سوءاً، و${frBlog} صفحة مدونة فرنسية داخل الحدود كلها`);
+      if (fr.stats.tolerated) warn('C72', `${fr.stats.tolerated} صفحة fr مدرجة في seo-head-baseline.fr.json خارج الحدود (عنوان قصير ${fr.stats.titleShort} · طويل ${fr.stats.titleLong} · وصف قصير ${fr.stats.descShort} · طويل ${fr.stats.descLong}) — تُحذف من الملف كلما أُصلحت`);
     }
   }
 

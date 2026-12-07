@@ -84,7 +84,7 @@ async function buildPairs(): Promise<Pair[]> {
     // السياسات: مفهرسة وتعلن hreflang بلغاتها الخمس (يحرسه C75)
     { ...staticAlt('legal'), lastmod: dateOf(`${V}LegalView.astro`, 'src/data/legal.ts'), perPage: false },
     { ar: '/ثمار/', en: '/en/fruits/', zh: '/zh/fruits/', de: '/de/fruits/', ru: '/ru/fruits/', ur: '/ur/fruits/', tr: '/tr/fruits/', fr: '/fr/fruits/', lastmod: dateOf(`${V}FruitsView.astro`, 'src/data/fruits.ts') },
-    { ar: '/أكلات/', en: '/en/food/', zh: '/zh/food/', de: '/de/food/', ru: '/ru/food/', ur: '/ur/food/', tr: '/tr/food/', lastmod: dateOf(`${V}FoodView.astro`, 'src/data/dishes.ts') },
+    { ar: '/أكلات/', en: '/en/food/', zh: '/zh/food/', de: '/de/food/', ru: '/ru/food/', ur: '/ur/food/', tr: '/tr/food/', fr: '/fr/food/', lastmod: dateOf(`${V}FoodView.astro`, 'src/data/dishes.ts') },
     { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/', fr: '/fr/restaurants-cafes/', lastmod: dateOf(`${V}DiningView.astro`, ...places.map((e) => e.filePath!).filter(Boolean)) },
     { ar: '/إقامة/', en: '/en/stay/', zh: '/zh/stay/', de: '/de/stay/', ru: '/ru/stay/', ur: '/ur/stay/', tr: '/tr/stay/', fr: '/fr/stay/', lastmod: dateOf(`${V}StayView.astro`, ...stays.map((e) => e.filePath!).filter(Boolean)) },
     { ar: '/فعاليات/', en: '/en/events/', zh: '/zh/events/', de: '/de/events/', ru: '/ru/events/', ur: '/ur/events/', tr: '/tr/events/', fr: '/fr/events/', lastmod: dateOf(`${V}EventsView.astro`, 'src/data/events.ts') },
@@ -115,18 +115,18 @@ async function buildPairs(): Promise<Pair[]> {
     // المسارات المقترحة بلغاتها الخمس — التاريخ من ملفات البيانات وقالبها
     { ...trailsIndexAlt(), lastmod: dateOf(`${V}TrailsIndexView.astro`, ...TRAIL_FILES) },
     ...TRAILS.map((tr) => ({ ...trailAlt(tr), lastmod: dateOf(`${V}TrailView.astro`, ...TRAIL_FILES), perPage: false as const })),
-    { ar: '/مدونة/', en: '/en/blog/', zh: '/zh/blog/', de: '/de/blog/', ru: '/ru/blog/', ur: '/ur/blog/', tr: '/tr/blog/', lastmod: dateOf(`${V}BlogIndexView.astro`, ...posts.map((p) => p.filePath!).filter(Boolean)) },
+    { ar: '/مدونة/', en: '/en/blog/', zh: '/zh/blog/', de: '/de/blog/', ru: '/ru/blog/', ur: '/ur/blog/', tr: '/tr/blog/', fr: '/fr/blog/', lastmod: dateOf(`${V}BlogIndexView.astro`, ...posts.map((p) => p.filePath!).filter(Boolean)) },
     // مقالات المدونة — الاقتران بحقل key المشترك بين لغاته (ar/en/zh/de/ru منذ الخطوة 10).
     // التاريخ من ترويسة المقال نفسه (أحدث نسخة): هو إعلان الكاتب، وأوثق من تاريخ الالتزام.
     ...[...new Set(posts.map((p) => p.data.key))].map((key) => {
       const by = new Map(posts.filter((p) => p.data.key === key).map((p) => [p.data.lang, p]));
       const lastmod = [...by.values()].map((p) => (p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0, 10)).sort((a, b) => a.localeCompare(b)).at(-1);
-      const href = (l: 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr') => { const p = by.get(l); return p ? blogHref(p.data) : undefined; };
+      const href = (l: 'ar' | 'en' | 'zh' | 'de' | 'ru' | 'ur' | 'tr' | 'fr') => { const p = by.get(l); return p ? blogHref(p.data) : undefined; };
       const image = [...by.values()].map((p) => p.data.heroImage).find(Boolean);
       const dates = Object.fromEntries([...by.values()].map((p) => [blogHref(p.data), (p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0, 10)]));
       // مقال بلا نسخة عربية يدخل بحقل ar (الحقل الإلزامي للرابط) بنسخته الإنجليزية بلا hreflang
       return by.has('ar')
-        ? { ar: href('ar')!, en: href('en'), zh: href('zh'), de: href('de'), ru: href('ru'), ur: href('ur'), tr: href('tr'), lastmod, image, dates }
+        ? { ar: href('ar')!, en: href('en'), zh: href('zh'), de: href('de'), ru: href('ru'), ur: href('ur'), tr: href('tr'), fr: href('fr'), lastmod, image, dates }
         : { ar: href('en')!, lastmod, image, dates };
     }),
     // المعالم الرقيقة (lib/publish.ts) noindex فلا تدخل الخريطة بأي لغة
@@ -146,14 +146,14 @@ async function buildPairs(): Promise<Pair[]> {
     // صفحات الفعاليات المفردة — تُقرن بالمعرّف id لا بالترتيب؛ النسخة الصينية كاملة
     ...EVENTS_AR.map((e) => ({
       ar: '/فعاليات/' + e.slug + '/',
-      en: EVENTS_EN.find((x) => x.id === e.id) ? '/en/events/' + EVENTS_EN.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      zh: EVENTS_ZH.find((x) => x.id === e.id) ? '/zh/events/' + EVENTS_ZH.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      de: EVENTS_DE.find((x) => x.id === e.id) ? '/de/events/' + EVENTS_DE.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      ru: EVENTS_RU.find((x) => x.id === e.id) ? '/ru/events/' + EVENTS_RU.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      en: EVENTS_EN.some((x) => x.id === e.id) ? '/en/events/' + EVENTS_EN.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      zh: EVENTS_ZH.some((x) => x.id === e.id) ? '/zh/events/' + EVENTS_ZH.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      de: EVENTS_DE.some((x) => x.id === e.id) ? '/de/events/' + EVENTS_DE.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      ru: EVENTS_RU.some((x) => x.id === e.id) ? '/ru/events/' + EVENTS_RU.find((x) => x.id === e.id)!.slug + '/' : undefined,
       // الأوردو: المواسم المتكرّرة وحدها (لا نصّ أوردي للفعالية المؤقتة، كاللغات الثلاث)
-      ur: eventsFor('ur').find((x) => x.id === e.id && !x.oneOff) ? '/ur/events/' + eventsFor('ur').find((x) => x.id === e.id)!.slug + '/' : undefined,
-      tr: eventsFor('tr').find((x) => x.id === e.id && !x.oneOff) ? '/tr/events/' + eventsFor('tr').find((x) => x.id === e.id)!.slug + '/' : undefined,
-      fr: eventsFor('fr').find((x) => x.id === e.id && !x.oneOff) ? '/fr/events/' + eventsFor('fr').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      ur: eventsFor('ur').some((x) => x.id === e.id && !x.oneOff) ? '/ur/events/' + eventsFor('ur').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      tr: eventsFor('tr').some((x) => x.id === e.id && !x.oneOff) ? '/tr/events/' + eventsFor('tr').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      fr: eventsFor('fr').some((x) => x.id === e.id && !x.oneOff) ? '/fr/events/' + eventsFor('fr').find((x) => x.id === e.id)!.slug + '/' : undefined,
       lastmod: dateOf('src/data/events.ts', `${V}EventDetailView.astro`),
       perPage: false as const,
       image: e.img,

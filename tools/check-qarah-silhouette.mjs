@@ -11,12 +11,14 @@
 //   (أ) لا مقارنة بالاسم في أي صفحة بأي لغة.
 //   (ب) إيجاباً: صيغة الهيئة في مقال الدليل بكل لغة، ولا يقلّ عددها عن EXPECT.minPages.
 
-export const EXPECT = { minPages: 5 };
+// 6 since fr-translation phase 4 (the French guide article)
+export const EXPECT = { minPages: 6 };
 
 export const OLD = [
   { lang: 'ar', re: /أكبر\s+مما\s+يوحي\s+به\s+اسمه/ },
   { lang: 'en', re: /larger\s+than\s+its\s+name\s+suggests/i },
   { lang: 'ru', re: /подумать\s+по\s+её\s+названию/i },
+  { lang: 'fr', re: /que\s+ne\s+le\s+laisse\s+(?:deviner|supposer|penser)\s+son\s+nom/i },
 ];
 
 export const OK = {
@@ -25,9 +27,10 @@ export const OK = {
   zh: /比轮廓看上去更大/,
   de: /größer,\s+als\s+seine\s+Silhouette\s+vermuten\s+lässt/,
   ru: /больше,\s+чем\s+можно\s+подумать,\s+глядя\s+снаружи/i,
+  fr: /plus\s+vaste\s+que\s+ne\s+le\s+laisse\s+deviner\s+sa\s+silhouette/i,
 };
 
-const TARGET = /^(?:مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
+const TARGET = /^(?:مدونة\/دليل-زيارة-جبل-القارة|(?:en|zh|de|ru|fr)\/blog\/jabal-al-qarah-guide)\/index\.html$/;
 
 /**
  * @param {{rel: string, lang: 'ar'|'en'|'zh'|'de'|'ru', html: string}[]} pages كل صفحات dist

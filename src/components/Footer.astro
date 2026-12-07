@@ -45,7 +45,7 @@ const cols = [
       // صفحة واحدة باسمها كالترويسة، لا مرشّحاتها الثلاثة (حكم إياد 2026-10-04: قرأها القرّاء ثلاث صفحات)
       { label: t('nav.leisure'), href: leisureBase },
       { label: t('nav.fruits'), href: ar ? '/ثمار/' : zh ? '/zh/fruits/' : de ? '/de/fruits/' : ru ? '/ru/fruits/' : ur ? '/ur/fruits/' : lang === 'tr' ? '/tr/fruits/' : fr ? '/fr/fruits/' : '/en/fruits/' },
-      { label: t('nav.food'), href: ar ? '/أكلات/' : zh ? '/zh/food/' : de ? '/de/food/' : ru ? '/ru/food/' : ur ? '/ur/food/' : lang === 'tr' ? '/tr/food/' : '/en/food/' },
+      { label: t('nav.food'), href: ar ? '/أكلات/' : zh ? '/zh/food/' : de ? '/de/food/' : ru ? '/ru/food/' : ur ? '/ur/food/' : lang === 'tr' ? '/tr/food/' : fr ? '/fr/food/' : '/en/food/' },
       { label: t('nav.dine'), href: ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : fr ? '/fr/restaurants-cafes/' : '/en/restaurants-cafes/' },
       { label: t('nav.stay'), href: ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : fr ? '/fr/stay/' : '/en/stay/' },
       { label: t('foot.l.events'), href: ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/' },
@@ -54,7 +54,7 @@ const cols = [
       // التسمية عنوان الصفحة المعتمد (title_tag) بلغتها، فلا نصّ جديد يُكتب لـzh/de/ru خارج الخطوط.
       ...(storesLangs.includes(lang) ? [{ label: storesPage(lang).seo.title_tag, href: storesHref(lang) }] : []),
       // المدونة في التذييل لا الهيدر: الشريط مقيس على ثمانية روابط بلا التفاف (2026-08-22)
-      { label: t('nav.blog'), href: ar ? '/مدونة/' : zh ? '/zh/blog/' : de ? '/de/blog/' : ru ? '/ru/blog/' : ur ? '/ur/blog/' : tr ? '/tr/blog/' : '/en/blog/' },
+      { label: t('nav.blog'), href: ar ? '/مدونة/' : zh ? '/zh/blog/' : de ? '/de/blog/' : ru ? '/ru/blog/' : ur ? '/ur/blog/' : tr ? '/tr/blog/' : fr ? '/fr/blog/' : '/en/blog/' },
       // عن المكان لا عن الموقع: نُقلا من عمود «الموقع» (حكم إياد 2026-10-04)
       { label: t('foot.l.about'), href: ar ? '/#name' : zh ? '/zh/#name' : de ? '/de/#name' : ru ? '/ru/#name' : ur ? '/ur/#name' : fr ? '/fr/#name' : '/en/#name' },
       // صفحة مكوّنات اليونسكو بلغاتها الخمس منذ المرحلة هـ (2026-09-26)
