@@ -1,0 +1,205 @@
+{
+  "strings": {
+    "advisor.notice": "Бюльбюль отвечает прежде всего по материалам сайта; у всего, что взято извне, указан источник. Вопросы обрабатываются через сервис Anthropic. Разговор и план остаются в вашем браузере, а мы сохраняем сводку без личных данных (темы и язык), чтобы улучшать сайт.",
+    "advisor.ext": "Внешний источник",
+    "advisor.extLink": "внешняя ссылка",
+    "advisor.reduced": "Бюльбюль сейчас работает в облегчённом режиме: отвечает только по материалам сайта, не ищет за его пределами и не считает расстояния.",
+    "advisor.stSearch": "Ищет за пределами сайта…",
+    "advisor.stPlace": "Ищет на карте…",
+    "advisor.stRoute": "Считает расстояние…",
+    "advisor.stPlan": "Раскладывает поездку по дням…",
+    "advisor.chip4": "Спланируйте мне поездку на два дня",
+    "trip.title": "План по дням",
+    "trip.empty": "Плана пока нет. Попросите Бюльбюля спланировать вам поездку, и план появится здесь.",
+    "trip.day": "День {n}",
+    "trip.stops": "Точки маршрута: {n}",
+    "trip.drive": "На машине: {km} км, {min} мин",
+    "trip.leg": "{km} км, {min} мин на машине",
+    "trip.mins": "На посещение: {n} мин",
+    "trip.up": "Передвинуть точку раньше",
+    "trip.down": "Передвинуть точку позже",
+    "trip.remove": "Удалить точку",
+    "trip.map": "Показать маршрут на карте",
+    "trip.mapHide": "Скрыть карту",
+    "trip.gmaps": "Открыть маршрут в Google Картах",
+    "trip.google": "Расстояния и время в пути на машине — по данным Google Карт, без учёта пробок.",
+    "trip.verify": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую.",
+    "trip.pdf": "Распечатать или сохранить в PDF",
+    "trip.share": "Скопировать ссылку на план",
+    "trip.copied": "Ссылка скопирована",
+    "trip.wa": "Поделиться в WhatsApp",
+    "trip.ics": "Добавить в календарь",
+    "trip.date": "Дата начала поездки",
+    "trip.save": "Добавить достопримечательности из плана в сохранённые места",
+    "trip.saved": "В сохранённые места добавлено достопримечательностей из плана: {n}",
+    "trip.clear": "Очистить план",
+    "trip.clearAsk": "План будет удалён из этого браузера. Продолжить?",
+    "trip.shared": "Этот план пришёл к вам по ссылке.",
+    "trip.useShared": "Сделать этот план своим",
+    "trip.keepMine": "Оставить свой план как есть",
+    "trip.book": "Бронирование — на странице заведения",
+    "trip.updating": "Маршрут обновляется…",
+    "trip.stored": "План сохранён в вашем браузере.",
+    "trip.card": "У вас есть план поездки, составленный Бюльбюлем.",
+    "trip.cardOpen": "Открыть план по дням"
+  },
+  "edits": [
+    {
+      "key": "advisor.notice",
+      "before": "Ответы даются прежде всего по материалам сайта; всё, что взято извне, помечено с указанием источника. …",
+      "after": "Бюльбюль отвечает прежде всего по материалам сайта; у всего, что взято извне, указан источник. …",
+      "why": "Reader obs 4 (канцелярит). The Arabic authority has an active verb with the bird as subject («يجيب»), and advisor.reduced already says «Бюльбюль … отвечает». «Указан источник» carries the single source claim “labelled with its source”. The other three sentences are untouched: no claim added or dropped."
+    },
+    {
+      "key": "advisor.reduced",
+      "before": "…отвечает только по материалам сайта, без внешнего поиска и расстояний.",
+      "after": "…отвечает только по материалам сайта, не ищет за его пределами и не считает расстояния.",
+      "why": "Reader obs 8: «отвечает … без расстояний» does not parse. Two verbs, the same ones as the status lines (ищет, считает расстояние)."
+    },
+    {
+      "key": "advisor.stSearch",
+      "before": "Ищет вне сайта…",
+      "after": "Ищет за пределами сайта…",
+      "why": "Reader obs 6. «В интернете» rejected: the source says only “outside the site”."
+    },
+    {
+      "key": "trip.title",
+      "before": "Поездка по дням",
+      "after": "План по дням",
+      "why": "Reader obs 12 and 31. The board is named by what it shows; «план» is already the word for its content in twelve strings, so the three names shrink to two (план, and маршрут for a day's drive). Not «План поездки»: that is the published page nav.plan."
+    },
+    {
+      "key": "trip.empty",
+      "before": "…спланировать вам поездку, и она появится здесь.",
+      "after": "…спланировать вам поездку, и план появится здесь.",
+      "why": "Reader obs 13: «она» pointed at «поездка», the first sentence is about «план»."
+    },
+    {
+      "key": "trip.mins",
+      "before": "Время на месте: {n} мин",
+      "after": "На посещение: {n} мин",
+      "why": "Reader obs 15: «время на месте» is first read as local time. Label, colon, number, abbreviated unit kept."
+    },
+    {
+      "key": "trip.up",
+      "before": "Сдвинуть точку раньше",
+      "after": "Поставить раньше",
+      "why": "Reader obs 17: «сдвинуть» takes a direction, not a time. The time meaning of the Arabic (قدّم) is kept; the object is dropped as in the English source, because «поставить точку» is an idiom of its own (to put an end to something)."
+    },
+    {
+      "key": "trip.down",
+      "before": "Сдвинуть точку позже",
+      "after": "Поставить позже",
+      "why": "Pair of trip.up."
+    },
+    {
+      "key": "trip.google",
+      "before": "…без учёта текущей дорожной обстановки.",
+      "after": "…без учёта пробок.",
+      "why": "Reader obs 19: bulletin style. «Без учёта пробок» is the wording Russian map services use for “without live traffic”."
+    },
+    {
+      "key": "trip.verify",
+      "before": "Часы работы и цены из внешних источников перед поездкой уточняйте напрямую там, куда собираетесь.",
+      "after": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую — там, куда собираетесь.",
+      "why": "Reader obs 20 (read twice). Restructured into condition + instruction. The reader's own wording was not taken: it states that all hours and prices are external, the source limits the advice to those that are."
+    },
+    {
+      "key": "trip.date",
+      "before": "Дата первого дня",
+      "after": "Дата начала поездки",
+      "why": "Reader obs 22: tautological and unclear in purpose. Same fact; works as input label, printout label and tooltip of the disabled calendar button."
+    },
+    {
+      "key": "trip.save",
+      "before": "Добавить достопримечательности из плана в сохранённые места",
+      "after": "Добавить достопримечательности плана в сохранённые места",
+      "why": "Reader obs 23 and the brief: 59 → 56 characters with every part kept (infinitive, sights, of the plan, the published list name). A shorter form would drop one of them."
+    },
+    {
+      "key": "trip.saved",
+      "before": "Достопримечательности из плана добавлены в сохранённые места: {n}",
+      "after": "В сохранённые места добавлено достопримечательностей из плана: {n}",
+      "why": "Reader obs 25: the number read as the total of saved places. Now the number follows the thing counted; genitive plural after «добавлено» needs no agreement with {n}."
+    },
+    {
+      "key": "trip.useShared",
+      "before": "Взять этот план",
+      "after": "Сделать этот план своим",
+      "why": "Reader obs 28: «взять план» is not said. Follows the Arabic «اجعلها خطتي». The reader's «Заменить мой план этим» was not taken: the source does not state what happens to the visitor's own plan."
+    },
+    {
+      "key": "trip.keepMine",
+      "before": "Оставить свой план",
+      "after": "Остаться при своём плане",
+      "why": "Reader obs 29: «оставить» means both keep and abandon. The reader's second suggestion; unambiguous."
+    },
+    {
+      "key": "trip.book",
+      "before": "Бронирование: страница места",
+      "after": "Бронирование — на странице самого места",
+      "why": "Reader obs 18: read as a label, and «страница места» could be this site's page. Now a statement of where booking is done, «самого» marks the venue's own page. «Место» kept as the published word for any venue."
+    },
+    {
+      "key": "trip.card",
+      "before": "У вас есть план поездки — его составил Бюльбюль.",
+      "after": "У вас есть план поездки, составленный Бюльбюлем.",
+      "why": "Reader obs 30: the dash clause read as a translated flourish. One clause, same content as the Arabic authority («رتّبها بلبل»)."
+    },
+    {
+      "key": "trip.cardOpen",
+      "before": "Открыть поездку по дням",
+      "after": "Открыть план по дням",
+      "why": "Reader obs 31: one does not open a trip. Same name as trip.title."
+    },
+    {
+      "key": "advisor.stPlace",
+      "before": "Ищет на картах…",
+      "after": "Ищет на карте…",
+      "why": "Reader r2 obs 13 (and r1 obs 7): «на картах» read as paper maps or cards. Singular as in the English source and in published «Показать на карте»; the service is still not named.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.up",
+      "before": "Поставить раньше",
+      "after": "Передвинуть точку раньше",
+      "why": "Reader r2 obs 6: heard by a screen reader, «Поставить раньше» has no object. Object restored as in the Arabic (قدّم المحطة); time sense kept; «передвинуть» is the reader’s own verb.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.down",
+      "before": "Поставить позже",
+      "after": "Передвинуть точку позже",
+      "why": "Pair of trip.up.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.verify",
+      "before": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую — там, куда собираетесь.",
+      "after": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую.",
+      "why": "Reader r2 obs 5: the tail «— там, куда собираетесь» was reread. «Напрямую», set against «из внешних источников», carries “with the venue”; no channel is named.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.save",
+      "before": "Добавить достопримечательности плана в сохранённые места",
+      "after": "Добавить достопримечательности из плана в сохранённые места",
+      "why": "Reader r2 obs 8: «достопримечательности плана» is a clumsy genitive and differs from «из плана» in the confirmation. Round-1 shortening (3 characters) withdrawn; one wording in both strings.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.keepMine",
+      "before": "Остаться при своём плане",
+      "after": "Оставить свой план как есть",
+      "why": "Reader r2 obs 9: «Остаться при своём плане» echoes «остаться при своём мнении». «Как есть» removes the keep/abandon ambiguity of bare «оставить» that the round-1 reader hit.",
+      "round": "addendum r2 reader"
+    },
+    {
+      "key": "trip.book",
+      "before": "Бронирование — на странице самого места",
+      "after": "Бронирование — на странице заведения",
+      "why": "Reader r2 obs 3: «самого места» too abstract. «Заведение» is the direct equivalent of ar «المنشأة» and fits the stops that carry a booking link (restaurants, hotels). «Странице», not «сайте»: the source says page.",
+      "round": "addendum r2 reader"
+    }
+  ]
+}

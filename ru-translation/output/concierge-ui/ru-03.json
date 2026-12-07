@@ -1,0 +1,70 @@
+{
+  "strings": {
+    "advisor.notice": "Ответы даются прежде всего по материалам сайта; всё, что взято извне, помечено источником. Вопросы обрабатываются через сервис Anthropic. Беседа и план остаются в вашем браузере, а мы сохраняем сводку без личных данных (темы и язык), чтобы улучшать сайт.",
+    "advisor.ext": "Внешний источник",
+    "advisor.extLink": "внешняя ссылка",
+    "advisor.reduced": "Бюльбюль сейчас работает в облегчённом режиме: отвечает только по материалам сайта, без внешнего поиска и расстояний.",
+    "advisor.stSearch": "Ищет вне сайта…",
+    "advisor.stPlace": "Ищет на картах…",
+    "advisor.stRoute": "Считает расстояние…",
+    "advisor.stPlan": "Раскладывает поездку по дням…",
+    "advisor.chip4": "Спланируйте мне поездку на два дня",
+    "trip.title": "Поездка по дням",
+    "trip.empty": "Плана пока нет. Попросите Бюльбюля спланировать вам поездку, и она появится здесь.",
+    "trip.day": "День {n}",
+    "trip.stops": "Точки маршрута: {n}",
+    "trip.drive": "На машине: {km} км, {min} мин",
+    "trip.leg": "{km} км, {min} мин на машине",
+    "trip.mins": "Время на месте: {n} мин",
+    "trip.up": "Сдвинуть точку раньше",
+    "trip.down": "Сдвинуть точку позже",
+    "trip.remove": "Удалить точку",
+    "trip.map": "Показать маршрут на карте",
+    "trip.mapHide": "Скрыть карту",
+    "trip.gmaps": "Открыть маршрут в Google Картах",
+    "trip.google": "Расстояния и время в пути на машине — по данным Google Карт, без учёта текущей дорожной обстановки.",
+    "trip.verify": "Часы работы и цены из внешних источников перед поездкой уточняйте напрямую там, куда собираетесь.",
+    "trip.pdf": "Распечатать или сохранить в PDF",
+    "trip.share": "Скопировать ссылку на план",
+    "trip.copied": "Ссылка скопирована",
+    "trip.wa": "Поделиться в WhatsApp",
+    "trip.ics": "Добавить в календарь",
+    "trip.date": "Дата первого дня",
+    "trip.save": "Добавить достопримечательности из плана в сохранённые места",
+    "trip.saved": "Добавлено в сохранённые места: {n}",
+    "trip.clear": "Очистить план",
+    "trip.clearAsk": "План будет удалён из этого браузера. Продолжить?",
+    "trip.shared": "Этот план пришёл к вам по ссылке.",
+    "trip.useShared": "Взять этот план",
+    "trip.keepMine": "Оставить свой план",
+    "trip.book": "Бронирование: страница места",
+    "trip.updating": "Маршрут обновляется…",
+    "trip.stored": "План сохранён в вашем браузере.",
+    "trip.card": "У вас есть план поездки — его составил Бюльбюль.",
+    "trip.cardOpen": "Открыть поездку по дням"
+  },
+  "changes": [],
+  "changes_empty_reason": "Interface strings carry no cultural content to adapt, and the fence forbids adding any fact. Everything a Russian-speaking user expects from interface wording was already in place after stage 2: undeclined abbreviations «км» and «мин» without a full stop, «Google Карты» declined as published («в Google Картах», «Google Карт»), «дорожная обстановка» as map services word live traffic, «Сохранённые места» exactly as the published list name, infinitive buttons, вы lowercase, PDF / WhatsApp / Anthropic in Latin. No gloss was needed: the strings contain no Arabic term, calendar or administrative unit.",
+  "kept_with_reason": [
+    {
+      "key": "trip.drive / trip.leg / trip.mins",
+      "kept": "км, мин",
+      "why": "Standard Russian abbreviations, no full stop, no declension; nothing to convert."
+    },
+    {
+      "key": "trip.gmaps / trip.google",
+      "kept": "Google Карты",
+      "why": "Product name as published in plan.route and det.openMaps."
+    },
+    {
+      "key": "trip.verify",
+      "kept": "уточняйте напрямую там, куда собираетесь",
+      "why": "Considered pointing the reader to a phone call or an official site, which is what this audience would do, but the source names neither channel: adding one would cross the fence."
+    },
+    {
+      "key": "trip.ics",
+      "kept": "Добавить в календарь",
+      "why": "The wording Russian-language services use for a calendar file download; no calendar system is named in the source, so none is added."
+    }
+  ]
+}

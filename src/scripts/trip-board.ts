@@ -7,7 +7,9 @@
 // dispatches `va-trip-change`; the chat script reads it for the next request, so the advisor always sees the
 // board as it is (manual edits included). All DOM is built with createElement/textContent: plan text coming
 // from the model, from a share link or from Google is never parsed as HTML.
-import '../styles/trip-board.css';
+// The stylesheet travels inside this chunk and is injected on mount: a plain CSS import would be inlined into
+// every page by the build (inlineStylesheets: 'always'), which is the opposite of loading on demand.
+import boardCss from '../styles/trip-board.css?inline';
 
 type Leg = { m: number; s: number };
 type Stop = {
@@ -58,7 +60,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 }
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 // decimal comma where the language writes one; digits stay Latin in every language
-const km = (m: number) => { const v = (m / 1000).toFixed(1); return /^(de|ru|tr|fr)/.test(document.documentElement.lang) ? v.replace('.', ',') : v; };
+const km = (m: number) => { const v = (m / 1000).toFixed(1); return /^(de|ru|tr|fr)(-|$)/.test(document.documentElement.lang) ? v.replace('.', ',') : v; };
 const minutes = (s: number) => Math.max(1, Math.round(s / 60));
 const places = (d: Day) => d.stops.filter((s) => s.kind !== 'break');
 
@@ -133,6 +135,12 @@ function icsOf(plan: Plan, host: string): string {
 
 export async function mountBoard(root: HTMLElement, o: Opts): Promise<Board> {
   const host = root.querySelector<HTMLElement>('.adv-board')!;
+  if (!document.getElementById('va-trip-css')) {
+    const st = document.createElement('style');
+    st.id = 'va-trip-css';
+    st.textContent = boardCss;
+    document.head.appendChild(st);
+  }
   let T: Record<string, string> = {};
   try { T = await (await fetch(`/data/concierge-i18n/${o.lang}.json`)).json(); } catch { /* labels stay empty; icons carry the controls */ }
   const t = (k: string, vars: Record<string, string | number> = {}) => fill(T[k] || '', vars);
@@ -288,7 +296,9 @@ export async function mountBoard(root: HTMLElement, o: Opts): Promise<Board> {
     ft.appendChild(el('p', 'tp-url', location.host));
     box.appendChild(ft);
     // site links print with their address
-    box.querySelectorAll<HTMLAnchorElement>('a.trip-name').forEach((a) => { a.dataset.url = a.href.replace(/^https?:\/\//, ''); });
+    box.querySelectorAll<HTMLAnchorElement>('a.trip-name').forEach((a) => { let u = a.href;
+      try { u = decodeURI(u); } catch { /* keep the encoded form */ }
+      a.dataset.url = u.replace(/^https?:\/\//, ''); });
     document.body.appendChild(box);
     document.body.classList.add('va-trip-print');
     const done = () => { document.body.classList.remove('va-trip-print'); box.remove(); window.removeEventListener('afterprint', done); };

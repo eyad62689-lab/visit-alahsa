@@ -1,0 +1,260 @@
+{
+ "lang": "tr",
+ "batch": "concierge-ui",
+ "date": "2026-12-07",
+ "context": "Interface labels of the site's chat advisor «بلبل» (Bulbul, the site mascot, a white-eared bulbul) and of its new trip board: a day-by-day itinerary panel beside the chat, with stops, driving legs between stops, a map button, print/PDF, share link, WhatsApp, calendar file, and saving the sights to the saved-places list. advisor.* keys appear in the chat panel (400px wide); trip.* keys in the board; trip.card and trip.cardOpen on the saved-places page. Buttons and tags must stay short. English is the working source, Arabic the authority where they differ in fact or tone. Plain text only (no markdown, no links). Placeholders {n}, {km}, {min} are kept exactly. Latin digits only. Product names Google, Anthropic, PDF, WhatsApp are kept. The trailing ellipsis character … is kept where the source has it.",
+ "keys": [
+  {
+   "key": "advisor.notice",
+   "en": "Answers come from this site first; anything from outside it is labelled with its source. Questions are processed by Anthropic’s service. Your conversation and plan stay in your browser, and we keep a summary with no personal data (topics and language) to improve the site.",
+   "ar": "يجيب من محتوى الموقع أولاً، وما جاء من خارجه يظهر موسوماً بمصدره. تُعالَج الأسئلة عبر خدمة Anthropic. محادثتك وخطتك تبقيان في متصفحك، ونحفظ ملخصاً بلا بيانات شخصية (المواضيع واللغة) لتحسين الموقع.",
+   "role": "Small privacy/scope note under the message box of the chat panel (replaces the published tr advisor.notice). Four facts, none may be added, dropped, strengthened or softened: answers come from the site first; anything from outside is labelled with its source; questions are processed by Anthropic's service; the conversation and the plan stay in the browser and a summary without personal data (topics and language) is kept to improve the site. Per ruling ADV-1 the first sentence names Bulbul as its subject."
+  },
+  {
+   "key": "advisor.ext",
+   "en": "From outside the site",
+   "ar": "من خارج الموقع",
+   "role": "A very small tag (pill) printed BEFORE a fact in a chat answer when that fact comes from outside the website (web search / maps). Must be very short (2-3 words)."
+  },
+  {
+   "key": "advisor.extLink",
+   "en": "external link",
+   "ar": "رابط خارجي",
+   "role": "Screen-reader-only text appended after a link that leaves the site. Lower case, a noun phrase. tm.json has «dış bağlantı»."
+  },
+  {
+   "key": "advisor.reduced",
+   "en": "Bulbul is in light mode for now: answers come from the site only, with no outside search or distances.",
+   "ar": "بلبل يعمل الآن بوضع مخفّف: يجيب من محتوى الموقع وحده، بلا بحث خارجي ولا مسافات.",
+   "role": "A one-line notice in the chat panel when the assistant runs with reduced capability (budget/outage): it answers from the site only, with no outside search and no distances. Bulbul is the subject."
+  },
+  {
+   "key": "advisor.stSearch",
+   "en": "Searching outside the site…",
+   "ar": "يبحث خارج الموقع…",
+   "role": "Short status line shown in the chat while a tool runs (web search outside the site). Ends with the ellipsis character …. Neighbour: published advisor.thinking = «Bulbul yazıyor…». Status lines per UI1-controls are passive or participial (Aranıyor…)."
+  },
+  {
+   "key": "advisor.stPlace",
+   "en": "Looking on the map…",
+   "ar": "يبحث في الخرائط…",
+   "role": "Short status line while the assistant looks a place up on the map service. Ends with …."
+  },
+  {
+   "key": "advisor.stRoute",
+   "en": "Working out the distance…",
+   "ar": "يحسب المسافة…",
+   "role": "Short status line while the assistant computes a driving distance. Ends with …."
+  },
+  {
+   "key": "advisor.stPlan",
+   "en": "Arranging the trip board…",
+   "ar": "يرتّب لوحة الرحلة…",
+   "role": "Short status line while the assistant arranges the trip board (see trip.title; the same noun must be used). Ends with …."
+  },
+  {
+   "key": "advisor.chip4",
+   "en": "Plan me a two-day trip",
+   "ar": "رتّب لي رحلة يومين",
+   "role": "Fourth suggested-question button under the greeting; pressing it SENDS this text as the visitor's own message to Bulbul, so it is in the visitor's voice (first person, addressing Bulbul politely or as a request). Short. Neighbours chip1-3: «Bir günde nereleri görmeliyim?» · «Cebel el-Kare ne zaman açık, giriş ücreti ne kadar?» · «El-Ahsa mutfağını nerede deneyebilirim?»."
+  },
+  {
+   "key": "trip.title",
+   "en": "Trip board",
+   "ar": "لوحة الرحلة",
+   "role": "Heading of the trip board: a panel beside the chat holding the day-by-day itinerary Bulbul arranged. Noun phrase, short. Also the name used in advisor.stPlan and trip.cardOpen."
+  },
+  {
+   "key": "trip.empty",
+   "en": "No plan yet. Ask Bulbul to plan your trip and it will appear here.",
+   "ar": "لا خطة بعد. اطلب من بلبل أن يرتّب لك رحلة وستظهر هنا.",
+   "role": "Text in the board when no plan exists yet. Two short sentences."
+  },
+  {
+   "key": "trip.day",
+   "en": "Day {n}",
+   "ar": "اليوم {n}",
+   "role": "Heading of one day in the board; {n} is the day number (1, 2, 3)."
+  },
+  {
+   "key": "trip.stops",
+   "en": "Stops: {n}",
+   "ar": "المحطات: {n}",
+   "role": "Summary line under a day heading: label, colon, count. {n} is a number."
+  },
+  {
+   "key": "trip.drive",
+   "en": "Driving: {km} km, {min} min",
+   "ar": "القيادة: {km} كم، {min} دقيقة",
+   "role": "Summary line under a day heading: total driving that day. {km} and {min} are numbers. Compact."
+  },
+  {
+   "key": "trip.leg",
+   "en": "{km} km, {min} min by car",
+   "ar": "{km} كم، {min} دقيقة بالسيارة",
+   "role": "Tiny line BETWEEN two stops: the driving leg from the previous stop. {km} and {min} are numbers. Compact."
+  },
+  {
+   "key": "trip.mins",
+   "en": "Time there: {n} min",
+   "ar": "المدة: {n} دقيقة",
+   "role": "Tiny line on a stop: suggested time to spend at that stop; {n} is minutes. Arabic: «المدة: {n} دقيقة»."
+  },
+  {
+   "key": "trip.up",
+   "en": "Move earlier",
+   "ar": "قدّم المحطة",
+   "role": "aria-label / tooltip of an arrow button on a stop: move this stop earlier in the day's order. Arabic: «قدّم المحطة»."
+  },
+  {
+   "key": "trip.down",
+   "en": "Move later",
+   "ar": "أخّر المحطة",
+   "role": "aria-label / tooltip of an arrow button on a stop: move this stop later in the day's order. Arabic: «أخّر المحطة»."
+  },
+  {
+   "key": "trip.remove",
+   "en": "Remove stop",
+   "ar": "احذف المحطة",
+   "role": "aria-label / tooltip of the × button on a stop: remove this stop from the plan."
+  },
+  {
+   "key": "trip.map",
+   "en": "Show the route on the map",
+   "ar": "اعرض المسار على الخريطة",
+   "role": "Button on the board: shows the day's route on an embedded map."
+  },
+  {
+   "key": "trip.mapHide",
+   "en": "Hide the map",
+   "ar": "أخفِ الخريطة",
+   "role": "The same button when the map is open: hides the map."
+  },
+  {
+   "key": "trip.gmaps",
+   "en": "Open the route in Google Maps",
+   "ar": "افتح المسار في خرائط Google",
+   "role": "Button/link: opens the route in Google Maps. Published neighbour plan.route = «Rotayı Google Haritalar'da açın»."
+  },
+  {
+   "key": "trip.google",
+   "en": "Distances and driving times are from Google Maps, without live traffic.",
+   "ar": "المسافات وأزمنة القيادة من خرائط Google، بلا حركة السير الحية.",
+   "role": "Small attribution note under the board: distances and driving times come from Google Maps and do not include live traffic."
+  },
+  {
+   "key": "trip.verify",
+   "en": "Check opening hours and prices that come from outside the site with the venue before you go.",
+   "ar": "ما جاء من خارج الموقع من أوقات وأسعار يُراجَع مع الجهة قبل الذهاب.",
+   "role": "Small caution note under the board: opening hours and prices that came from outside the site should be checked with the venue before going. Published neighbours: det.hoursNotice, plan.printNote."
+  },
+  {
+   "key": "trip.pdf",
+   "en": "Print or save as PDF",
+   "ar": "اطبع أو احفظ PDF",
+   "role": "Button: opens the browser print dialog, from which the visitor prints or saves as PDF. Keep «PDF»."
+  },
+  {
+   "key": "trip.share",
+   "en": "Copy share link",
+   "ar": "انسخ رابط المشاركة",
+   "role": "Button: copies a share link of the plan. Published neighbour plan.copy = «Paylaşım bağlantısını kopyalayın»."
+  },
+  {
+   "key": "trip.copied",
+   "en": "Link copied",
+   "ar": "نُسخ الرابط",
+   "role": "Status text shown briefly after the link was copied. Published neighbour plan.copied = «Bağlantı kopyalandı ✓» (this source has no check mark; do not add one)."
+  },
+  {
+   "key": "trip.wa",
+   "en": "Share on WhatsApp",
+   "ar": "شارك عبر واتساب",
+   "role": "Button: shares the plan through WhatsApp. Published neighbour plan.share = «WhatsApp'ta paylaşın»."
+  },
+  {
+   "key": "trip.ics",
+   "en": "Add to calendar",
+   "ar": "أضف إلى التقويم",
+   "role": "Button: downloads a calendar file (.ics) so the plan is added to the visitor's calendar."
+  },
+  {
+   "key": "trip.date",
+   "en": "Date of the first day",
+   "ar": "تاريخ اليوم الأول",
+   "role": "Label of a date input: the calendar date of day 1 of the trip (used for the calendar file)."
+  },
+  {
+   "key": "trip.save",
+   "en": "Save the plan’s sights to my saved places",
+   "ar": "احفظ معالم الخطة في محفوظاتي",
+   "role": "Button: saves the sights (attractions) of the plan into the visitor's saved-places list. The list is named by published nav.myTrip / plan.title = «Kayıtlı yerlerim»; rulings H10/M: the quoted name «Kayıtlı yerlerim» as a noun, and the form «Kayıtlı yerleriniz-» in buttons and sentences addressed to the visitor (published: «Listeyi kayıtlı yerlerinize ekleyin», «Kayıtlı yerlerinizi görüntüleyin»). «sights» = «gezilecek yerler» (nav.attractions)."
+  },
+  {
+   "key": "trip.saved",
+   "en": "Sights saved to your places: {n}",
+   "ar": "حُفظت معالم الخطة في محفوظاتك: {n}",
+   "role": "Status text after saving: the plan's sights were saved to the visitor's saved places; {n} is how many, placed after a colon at the end as in the source."
+  },
+  {
+   "key": "trip.clear",
+   "en": "Clear the plan",
+   "ar": "امسح الخطة",
+   "role": "Button: deletes the plan."
+  },
+  {
+   "key": "trip.clearAsk",
+   "en": "The plan will be removed from this browser. Continue?",
+   "ar": "ستُمسح الخطة من هذا المتصفح. هل تتابع؟",
+   "role": "Confirmation question (browser confirm dialog) before deleting: the plan will be removed from this browser. Published neighbour plan.clearConfirm = «Tüm kayıtlı yerlerinizi silmek istiyor musunuz?»."
+  },
+  {
+   "key": "trip.shared",
+   "en": "This plan reached you through a share link.",
+   "ar": "هذه خطة وصلتك برابط مشاركة.",
+   "role": "Notice at the top of the board when the page was opened from someone's share link. Published neighbour plan.shared.d begins «Bu liste size bir paylaşım bağlantısıyla ulaştı.»."
+  },
+  {
+   "key": "trip.useShared",
+   "en": "Make it my plan",
+   "ar": "اجعلها خطتي",
+   "role": "Button under that notice: adopt the shared plan as my own (it replaces mine)."
+  },
+  {
+   "key": "trip.keepMine",
+   "en": "Keep my plan",
+   "ar": "أبقِ خطتي",
+   "role": "Button under that notice: discard the shared plan and keep my own."
+  },
+  {
+   "key": "trip.book",
+   "en": "To book: the venue’s page",
+   "ar": "للحجز: صفحة المنشأة",
+   "role": "Small line on a stop that can be booked: label, colon, then a link to the venue's page on this site follows. Arabic: «للحجز: صفحة المنشأة»."
+  },
+  {
+   "key": "trip.updating",
+   "en": "Updating the route…",
+   "ar": "يُحدَّث المسار…",
+   "role": "Short status line on the board while the route is being recalculated after a change. Ends with …."
+  },
+  {
+   "key": "trip.stored",
+   "en": "The plan is saved in your browser.",
+   "ar": "الخطة محفوظة في متصفحك.",
+   "role": "Small note under the board: the plan is saved in the visitor's browser (not on a server). Published neighbour trails.progressNote = «İlerlemeniz yalnızca bu tarayıcıda saklanır.»."
+  },
+  {
+   "key": "trip.card",
+   "en": "You have a trip plan arranged with Bulbul.",
+   "ar": "لديك خطة رحلة رتّبها بلبل.",
+   "role": "Sentence on a card at the top of the saved-places page (/tr/plan/) when a trip plan exists in this browser. Arabic: «لديك خطة رحلة رتّبها بلبل» (a plan that Bulbul arranged)."
+  },
+  {
+   "key": "trip.cardOpen",
+   "en": "Open the trip board",
+   "ar": "افتح لوحة الرحلة",
+   "role": "Button on that card: opens the trip board. Same noun as trip.title."
+  }
+ ]
+}

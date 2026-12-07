@@ -10,6 +10,7 @@ import { srcsetFor } from '../../lib/images';
 import { attractionHref, staticHref } from '../../lib/routes';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
+import { tripT } from '../../i18n/trip';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
@@ -65,8 +66,8 @@ const mapHref = staticHref('map', lang);
     <section class="container plan-body">
       {/* A trip plan arranged with the advisor lives in the same browser: one door to its board from here, no second planner */}
       <div class="trip-card" id="trip-card" hidden>
-        <p class="tc-txt">{t('trip.card')}</p>
-        <button class="btn btn--turq" id="trip-open-btn" type="button">{t('trip.cardOpen')}</button>
+        <p class="tc-txt">{tripT(lang, 'card')}</p>
+        <button class="btn btn--turq" id="trip-open-btn" type="button">{tripT(lang, 'cardOpen')}</button>
       </div>
       <div class="shared-note" id="shared-note" hidden>
         <div class="sn-txt">

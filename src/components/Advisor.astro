@@ -22,6 +22,7 @@
 import { ui, type Lang } from '../i18n/ui';
 import { useTranslations, isRtl } from '../i18n/utils';
 import { myTripHref } from '../lib/routes';
+import { tripOwn } from '../i18n/trip';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -38,7 +39,7 @@ const dir = isRtl(lang) ? 'rtl' : 'ltr';
 const endpoint = import.meta.env.PUBLIC_ADVISOR_ENDPOINT ?? '/api/advisor';
 // Concierge (trip board, off-site sources): shown once the language block carries its own strings (trip.title),
 // as with the rest of the advisor. The board itself is a separate script loaded on first use.
-const board = Boolean(own('trip.title'));
+const board = Boolean(tripOwn(lang, 'title'));
 const o = (key: keyof typeof ui['ar']): string => (own(key) ? t(key) : '');
 const home = lang === 'ar' ? '/' : `/${lang}/`;
 
@@ -81,7 +82,7 @@ const straws = Array.from({ length: 7 }, () => {
 <div class="adv-root" id="advisor" data-lang={lang} data-endpoint={endpoint} dir={dir} data-pagefind-ignore
   data-s-resting={s('advisor.resting')} data-s-rate={s('advisor.rate')} data-s-error={s('advisor.error')}
   data-s-cards={s('advisor.cards')} data-s-thinking={s('advisor.thinking')}
-  data-home={home} data-mytrip={myTripHref(lang)} data-s-board={o('trip.title')} data-s-ext={o('advisor.ext')} data-s-ext-link={o('advisor.extLink')}
+  data-home={home} data-mytrip={myTripHref(lang)} data-s-board={tripOwn(lang, 'title')} data-s-ext={o('advisor.ext')} data-s-ext-link={o('advisor.extLink')}
   data-s-reduced={o('advisor.reduced')} data-s-st-search={o('advisor.stSearch')} data-s-st-place={o('advisor.stPlace')} data-s-st-route={o('advisor.stRoute')} data-s-st-plan={o('advisor.stPlan')}>
   <button type="button" class="adv-fab" aria-expanded="false" aria-controls="advisor-panel" aria-label={translated ? t('advisor.open') : brand} data-track="advisor_open">
     <span class="adv-perch" aria-hidden="true">
@@ -122,7 +123,7 @@ const straws = Array.from({ length: 7 }, () => {
       <img src="/img/brand/bulbul-head-64.png" width="28" height="28" alt="" loading="lazy" decoding="async" fetchpriority="low" />
     </picture>
       <h2 id="advisor-title" class="adv-title">{translated ? t('advisor.title') : brand}</h2>
-      <button type="button" class="adv-board-btn" aria-label={o('trip.title')} title={o('trip.title')} aria-expanded="false" aria-controls="advisor-board" hidden={!board}>
+      <button type="button" class="adv-board-btn" aria-label={tripOwn(lang, 'title')} title={tripOwn(lang, 'title')} aria-expanded="false" aria-controls="advisor-board" hidden={!board}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11" /><path d="M9 12h11" /><path d="M9 18h11" /><circle cx="4.5" cy="6" r="1.2" /><circle cx="4.5" cy="12" r="1.2" /><circle cx="4.5" cy="18" r="1.2" /></svg>
       </button>
       <button type="button" class="adv-reset" aria-label={translated ? t('advisor.reset') : brand} hidden={!translated}>
@@ -783,6 +784,9 @@ const straws = Array.from({ length: 7 }, () => {
   .adv-x:hover, .adv-reset:hover, .adv-board-btn:hover { background: rgba(255, 255, 255, .12); }
   .adv-reset[hidden], .adv-board-btn[hidden] { display: none; }
   .adv-board-btn[aria-expanded='true'] { background: rgba(255, 255, 255, .18); }
+  /* the 40px disc keeps the header's rhythm; its touch target is 44px */
+  .adv-board-btn { position: relative; }
+  .adv-board-btn::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; }
   .adv-board[hidden] { display: none; }
   .adv-root[hidden] { display: none; }
   .adv-x:focus-visible, .adv-reset:focus-visible, .adv-board-btn:focus-visible, .adv-send:focus-visible, .adv-chip:focus-visible, .adv-log :global(.adv-card:focus-visible) { outline: 2px solid var(--c-gold); outline-offset: 2px; }
@@ -800,10 +804,12 @@ const straws = Array.from({ length: 7 }, () => {
   .adv-log :global(.adv-msg.is-typing[data-status]) { padding-inline-start: 60px; color: var(--c-ink-soft); font-size: var(--t-xs); }
   .adv-log :global(.adv-msg.is-typing[data-status]::before) { content: attr(data-status); }
   /* off-site facts: a visible tag on the paragraph, and the list of sources under the reply */
-  .adv-log :global(.adv-ext-tag) { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--c-sand-2); border: 1px solid var(--c-gold); color: var(--c-ink); font: 600 var(--t-xs)/1.5 var(--font-body); white-space: nowrap; }
-  .adv-log :global(.adv-src) { align-self: stretch; padding: 8px 10px; background: #fff; border: 1px solid var(--c-line); border-inline-start: 3px solid var(--c-gold); border-radius: var(--radius-sm); font-size: var(--t-xs); line-height: 1.5; }
-  .adv-log :global(.adv-src ul) { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-  .adv-log :global(.adv-src a) { color: var(--c-turq-deep); overflow-wrap: anywhere; }
+  .adv-log :global(.adv-ext-tag) { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--c-sand-2); border: 1px solid var(--c-gold); color: var(--c-ink); font: 600 var(--t-xs)/1.5 var(--font-body); white-space: nowrap; margin-inline-end: 6px; }
+  .adv-log :global(.adv-src) { align-self: stretch; padding: 10px 12px; background: #fff; border: 1px solid var(--c-line); border-inline-start: 3px solid var(--c-gold); border-radius: var(--radius-sm); font-size: var(--t-xs); line-height: 1.5; }
+  .adv-log :global(.adv-src ul) { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+  .adv-log :global(.adv-src li) { overflow-wrap: anywhere; }
+  .adv-log :global(.adv-src a) { display: inline-block; padding-block: 5px; color: var(--c-turq-deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .adv-log :global(.adv-src a:hover) { text-decoration-thickness: 2px; }
   .adv-log :global(.adv-src a:focus-visible) { outline: 2px solid var(--c-gold); outline-offset: 2px; }
   .adv-log :global(.adv-src small) { color: var(--c-ink-soft); }
   .adv-log :global(.adv-msg.is-typing::after) { content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 18px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--c-turq); box-shadow: 12px 0 0 var(--c-turq), 24px 0 0 var(--c-turq); transform: translateY(-50%); opacity: .5; }

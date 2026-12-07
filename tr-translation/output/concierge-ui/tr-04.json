@@ -1,0 +1,315 @@
+{
+  "batch": "concierge-ui",
+  "lang": "tr",
+  "stage": "4",
+  "strings": {
+    "advisor.notice": "Bulbul yanıt verirken önce bu sitenin içeriğine dayanır; site dışından gelen her bilgi, kaynağını belirten bir etiketle gösterilir. Sorular Anthropic'in hizmeti üzerinden işlenir. Sohbetiniz ve planınız tarayıcınızda kalır; siteyi geliştirmek için kişisel veri içermeyen bir özet (konular ve dil) saklarız.",
+    "advisor.ext": "Site dışından",
+    "advisor.extLink": "dış bağlantı",
+    "advisor.reduced": "Bulbul şimdilik hafif modda: yalnızca sitenin içeriğine dayanarak yanıt veriyor; site dışında arama yapmıyor, mesafe hesaplamıyor.",
+    "advisor.stSearch": "Site dışında aranıyor…",
+    "advisor.stPlace": "Haritada aranıyor…",
+    "advisor.stRoute": "Mesafe hesaplanıyor…",
+    "advisor.stPlan": "Gezi panosu düzenleniyor…",
+    "advisor.chip4": "Bana iki günlük bir gezi planlar mısınız?",
+    "trip.title": "Gezi panosu",
+    "trip.empty": "Henüz plan yok. Bulbul'dan gezinizi planlamasını isteyin; planınız burada görünecek.",
+    "trip.day": "{n}. gün",
+    "trip.stops": "Durak sayısı: {n}",
+    "trip.drive": "Sürüş: {km} km, {min} dk",
+    "trip.leg": "Arabayla {km} km, {min} dk",
+    "trip.mins": "Kalış süresi: {n} dk",
+    "trip.up": "Durağı öne alın",
+    "trip.down": "Durağı sonraya alın",
+    "trip.remove": "Durağı kaldırın",
+    "trip.map": "Rotayı haritada görüntüleyin",
+    "trip.mapHide": "Haritayı gizleyin",
+    "trip.gmaps": "Rotayı Google Haritalar'da açın",
+    "trip.google": "Mesafeler ve sürüş süreleri Google Haritalar'dan alınır; anlık trafik hesaba katılmaz.",
+    "trip.verify": "Site dışından gelen saat ve fiyat bilgilerini gitmeden önce işletmeci ile teyit edin.",
+    "trip.pdf": "Yazdırın ya da PDF olarak kaydedin",
+    "trip.share": "Paylaşım bağlantısını kopyalayın",
+    "trip.copied": "Bağlantı kopyalandı",
+    "trip.wa": "WhatsApp'ta paylaşın",
+    "trip.ics": "Takvime ekleyin",
+    "trip.date": "İlk günün tarihi",
+    "trip.save": "Plandaki gezilecek yerleri kayıtlı yerlerinize ekleyin",
+    "trip.saved": "Plandaki gezilecek yerler kayıtlı yerlerinize eklendi: {n}",
+    "trip.clear": "Planı silin",
+    "trip.clearAsk": "Plan bu tarayıcıdan silinecek. Devam etmek istiyor musunuz?",
+    "trip.shared": "Bu plan size bir paylaşım bağlantısıyla ulaştı.",
+    "trip.useShared": "Bunu kendi planınız yapın",
+    "trip.keepMine": "Kendi planınızı koruyun",
+    "trip.book": "Rezervasyon için: mekânın sayfası",
+    "trip.updating": "Rota güncelleniyor…",
+    "trip.stored": "Plan tarayıcınızda saklanır.",
+    "trip.card": "Bulbul'un düzenlediği bir gezi planınız var.",
+    "trip.cardOpen": "Gezi panosunu açın"
+  },
+  "termbase_additions": [
+    {
+      "tr": "Anthropic",
+      "ar": "Anthropic",
+      "en": "Anthropic (the company whose service processes the advisor's questions)",
+      "kind": "brand",
+      "suffix_vowel": "i — Anthropic'in · Anthropic'e (okunuş «antropik»: son ünlü i, son ses sert k ⇒ bulunma/ayrılma eki -te/-ten: Anthropic'te)",
+      "suffix_example": "Anthropic'in hizmeti",
+      "source": "Şirketin kendi Latin yazımı; yayımlanmış src/i18n/ui.ts tr advisor.notice «Sorular Anthropic'in hizmeti üzerinden işlenir» (advisor-ui partisi, hakem 93/100, 2026-11-23). Ek, TDK kuralınca okunuşa göre. Bu oturumda web'den ayrıca doğrulanmadı (benchmark unverified); dayanak yayımlanmış ve hakemden geçmiş dize.",
+      "status": "verified (published precedent)",
+      "note": "Termbase'de terim girdisi yoktu; ad çevrilmez, Türkçeleştirilmez."
+    },
+    {
+      "tr": "WhatsApp",
+      "ar": "واتساب",
+      "en": "WhatsApp",
+      "kind": "brand",
+      "suffix_vowel": "a — WhatsApp'ta · WhatsApp'tan · WhatsApp'ın (okunuş «vatsap»: son ünlü a, son ses sert p ⇒ -ta/-tan)",
+      "suffix_example": "WhatsApp'ta paylaşın",
+      "source": "Yayımlanmış src/i18n/ui.ts tr plan.share «WhatsApp'ta paylaşın» ve foot.l.whatsapp «WhatsApp» (tr-map-plan-1, hakem 91/100, 2026-10-31; batch_rulings M8-wa-text). Ürünün Türkçe arayüzündeki yazımı da «WhatsApp» (benchmark unverified bu oturumda).",
+      "status": "verified (published precedent)",
+      "note": "Termbase'de terim girdisi yoktu; iki büyük harfli marka yazımı korunur."
+    }
+  ],
+  "source_defects": [
+    "trip.card: EN «arranged with Bulbul» (birlikte) ≠ AR «رتّبها بلبل» (Bulbul düzenledi). Arapça esas alındı: «Bulbul'un düzenlediği».",
+    "trip.mins: EN «Time there» (orada geçirilecek süre) ≠ AR «المدة» (yalın «süre»); role ayrıca «suggested» diyor ama iki metinde de «önerilen» yok. Türkçe «Kalış süresi» seçildi; «önerilen» eklenmedi.",
+    "trip.verify: EN «opening hours» ≠ AR «أوقات» (yalın «saatler»); EN etken emir, AR edilgen. Komşu det.hoursNotice biçimiyle «saatleri … teyit edin» yazıldı.",
+    "trip.up / trip.down: EN nesnesiz («Move earlier/later»), AR durağı adlandırıyor («قدّم/أخّر المحطة»). Türkçe AR'yi izler (aria-label bağlamsız okunur).",
+    "trip.saved: EN «your places» ≠ AR «محفوظاتك» (kayıtlı listenin adı); AR ve H10/M uyarınca «kayıtlı yerlerinize».",
+    "[s4] advisor.notice: EN ilk cümlesi öznesiz («Answers come from this site first»), AR örtük özneli («يجيب»); ikisi de Bulbul'u adlandırmıyor. Türkçe, ADV-1 hükmü ve role uyarınca «Bulbul» öznesini taşıyor; bu bir olgu eklemesi değil, hükümle sabitlenmiş özne.",
+    "[s4] trip.save: EN «my saved places» (birinci tekil) ve AR «محفوظاتي»; trip.saved'da EN «your places» (ikinci kişi). Kaynak kendi içinde kişi değiştiriyor; Türkçe H10/M uyarınca iki dizede de «kayıtlı yerlerinize».",
+    "[s4] trip.stored: EN «is saved» / AR «محفوظة» (durum) — trip.save/trip.saved'daki «save» (listeye ekleme) ile aynı fiil, farklı iş. Türkçe ikisini ayırıyor: «saklanır» (tarayıcı) ve «ekleyin/eklendi» (liste)."
+  ],
+  "notes": [
+    "[s1] trip.title = «Gezi panosu» (لوحة الرحلة / Trip board). «pano» panelin adı, «plan» içindeki program: kaynak bu ikisini ayırıyor (trip.clear «planı sil», trip.title «pano»), ayrım korundu. Aynı ad advisor.stPlan ve trip.cardOpen'da. Alternatif (tm'de 4 kez geçen yerleşik söz): «Gezi planı» — o zaman pano/plan ayrımı kalkar; 2-3. aşama ve hakem karar versin.",
+    "[s1] «plan» = «plan», «trip plan» = «gezi planı» (tm: «iki günlük gezi planı»). «gezi» = rehle (BRIEF).",
+    "[s1] Dakika kısaltması «dk» (TDK kısaltmalar dizini; noktasız, sayıdan sonra boşlukla): {min} dk, {n} dk. «km» değişmedi. Yer tutuculara hiçbir ek eklenmedi: sayı ya iki noktadan sonra ya da ardından yalın ad/kısaltma geliyor.",
+    "[s1] trip.day = «Gün {n}»: yayımlanmış trails.tour.of «Durak {n} / {total}» kalıbına göre; sıra sayısı noktası ve başlık büyük/küçük harf sorunu (P9) doğmaz. Alternatif: «{n}. gün».",
+    "[s1] trip.stops = «Durak sayısı: {n}»: yayımlanmış trails.stopsCount «Durak sayısı» + kaynakta olduğu gibi iki nokta ve sayı.",
+    "[s1] trip.drive «Sürüş: …» (etiket), trip.leg «Arabayla …» (yayımlanmış trails.mode.driving «Arabayla»). trip.google'da «sürüş süreleri».",
+    "[s1] trip.saved: sayı kaynakta olduğu gibi sonda, iki noktadan sonra; edilgen durum satırı (UI1-controls).",
+    "[s1] trip.save / trip.saved: fiil «ekleyin/eklendi», yayımlanmış plan.shared.import «Listeyi kayıtlı yerlerinize ekleyin» kalıbından; «kayıtlı yerlerinize kaydedin» yinelemesinden kaçınıldı. «my saved places» → H10/M uyarınca düğmede «kayıtlı yerlerinize». «sights» = «gezilecek yerler».",
+    "[s1] trip.useShared / trip.keepMine: kaynak birinci tekil («my plan»); H10/M örneğine göre düğmede hitap biçimi («kendi planınız», «kendi planınızı»).",
+    "[s1] advisor.notice: ADV-1 gereği ilk cümlenin öznesi Bulbul. Yeni dört olgu aynen; yayımlanmış «saklanmaz» bırakıldı. «Sorular Anthropic'in hizmeti üzerinden işlenir» yayımlanmış cümleden aynen. «labelled with its source» = «kaynağıyla etiketlenir».",
+    "[s1] advisor.reduced: «light mode» = «hafif mod» («açık mod» tema anlamına gelirdi). Özne Bulbul.",
+    "[s1] Durum satırları edilgen (UI1-controls, komşu search.searching «Aranıyor…»): aranıyor / hesaplanıyor / düzenleniyor / güncelleniyor; hepsi … (U+2026) ile bitiyor.",
+    "[s1] advisor.chip4: ziyaretçinin kendi sesi, Bulbul'a «siz» ile nazik rica; chip1-3 gibi soru biçiminde. Emirle biten kısa etiket sorunu (ADV-1) doğmuyor.",
+    "[s1] trip.verify: «venue / الجهة» = «işletmeci» (yayımlanmış det.hoursNotice.op; «{op} ile teyit edin» kalıbı). trip.book: «venue / المنشأة» = «mekân» (tm'de işletmeler için yerleşik: «her mekânın … bağlantısı»). «prices / أسعار» = «fiyatlar» («ücretler» değil).",
+    "[s1] trip.clear = «Planı silin» (role: deletes the plan; komşu plan.clearConfirm «silmek»). Alternatif komşu kalıp: «Planı temizleyin» (plan.clear «Listeyi temizleyin»).",
+    "[s1] trip.stored: komşu trails.progressNote fiiliyle «saklanır»; «yalnızca» eklenmedi (kaynakta yok).",
+    "[s1] Aynen yinelenen komşular: trip.gmaps = plan.route; trip.share = plan.copy; trip.copied = plan.copied (✓ olmadan); trip.wa = plan.share; trip.shared = plan.shared.d ilk cümlesi («liste» → «plan»); advisor.extLink = tm «dış bağlantı».",
+    "[s1] Yeni özel ad yok; termbase eklemesi gerekmedi. Kesme işareti U+0027.",
+    "[s2] İşaretli seçenek 1 — trip.title: «Gezi panosu» SEÇİLDİ, «Gezi planı» reddedildi. Gerekçe: kaynak (EN board/plan, AR لوحة/خطة) panelin adını içindeki plandan ayırıyor; «Gezi planı» seçilirse trip.card + trip.cardOpen aynı kartta «gezi planınız var» / «Gezi planını açın» diye çakışır ve trip.clear «Planı silin» panelin kendisini siler gibi okunur. «pano» Türkçe arayüzlerde «board» için yerleşik karşılık (anglisizm değil). advisor.stPlan ve trip.cardOpen aynı adı taşıyor.",
+    "[s2] İşaretli seçenek 2 — trip.day: «Gün {n}» → «{n}. gün» DEĞİŞTİ. Gerekçe: Türkçe gezi programlarının gün başlığı sıra sayısıyladır («1. gün»); «Gün 1» İngilizce «Day 1» kalıbının kopyası. Yayımlanmış trails.tour.of «Durak {n} / {total}» bir sayaçtır («8 duraktan 3.sü»), gün başlığı değil; emsal oluşturmaz. Sıra noktası ünlü uyumuna bağlı bir ek değildir, her sayıda aynı kalır: «276'den» tuzağı doğmaz (yer tutucuya kesme+ek yok). Rakamdan sonra küçük harf: TDK kuralı ve sitenin cümle düzeni başlıkları (P9).",
+    "[s2] İşaretli seçenek 3 — trip.clear: «Planı silin» SEÇİLDİ, «Planı temizleyin» reddedildi. Gerekçe: düğme planı siler (role), onay sorusu da «silinecek» diyor; düğme ile onayı aynı fiili taşımalı. «temizleyin» yayımlanmış plan.clear'da bir listeyi boşaltmak içindir; plan boşaltılmaz, silinir.",
+    "[s2] advisor.notice: «önce bu sitenin içeriğinden yanıt verir» → «yanıt verirken önce bu sitenin içeriğine dayanır» (yayımlanmış advisor.notice'in «içeriğine dayanarak» eşdizimi; «içeriğinden yanıt vermek» İngilizce «answers come from» kopyası). «kaynağıyla etiketlenir» → «kaynağını belirten bir etiketle gösterilir» (araç eki + «etiketlenmek» çeviri kokuyordu; AR «يظهر موسوماً بمصدره» = etiketli görünür). Dört olgu yerinde: önce site; dışarıdan gelen kaynağıyla etiketli; Anthropic hizmeti; sohbet ve plan tarayıcıda + kişisel veri içermeyen özet (konular ve dil) site geliştirmek için saklanır. İlk cümlenin öznesi Bulbul (ADV-1).",
+    "[s2] advisor.reduced: ad öbeği yığını «site dışı arama ve mesafe bilgisi yok» → çekimli fiiller «site dışında arama yapmıyor, mesafe hesaplamıyor» (özne Bulbul kalır; durum satırları «Site dışında aranıyor…», «Mesafe hesaplanıyor…» ile aynı sözcükler; «bilgisi» dolgusu atıldı). Olgu aynı: site dışı arama yok, mesafe yok. «hafif modda» korundu (EN «light mode», AR «وضع مخفّف»); «sınırlı mod» düşünüldü, iki kaynağın yumuşak tonunu sertleştirdiği için alınmadı.",
+    "[s2] trip.empty: «Henüz bir plan yok» → «Henüz plan yok» (her İngilizce «a» için «bir» dolgusu); «plan burada görünecek» → «planınız burada görünecek» (ardışık üç yalın «plan» yerine hitap biçimi; EN «your trip»).",
+    "[s2] trip.verify: «gelen saatleri ve fiyatları» → «gelen saat ve fiyat bilgilerini» («dışarıdan gelen saatler» Türkçede tuhaf kalıyordu; gelen şey bilgidir). «işletmeci ile teyit edin» yayımlanmış det.hoursNotice kalıbıyla aynen kaldı. Olgu değişmedi; «açılış» eklenmedi (AR yalın «أوقات», source_defects).",
+    "[s2] Değişmeyenler (37 dize): taslak zaten yerleşik komşu kalıplarla yazılmış kısa arayüz Türkçesi. Tartılıp bırakılanlar: trip.mins «Kalış süresi» (AR'ye göre yalın «Süre: {n} dk» daha kısa olurdu ama iki durak arasındaki «Arabayla … dk» satırıyla karışır); trip.up/down «öne alın / sonraya alın» (zamanlama için yerleşik çift); trip.useShared «Bunu kendi planınız yapın» («Bu planı kullanın» daha kısa ama «benim planım olsun» anlamını düşürür); trip.keepMine «koruyun» (arayüzlerde «keep» karşılığı); advisor.chip4'te «Bana» (iki kaynakta da var, chip2'den kısa).",
+    "[s2] Genel denetim: -mektedir/-maktadır yok; «tarafından» yok; anglisizm yok («mod», «PDF», «rota», «plan» yerleşik); Osmanlıca yok («teyit etmek» yayımlanmış det.hoursNotice sözü); sen yok; gezinmek yok (UI1-gezinmek); ünlem yok. Düğmeler çoğul nazik emir, etiketler ad öbeği, durum satırları edilgen (UI1-controls). Emirle biten kısa etiketlerde ad/zarf çakışması yok (ADV-1).",
+    "[s3] Yerelleştirme geçişi: 42 dizenin hiçbiri değişmedi (tr-03 dizeleri = tr-02). Gerekçe: bunlar arayüz etiketleri, durum satırları ve iki bilgi notu; kaynakta sıcaklık, mevsim, aile, yürüyüş ya da ziyaret saati vurgusu yok, eklenecek her vurgu yeni olgu olurdu (çit). Emsal: advisor-ui partisinde 3. aşama 16 dizeyi aynen bıraktı.",
+    "[s3] Türk gezgin açısından denetlenenler: birimler metrik ve Türkçe yazımla («km», «dk»; çevrilecek birim yok); ürün adları Türkiye'deki adlarıyla («Google Haritalar», «WhatsApp'ta», «PDF»); açıklama gerektiren Arapça cins ad, Suudi idari birim ya da UNESCO terimi yok; dinî çerçeve yok; Türkiye'deki bir yerle karşılaştırma yok. Hitap baştan sona «siz».",
+    "[s3] İşaretli üç seçenek 2. aşamadaki gibi kaldı: trip.title «Gezi panosu»; trip.day «{n}. gün» (Türk okurun tur programlarından tanıdığı gün başlığı); trip.clear «Planı silin».",
+    "[s3] 4. aşama ve hakem için açık bırakılan iki tartı: advisor.reduced «hafif modda» (kör okur anlamazsa «sınırlı modda»); trip.mins «Kalış süresi» (alternatif AR'ye birebir «Süre: {n} dk»).",
+    "[s4] DEĞİŞEN 1 dize — advisor.reduced: «yalnızca sitenin içeriğinden yanıt veriyor» → «yalnızca sitenin içeriğine dayanarak yanıt veriyor». Gerekçe: 2. aşama «içeriğinden yanıt vermek» kalıbını advisor.notice'te İngilizce «answers come from» kopyası diye düzeltmiş, aynı kalıp bu dizede kalmıştı; yayımlanmış advisor.notice eşdizimi («sitenin içeriğine dayanarak yanıt verir») aynen kullanıldı. Olgu değişmedi (yalnızca site; dış arama yok; mesafe yok).",
+    "[s4] Olgu çiti: 42 dize EN ve AR ile tek tek karşılaştırıldı; 3. aşama hiçbir dizeyi değiştirmediği için eklenmiş olgu, sayı, üstünlük ya da ipucu yok; silinen ya da geri konan olgu yok. Tartılıp bırakılan sınır durumları stage_specific.fact_fence'te.",
+    "[s4] Özel adlar: «Bulbul» (termbase: verified, u — Bulbul'a · Bulbul'un; metinde Bulbul'dan, Bulbul'un) ve «Google Haritalar» (termbase: verified, a — Google Haritalar'da; metinde Haritalar'da, Haritalar'dan) kayıtlarıyla birebir. «Anthropic» ve «WhatsApp» termbase.terms içinde yoktu (yalnızca yayımlanmış ui.tr ve batch_rulings içinde geçiyor): ikisi termbase_additions'a kaynak, ek ünlüsü ve ek örneğiyle yazıldı. «PDF» kısaltma, ek almıyor; «Google» yalnızca «Google Haritalar» içinde.",
+    "[s4] Bağlayıcı hükümler: UI1-controls — 17 düğme/aria-label çoğul nazik emir (-in/-ın/-un/-ün), etiketler ad öbeği, 6 durum satırı edilgen (aranıyor ×2, hesaplanıyor, düzenleniyor, güncelleniyor, kopyalandı, eklendi); «view» = «görüntüleyin» (trip.map). ADV-1 — advisor.notice'in ilk cümlesinin öznesi Bulbul, «saklanmaz» yok (yeni olgular); emirle biten kısa etiketlerde ad/zarf eşsesliliği yok (alın, kaldırın, gizleyin, açın, kaydedin, kopyalayın, paylaşın, ekleyin, silin, yapın, koruyun, görüntüleyin; «sorun»/«yazın» yok). UI1-gezinmek — «gezinmek» biçimi yok. H10/M — trip.save ve trip.saved «kayıtlı yerlerinize» (yayımlanmış plan.shared.import kalıbı). Aynen yinelenen komşular baytı baytına: trip.gmaps = plan.route; trip.share = plan.copy; trip.wa = plan.share; trip.copied = plan.copied (✓ olmadan); trip.shared = plan.shared.d ilk cümlesi («liste» → «plan»); advisor.extLink = «dış bağlantı».",
+    "[s4] Pano adı: «Gezi panosu» üç dizede aynı ad — trip.title «Gezi panosu», advisor.stPlan «Gezi panosu düzenleniyor…», trip.cardOpen «Gezi panosunu açın».",
+    "[s4] Açık kalibrasyon maddeleri (termbase._meta.open_items: P6 «bekleyen onay» kalıbı, P7 lumi, P11 Hicri biçimi, P12 Mekke/Medine lakapları): metin hiçbirine dokunmuyor. trip.verify «teyit edin» yayımlanmış det.hoursNotice sözüdür, P6'nın «onay bekleniyor» etiketi değildir. Saat biçimi (P10) ve başlık büyük/küçük harfi (P9) bu dizelerde saat değeri ya da çok sözcüklü başlık olmadığı için gündeme gelmiyor; trip.title cümle düzeninde («Gezi panosu»), yayımlanmış ui.tr gibi.",
+    "[s4] Hakeme açık bırakılan tartılar (karara bağlanmadı, metin değişmedi): (a) trip.google «anlık trafik» / «canlı trafik» — ikisi de Türkçe harita ürünlerinde geçiyor, Google'ın Türkçe geliştirici belgesi «anlık» ve «gerçek zamanlı» diyor; (b) advisor.reduced «hafif modda» / «sınırlı modda» (3. aşamadan devreden); (c) trip.mins «Kalış süresi» / «Süre» (3. aşamadan devreden); (d) trip.useShared «Bunu kendi planınız yapın» — doğru ama kısa değil, kör okur takılırsa «Bu planı kullanın» (anlam daralır)."
+  ],
+  "stage_specific": {
+    "changed": [
+      {
+        "key": "advisor.reduced",
+        "before": "Bulbul şimdilik hafif modda: yalnızca sitenin içeriğinden yanıt veriyor; site dışında arama yapmıyor, mesafe hesaplamıyor.",
+        "after": "Bulbul şimdilik hafif modda: yalnızca sitenin içeriğine dayanarak yanıt veriyor; site dışında arama yapmıyor, mesafe hesaplamıyor.",
+        "reason": "çeviri kokusu: «içeriğinden yanıt vermek» → yayımlanmış eşdizim «içeriğine dayanarak yanıt vermek»"
+      }
+    ],
+    "fact_fence": [
+      {
+        "key": "(tümü)",
+        "verdict": "boş liste",
+        "detail": "Silinen olgu: yok. Geri konan olgu: yok. Gerekçe: 3. aşama 42 dizenin hiçbirini değiştirmedi (stage_specific.added_facts boş) ve 1–2. aşamaların her dizesi EN+AR ile karşılaştırıldığında kaynağın taşımadığı sayı, niteleyici, söz ya da ipucu çıkmadı. Aşağıdakiler tartılıp yerinde bırakılan sınır durumlarıdır."
+      },
+      {
+        "key": "advisor.notice",
+        "verdict": "kaldı",
+        "detail": "Dört olgu tam: (1) önce site; (2) site dışından gelen her bilgi kaynağıyla etiketli («anything» = «her bilgi»); (3) sorular Anthropic'in hizmeti üzerinden işlenir; (4) sohbet ve plan tarayıcıda kalır + kişisel veri içermeyen özet (konular ve dil) siteyi geliştirmek için saklanır. Yayımlanmış «yalnızca» ve «saklanmaz» yok (yeni kaynak onları taşımıyor). «Bulbul» öznesi ADV-1 hükmü, olgu değil."
+      },
+      {
+        "key": "advisor.reduced",
+        "verdict": "kaldı",
+        "detail": "«mesafe hesaplamıyor»: kaynak «no … distances» / «بلا مسافات» fiilsiz; Türkçe çekimli fiil ister, fiil advisor.stRoute («Mesafe hesaplanıyor…») ile aynı iş. Yeni yetenek ya da söz eklenmiyor. «şimdilik» = «for now» / «الآن». «yalnızca» = «only» / «وحده»."
+      },
+      {
+        "key": "trip.verify",
+        "verdict": "kaldı",
+        "detail": "«açılış» yok: EN «opening hours», AR yalın «أوقات»; AR esas, yayımlanmış det.hoursNotice «Saatler». «bilgilerini» dilbilgisel taşıyıcı, olgu değil. «gitmeden önce» = «before you go» / «قبل الذهاب». «işletmeci ile» = «with the venue» / «مع الجهة»."
+      },
+      {
+        "key": "trip.google",
+        "verdict": "kaldı",
+        "detail": "İki olgu: mesafeler ve sürüş süreleri Google Haritalar'dan; anlık trafik dahil değil. «hesaba katılmaz» = «without» / «بلا»; söz ya da tahmin eklenmedi."
+      },
+      {
+        "key": "trip.mins",
+        "verdict": "kaldı",
+        "detail": "«önerilen» eklenmedi (role'de var, EN/AR'de yok)."
+      },
+      {
+        "key": "trip.stops",
+        "verdict": "kaldı",
+        "detail": "«Durak sayısı: {n}» — EN «Stops: {n}»; «sayısı» yayımlanmış trails.stopsCount etiketi, değer zaten bir sayı; olgu eklenmiyor."
+      },
+      {
+        "key": "trip.stored",
+        "verdict": "kaldı",
+        "detail": "«yalnızca» eklenmedi (komşu trails.progressNote'ta var, bu kaynakta yok); «sunucuda değil» açıklaması (role) metne girmedi."
+      },
+      {
+        "key": "trip.empty",
+        "verdict": "kaldı",
+        "detail": "«planınız burada görünecek»: EN «it will appear here», AR «وستظهر هنا»; iyelik eki hitap biçimi, yeni olgu değil."
+      },
+      {
+        "key": "trip.card",
+        "verdict": "kaldı",
+        "detail": "AR esas: «Bulbul'un düzenlediği» (EN «arranged with Bulbul» source_defects'te)."
+      },
+      {
+        "key": "trip.copied",
+        "verdict": "kaldı",
+        "detail": "✓ eklenmedi (kaynakta yok)."
+      },
+      {
+        "key": "trip.clearAsk",
+        "verdict": "kaldı",
+        "detail": "«bu tarayıcıdan» korundu; «geri alınamaz» gibi bir uyarı eklenmedi."
+      }
+    ],
+    "benchmarks": [
+      {
+        "key": "trip.pdf",
+        "tr": "Yazdırın ya da PDF olarak kaydedin",
+        "benchmark": "Chrome'un Türkçe yazdırma penceresi: «Yazdır», hedef «PDF olarak kaydet»",
+        "status": "benchmark unverified (bu oturumdaki arama Google'ın kendi sayfasını döndürmedi; «PDF olarak kaydet» kalıbı Türkçe Chrome uzantı sayfalarında görüldü)",
+        "result": "kalıp aynı, UI1-controls gereği nazik çoğul"
+      },
+      {
+        "key": "trip.ics",
+        "tr": "Takvime ekleyin",
+        "benchmark": "Google Takvim / etkinlik sayfaları: «Takvime ekle»",
+        "status": "benchmark unverified",
+        "result": "kalıp aynı"
+      },
+      {
+        "key": "trip.share / trip.copied",
+        "tr": "Paylaşım bağlantısını kopyalayın · Bağlantı kopyalandı",
+        "benchmark": "Google ürünleri: «Bağlantıyı kopyala», «Bağlantı kopyalandı»; site komşuları plan.copy / plan.copied",
+        "status": "site komşusu doğrulandı (src/i18n/ui.ts); Google sözü benchmark unverified",
+        "result": "yayımlanmış komşu aynen"
+      },
+      {
+        "key": "trip.gmaps / trip.google",
+        "tr": "Google Haritalar'da · Google Haritalar'dan",
+        "benchmark": "termbase «Google Haritalar» (Google'ın Türkçe belgesi, 2026-10-27'de doğrulanmış); support.google.com/maps?hl=tr ve blog.google/intl/tr-tr bu oturumda aramada «Google Haritalar» adıyla döndü",
+        "status": "verified",
+        "result": "ad ve kesme termbase ile aynı"
+      },
+      {
+        "key": "trip.google",
+        "tr": "anlık trafik hesaba katılmaz",
+        "benchmark": "developers.google.com/maps/documentation/javascript/trafficlayer?hl=tr: trafik bilgileri için «gerçek zamanlı» ve «anlık»; Türkçe basında «canlı trafik» de yaygın",
+        "status": "kısmen doğrulandı (arama özeti; sayfa açılmadı)",
+        "result": "«anlık trafik» bırakıldı, «canlı trafik» seçeneği hakeme not edildi"
+      },
+      {
+        "key": "trip.map / trip.mapHide",
+        "tr": "Rotayı haritada görüntüleyin · Haritayı gizleyin",
+        "benchmark": "Türkçe gezi ve harita uygulamaları: «Haritada göster/görüntüle», «Haritayı gizle»; site hükmü UI1-controls («Haritada görüntüleyin»)",
+        "status": "site hükmü doğrulandı; dış ürün sözü benchmark unverified",
+        "result": "değişmedi"
+      },
+      {
+        "key": "trip.wa",
+        "tr": "WhatsApp'ta paylaşın",
+        "benchmark": "yayımlanmış plan.share",
+        "status": "verified (src/i18n/ui.ts)",
+        "result": "aynen"
+      },
+      {
+        "key": "advisor.stSearch / stPlace / stRoute / stPlan / trip.updating",
+        "tr": "… aranıyor… · hesaplanıyor… · düzenleniyor… · güncelleniyor…",
+        "benchmark": "Türkçe sohbet asistanlarının durum satırları edilgen şimdiki zaman («Aranıyor…», «Web'de aranıyor…»); site komşusu search.searching «Aranıyor…»",
+        "status": "site komşusu doğrulandı; dış ürün sözü benchmark unverified",
+        "result": "değişmedi"
+      },
+      {
+        "key": "trip.day",
+        "tr": "{n}. gün",
+        "benchmark": "Türkçe tur programları gün başlığı: «1. gün», «2. gün»",
+        "status": "benchmark unverified (yerleşik kullanım; 2. aşama gerekçesi)",
+        "result": "değişmedi"
+      },
+      {
+        "key": "trip.clearAsk",
+        "tr": "Devam etmek istiyor musunuz?",
+        "benchmark": "Türkçe işletim sistemi ve tarayıcı onay pencereleri: «Devam etmek istiyor musunuz?»; site komşusu plan.clearConfirm «… silmek istiyor musunuz?»",
+        "status": "site komşusu doğrulandı; dış söz benchmark unverified",
+        "result": "değişmedi"
+      },
+      {
+        "key": "trip.drive / trip.leg / trip.mins",
+        "tr": "km · dk",
+        "benchmark": "TDK kısaltmalar dizini: km, dk (noktasız); Türkçe harita uygulamalarında «12 dk», «3,4 km»",
+        "status": "benchmark unverified bu oturumda (1. aşama TDK'ye dayandırdı)",
+        "result": "değişmedi"
+      }
+    ],
+    "names_checked": [
+      {
+        "name": "Bulbul",
+        "termbase": "verified",
+        "forms_in_text": [
+          "Bulbul",
+          "Bulbul'dan",
+          "Bulbul'un"
+        ]
+      },
+      {
+        "name": "Google Haritalar",
+        "termbase": "verified",
+        "forms_in_text": [
+          "Google Haritalar'da",
+          "Google Haritalar'dan"
+        ]
+      },
+      {
+        "name": "Anthropic",
+        "termbase": "yok → termbase_additions",
+        "forms_in_text": [
+          "Anthropic'in"
+        ]
+      },
+      {
+        "name": "WhatsApp",
+        "termbase": "yok → termbase_additions",
+        "forms_in_text": [
+          "WhatsApp'ta"
+        ]
+      },
+      {
+        "name": "PDF",
+        "termbase": "kısaltma, girdi gerekmez",
+        "forms_in_text": [
+          "PDF"
+        ]
+      }
+    ],
+    "open_items_raised": []
+  }
+}

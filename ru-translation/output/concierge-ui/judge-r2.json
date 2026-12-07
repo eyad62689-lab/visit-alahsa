@@ -1,0 +1,27 @@
+{
+  "batch": "concierge-ui (ru): 42 interface strings (advisor.* 9, trip.* 33), scored as one page",
+  "date": "2026-12-07",
+  "round": 2,
+  "text_scored": "final.json strings (stage5 + 18 judge edits of correction loop 1)",
+  "score": 92,
+  "breakdown": {
+    "accuracy": 29,
+    "nativeness": 26,
+    "compliance": 19,
+    "traveller_fit": 8,
+    "structure": 10
+  },
+  "breakdown_reasons": {
+    "accuracy": "All claims of advisor.notice, advisor.reduced, trip.google and trip.verify re-read against en and ar after the edits: none added, none dropped. trip.saved now counts what was added; trip.verify keeps the restriction to outside data. Minus 1: «Поставить раньше / позже» drops the object the Arabic has (the English source drops it too), and «у всего … указан источник» folds “labelled” and “with its source” into one predicate.",
+    "nativeness": "The constructions the reader stumbled on are gone. Minus 4, held back on purpose: «Этот план пришёл к вам по ссылке» stays for published parity although the reader found it foreign; trip.save is still a 56-character button; «там, куда собираетесь» and «на странице самого места» are workable, not elegant, because Russian has no neutral word for a venue that is a fort, a farm or a restaurant; and the corrected text has not been read by a fresh blind reader.",
+    "compliance": "Board name now consistent in trip.title and trip.cardOpen and distinct from the page «План поездки»; all binding items intact (Бюльбюль declined: Бюльбюля, Бюльбюлем; «сохранённые места»; trip.gmaps and trip.wa verbatim; infinitive buttons; lowercase вы; label: {n} shapes). Minus 1: the status line advisor.stPlan is a verb phrase and does not carry the name word for word, against the pack's role note (allowed by the brief, recorded).",
+    "traveller_fit": "The shared-plan buttons can no longer be read the wrong way, the booking link says where booking is done, the stop duration is not mistaken for local time. Minus 2: what happens to the visitor's own plan on «Сделать этот план своим» remains unsaid (source), and trip.save wraps to two lines at 400px.",
+    "structure": "node check on final.json: 42 keys in pack order; placeholder multiset per key identical to en; … (U+2026) on exactly the five strings where en has it; no U+00A0; no capitalised Вы; no ты; no ASCII quotes or three dots; no markdown characters; Latin digits only; em dashes spaced; edits list equals the set of changed keys. 0 issues."
+  },
+  "blind_reader_rulings": "As ruled in judge-r1.json (31 observations: 17 applied, 8 rejected, 6 source defects). All applied rulings are in final.json; none left unruled. No new blind reading was run on the corrected text.",
+  "source_defects": "As listed in judge-r1.json and source-issues.md (9 items for the owner).",
+  "decision": "APPROVE",
+  "return_to_stage": null,
+  "must_fix": [],
+  "notes": "Loops: 1 of 3. Round 1 85 (RETURN), round 2 92 (APPROVE). Board name decided by precedent, not deferred: «План по дням» (trip.title, trip.cardOpen), status line «Раскладывает поездку по дням…». Rows for memory are in tm-additions.json (42 pairs) and scores-row.csv; termbase-additions.json updated (board name, «за пределами сайта»). memory/ and the termbase were not written by the judge, on instruction. Open for the layout check: trip.save (56 characters) wraps at 400px; trip.verify (113) and advisor.reduced (133) are fine print / notices."
+}

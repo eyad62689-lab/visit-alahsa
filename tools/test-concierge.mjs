@@ -88,8 +88,9 @@ ok(!normalizePlan({ title: '', prefs: '', days: [{ stops: [stop('break')] }] }, 
 }
 ok(isPlaceEntry(kb.entries[0]) && !isPlaceEntry(kb.entries[4]), 'places are attractions, dining, stays, events and markets only')
 
+const near = (a, b) => Math.abs(a - b) < 1e-9
 console.log('\n[5] driving legs')
-ok(waypointOf({ kind: 'site', ref: 'jabal-al-qarah' }, kb).location.latLng.latitude === 25.4093 && waypointOf({ kind: 'site', ref: 'dining/ammo' }, kb).placeId && waypointOf({ kind: 'site', ref: 'dining/nopid' }, kb) === null && waypointOf({ kind: 'ext', ref: 'g:abc1234567890' }, kb).placeId === 'abc1234567890', 'waypoints: site coordinates, then place id, none without either')
+ok(near(waypointOf({ kind: 'site', ref: 'jabal-al-qarah' }, kb).location.latLng.latitude, 25.4093) && waypointOf({ kind: 'site', ref: 'dining/ammo' }, kb).placeId && waypointOf({ kind: 'site', ref: 'dining/nopid' }, kb) === null && waypointOf({ kind: 'ext', ref: 'g:abc1234567890' }, kb).placeId === 'abc1234567890', 'waypoints: site coordinates, then place id, none without either')
 {
   const mk = () => nameStops(normalizePlan({ title: '', prefs: '', days: [{ stops: [stop('qaisariyah'), stop('break', '10:30', 30, { name: 'راحة' }), stop('jabal-al-qarah', '11:10', 60), stop('dining/ammo', '13:00', 60)] }] }, kb, new Map()).plan, kb, 'ar')
   let seen = null
@@ -114,7 +115,7 @@ ok(waypointOf({ kind: 'site', ref: 'jabal-al-qarah' }, kb).location.latLng.latit
   ok(/\[jabal-al-qarah\] جبل القارة/.test(txt) && /10\.0 km, 15 min by car/.test(txt), 'the board is rendered for the model with real legs')
   const e = enrichPlan(p1, kb, 'ar')
   const j = JSON.stringify(e)
-  ok(e.days[0].stops[0].href === '/معالم/القيصرية/' && e.days[0].stops[0].fav === 'القيصرية' && e.days[0].stops[2].ll[0] === 25.4093 && e.google === true, 'the browser plan carries site pages, saved-list keys and site coordinates')
+  ok(e.days[0].stops[0].href === '/معالم/القيصرية/' && e.days[0].stops[0].fav === 'القيصرية' && near(e.days[0].stops[2].ll[0], 25.4093) && e.google === true, 'the browser plan carries site pages, saved-list keys and site coordinates')
   const ext = enrichPlan(nameStops(normalizePlan({ title: '', prefs: '', days: [{ stops: [stop('g:ChIJfoundfound1234567')] }] }, kb, new Map([['g:ChIJfoundfound1234567', 'Rest house']])).plan, kb, 'en'), kb, 'en').days[0].stops[0]
   ok(ext.kind === 'ext' && ext.pid === 'ChIJfoundfound1234567' && ext.gmaps.startsWith('https://www.google.com/maps/search/?api=1') && !ext.ll && !/"ll":\[2[0-9]\.[0-9]+,4[0-9]/.test(JSON.stringify(ext)) && j.length > 0, 'an off-site stop carries its place id and Maps link, never Google coordinates')
 }

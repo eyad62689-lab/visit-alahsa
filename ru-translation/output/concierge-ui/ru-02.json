@@ -1,0 +1,196 @@
+{
+  "strings": {
+    "advisor.notice": "Ответы даются прежде всего по материалам сайта; всё, что взято извне, помечено источником. Вопросы обрабатываются через сервис Anthropic. Беседа и план остаются в вашем браузере, а мы сохраняем сводку без личных данных (темы и язык), чтобы улучшать сайт.",
+    "advisor.ext": "Внешний источник",
+    "advisor.extLink": "внешняя ссылка",
+    "advisor.reduced": "Бюльбюль сейчас работает в облегчённом режиме: отвечает только по материалам сайта, без внешнего поиска и расстояний.",
+    "advisor.stSearch": "Ищет вне сайта…",
+    "advisor.stPlace": "Ищет на картах…",
+    "advisor.stRoute": "Считает расстояние…",
+    "advisor.stPlan": "Раскладывает поездку по дням…",
+    "advisor.chip4": "Спланируйте мне поездку на два дня",
+    "trip.title": "Поездка по дням",
+    "trip.empty": "Плана пока нет. Попросите Бюльбюля спланировать вам поездку, и она появится здесь.",
+    "trip.day": "День {n}",
+    "trip.stops": "Точки маршрута: {n}",
+    "trip.drive": "На машине: {km} км, {min} мин",
+    "trip.leg": "{km} км, {min} мин на машине",
+    "trip.mins": "Время на месте: {n} мин",
+    "trip.up": "Сдвинуть точку раньше",
+    "trip.down": "Сдвинуть точку позже",
+    "trip.remove": "Удалить точку",
+    "trip.map": "Показать маршрут на карте",
+    "trip.mapHide": "Скрыть карту",
+    "trip.gmaps": "Открыть маршрут в Google Картах",
+    "trip.google": "Расстояния и время в пути на машине — по данным Google Карт, без учёта текущей дорожной обстановки.",
+    "trip.verify": "Часы работы и цены из внешних источников перед поездкой уточняйте напрямую там, куда собираетесь.",
+    "trip.pdf": "Распечатать или сохранить в PDF",
+    "trip.share": "Скопировать ссылку на план",
+    "trip.copied": "Ссылка скопирована",
+    "trip.wa": "Поделиться в WhatsApp",
+    "trip.ics": "Добавить в календарь",
+    "trip.date": "Дата первого дня",
+    "trip.save": "Добавить достопримечательности из плана в сохранённые места",
+    "trip.saved": "Добавлено в сохранённые места: {n}",
+    "trip.clear": "Очистить план",
+    "trip.clearAsk": "План будет удалён из этого браузера. Продолжить?",
+    "trip.shared": "Этот план пришёл к вам по ссылке.",
+    "trip.useShared": "Взять этот план",
+    "trip.keepMine": "Оставить свой план",
+    "trip.book": "Бронирование: страница места",
+    "trip.updating": "Маршрут обновляется…",
+    "trip.stored": "План сохранён в вашем браузере.",
+    "trip.card": "У вас есть план поездки — его составил Бюльбюль.",
+    "trip.cardOpen": "Открыть поездку по дням"
+  },
+  "changes": [
+    {
+      "key": "trip.title",
+      "before": "Доска поездки",
+      "after": "Поездка по дням",
+      "why": "«Доска поездки» is a calque of trip board: in Russian «доска» is a noticeboard or a task board, not an itinerary. «Поездка по дням» names what the panel shows (a day-by-day itinerary), does not contain the word «план», so it stays distinct both from the published page «План поездки» and from the plan inside the panel. Rejected: «Маршрут по дням» (collides with «маршрут» = the driving route in trip.map, trip.gmaps, trip.updating), «Программа поездки» and «Расписание поездки» (merge with the plan; «расписание» promises clock times the panel does not show), «Планировщик поездки» (one root away from «План поездки», and the planner here is Бюльбюль, not the panel)."
+    },
+    {
+      "key": "advisor.stPlan",
+      "before": "Заполняет доску поездки…",
+      "after": "Раскладывает поездку по дням…",
+      "why": "Same noun phrase as trip.title; «раскладывать по дням» is the idiomatic verb for ar «يرتّب» (arrange) and reads as a natural status line with Бюльбюль as implied subject."
+    },
+    {
+      "key": "trip.cardOpen",
+      "before": "Открыть доску поездки",
+      "after": "Открыть поездку по дням",
+      "why": "Same noun phrase as trip.title; infinitive button as published."
+    },
+    {
+      "key": "advisor.ext",
+      "before": "Не с сайта",
+      "after": "Внешний источник",
+      "why": "A bare negation reads as a fragment of speech, not as a label. «Внешний источник» is the standard nominal form of a provenance tag, pairs with the published «внешняя ссылка», and at 16 characters still fits a pill. Rejected «Извне» (cryptic alone), «Вне сайта» (location, not provenance)."
+    },
+    {
+      "key": "advisor.notice",
+      "before": "…всё, что взято из других источников, приводится с пометкой об источнике. … Ваша беседа и план остаются в вашем браузере…",
+      "after": "…всё, что взято извне, помечено источником. … Беседа и план остаются в вашем браузере…",
+      "why": "Removed the echo «источников … источнике» and the verbal-noun chain «приводится с пометкой об»; removed the doubled «Ваша … вашем». All four claims intact, nothing added."
+    },
+    {
+      "key": "advisor.stSearch",
+      "before": "Ищет за пределами сайта…",
+      "after": "Ищет вне сайта…",
+      "why": "Shorter status line for a narrow panel; «за пределами» is heavier than the content needs."
+    },
+    {
+      "key": "trip.up",
+      "before": "Перенести точку раньше",
+      "after": "Сдвинуть точку раньше",
+      "why": "«Перенести раньше» is not a Russian collocation («перенести» wants «на» + time). «Сдвинуть раньше / позже» is how reordering in a schedule is said. Object kept because it is an aria-label (ar names the stop)."
+    },
+    {
+      "key": "trip.down",
+      "before": "Перенести точку позже",
+      "after": "Сдвинуть точку позже",
+      "why": "Pair of trip.up."
+    },
+    {
+      "key": "trip.google",
+      "before": "…без учёта текущей загруженности дорог.",
+      "after": "…без учёта текущей дорожной обстановки.",
+      "why": "«Дорожная обстановка» is the set phrase Russian map services use for live traffic; «загруженность дорог» is a verbal-noun construction. Still not narrowed to «пробки»."
+    },
+    {
+      "key": "trip.verify",
+      "before": "Часы работы и цены, взятые не с сайта, перед поездкой уточняйте в самом заведении.",
+      "after": "Часы работы и цены из внешних источников перед поездкой уточняйте напрямую там, куда собираетесь.",
+      "why": "«Заведение» fits a café or a hotel but not a museum, a farm or a fort, which a plan also holds; «организация», «объект», «учреждение» are канцелярит. No Russian noun covers all venue types and takes «уточнять у/в», so the venue is named by a clause («там, куда собираетесь»), with «напрямую» carrying the sense of ar «مع الجهة» / en «with the venue». «Из внешних источников» now echoes the tag advisor.ext."
+    },
+    {
+      "key": "trip.book",
+      "before": "Бронирование: страница заведения",
+      "after": "Бронирование: страница места",
+      "why": "Same problem with «заведение». The published interface already calls every venue «место» («Сохранённые места», «Сохранить место»), so «страница места» is consistent and type-neutral. Label + colon shape kept."
+    },
+    {
+      "key": "trip.save",
+      "before": "Добавить достопримечательности плана в сохранённые места",
+      "after": "Добавить достопримечательности из плана в сохранённые места",
+      "why": "The bare genitive «достопримечательности плана» is a translation seam; «из плана» is how Russian says it. List name unchanged."
+    },
+    {
+      "key": "trip.saved",
+      "before": "Добавлено в ваши сохранённые места: {n}",
+      "after": "Добавлено в сохранённые места: {n}",
+      "why": "«Ваши» is an English possessive Russian interface text does not need; the list name now reads exactly as published. Impersonal form kept so no agreement with {n} is needed."
+    },
+    {
+      "key": "trip.useShared",
+      "before": "Сделать моим планом",
+      "after": "Взять этот план",
+      "why": "«Сделать моим планом» is a word-for-word calque of make it my plan. «Взять этот план» is short and says the action without claiming what happens to the old plan."
+    },
+    {
+      "key": "trip.keepMine",
+      "before": "Оставить мой план",
+      "after": "Оставить свой план",
+      "why": "Russian uses the reflexive possessive for the actor's own thing; reads as a pair with «Взять этот план»."
+    },
+    {
+      "key": "trip.card",
+      "before": "У вас есть план поездки, составленный Бюльбюлем.",
+      "after": "У вас есть план поездки — его составил Бюльбюль.",
+      "why": "Passive participle with an instrumental agent resolved into a finite verb; new information (who arranged it) at the end. Follows ar «رتّبها بلبل»."
+    }
+  ],
+  "kept_with_reason": [
+    {
+      "key": "trip.mins",
+      "kept": "Время на месте: {n} мин",
+      "why": "Challenged and kept. «Длительность» / «Продолжительность» are heavy and ambiguous next to the driving leg; «Время на осмотр» would invent for a restaurant stop; bare «На месте: {n} мин» is shorter but «на месте» alone also means in place or ready. The draft pairs cleanly with «На машине: …» and covers ar «المدة» and en «Time there»."
+    },
+    {
+      "key": "trip.stops / trip.remove / trip.up / trip.down",
+      "kept": "точка (маршрута)",
+      "why": "Published trails.stopsCount «Точки маршрута» and home.route.lead bind the noun; «остановка» would split the interface vocabulary."
+    },
+    {
+      "key": "trip.drive / trip.leg",
+      "kept": "на машине",
+      "why": "Plain spoken Russian for driving; «за рулём» colloquial, «в пути» loses by car."
+    },
+    {
+      "key": "advisor.chip4",
+      "kept": "Спланируйте мне поездку на два дня",
+      "why": "Visitor's own request in вы-form like chip1–chip3 and «Спросите Бюльбюля»; «Составьте мне план поездки…» would be longer and echo the page name."
+    },
+    {
+      "key": "advisor.reduced",
+      "kept": "облегчённый режим",
+      "why": "Follows ar; «лёгкий режим» reads as a colour theme. Sentence is already verb-led."
+    },
+    {
+      "key": "advisor.extLink",
+      "kept": "внешняя ссылка",
+      "why": "Identical to the published ev.shop fragment, lowercase as in the source."
+    },
+    {
+      "key": "advisor.stPlace / advisor.stRoute / trip.updating",
+      "kept": "Ищет на картах… / Считает расстояние… / Маршрут обновляется…",
+      "why": "Match published «Бюльбюль печатает…» and «Карта загружается…»; U+2026 kept."
+    },
+    {
+      "key": "trip.gmaps / trip.wa / trip.map / trip.mapHide / trip.ics / trip.clear / trip.pdf",
+      "kept": "as drafted",
+      "why": "Infinitive buttons identical in pattern to the published plan.route, plan.share, plan.clear; nothing to improve."
+    },
+    {
+      "key": "trip.share / trip.copied / trip.shared",
+      "kept": "Скопировать ссылку на план / Ссылка скопирована / Этот план пришёл к вам по ссылке.",
+      "why": "Follow published plan.copy, plan.copied and plan.shared.d; no ✓ because the source has none."
+    },
+    {
+      "key": "trip.empty / trip.day / trip.date / trip.clearAsk / trip.stored",
+      "kept": "as drafted",
+      "why": "Short, idiomatic, the plan is «план» throughout; «она» in trip.empty follows ar (the trip appears)."
+    }
+  ]
+}
