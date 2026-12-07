@@ -33,7 +33,7 @@ import {
   waypointOf, computeLegs, planNotes, nameStops, planText, enrichPlan, extractMarkers, webSources, turnContext,
   trimHistory, validCid, recordConv,
 } from './concierge.mjs'
-import { findPlaces, driveLegs, googleAvailable } from './google.mjs'
+import { findPlaces, driveLegs, googleAvailable, lastStatus } from './google.mjs'
 import { sendOwnerEmail } from './notify.mjs'
 
 const KB_TEXT = {} // بطاقة كل لغة تُصاغ مرة عند أول طلب وتبقى في ذاكرة النسخة الدافئة
@@ -341,12 +341,16 @@ export default async function advisor(req, context) {
         await finish({ gap: marks.gap })
         if (!marks.clean) { send('error', { reason: 'api' }); return }
         const seen = new Set()
-        const sources = [...webSrc, ...ctx.sources].filter((s) => !seen.has(s.url) && seen.add(s.url)).slice(0, 6)
+        // web results the reply cites win over the uncited ones of an earlier step
+        const citedWeb = webSrc.filter((s) => !s.uncited)
+        const web = (citedWeb.length ? citedWeb : webSrc).map(({ uncited, ...s }) => s)
+        const sources = [...web, ...ctx.sources].filter((s) => !seen.has(s.url) && seen.add(s.url)).slice(0, 6)
         if (sources.length) send('sources', { items: sources })
         send('cards', { cards: state.cards })
         // المواضيع (تسميات لا نصّ) تعود للواجهة فتُرسلها حدثاً advisor_answer إلى Analytics
         const done = { stop: final?.stop_reason, model: final?.model, topics: classifyTopics(lastUser, lang), mode, routes: ctx.usedRoutes }
         // كلفة الطلب تظهر خارج الإنتاج وحده (قياس محادثات الاختبار على المعاينة)
+        if (env !== 'production') done.dbg = { google: { key: googleAvailable(), ...lastStatus }, cited: citedWeb.length, web: webSrc.length }
         if (env !== 'production') done.usd = Math.round((state.usd + ctx.googleUsd) * 1e6) / 1e6
         send('done', done)
       } catch (err) {

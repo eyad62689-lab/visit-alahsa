@@ -8,8 +8,16 @@ import cfg from './config.json' with { type: 'json' }
 const TIMEOUT_MS = 8000
 const key = (env = process.env) => env.GOOGLE_MAPS_API_KEY || env.GOOGLE_PLACES_API_KEY || ''
 export const googleAvailable = (env = process.env) => Boolean(key(env))
+/** HTTP status of the last call to each service (0: no key, timeout or network error), for diagnostics outside production */
+export const lastStatus = { places: null, routes: null }
 
 async function post(url, fieldMask, body, env) {
+  const r = await call(url, fieldMask, body, env)
+  lastStatus[url.includes('places.googleapis.com') ? 'places' : 'routes'] = r.status
+  return r
+}
+
+async function call(url, fieldMask, body, env) {
   const k = key(env)
   if (!k) return { ok: false, status: 0 }
   const ctl = new AbortController()

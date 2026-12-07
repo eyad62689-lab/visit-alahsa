@@ -385,14 +385,16 @@ export function webSources(content) {
     }
   }
   const seen = new Set(); const out = []
-  for (const x of cited.length ? cited : results) {
+  // results the reply does not cite are kept only as a fallback, and fewer of them
+  const fallback = !cited.length
+  for (const x of fallback ? results : cited) {
     const url = httpUrl(x.url)
     if (!url || seen.has(url)) continue
     seen.add(url)
     let host = ''
     try { host = new URL(url).hostname.replace(/^www\./, '') } catch { /* validated above */ }
-    out.push({ kind: 'web', title: clip(x.title, 120) || host, host, url })
-    if (out.length >= 4) break
+    out.push({ kind: 'web', title: clip(x.title, 120) || host, host, url, ...(fallback ? { uncited: true } : {}) })
+    if (out.length >= (fallback ? 2 : 4)) break
   }
   return out
 }
