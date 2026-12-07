@@ -1,0 +1,66 @@
+{
+  "batch": "concierge-ui",
+  "status": "candidates, not merged into glossary/termbase.json (generic interface terms, no proper nouns); merge with the apply step",
+  "candidates": [
+    {
+      "term": "trip board / لوحة الرحلة",
+      "de": "Reiseplan",
+      "gender": "m (der Reiseplan, des Reiseplans)",
+      "reason": "Name of the new panel (trip.title, trip.cardOpen, trip.card, advisor.stPlan). No idiomatic German word for a ‘board’; „Board“ is banned Denglisch. Must be kept apart from „Merkliste“ (saved places) and „Route“ (trails / driven line)."
+    },
+    {
+      "term": "the plan / الخطة (content of the board)",
+      "de": "Plan",
+      "gender": "m (der Plan)",
+      "reason": "Short form inside the panel (trip.empty, trip.clear, trip.shared, trip.useShared, trip.keepMine, trip.stored); fix it so later batches do not alternate with „Reiseroute“ or „Programm“."
+    },
+    {
+      "term": "share link / رابط المشاركة",
+      "de": "Freigabelink",
+      "gender": "m (der Freigabelink)",
+      "reason": "Already published (plan.shared.d) and reused in trip.share, trip.shared, but has no termbase entry (0 hits)."
+    },
+    {
+      "term": "time at a stop / المدة",
+      "de": "Aufenthalt",
+      "gender": "m (der Aufenthalt)",
+      "reason": "Label for planned minutes at a stop (trip.mins); distinguishes it from „Fahrt“ (driving) and from „Empfohlene Dauer“ (trails.duration, whole route)."
+    },
+    {
+      "term": "driving / القيادة; driving times",
+      "de": "Fahrt; Fahrzeiten",
+      "gender": "f (die Fahrt; die Fahrzeit)",
+      "reason": "trip.drive, trip.google; „mit dem Auto“ for the leg matches published trails.mode.driving."
+    },
+    {
+      "term": "venue / الجهة / المنشأة (generic, in notices)",
+      "de": "Betreiber",
+      "gender": "m (der Betreiber, des Betreibers)",
+      "reason": "Exists only as a note on det.hoursNotice.op; deserves its own generic entry stating that it also covers «المنشأة» / venue in running text, with the allowed inflected forms."
+    },
+    {
+      "term": "from outside the site (tag) / من خارج الموقع",
+      "de": "Externe Quelle",
+      "gender": "f (die externe Quelle)",
+      "reason": "Fixed tag text (advisor.ext); related wording in running text: „außerhalb der Website“, „nicht von dieser Website“, „externe Suche“."
+    },
+    {
+      "term": "min (unit in labels)",
+      "de": "Min.",
+      "gender": "–",
+      "reason": "Style rule candidate: minutes abbreviated „Min.“ with full stop in interface labels, „km“ without; not yet in _meta.style_rules (0 hits)."
+    },
+    {
+      "term": "live traffic / حركة السير الحية",
+      "de": "aktuelle Verkehrslage",
+      "gender": "f (die Verkehrslage)",
+      "reason": "trip.google; avoids „Live-Verkehr“."
+    },
+    {
+      "term": "light mode (of the advisor) / وضع مخفّف",
+      "de": "eingeschränkter Modus",
+      "gender": "m (der Modus)",
+      "reason": "advisor.reduced; not „Light-Modus“ (would be read as the bright colour scheme)."
+    }
+  ]
+}

@@ -31,6 +31,9 @@ import type { Para as TransportPara } from '../../data/transport';
 import { EMERGENCY_PAGES, EMERGENCY_ALT } from '../../data/emergency-i18n';
 import { VISA_GUIDE, type Rich } from '../../data/visa-guide';
 import { MARKETS, PAGE as MARKETS_PAGE } from '../../data/farmers-markets';
+import placeIds from '../../data/place-ids.json';
+
+const PLACE_IDS = placeIds as Record<string, string>;
 
 /** نصّ بلغات متعددة — المفاتيح الموجودة وحدها (لا قيمة فارغة ولا تراجع هنا؛ التراجع في الدالة). */
 type L = Partial<Record<Lang, string>>;
@@ -57,6 +60,14 @@ export type KbEntry = {
   unesco?: string;
   /** محطات المسار / مكوّنات أخرى بأسمائها بلغة كل نسخة */
   stops?: L[];
+  /** Trip board: site coordinates [lat, lng] (attractions only, as published on the map page) */
+  ll?: [number, number];
+  /** Trip board: key of the saved-places list (window.VAPlan stores slug_ar) */
+  fav?: string;
+  /** Trip board: Google place id (src/data/place-ids.json), a routing waypoint for entries without site coordinates */
+  pid?: string;
+  /** Stay: external booking link published on the stay page */
+  book?: string;
 };
 
 // اللغات الثماني كلها في قاعدة المعرفة (التركية منذ دفعة advisor-ui بخطها، والفرنسية منذ دفعة p5-advisor).
@@ -135,6 +146,8 @@ function attractionEntry(e: Att): KbEntry {
     thin: thin || undefined,
     openSite: e.data.openSite || undefined,
     unesco: e.data.unesco,
+    ll: e.data.location ? [e.data.location.lat, e.data.location.lng] : undefined,
+    fav: e.data.slug_ar,
   };
 }
 
@@ -160,6 +173,7 @@ function diningEntry(e: CollectionEntry<'dining'>): KbEntry {
     area: pick(d, 'area'),
     category: e.data.kind,
     img: thumbOf(e.data.img),
+    pid: PLACE_IDS[e.id],
   };
 }
 
@@ -177,6 +191,8 @@ function stayEntry(e: CollectionEntry<'stay'>): KbEntry {
     area: pick(d, 'area'),
     category: e.data.kind,
     img: thumbOf(e.data.img),
+    pid: PLACE_IDS[e.id],
+    book: e.data.book,
   };
 }
 
@@ -400,7 +416,7 @@ function marketEntries(): KbEntry[] {
       href[l] = MARKETS_ALT[l]; name[l] = m.name[l]; area[l] = m.area[l];
       summary[l] = `${MARKETS_PAGE[l].kinds[m.kind]} — ${m.blurb[l]}`;
     }
-    return { id: `market/${m.slug}`, kind: 'guide' as const, name, href, summary, area, category: 'farmers-market' };
+    return { id: `market/${m.slug}`, kind: 'guide' as const, name, href, summary, area, category: 'farmers-market', pid: PLACE_IDS[m.slug] };
   }).filter((e) => hasAny(e.href));
 }
 

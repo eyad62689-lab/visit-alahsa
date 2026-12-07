@@ -10,6 +10,7 @@
     "postbuild": "node scripts/image-rights.mjs && node tools/gen-csp-hashes.mjs && node --max-old-space-size=4096 tools/check-consistency.mjs && node tools/check-links.mjs && node tools/gen-advisor-kb.mjs",
     "test:blocks": "node tools/test-oasis-blocks.mjs",
     "test:advisor": "node tools/test-advisor.mjs",
+    "test:concierge": "node tools/test-concierge.mjs",
     "advisor:dev": "node tools/advisor-dev-server.mjs",
     "advisor:eval": "node tools/advisor-eval.mjs",
     "preview": "astro preview",

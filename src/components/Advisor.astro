@@ -21,6 +21,7 @@
 // الصور تُطلب بعد حدث load فقط (لا تزاحم LCP)، والمشهد ديكور (aria-hidden)، وprefers-reduced-motion: صورة ساكنة.
 import { ui, type Lang } from '../i18n/ui';
 import { useTranslations, isRtl } from '../i18n/utils';
+import { myTripHref } from '../lib/routes';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -32,9 +33,14 @@ const own = (key: string): string | undefined => (ui[lang] as Record<string, str
 const translated = Boolean(own('advisor.title'));
 const brand = t('site.brand');
 const s = (key: keyof typeof ui['ar']): string => (translated ? t(key) : '');
-const chips = ['advisor.chip1', 'advisor.chip2', 'advisor.chip3'].map(own).filter((x): x is string => Boolean(x));
+const chips = ['advisor.chip1', 'advisor.chip2', 'advisor.chip3', 'advisor.chip4'].map(own).filter((x): x is string => Boolean(x));
 const dir = isRtl(lang) ? 'rtl' : 'ltr';
 const endpoint = import.meta.env.PUBLIC_ADVISOR_ENDPOINT ?? '/api/advisor';
+// Concierge (trip board, off-site sources): shown once the language block carries its own strings (trip.title),
+// as with the rest of the advisor. The board itself is a separate script loaded on first use.
+const board = Boolean(own('trip.title'));
+const o = (key: keyof typeof ui['ar']): string => (own(key) ? t(key) : '');
+const home = lang === 'ar' ? '/' : `/${lang}/`;
 
 // ——— العش: viewBox 120×52، فوهته قطع ناقص مركزه (60,14) ونصفا قطريه 57×11، وقاعه حتى y=51 ———
 // مولّد حتمي (mulberry32) فالمخرَج ثابت بين البنائين؛ الإحداثيات بمنزلة عشرية واحدة.
@@ -74,7 +80,9 @@ const straws = Array.from({ length: 7 }, () => {
 ---
 <div class="adv-root" id="advisor" data-lang={lang} data-endpoint={endpoint} dir={dir} data-pagefind-ignore
   data-s-resting={s('advisor.resting')} data-s-rate={s('advisor.rate')} data-s-error={s('advisor.error')}
-  data-s-cards={s('advisor.cards')} data-s-thinking={s('advisor.thinking')}>
+  data-s-cards={s('advisor.cards')} data-s-thinking={s('advisor.thinking')}
+  data-home={home} data-mytrip={myTripHref(lang)} data-s-board={o('trip.title')} data-s-ext={o('advisor.ext')} data-s-ext-link={o('advisor.extLink')}
+  data-s-reduced={o('advisor.reduced')} data-s-st-search={o('advisor.stSearch')} data-s-st-place={o('advisor.stPlace')} data-s-st-route={o('advisor.stRoute')} data-s-st-plan={o('advisor.stPlan')}>
   <button type="button" class="adv-fab" aria-expanded="false" aria-controls="advisor-panel" aria-label={translated ? t('advisor.open') : brand} data-track="advisor_open">
     <span class="adv-perch" aria-hidden="true">
       <svg class="adv-nest adv-nest--back" viewBox="0 0 120 52" width="60" height="26" focusable="false">
@@ -106,6 +114,7 @@ const straws = Array.from({ length: 7 }, () => {
     {translated && <span class="adv-fab-tx">{t('advisor.open')}</span>}
   </button>
 
+  <aside id="advisor-board" class="adv-board" hidden></aside>
   <section id="advisor-panel" class="adv" role="dialog" aria-labelledby="advisor-title" hidden>
     <header class="adv-hd">
       <picture class="adv-hd-ic">
@@ -113,6 +122,9 @@ const straws = Array.from({ length: 7 }, () => {
       <img src="/img/brand/bulbul-head-64.png" width="28" height="28" alt="" loading="lazy" decoding="async" fetchpriority="low" />
     </picture>
       <h2 id="advisor-title" class="adv-title">{translated ? t('advisor.title') : brand}</h2>
+      <button type="button" class="adv-board-btn" aria-label={o('trip.title')} title={o('trip.title')} aria-expanded="false" aria-controls="advisor-board" hidden={!board}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11" /><path d="M9 12h11" /><path d="M9 18h11" /><circle cx="4.5" cy="6" r="1.2" /><circle cx="4.5" cy="12" r="1.2" /><circle cx="4.5" cy="18" r="1.2" /></svg>
+      </button>
       <button type="button" class="adv-reset" aria-label={translated ? t('advisor.reset') : brand} hidden={!translated}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
       </button>
@@ -144,7 +156,9 @@ const straws = Array.from({ length: 7 }, () => {
 <script>
   // يُحمَّل مرة لكل جلسة (حارس) ويُعاد ربط العناصر عند كل تنقّل (astro:page-load) لأن القالب يعيد تصييرها.
   import geo from '../data/bulbul-sprite.json';
-  type Msg = { role: 'user' | 'assistant'; content: string };
+  type Src = { kind: string; title: string; host?: string; url: string };
+  type Msg = { role: 'user' | 'assistant'; content: string; src?: Src[] };
+  type BoardApi = { show(v: boolean): void; openShared(code: string): Promise<void>; hasPlan(): boolean };
   type Card = { id: string; name: string; href: string; img: string | null; kind: string };
 
   const w = window as unknown as { __vaAdvisor?: boolean; VATrack?: (n: string, p?: Record<string, unknown>) => void };
@@ -152,8 +166,26 @@ const straws = Array.from({ length: 7 }, () => {
     w.__vaAdvisor = true;
 
     const KEY = (lang: string) => `va-advisor-${lang}`;
-    const load = (lang: string): Msg[] => { try { return JSON.parse(sessionStorage.getItem(KEY(lang)) || '[]'); } catch { return []; } };
-    const save = (lang: string, m: Msg[]) => { try { sessionStorage.setItem(KEY(lang), JSON.stringify(m.slice(-12))); } catch { /* تخزين معطَّل */ } };
+    // The conversation and the trip plan stay in the visitor's browser (localStorage), with no account
+    const load = (lang: string): Msg[] => { try { return JSON.parse(localStorage.getItem(KEY(lang)) || '[]'); } catch { return []; } };
+    const save = (lang: string, m: Msg[]) => { try { localStorage.setItem(KEY(lang), JSON.stringify(m.slice(-12))); } catch { /* تخزين معطَّل */ } };
+    // A random id per conversation, with nothing personal in it: the server keys its summary of the conversation
+    // (topic labels, language, content gaps) on it. A new conversation gets a new id.
+    const CID = 'va-advisor-cid';
+    const cid = (fresh = false): string => {
+      try {
+        let v = localStorage.getItem(CID);
+        if (!v || fresh) { const a = new Uint8Array(12); crypto.getRandomValues(a); v = Array.from(a, (b) => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem(CID, v); }
+        return v;
+      } catch { return ''; }
+    };
+    // The trip board's state (src/scripts/trip-board.ts owns the format): sent with every question so the advisor
+    // sees the board as it is, manual edits included
+    const TRIP = 'va-trip';
+    type Trip = { lang: string; plan: { days: { stops: unknown[] }[] }; edited: boolean };
+    const readTrip = (): Trip | null => { try { const v = JSON.parse(localStorage.getItem(TRIP) || 'null'); return v && v.plan && Array.isArray(v.plan.days) ? v : null; } catch { return null; } };
+    const writeTrip = (v: Trip) => { try { localStorage.setItem(TRIP, JSON.stringify(v)); } catch { /* تخزين معطَّل */ } document.dispatchEvent(new CustomEvent('va-trip-change')); };
+    let extLabel = '';
     const OPEN = 'va-advisor-open';
     const isOpen = () => { try { return sessionStorage.getItem(OPEN) === '1'; } catch { return false; } };
     const setOpen = (v: boolean) => { try { sessionStorage.setItem(OPEN, v ? '1' : '0'); } catch { /* */ } };
@@ -163,6 +195,9 @@ const straws = Array.from({ length: 7 }, () => {
     const visible = (s: string) => {
       let at = -1;
       for (const m of s.matchAll(/\[\[\s*links?\s*:/gi)) at = m.index ?? -1;
+      // the optional gap line sits just before the links line and is not for the visitor either
+      const gap = s.search(/\[\[\s*gap\s*:/i);
+      if (gap >= 0 && (at < 0 || gap < at)) at = gap;
       if (at < 0) { const j = s.lastIndexOf('[['); if (j >= 0 && s.length - j <= 12) at = j; }
       // النص يُعرض خاماً (textContent)، فرموز التنسيق التي يرتجلها النموذج تُجرَّد ولا تظهر للزائر حرفياً
       return (at >= 0 ? s.slice(0, at) : s).replace(/\*\*|__/g, '').replace(/^[ 	]*(?:#{1,6}|[-*•])[ 	]+/gm, '').trimEnd();
@@ -170,10 +205,18 @@ const straws = Array.from({ length: 7 }, () => {
 
     function paragraphs(el: HTMLElement, text: string) {
       el.replaceChildren();
-      for (const part of text.split(/\n{2,}/)) {
+      // [[ext]] opens a paragraph of off-site facts: it becomes a visible tag, never raw text
+      for (const part of text.replace(/\s*\[\[\s*ext\s*\]\]\s*/gi, '\n\n[[ext]]').split(/\n{2,}/)) {
+        const ext = part.startsWith('[[ext]]');
+        const body = part.replace('[[ext]]', '').replace(/\n/g, ' ').trim();
+        if (!body) continue;
         const p = document.createElement('p');
-        p.textContent = part.replace(/\n/g, ' ').trim();
-        if (p.textContent) el.appendChild(p);
+        if (ext) {
+          const tag = document.createElement('span'); tag.className = 'adv-ext-tag'; tag.textContent = extLabel || '↗';
+          p.className = 'adv-ext'; p.append(tag, ' ');
+        }
+        p.append(body);
+        el.appendChild(p);
       }
     }
 
@@ -394,6 +437,35 @@ const straws = Array.from({ length: 7 }, () => {
       const send = root.querySelector<HTMLButtonElement>('.adv-send')!;
       let history = load(lang);
       let busy = false;
+      extLabel = S('ext');
+      const boardBtn = root.querySelector<HTMLButtonElement>('.adv-board-btn');
+      const wide = window.matchMedia('(min-width: 900px)');
+      // The trip board is a separate chunk (script and styles), fetched the first time the panel opens
+      let boardP: Promise<BoardApi | null> | null = null;
+      const ensureBoard = (): Promise<BoardApi | null> => {
+        if (!S('board')) return Promise.resolve(null);
+        boardP ??= import('../scripts/trip-board').then((m) => m.mountBoard(host, { lang, endpoint, home: host.dataset.home || '/', myTrip: host.dataset.mytrip || '', dir: host.dir || 'ltr' })).catch(() => null);
+        return boardP;
+      };
+      const showBoard = (v: boolean) => ensureBoard().then((b) => b?.show(v));
+
+      function renderSources(items: Src[], after: HTMLElement) {
+        if (!items.length) return;
+        const box = document.createElement('div'); box.className = 'adv-src';
+        const tag = document.createElement('span'); tag.className = 'adv-ext-tag'; tag.textContent = extLabel || '↗'; box.appendChild(tag);
+        const ul = document.createElement('ul');
+        for (const it of items) {
+          if (!/^https?:\/\//i.test(it.url)) continue;
+          const li = document.createElement('li');
+          const a = document.createElement('a'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; a.textContent = `${it.title || it.host || it.url} ↗`;
+          if (S('extLink')) a.setAttribute('aria-label', `${it.title || it.host || ''} (${S('extLink')})`);
+          li.appendChild(a);
+          if (it.host && it.host !== it.title) { const sm = document.createElement('small'); sm.textContent = ` ${it.host}`; li.appendChild(sm); }
+          ul.appendChild(li);
+        }
+        if (!ul.children.length) return;
+        box.appendChild(ul); after.after(box);
+      }
 
       const bubble = (role: Msg['role'], text: string) => {
         const d = document.createElement('div');
@@ -406,7 +478,7 @@ const straws = Array.from({ length: 7 }, () => {
       const chipsEl = () => root.querySelector<HTMLElement>('.adv-chips');
 
       // إعادة رسم المحادثة المحفوظة (بلا بطاقات: الروابط تُطلب مجدداً بسؤال جديد)
-      for (const m of history) bubble(m.role, m.content);
+      for (const m of history) { const b = bubble(m.role, m.content); if (m.src?.length) renderSources(m.src, b); }
       if (history.length && chipsEl()) chipsEl()!.hidden = true;
 
       // Modal only where the open panel is a full-width sheet (<= 480px, see the .adv-root.is-open rule):
@@ -441,11 +513,14 @@ const straws = Array.from({ length: 7 }, () => {
         fab.classList.remove('is-away');
         root.classList.toggle('is-open', v);
         setOpen(v);
-        if (v) { scroll(); setTimeout(() => input.focus(), 50); } else if (refocus) fab.focus();
+        if (v) { scroll(); setTimeout(() => input.focus(), 50); void ensureBoard(); } else if (refocus) fab.focus();
       };
+      boardBtn?.addEventListener('click', () => { void showBoard(host.dataset.board !== 'open'); });
+      // the saved-places page asks for the board (its "open the trip board" card)
+      host.addEventListener('adv-open-board', () => { open(true, false); void showBoard(true); });
       // رابط داخل اللوحة (بطاقة أو رابط في الرد) ينقل الزائر إلى الصفحة: تُغلق اللوحة فوراً فتظهر الصفحة الجديدة
       // بلا واجهة فوقها، ولا يُعاد فتحها بعد التنقّل. النقر المعدَّل (تبويب جديد) يُبقيها مفتوحة.
-      panel.addEventListener('click', (e) => {
+      host.addEventListener('click', (e) => {
         const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
         open(false, false);
@@ -463,22 +538,30 @@ const straws = Array.from({ length: 7 }, () => {
       fab.addEventListener('focus', () => fab.classList.remove('is-away'));
       root.querySelector('.adv-x')!.addEventListener('click', () => open(false));
       root.querySelector('.adv-reset')!.addEventListener('click', () => {
-        history = []; save(lang, history);
-        log.querySelectorAll('.adv-msg:not(.adv-intro), .adv-cards').forEach((n) => n.remove());
+        history = []; save(lang, history); cid(true);
+        log.querySelectorAll('.adv-msg:not(.adv-intro), .adv-cards, .adv-src').forEach((n) => n.remove());
         if (chipsEl()) chipsEl()!.hidden = false;
         form.hidden = false; input.focus();
       });
       // Escape closes the panel and returns focus to the launcher in both modes; the Tab loop applies in the modal sheet only
-      panel.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { open(false); return; }
+      host.addEventListener('keydown', (e) => {
+        // Escape closes the open trip board first (narrow screens: it covers the chat), then the panel
+        if (e.key === 'Escape') { if (host.dataset.board === 'open' && !wide.matches) void showBoard(false); else open(false); return; }
         if (e.key !== 'Tab' || !sheetMq.matches) return;
-        const items = Array.from(panel.querySelectorAll<HTMLElement>('button:not([hidden]):not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((n) => n.offsetParent !== null);
+        const items = Array.from(host.querySelectorAll<HTMLElement>('button:not([hidden]):not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((n) => n.offsetParent !== null);
         if (!items.length) return;
         const first = items[0], last = items[items.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
       if (isOpen()) open(true);
+      // A share link carries a plan in its fragment: open the panel and hand it to the board
+      const sharedTrip = /^#trip=([A-Za-z0-9_-]{8,6000})$/.exec(location.hash);
+      if (sharedTrip && S('board')) {
+        window.history.replaceState(null, '', location.pathname + location.search);
+        open(true, false);
+        void ensureBoard().then((b) => b?.openShared(sharedTrip[1]));
+      }
 
       root.querySelectorAll<HTMLButtonElement>('.adv-chip').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent || ''; form.requestSubmit(); }));
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
@@ -516,6 +599,7 @@ const straws = Array.from({ length: 7 }, () => {
         busy = true; send.disabled = true; log.setAttribute('aria-busy', 'true');
         if (chipsEl()) chipsEl()!.hidden = true;
         log.querySelectorAll('.adv-cards').forEach((n) => n.remove());
+        const trip = readTrip();
         const userMsg: Msg = { role: 'user', content: q.trim().slice(0, 600) };
         bubble('user', userMsg.content);
         history = [...history, userMsg].slice(-11);
@@ -527,7 +611,7 @@ const straws = Array.from({ length: 7 }, () => {
         try {
           const res = await fetch(endpoint, {
             method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ lang, page: location.pathname, messages: history }),
+            body: JSON.stringify({ lang, page: location.pathname, messages: history.map((m) => ({ role: m.role, content: m.content })), plan: trip?.plan ?? null, edited: Boolean(trip?.edited), cid: cid() }),
           });
           if (!res.ok || !res.body) {
             let reason = ''; try { reason = (await res.json()).reason || ''; } catch { /* */ }
@@ -537,7 +621,7 @@ const straws = Array.from({ length: 7 }, () => {
             else finalNote(S('error'), false);
             return;
           }
-          const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''; let cards: Card[] = []; let topics: string[] = []; let failed = false; let stop = '';
+          const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''; let cards: Card[] = []; let topics: string[] = []; let failed = false; let stop = ''; let srcs: Src[] = []; let planned = false; let mode = '';
           for (;;) {
             const { value, done } = await reader.read();
             if (done) break;
@@ -548,9 +632,21 @@ const straws = Array.from({ length: 7 }, () => {
               const ev = /^event: (\w+)/m.exec(chunk)?.[1]; const data = /^data: (.*)$/m.exec(chunk)?.[1];
               if (!ev || !data) continue;
               let d: Record<string, unknown> = {}; try { d = JSON.parse(data); } catch { continue; }
-              if (ev === 'delta') { full += String(d.t ?? ''); bot.classList.remove('is-typing'); paragraphs(bot, visible(full)); scroll(); }
+              if (ev === 'delta') { full += String(d.t ?? ''); bot.classList.remove('is-typing'); bot.removeAttribute('data-status'); paragraphs(bot, visible(full)); scroll(); }
+              else if (ev === 'status') {
+                // a tool is running: say what Bulbul is doing while the reply has not started
+                const label = S(({ web_search: 'stSearch', find_place: 'stPlace', route: 'stRoute', update_plan: 'stPlan' } as Record<string, string>)[String(d.k)] || '');
+                if (label && !visible(full)) { bot.classList.add('is-typing'); bot.setAttribute('data-status', label); bot.setAttribute('aria-label', label); scroll(); }
+              }
+              else if (ev === 'plan' && d.plan && S('board')) {
+                // what was agreed in the chat reaches the board at once
+                planned = true;
+                writeTrip({ lang, plan: d.plan as Trip['plan'], edited: false });
+                if (wide.matches) void showBoard(true); else void ensureBoard();
+              }
+              else if (ev === 'sources') srcs = Array.isArray(d.items) ? (d.items as Src[]).slice(0, 6) : [];
               else if (ev === 'cards') cards = (d.cards as Card[]) || [];
-              else if (ev === 'done') { topics = Array.isArray(d.topics) ? (d.topics as string[]) : []; stop = String(d.stop ?? 'end'); }
+              else if (ev === 'done') { topics = Array.isArray(d.topics) ? (d.topics as string[]) : []; stop = String(d.stop ?? 'end'); mode = String(d.mode ?? ''); }
               else if (ev === 'error') failed = true;
             }
           }
@@ -565,10 +661,18 @@ const straws = Array.from({ length: 7 }, () => {
             finalNote(S('error'), false);
             return;
           }
-          history = [...history, { role: 'assistant', content: text.slice(0, 2000) }]; save(lang, history);
+          history = [...history, { role: 'assistant', content: text.slice(0, 2000), ...(srcs.length ? { src: srcs } : {}) }]; save(lang, history);
+          renderSources(srcs, bot);
           renderCards(cards);
+          // the advisor has now seen the visitor's manual edits of the board
+          if (!planned && trip?.edited) { const now = readTrip(); if (now) writeTrip({ ...now, edited: false }); }
+          // reduced mode (monthly budget nearly used): say so once per browsing session
+          if (mode === 'reduced' && S('reduced')) {
+            let told = false; try { told = sessionStorage.getItem('va-advisor-reduced') === '1'; sessionStorage.setItem('va-advisor-reduced', '1'); } catch { /* */ }
+            if (!told) finalNote(S('reduced'), false);
+          }
           // إحصاء مجهول: تسميات المواضيع وأنواع البطاقات فقط، لا نصّ سؤال ولا جواب
-          w.VATrack?.('advisor_answer', { lang, topics: topics.join(',') || 'none', kinds: [...new Set(cards.map((c) => c.kind))].join(',') || 'none', cards: cards.length });
+          w.VATrack?.('advisor_answer', { lang, topics: topics.join(',') || 'none', kinds: [...new Set(cards.map((c) => c.kind))].join(',') || 'none', cards: cards.length, planned: planned ? 1 : 0, external: srcs.length ? 1 : 0 });
         } catch {
           bot.remove(); finalNote(S('error'), false);
           history = history.slice(0, -1); save(lang, history);
@@ -601,6 +705,8 @@ const straws = Array.from({ length: 7 }, () => {
     document.addEventListener('astro:page-load', () => { lastY = Math.max(0, window.scrollY); });
 
     document.addEventListener('astro:page-load', () => { wire(); bulbul.paint(); bulbul.arm(); });
+    // any page can ask for the trip board (the saved-places page does)
+    document.addEventListener('va-trip-open', () => document.getElementById('advisor')?.dispatchEvent(new CustomEvent('adv-open-board')));
     document.addEventListener('astro:before-swap', () => bulbul.stop(true));
     if (document.readyState !== 'loading') wire(); else document.addEventListener('DOMContentLoaded', wire);
   }
@@ -673,11 +779,13 @@ const straws = Array.from({ length: 7 }, () => {
   .adv[hidden] { display: none; }
   .adv-hd { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--c-turq-deep); color: var(--c-sand); }
   .adv-title { flex: 1; margin: 0; font: 700 var(--t-base)/1.2 var(--font-heading); letter-spacing: 0; }
-  .adv-x, .adv-reset { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--c-sand); cursor: pointer; }
-  .adv-x:hover, .adv-reset:hover { background: rgba(255, 255, 255, .12); }
-  .adv-reset[hidden] { display: none; }
+  .adv-x, .adv-reset, .adv-board-btn { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--c-sand); cursor: pointer; }
+  .adv-x:hover, .adv-reset:hover, .adv-board-btn:hover { background: rgba(255, 255, 255, .12); }
+  .adv-reset[hidden], .adv-board-btn[hidden] { display: none; }
+  .adv-board-btn[aria-expanded='true'] { background: rgba(255, 255, 255, .18); }
+  .adv-board[hidden] { display: none; }
   .adv-root[hidden] { display: none; }
-  .adv-x:focus-visible, .adv-reset:focus-visible, .adv-send:focus-visible, .adv-chip:focus-visible, .adv-log :global(.adv-card:focus-visible) { outline: 2px solid var(--c-gold); outline-offset: 2px; }
+  .adv-x:focus-visible, .adv-reset:focus-visible, .adv-board-btn:focus-visible, .adv-send:focus-visible, .adv-chip:focus-visible, .adv-log :global(.adv-card:focus-visible) { outline: 2px solid var(--c-gold); outline-offset: 2px; }
 
   .adv-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--c-sand); overscroll-behavior: contain; }
   /* Bubbles and cards are created by the script and carry no scope attribute: their rules are :global under .adv-log. */
@@ -688,6 +796,16 @@ const straws = Array.from({ length: 7 }, () => {
   .adv-log :global(.adv-msg--you) { align-self: flex-end; background: var(--c-turq); color: var(--c-sand); border-start-end-radius: 4px; }
   .adv-log :global(.adv-msg--note) { color: var(--c-ink-soft); border-inline-start: 3px solid var(--c-gold); }
   .adv-log :global(.adv-msg.is-typing) { min-inline-size: 64px; min-block-size: 40px; position: relative; }
+  /* a tool is running: its label sits beside the dots */
+  .adv-log :global(.adv-msg.is-typing[data-status]) { padding-inline-start: 60px; color: var(--c-ink-soft); font-size: var(--t-xs); }
+  .adv-log :global(.adv-msg.is-typing[data-status]::before) { content: attr(data-status); }
+  /* off-site facts: a visible tag on the paragraph, and the list of sources under the reply */
+  .adv-log :global(.adv-ext-tag) { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--c-sand-2); border: 1px solid var(--c-gold); color: var(--c-ink); font: 600 var(--t-xs)/1.5 var(--font-body); white-space: nowrap; }
+  .adv-log :global(.adv-src) { align-self: stretch; padding: 8px 10px; background: #fff; border: 1px solid var(--c-line); border-inline-start: 3px solid var(--c-gold); border-radius: var(--radius-sm); font-size: var(--t-xs); line-height: 1.5; }
+  .adv-log :global(.adv-src ul) { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+  .adv-log :global(.adv-src a) { color: var(--c-turq-deep); overflow-wrap: anywhere; }
+  .adv-log :global(.adv-src a:focus-visible) { outline: 2px solid var(--c-gold); outline-offset: 2px; }
+  .adv-log :global(.adv-src small) { color: var(--c-ink-soft); }
   .adv-log :global(.adv-msg.is-typing::after) { content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 18px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--c-turq); box-shadow: 12px 0 0 var(--c-turq), 24px 0 0 var(--c-turq); transform: translateY(-50%); opacity: .5; }
   @media (prefers-reduced-motion: no-preference) {
     .adv-log :global(.adv-msg.is-typing::after) { animation: adv-dots 1.1s infinite ease-in-out; }

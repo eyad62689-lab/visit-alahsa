@@ -1,0 +1,51 @@
+const fs=require('fs');
+const s=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).strings;
+const ctx=[
+['advisor.chip4','VISIBLE in the chat panel of the bird helper "Bulbul": a suggestion button; pressing it sends its text as your message to the helper'],
+['advisor.stSearch','VISIBLE in the chat while you wait for an answer: a short status line (one of four, shown one at a time)'],
+['advisor.stPlace','(second possible status line)'],
+['advisor.stRoute','(third possible status line)'],
+['advisor.stPlan','(fourth possible status line)'],
+['advisor.ext','VISIBLE inside an answer: a small tag placed in front of a piece of information'],
+['advisor.extLink','NOT VISIBLE (screen reader only): read out after a link in an answer'],
+['advisor.reduced','VISIBLE sometimes: a small notice line at the top of the chat'],
+['advisor.notice','VISIBLE: small note under the message box'],
+['trip.title','VISIBLE: heading of a second panel that sits beside the chat'],
+['trip.empty','VISIBLE in that panel while it has no content'],
+['trip.stored','VISIBLE: small line under the heading once the panel has content'],
+['trip.day','VISIBLE: heading of each day block, e.g. with 1, 2'],
+['trip.stops','VISIBLE: summary line of a day, part 1 (the number follows)'],
+['trip.drive','VISIBLE: summary line of a day, part 2 (numbers are filled in)'],
+['trip.mins','VISIBLE: under the name of each entry of the day (a number is filled in)'],
+['trip.leg','VISIBLE: small line between two entries of the day (numbers are filled in)'],
+['trip.book','VISIBLE: under some entries, text of a link'],
+['trip.up','Button on each entry (arrow up icon), label'],
+['trip.down','Button on each entry (arrow down icon), label'],
+['trip.remove','Button on each entry (x icon), label'],
+['trip.updating','VISIBLE briefly after you press one of those buttons'],
+['trip.map','VISIBLE: button under the days'],
+['trip.mapHide','VISIBLE: the same button after it was pressed'],
+['trip.gmaps','VISIBLE: button'],
+['trip.google','VISIBLE: small note under the map'],
+['trip.verify','VISIBLE: small note under the days'],
+['trip.date','VISIBLE: label of a date field'],
+['trip.ics','VISIBLE: button next to the date field'],
+['trip.pdf','VISIBLE: button'],
+['trip.share','VISIBLE: button'],
+['trip.copied','VISIBLE briefly after pressing that button'],
+['trip.wa','VISIBLE: button'],
+['trip.save','VISIBLE: button'],
+['trip.saved','VISIBLE briefly after pressing that button (a number follows)'],
+['trip.clear','VISIBLE: button'],
+['trip.clearAsk','VISIBLE: confirmation question after pressing that button'],
+['trip.shared','VISIBLE: banner at the top of the panel when you opened the site through a link somebody sent you'],
+['trip.useShared','VISIBLE: first button in that banner'],
+['trip.keepMine','VISIBLE: second button in that banner'],
+['trip.card','VISIBLE on another page of the site, the page called „Merkliste“: a small card'],
+['trip.cardOpen','VISIBLE: button on that card'],
+];
+if(ctx.length!==42) throw new Error('ctx '+ctx.length);
+let out='A travel website about the region Al-Ahsa has a chat helper, a bird called Bulbul (already introduced to the visitor elsewhere on the site). Below are texts of the helper and of a panel beside it, in the order and place a visitor meets them. Text in braces like {n} is replaced by a number on screen.\n\n';
+ctx.forEach(([k,c],i)=>{ if(!(k in s)) throw new Error(k); out+=`${i+1}. [${c}]\n${s[k]}\n\n`; });
+fs.writeFileSync(process.argv[3],out);
+console.log(out.length);

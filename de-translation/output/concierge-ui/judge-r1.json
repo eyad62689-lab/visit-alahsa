@@ -1,0 +1,247 @@
+{
+  "batch": "concierge-ui",
+  "lang": "de",
+  "stage": "judge",
+  "round": 1,
+  "score": 91,
+  "breakdown": {
+    "accuracy_30": 27,
+    "nativeness_30": 26,
+    "termbase_orthography_style_20": 19,
+    "traveller_fit_10": 9,
+    "structure_10": 10
+  },
+  "blind_reader_rulings": [
+    {
+      "n": 1,
+      "ruling": "source",
+      "reason": "„bleiben in Ihrem Browser“ is exactly en “stay in your browser” / ar «تبقيان في متصفحك»; the tension with the Anthropic sentence is in the source, and „werden nur … gespeichert“ would put a „nur“ into a privacy statement that neither source carries (and would then clash with „wir speichern eine Zusammenfassung“)."
+    },
+    {
+      "n": 2,
+      "ruling": "rejected",
+      "reason": "Precedent advisor-ui judge-r2 no. 12: saying what Anthropic is adds a fact the source does not carry; the wording „über den Dienst von Anthropic“ is the published advisor.notice."
+    },
+    {
+      "n": 3,
+      "ruling": "applied",
+      "reason": "The bracket now stands directly after „Zusammenfassung“; reordering only. „verwendete Sprache“ not taken: the qualifier is in neither source."
+    },
+    {
+      "n": 4,
+      "ruling": "applied",
+      "reason": "„zuerst“ replaced by „vorrangig“, which states the order of priority meant by “first” / «أولاً» without the temporal reading."
+    },
+    {
+      "n": 5,
+      "ruling": "rejected",
+      "reason": "The four statements are all in en/ar; shortening the notice would drop one of them (same ruling as advisor-ui judge-r2 no. 11)."
+    },
+    {
+      "n": 6,
+      "ruling": "applied",
+      "reason": "Buttons made distinguishable („Diesen Plan übernehmen“ / „Meinen Plan behalten“); the wish for a warning that the own plan is replaced is a gap of the source and not added; „Meinen Plan behalten“ is only drawn when an own plan exists (trip-board.ts line 317)."
+    },
+    {
+      "n": 7,
+      "ruling": "applied",
+      "reason": "Reader’s wording taken: the button swaps the entry with its neighbour within the day, and it also sits on breaks, which are not „besucht“."
+    },
+    {
+      "n": 8,
+      "ruling": "rejected",
+      "reason": "The Arabic keeps «المحطات» (all stops, including external places) apart from «معالم الخطة» (the sights among them), and the code saves only stops that have a sight page; one name for both would erase that distinction."
+    },
+    {
+      "n": 9,
+      "ruling": "rejected",
+      "reason": "The code substitutes {n} without plural logic, so „{n} Sehenswürdigkeiten“ breaks for 1; the label-colon form is the only one valid for every value (same pattern as „Stationen: {n}“), and „Zur Merkliste hinzugefügt: {n}“ would drop the sights."
+    },
+    {
+      "n": 10,
+      "ruling": "rejected",
+      "reason": "„Sehenswürdigkeiten merken“ drops the binding tool name „Merkliste“ and „Zur Merkliste hinzufügen“ drops what is saved; „auf … Merkliste setzen“ is the termbase phrasing; the button text wraps (no nowrap on .trip-act)."
+    },
+    {
+      "n": 11,
+      "ruling": "rejected",
+      "reason": "In the rendered interface the tag is followed by the named source (the link „Google Maps“ on the board, the source list in the chat), which the reader could not see; no defect in the string."
+    },
+    {
+      "n": 12,
+      "ruling": "rejected",
+      "reason": "„im Internet“ is a fact neither en (“outside the site”) nor ar («خارج الموقع») carries; the fence outranks fluency."
+    },
+    {
+      "n": 13,
+      "ruling": "applied",
+      "reason": "Applied in part: „ohne Entfernungsangaben“. The rest rejected: the reader’s sentence drops the mode statement and adds „im Internet“; why and for how long is not in the source."
+    },
+    {
+      "n": 14,
+      "ruling": "rejected",
+      "reason": "Both sources have the singular (“the distance” / «المسافة») and the status line belongs to one route call; no defect."
+    },
+    {
+      "n": 15,
+      "ruling": "rejected",
+      "reason": "„nur auf diesem Gerät“ is a fact the source does not carry (en/ar say only “in your browser”)."
+    },
+    {
+      "n": 16,
+      "ruling": "rejected",
+      "reason": "„Freigabelink“ is the published term (plan.shared.d) and must keep one name across the site; how a plan that stays in the browser travels in a link is not explained in the source; „hat Ihnen jemand … geschickt“ adds an agent."
+    },
+    {
+      "n": 17,
+      "ruling": "applied",
+      "reason": "Part (a) applied: „erfragen Sie bitte vor Ihrem Besuch beim jeweiligen Betreiber“ (pattern of the published det.hoursNotice). Part (b) is a matter of the interface, and „Preise“ is in the source."
+    },
+    {
+      "n": 18,
+      "ruling": "rejected",
+      "reason": "Which calendar and that a file is downloaded are not in the source (“Add to calendar” / «أضف إلى التقويم»); adding „Datei“ would add a fact."
+    },
+    {
+      "n": 19,
+      "ruling": "applied",
+      "reason": "„Erster Reisetag“ taken; checked against the three uses in the script."
+    },
+    {
+      "n": 20,
+      "ruling": "applied",
+      "reason": "„Bitte“ added; Sie kept because the site allows no du anywhere, and the neutral infinitive would no longer be a message to Bulbul."
+    },
+    {
+      "n": 21,
+      "ruling": "applied",
+      "reason": "„Buchen auf der Seite des Betreibers“ taken; what is booked is not in the source."
+    },
+    {
+      "n": 22,
+      "ruling": "applied",
+      "reason": "Full predicate „… und berücksichtigen die aktuelle Verkehrslage nicht“ (reader’s proposal with the negation at the end)."
+    },
+    {
+      "n": 23,
+      "ruling": "rejected",
+      "reason": "„Auf WhatsApp teilen“ is the published plan.share verbatim; the same action keeps one label on the site."
+    },
+    {
+      "n": 24,
+      "ruling": "applied",
+      "reason": "Applied as „Möchten Sie fortfahren?“; „Wirklich löschen?“ not taken because the source asks whether to continue; whether the deletion is final and what happens to the chat are not in the source."
+    },
+    {
+      "n": 25,
+      "ruling": "rejected",
+      "reason": "„Route“ is the driven line on the map («المسار», termbase), „Plan“ the content of the board («الخطة»); the Arabic makes this distinction."
+    },
+    {
+      "n": 26,
+      "ruling": "applied",
+      "reason": "Reader’s sentence taken; facts unchanged."
+    }
+  ],
+  "edits": [
+    {
+      "key": "advisor.notice",
+      "before": "Antworten stammen zuerst aus den Inhalten dieser Website; was von außerhalb kommt, ist mit seiner Quelle gekennzeichnet. Fragen werden über den Dienst von Anthropic verarbeitet. Ihre Unterhaltung und Ihr Plan bleiben in Ihrem Browser; wir speichern eine Zusammenfassung ohne personenbezogene Daten (Themen und Sprache), um die Website zu verbessern.",
+      "after": "Antworten stammen vorrangig aus den Inhalten dieser Website; was von außerhalb kommt, ist mit seiner Quelle gekennzeichnet. Fragen werden über den Dienst von Anthropic verarbeitet. Ihre Unterhaltung und Ihr Plan bleiben in Ihrem Browser; wir speichern eine Zusammenfassung (Themen und Sprache) ohne personenbezogene Daten, um die Website zu verbessern.",
+      "why": "Blind obs. 4: „zuerst“ read as a time adverb; „vorrangig“ states the priority that en “first” / ar «أولاً» mean. Blind obs. 3: the bracket moved next to „Zusammenfassung“ so that „Themen und Sprache“ no longer read as examples of personal data; pure reordering, no word added."
+    },
+    {
+      "key": "advisor.reduced",
+      "before": "Bulbul arbeitet derzeit im eingeschränkten Modus: Antworten stammen nur aus den Inhalten dieser Website, ohne externe Suche und ohne Entfernungen.",
+      "after": "Bulbul arbeitet derzeit im eingeschränkten Modus: Antworten stammen nur aus den Inhalten dieser Website, ohne externe Suche und ohne Entfernungsangaben.",
+      "why": "Blind obs. 13: „ohne Entfernungen“ hung in the air; „Entfernungsangaben“ says what is missing and adds no fact. The mode statement («وضع مخفّف») is kept."
+    },
+    {
+      "key": "advisor.chip4",
+      "before": "Planen Sie mir eine zweitägige Reise",
+      "after": "Bitte planen Sie mir eine zweitägige Reise",
+      "why": "Blind obs. 20: the bare Sie imperative sounded curt as the visitor’s own message; „Bitte“ is a politeness particle, not a fact. Sie stays (binding)."
+    },
+    {
+      "key": "trip.up",
+      "before": "Früher besuchen",
+      "after": "Nach vorn verschieben",
+      "why": "Blind obs. 7 plus code check: the button swaps the entry with its neighbour inside the day and is also drawn on breaks, where „besuchen“ does not fit (aria-label „…: <name>“). «قدّم المحطة» = bring forward."
+    },
+    {
+      "key": "trip.down",
+      "before": "Später besuchen",
+      "after": "Nach hinten verschieben",
+      "why": "Pair of trip.up; «أخّر المحطة»."
+    },
+    {
+      "key": "trip.google",
+      "before": "Entfernungen und Fahrzeiten stammen von Google Maps, ohne aktuelle Verkehrslage.",
+      "after": "Entfernungen und Fahrzeiten stammen von Google Maps und berücksichtigen die aktuelle Verkehrslage nicht.",
+      "why": "Blind obs. 22: the clipped tail „, ohne aktuelle Verkehrslage“ read as tacked on; full predicate, same content."
+    },
+    {
+      "key": "trip.verify",
+      "before": "Öffnungszeiten und Preise, die nicht von dieser Website stammen, klären Sie bitte vor Ihrem Besuch mit dem jeweiligen Betreiber.",
+      "after": "Öffnungszeiten und Preise, die nicht von dieser Website stammen, erfragen Sie bitte vor Ihrem Besuch beim jeweiligen Betreiber.",
+      "why": "Blind obs. 17(a): „klären Sie … mit dem … Betreiber“ sounded official; now the pattern of the published det.hoursNotice („… vor Ihrem Besuch beim Betreiber“). „direkt“ from the reader’s proposal not taken (not in the source)."
+    },
+    {
+      "key": "trip.date",
+      "before": "Datum des ersten Tages",
+      "after": "Erster Reisetag",
+      "why": "Blind obs. 19: „Datum des ersten Tages“ was wooden. Works in all three uses in trip-board.ts: label of the date field, print line „Erster Reisetag: <date>“, tooltip of the disabled calendar button."
+    },
+    {
+      "key": "trip.clearAsk",
+      "before": "Der Plan wird aus diesem Browser gelöscht. Fortfahren?",
+      "after": "Der Plan wird aus diesem Browser gelöscht. Möchten Sie fortfahren?",
+      "why": "Blind obs. 24: bare „Fortfahren?“ is software German; full Sie question as in the published plan.clearConfirm („Möchten Sie …?“), still “Continue?” / «هل تتابع؟», and it fits the OK/Abbrechen buttons of window.confirm."
+    },
+    {
+      "key": "trip.useShared",
+      "before": "Als meinen Plan übernehmen",
+      "after": "Diesen Plan übernehmen",
+      "why": "Blind obs. 6: both banner buttons turned on „meinen Plan“ and were easy to confuse; now „Diesen Plan …“ against „Meinen Plan …“. „übernehmen“ carries “make it mine” («اجعلها خطتي»). Shorter (22 instead of 26 characters)."
+    },
+    {
+      "key": "trip.book",
+      "before": "Zur Buchung: Seite des Betreibers",
+      "after": "Buchen auf der Seite des Betreibers",
+      "why": "Blind obs. 21: link text reads as an action instead of the clipped „Zur Buchung: …“; same party name „Betreiber“ as trip.verify."
+    },
+    {
+      "key": "trip.card",
+      "before": "Sie haben einen Reiseplan, den Bulbul zusammengestellt hat.",
+      "after": "Bulbul hat einen Reiseplan für Sie zusammengestellt.",
+      "why": "Blind obs. 26: the trailing relative clause read as an afterthought; same facts (there is a trip plan, Bulbul arranged it, it is the visitor’s), Arabic «رتّبها بلبل» still followed."
+    }
+  ],
+  "decision": "APPROVE",
+  "return_to_stage": null,
+  "source_issues": [
+    "advisor.notice: “stay in your browser” / «تبقيان في متصفحك» stands next to “Questions are processed by Anthropic’s service”; a first-time reader takes the two as contradictory (blind obs. 1). Same in en and ar; German follows the source.",
+    "advisor.notice: “language” / «اللغة» in the bracket does not say whether the language written in or speech is meant (blind obs. 3, second half).",
+    "advisor.notice / advisor.ext: the notice promises that outside content is labelled “with its source”; the tag itself only says “From outside the site” and relies on the link that follows it.",
+    "advisor.reduced: no reason and no duration for the light mode, and nothing on whether a plan with driving times can still be made (blind obs. 13).",
+    "trip.useShared: neither en nor ar says that the visitor’s own plan is replaced (it is: trip-board.ts line 316) and there is no undo (blind obs. 6).",
+    "trip.ics: no hint that a calendar file is downloaded or that the date field must be filled first; the disabled button only shows the field name as tooltip (blind obs. 18).",
+    "trip.stored / trip.shared: the source does not explain that the plan travels inside the share link itself (blind obs. 16).",
+    "trip.card: en “arranged with Bulbul” vs ar «رتّبها بلبل»; German follows ar.",
+    "trip.verify: en “opening hours” vs ar «أوقات»; en “venue” vs ar «الجهة» (trip.book: «المنشأة»). German: „Öffnungszeiten“, one name „Betreiber“.",
+    "trip.save / trip.saved: ar «معالم الخطة»; en drops “the plan’s” in trip.saved. German leaves „des Plans“ to the position of the button on the plan (stage 2+3 decision, kept; 55 characters otherwise).",
+    "trip.up / trip.down: the same label is used for breaks (kind break), which are not stops to visit; German now neutral.",
+    "Code, not text (trip-board.ts line 60): km is printed with toFixed(1), i.e. a decimal point („12.5 km“); German needs a comma. Cannot be fixed in the string.",
+    "Code (trip-board.ts line 393 and src/pages/data/concierge-i18n/[lang].json.ts): the link after trip.stored takes its label from nav.myTrip, published „Merkliste“; nothing to translate."
+  ],
+  "notes": [
+    "Threshold 90 (de-translation/config.json); 91 >= 90, so APPROVE. The batch is one unit of 42 strings; the score reflects its weakest strings (advisor.notice, trip.save/trip.saved).",
+    "Rulings: 12 applied, 13 rejected, 1 source. 12 keys edited, 30 unchanged from de-05.",
+    "Accuracy 27: trip.save/trip.saved leave «الخطة» to context; advisor.ext names the tag „Externe Quelle“ instead of the literal “From outside the site”; „vorrangig“ renders “first” as priority.",
+    "Nativeness 26: advisor.notice remains a dense four-statement note; trip.saved keeps the log-like trailing number (forced by plain substitution); „Freigabelink“ is technical but published.",
+    "Termbase/orthography 19: Merkliste, Station(en), Route, Betreiber, externer Link, Bulbul, Freigabelink comply; „Reiseplan“, „Plan“, „Aufenthalt“, „Min.“ are new and still need termbase entries (candidates listed in de-05.json).",
+    "Edited strings re-verified by script after writing: 42 keys in source order, placeholders identical to en per string, ellipsis U+2026 with preceding space exactly in the five strings whose source has one, no du/dein/dir, no three dots, no markdown. Pair checks by hand: „Betreiber“ in trip.verify and trip.book; „Diesen Plan“ against „Meinen Plan“; „Reise“ family (Reiseplan, Reisetag, zweitägige Reise); trip.date read in its three uses; trip.up/trip.down read with „: <name>“ appended, also for a break.",
+    "Not done here by instruction: no write to memory/tm.json or memory/scores.csv, no change under src/, no build. The caller carries the 42 strings into the de block of src/i18n/ui.ts and records the score.",
+    "A proofreader pass is only needed on the 12 edited strings."
+  ]
+}

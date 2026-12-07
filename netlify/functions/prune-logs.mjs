@@ -10,6 +10,8 @@
 //               ip/YYYY-MM-DD/…         يوم أقدم من الحدّ
 //               sessions/<id>           آخر نسخ فيه (last) أقدم من الحدّ
 //   advisor     ip/YYYY-MM-DD/…         يوم أقدم من الحدّ
+//               op/YYYY-MM-DD/…         (عدّاد عمليات لوحة الرحلة) يوم أقدم من الحدّ
+//               conv/YYYY-MM-DD/…       (ملخصات المحادثات بلا نصّها) يوم أقدم من الحدّ
 //
 // الدالة المجدولة محدودة الزمن: تتوقف عن بدء حذف جديد بعد TIME_BUDGET_MS، وما بقي يُستكمل في اليوم التالي.
 
@@ -84,6 +86,8 @@ export async function pruneAll({ crawl, copy, advisor }, { now = new Date(), bud
   res.copyIp = await pruneDated(copy, 'ip/', DAY_RE, c.day, deadline)
   res.copySessions = await pruneSessions(copy, c.iso, deadline)
   res.advisorIp = await pruneDated(advisor, 'ip/', DAY_RE, c.day, deadline)
+  res.advisorOp = await pruneDated(advisor, 'op/', DAY_RE, c.day, deadline)
+  res.advisorConv = await pruneDated(advisor, 'conv/', DAY_RE, c.day, deadline)
   res.timedOut = Date.now() >= deadline
   return res
 }
