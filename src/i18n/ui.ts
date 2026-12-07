@@ -2523,5 +2523,21 @@ export const ui = {
     // @fr-apply:begin p5-play-ui
     'foot.l.play': "Jeux de découverte",
     // @fr-apply:end p5-play-ui
+    // @fr-apply:begin p5-advisor-ui
+    'advisor.open': "Demandez à Bulbul",
+    'advisor.title': "Bulbul, le conseiller de Visit Al-Ahsa",
+    'advisor.intro': "Bonjour et bienvenue ! 🐦🌴\nJe suis Bulbul, et je connais Al-Ahsa palmier par palmier !\nVous êtes là pour flâner, ou vous cherchez des lieux que seuls les gens de chez nous connaissent ? Dites-moi ce que vous aimez, et je vous organise une sortie à votre goût.",
+    'advisor.placeholder': "Écrivez votre question…",
+    'advisor.notice': "Bulbul répond uniquement à partir du contenu du site. Les questions sont traitées via le service d’Anthropic et ne sont pas conservées.",
+    'advisor.resting': "Bulbul se repose pour le moment. Parcourez les lieux ou la page « Préparer votre voyage ».",
+    'advisor.rate': "Vous avez atteint la limite quotidienne de questions. À demain ; les pages des lieux restent à votre disposition.",
+    'advisor.error': "Impossible de joindre Bulbul. Réessayez dans quelques instants.",
+    'advisor.cards': "Pages associées",
+    'advisor.chip1': "Que visiter en une journée ?",
+    'advisor.chip2': "Horaires et tarifs du Jabal Al-Qarah ?",
+    'advisor.chip3': "Où goûter la cuisine d’Al-Ahsa ?",
+    'advisor.thinking': "Bulbul écrit…",
+    'advisor.reset': "Nouvelle conversation",
+    // @fr-apply:end p5-advisor-ui
   } as Record<string, string>,
 } as const;

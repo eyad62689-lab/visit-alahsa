@@ -27,8 +27,9 @@ console.log(existsSync(KB_PATH) ? `· البطاقة الفعلية: ${kb.entrie
 console.log('\n[1] validateRequest');
 const good = { lang: 'ar', page: '/معالم/جبل-القارة/', messages: [{ role: 'user', content: 'متى يفتح؟' }] };
 ok(validateRequest(good).ok, 'طلب سليم يُقبل');
-ok(!validateRequest({ ...good, lang: 'fr' }).ok, 'لغة خارج السبع تُرفض');
-ok(LANGS.length === 7 && validateRequest({ ...good, lang: 'tr', page: '/tr/attractions/jabal-al-qarah/' }).lang === 'tr', 'التركية لغة سابعة مقبولة');
+ok(!validateRequest({ ...good, lang: 'it' }).ok, 'لغة خارج الثماني تُرفض');
+ok(LANGS.length === 8 && validateRequest({ ...good, lang: 'tr', page: '/tr/attractions/jabal-al-qarah/' }).lang === 'tr', 'التركية لغة سابعة مقبولة');
+ok(validateRequest({ ...good, lang: 'fr', page: '/fr/attractions/jabal-al-qarah/' }).lang === 'fr', 'الفرنسية لغة ثامنة مقبولة');
 ok(!validateRequest({ ...good, messages: [] }).ok, 'بلا رسائل يُرفض');
 ok(!validateRequest({ ...good, messages: [{ role: 'assistant', content: 'x' }] }).ok, 'أول دور ليس الزائر يُرفض');
 ok(!validateRequest({ ...good, messages: [{ role: 'user', content: 'a' }, { role: 'user', content: 'b' }] }).ok, 'دوران متتاليان للزائر يُرفضان');
@@ -60,6 +61,11 @@ ok(sysTr[0].text.includes('Reply in Turkish') && sysTr[1].text.includes('languag
 const trCard = renderKb(kb, 'tr');
 ok(trCard.includes('/tr/attractions/') && !/\/en\/(attractions|events|plan-your-trip|souqs-parks-farms)\/(?=[\s)\]]|$)/m.test(trCard), 'بطاقة التركية تحيل إلى فهارسها لا إلى الإنجليزية');
 ok(pageContext(kb, 'tr', '/tr/attractions/jabal-al-qarah/').includes('[jabal-al-qarah]'), 'سياق الصفحة التركية يطابق معلمها');
+const sysFr = buildSystem('fr', 'KB');
+ok(sysFr[0].text.includes('Reply in French') && sysFr[1].text.includes('language: French'), 'الفرنسية تُسمّى في القواعد وفي رأس البطاقة');
+const frCard = renderKb(kb, 'fr');
+ok(frCard.includes('/fr/attractions/') && !/\/en\/(attractions|events|plan-your-trip|souqs-parks-farms|food|fruits|stay|restaurants-cafes)\/(?=[\s)\]]|$)/m.test(frCard), 'بطاقة الفرنسية تحيل إلى فهارسها لا إلى الإنجليزية');
+ok(pageContext(kb, 'fr', '/fr/attractions/jabal-al-qarah/').includes('[jabal-al-qarah]'), 'سياق الصفحة الفرنسية يطابق معلمها');
 ok(pageContext(kb, 'ar', '/معالم/جبل-القارة/?x=1#y').includes('[jabal-al-qarah]'), 'سياق الصفحة يطابق الرابط بلا استعلام أو علامة');
 ok(pageContext(kb, 'ar', '/لا-شيء/') === '', 'صفحة بلا مدخل → بلا سياق');
 
@@ -171,24 +177,24 @@ ok(classifyTopics('سوّ لي برنامج يومين').includes('plan'), 'بر
 ok(classifyTopics('Where can I buy dates?').includes('shopping'), 'buy/dates بالإنجليزية → shopping');
 ok(!classifyTopics('Is it sunday today?').includes('plan'), 'اللاتينية بالكلمة الكاملة: today لا تطابق days');
 ok(classifyTopics('مرحبا').length === 0, 'تحية بلا موضوع → []');
-// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع السبع
+// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع الثماني
 const TOPIC_CASES = {
-  plan: ['عندي يومين في الأحساء وش تقترح؟', 'Can you suggest a 2 day itinerary?', 'Was soll ich an einem Wochenende machen?', 'İki günlük gezi planı önerir misin?', 'Составьте маршрут на два дня', '两天怎么安排行程？', 'دو دن کا پروگرام بتائیں'],
-  hours: ['متى يقفل سوق القيصرية؟', 'What time does the museum close?', 'Wann sind die Öffnungszeiten?', 'Müze kaçta açılıyor?', 'Во сколько открывается музей?', '门票多少钱？', 'میوزیم کب کھلتا ہے؟'],
-  food: ['أبي مكان لذيذ للعشاء', 'Where can I try local cuisine?', 'Wo kann man gut frühstücken?', 'Nerede yemek yiyebilirim?', 'Где можно вкусно поесть?', '有什么好吃的餐厅？', 'اچھا کھانا کہاں ملے گا؟'],
-  shopping: ['وين أحصل دبس ولومي؟', 'Best souq for gifts?', 'Wo kann ich Datteln kaufen?', 'Hurma nereden alabilirim?', 'Где купить финики?', '哪里买椰枣？', 'کھجور کہاں سے خریدوں؟'],
-  events: ['وش الفعاليات هالأسبوع؟', 'Any festivals this month?', 'Gibt es Veranstaltungen im Dezember?', 'Bu hafta etkinlik var mı?', 'Какие мероприятия в декабре?', '最近有什么活动？', 'کوئی میلہ ہے؟'],
-  stay: ['أبي شاليه للعائلة', 'Where should we stay?', 'Welche Unterkunft empfehlen Sie?', 'Otel tavsiye eder misin?', 'Посоветуйте гостиницу', '推荐住宿', 'ہوٹل بتائیں'],
-  transport: ['كم يبعد جبل القارة من الرياض؟', 'How far is the airport?', 'Wie komme ich vom Flughafen hin?', 'Havalimanından nasıl giderim?', 'Как добраться из аэропорта?', '从机场怎么去？', 'ہوائی اڈہ سے کیسے پہنچوں؟'],
-  family: ['أماكن تناسب الأطفال', 'Is it good for families?', 'Ist das für Kinder geeignet?', 'Çocuklar için uygun mu?', 'Можно ли с детьми?', '适合带孩子吗？', 'بچوں کے لیے مناسب ہے؟'],
-  sights: ['وش أشهر المعالم التراثية؟', 'Is the cave worth visiting?', 'Welche Sehenswürdigkeiten gibt es?', 'Görülecek tarihi yerler neler?', 'Какие достопримечательности посмотреть?', '有哪些景点？', 'تاریخی جگہیں کون سی ہیں؟'],
-  nature: ['أبغى أشوف الواحة والنخيل', 'Are there parks or lakes?', 'Gibt es eine Oase in der Nähe?', 'Vahada yürüyüş yapılır mı?', 'Есть ли пустыня рядом?', '绿洲在哪里？', 'نخلستان دیکھنا ہے'],
-  weather: ['كيف الجو في ديسمبر؟', 'Is it hot in summer?', 'Wie ist das Wetter im Winter?', 'Kışın hava durumu nasıl?', 'Какая погода зимой?', '冬天天气怎么样？', 'سردی میں موسم کیسا ہوتا ہے؟'],
-  contact: ['كيف أتواصل معكم؟', 'What is your WhatsApp number?', 'Wie kann ich Kontakt aufnehmen?', 'Size telefonla ulaşabilir miyim?', 'Как с вами связаться?', '怎么联系你们？', 'آپ سے رابطہ کیسے کروں؟'],
-  visa: ['أحتاج تأشيرة سياحية؟', 'Do I need a visa?', 'Brauche ich ein Visum?', 'Vize gerekiyor mu?', 'Нужна ли виза?', '需要签证吗？', 'کیا ویزا چاہیے؟'],
+  plan: ['عندي يومين في الأحساء وش تقترح؟', 'Can you suggest a 2 day itinerary?', 'Was soll ich an einem Wochenende machen?', 'İki günlük gezi planı önerir misin?', 'Составьте маршрут на два дня', '两天怎么安排行程？', 'دو دن کا پروگرام بتائیں', "Pouvez-vous proposer un programme de deux jours ?"],
+  hours: ['متى يقفل سوق القيصرية؟', 'What time does the museum close?', 'Wann sind die Öffnungszeiten?', 'Müze kaçta açılıyor?', 'Во сколько открывается музей?', '门票多少钱？', 'میوزیم کب کھلتا ہے؟', "Quels sont les horaires du musée ?"],
+  food: ['أبي مكان لذيذ للعشاء', 'Where can I try local cuisine?', 'Wo kann man gut frühstücken?', 'Nerede yemek yiyebilirim?', 'Где можно вкусно поесть?', '有什么好吃的餐厅？', 'اچھا کھانا کہاں ملے گا؟', "Où trouver un bon restaurant ?"],
+  shopping: ['وين أحصل دبس ولومي؟', 'Best souq for gifts?', 'Wo kann ich Datteln kaufen?', 'Hurma nereden alabilirim?', 'Где купить финики?', '哪里买椰枣？', 'کھجور کہاں سے خریدوں؟', "Où acheter des dattes ?"],
+  events: ['وش الفعاليات هالأسبوع؟', 'Any festivals this month?', 'Gibt es Veranstaltungen im Dezember?', 'Bu hafta etkinlik var mı?', 'Какие мероприятия в декабре?', '最近有什么活动？', 'کوئی میلہ ہے؟', "Quels événements ce mois-ci ?"],
+  stay: ['أبي شاليه للعائلة', 'Where should we stay?', 'Welche Unterkunft empfehlen Sie?', 'Otel tavsiye eder misin?', 'Посоветуйте гостиницу', '推荐住宿', 'ہوٹل بتائیں', "Pouvez-vous conseiller un hôtel ?"],
+  transport: ['كم يبعد جبل القارة من الرياض؟', 'How far is the airport?', 'Wie komme ich vom Flughafen hin?', 'Havalimanından nasıl giderim?', 'Как добраться из аэропорта?', '从机场怎么去？', 'ہوائی اڈہ سے کیسے پہنچوں؟', "Comment venir depuis l’aéroport ?"],
+  family: ['أماكن تناسب الأطفال', 'Is it good for families?', 'Ist das für Kinder geeignet?', 'Çocuklar için uygun mu?', 'Можно ли с детьми?', '适合带孩子吗？', 'بچوں کے لیے مناسب ہے؟', "Est-ce adapté aux enfants ?"],
+  sights: ['وش أشهر المعالم التراثية؟', 'Is the cave worth visiting?', 'Welche Sehenswürdigkeiten gibt es?', 'Görülecek tarihi yerler neler?', 'Какие достопримечательности посмотреть?', '有哪些景点？', 'تاریخی جگہیں کون سی ہیں؟', "Quels musées visiter ?"],
+  nature: ['أبغى أشوف الواحة والنخيل', 'Are there parks or lakes?', 'Gibt es eine Oase in der Nähe?', 'Vahada yürüyüş yapılır mı?', 'Есть ли пустыня рядом?', '绿洲在哪里？', 'نخلستان دیکھنا ہے', "Y a-t-il des parcs ou un lac ?"],
+  weather: ['كيف الجو في ديسمبر؟', 'Is it hot in summer?', 'Wie ist das Wetter im Winter?', 'Kışın hava durumu nasıl?', 'Какая погода зимой?', '冬天天气怎么样？', 'سردی میں موسم کیسا ہوتا ہے؟', "Fait-il froid en hiver ?"],
+  contact: ['كيف أتواصل معكم؟', 'What is your WhatsApp number?', 'Wie kann ich Kontakt aufnehmen?', 'Size telefonla ulaşabilir miyim?', 'Как с вами связаться?', '怎么联系你们？', 'آپ سے رابطہ کیسے کروں؟', "Comment vous contacter ?"],
+  visa: ['أحتاج تأشيرة سياحية؟', 'Do I need a visa?', 'Brauche ich ein Visum?', 'Vize gerekiyor mu?', 'Нужна ли виза?', '需要签证吗？', 'کیا ویزا چاہیے؟', "Ai-je besoin d’un visa ?"],
 };
 const missed = Object.entries(TOPIC_CASES).flatMap(([topic, qs]) => qs.filter((q) => !classifyTopics(q).includes(topic)).map((q) => `${topic}: ${q}`));
-ok(missed.length === 0, `كل موضوع يُلتقط بكل لغة (${Object.keys(TOPIC_CASES).length} موضوعاً × 7 لغات)`, missed.join(' | '));
+ok(missed.length === 0, `كل موضوع يُلتقط بكل لغة (${Object.keys(TOPIC_CASES).length} موضوعاً × 8 لغات)`, missed.join(' | '));
 // كلمات شائعة تحتوي مقطعاً مفتاحياً يجب ألا تُوسم به
 const FALSE_FRIENDS = [
   ['عشان أعرف الطريق', 'food'], ['أبي أكل محلي', 'shopping'], ['أبغى أزور جواثا', 'weather'], ['محل الحرف اليدوية', 'weather'],
@@ -198,6 +204,7 @@ const FALSE_FRIENDS = [
   ['Я хотел бы узнать', 'stay'], ['Вы будете работать в среду?', 'family'], ['Вы будете работать в среду?', 'food'],
   ['Это почти рядом', 'contact'], ['Плата взимается?', 'weather'], ['Посадка на рейс', 'nature'],
   ['热门景点', 'weather'],
+  ['Le musée ferme à 18 h ?', 'nature'], ['Il a été fermé hier', 'weather'], ['Un parcours à pied', 'nature'],
 ];
 const wrong = FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q).includes(topic)).map(([q, topic]) => `${topic}: ${q}`);
 ok(wrong.length === 0, `لا وسم بمقطع داخل كلمة شائعة (${FALSE_FRIENDS.length} حالة)`, wrong.join(' | '));
