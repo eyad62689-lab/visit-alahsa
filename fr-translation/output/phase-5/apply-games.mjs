@@ -10,7 +10,7 @@
 // Wording not in final.json: the passport kicker «PASSEPORT DU PETIT EXPLORATEUR» (RULINGS.md, ruling 6; the
 // Arabic and English pages show the fixed English text). Kept as is: the Arabic watermark explorer wmAr (ruling 10)
 // and the Latin watermark wmEn. Level names and summaries of Oasis Blocks come from title_fr/summary_fr.
-import { q, take, loadBatches, reportUnused, region, edit, gen, rd, src, uiRegion, verifyUiBlocks, frSource, beforeClose, imp, finish } from './_apply-lib.mjs';
+import { q, sq, take, loadBatches, reportUnused, region, edit, gen, rd, src, uiRegion, verifyUiBlocks, frSource, beforeClose, imp, finish } from './_apply-lib.mjs';
 
 const B = loadBatches(['p5-play-hub', 'p5-play-alwan-1', 'p5-play-alwan-2', 'p5-play-explorer', 'p5-play-merge', 'p5-play-blocks']);
 const NOTE = '// fr-translation phase 5 (apply-games.mjs)';
@@ -68,7 +68,7 @@ const { EXPLORER_PLACES, EXPLORER_PAGE, EXPLORER_RUNTIME } = await imp(EXPL);
 edit(EXPL, "export type ExplorerLang = 'ar' | 'en';", "export type ExplorerLang = 'ar' | 'en' | 'fr';");
 edit(EXPL, '  en: { title: string; fact: string };\n}[] = [', '  en: { title: string; fact: string };\n  fr: { title: string; fact: string };\n}[] = [');
 for (const p of EXPLORER_PLACES) {
-  frLineAfter(EXPL, `en: { title: ${q(p.en.title).replaceAll('"', "'")}, fact: `, {
+  frLineAfter(EXPL, `en: { title: ${sq(p.en.title)}, fact: `, {
     title: take(B, `explorer:places.${p.id}.title`), fact: take(B, `explorer:places.${p.id}.fact`),
   });
 }
@@ -81,7 +81,7 @@ const { MERGE_STAGES, MERGE_PAGE, MERGE_RUNTIME } = await imp(MERGE);
 edit(MERGE, "export type MergeLang = 'ar' | 'en';", "export type MergeLang = 'ar' | 'en' | 'fr';");
 edit(MERGE, '  en: { name: string; note: string; tip: string };\n}[] = [', '  en: { name: string; note: string; tip: string };\n  fr: { name: string; note: string; tip: string };\n}[] = [');
 for (const s of MERGE_STAGES) {
-  frLineAfter(MERGE, `en: { name: ${q(s.en.name).replaceAll('"', "'")}, note: `, {
+  frLineAfter(MERGE, `en: { name: ${sq(s.en.name)}, note: `, {
     name: take(B, `merge:stages.${s.target}.name`), note: take(B, `merge:stages.${s.target}.note`), tip: take(B, `merge:stages.${s.target}.tip`),
   });
 }
@@ -97,7 +97,7 @@ const pieceSrc = () => [
   '[',
   `      ${q(take(B, 'blocks:copy.piece.0'))},`,
   `      ${q(take(B, 'blocks:copy.piece.1'))},`,
-  `      ...Array.from({ length: 8 }, (_, index) => \`${tpl.replace('{x1}', '${index + 3}')}\`),`,
+  `      ...Array.from({ length: 8 }, (_, index) => \`${tpl.replace('{x1}', '$' + '{index + 3}')}\`),`,
   '    ]',
 ].join('\n');
 frBlock(BLOCKS, 'BLOCKS_COPY', BLOCKS_COPY.ar, 'blocks:copy', { piece: pieceSrc });

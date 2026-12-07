@@ -13,6 +13,9 @@ export const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(HERE, '..', '..', '..');
 export const CHECK = process.argv.includes('--check');
 export const q = (s) => JSON.stringify(s);
+// single-quoted TS literal from JSON.stringify: escape pairs are kept, an escaped double quote becomes a plain one,
+// and a single quote is escaped (every backslash is already escaped by JSON.stringify)
+export const sq = (s) => `'${JSON.stringify(s).slice(1, -1).replaceAll(/\\[\s\S]|'/g, (m) => (m === '\\"' ? '"' : m === "'" ? String.raw`\'` : m))}'`;
 export const imp = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const { normalizeFr, lintFr, loadMarkers } = await imp('tools/fr-typo.mjs');
 const count = (s, a) => s.split(a).length - 1;
@@ -185,7 +188,7 @@ export async function verifyUiBlocks(expect) {
     if (!m) throw new Error(`ui.ts: block ${lang} missing`);
     const next = s.slice(m.index + 1).search(/\n {2}[a-z]{2}: \{\n/);
     const block = s.slice(m.index, next < 0 ? s.length : m.index + 1 + next);
-    if (!block.includes(`'${key}': ${q(value)}`) && !block.includes(`'${key}': '${value.replaceAll("'", String.raw`\'`)}'`)) {
+    if (!block.includes(`'${key}': ${q(value)}`) && !block.includes(`'${key}': ${sq(value)}`)) {
       throw new Error(`ui.ts: ${lang}.${key} not found with its value inside the ${lang} block`);
     }
   }
