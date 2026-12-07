@@ -51,8 +51,8 @@ if (MOCK) {
   };
   const kb = JSON.parse(readFileSync(join(ROOT, 'netlify', 'functions', 'advisor', 'kb.generated.json'), 'utf8'));
   const CANNED = {
-    ar: 'جبل القارة يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 50 ريالاً للبالغين عبر «أرض الحضارات».\n\nكهوفه تبقى قريبة من 20°م حتى في ذروة الصيف، فهو خيار مناسب لنهار حارّ.\n\n[[links: jabal-al-qarah, page/plan]]',
-    en: 'Jabal Al-Qarah is open daily 8:00 am to 11:00 pm; adult tickets are SAR 50 via the Land of Civilisations.\n\nIts caves stay close to 20°C even at the height of summer, so it suits a hot day well.\n\n[[links: jabal-al-qarah, page/plan]]',
+    ar: 'جبل القارة يُفتح يومياً من 8:00 ص إلى 11:00 م، والتذكرة 57 ريالاً للبالغين عبر «أرض الحضارات».\n\nكهوفه تبقى قريبة من 20°م حتى في ذروة الصيف، فهو خيار مناسب لنهار حارّ.\n\n[[links: jabal-al-qarah, page/plan]]',
+    en: 'Jabal Al-Qarah is open daily 8:00 am to 11:00 pm; adult tickets are SAR 57 via the Land of Civilisations.\n\nIts caves stay close to 20°C even at the height of summer, so it suits a hot day well.\n\n[[links: jabal-al-qarah, page/plan]]',
   };
   const sse = (e, d) => `event: ${e}\ndata: ${JSON.stringify(d)}\n\n`;
   const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
