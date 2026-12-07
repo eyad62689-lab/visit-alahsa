@@ -341,9 +341,12 @@ export default async function advisor(req, context) {
         await finish({ gap: marks.gap })
         if (!marks.clean) { send('error', { reason: 'api' }); return }
         const seen = new Set()
-        // web results the reply cites win over the uncited ones of an earlier step
+        // Web results are listed only under a reply that states an off-site fact (an [[ext]] paragraph): a search
+        // that found nothing useful must not leave unrelated pages on show as "sources". Among them, the results
+        // the reply cites win over the uncited ones of an earlier step.
+        const statesExt = state.full.includes('[[ext]]')
         const citedWeb = webSrc.filter((s) => !s.uncited)
-        const web = (citedWeb.length ? citedWeb : webSrc).map(({ uncited, ...s }) => s)
+        const web = (statesExt ? (citedWeb.length ? citedWeb : webSrc) : []).map(({ uncited, ...s }) => s)
         const sources = [...web, ...ctx.sources].filter((s) => !seen.has(s.url) && seen.add(s.url)).slice(0, 6)
         if (sources.length) send('sources', { items: sources })
         send('cards', { cards: state.cards })
