@@ -2512,5 +2512,13 @@ export const ui = {
     'plan.empty.browse': "Parcourir les lieux",
     'plan.empty.map': "Voir la carte",
     // @fr-apply:end p5-maps-mytrip-ui
+    // @fr-apply:begin p5-plan-trip-ui
+    'plan.transport': "Guide de l’accès et des déplacements",
+    'plan.visa': "Guide des visas",
+    'plan.tools.h': "Outils de voyage",
+    'plan.tools.p': "Convertissez votre monnaie en riyals, calculez le décalage horaire avec Al-Ahsa, partagez les frais, faites votre valise et vérifiez la fiche de votre appareil.",
+    'plan.tools.cta': "Ouvrir les outils",
+    'plan.tableEvent': "événement",
+    // @fr-apply:end p5-plan-trip-ui
   } as Record<string, string>,
 } as const;
