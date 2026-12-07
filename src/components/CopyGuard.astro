@@ -47,7 +47,10 @@
       var sel = document.getSelection ? String(document.getSelection()) : '';
       if (!sel) return;
 
-      var isArabic = (document.documentElement.lang || 'ar').indexOf('ar') === 0;
+      var pageLang = document.documentElement.lang || 'ar';
+      var isArabic = pageLang.indexOf('ar') === 0;
+      // fr: French typography (U+00A0 before the colon) and a comma in place of the long dash
+      var isFrench = pageLang.indexOf('fr') === 0;
       var url = location.href.split('#')[0];
 
       // الإسناد التلقائي — يستبدل محتوى الحافظة بالنص نفسه + سطر المصدر
@@ -55,13 +58,15 @@
         try {
           var credit = isArabic
             ? '‏المصدر: زوروا الأحساء — ' + url
-            : 'Source: Visit Al-Ahsa — ' + url;
+            : isFrench
+              ? 'Source\u00a0: Visit Al-Ahsa, ' + url
+              : 'Source: Visit Al-Ahsa — ' + url;
           e.clipboardData.setData('text/plain', sel + '\n\n' + credit);
           e.clipboardData.setData(
             'text/html',
             '<div>' + escapeHtml(sel).replace(/\n/g, '<br>') + '</div>' +
               '<p dir="' + (isArabic ? 'rtl' : 'ltr') + '"><small>' +
-              (isArabic ? 'المصدر: ' : 'Source: ') +
+              (isArabic ? 'المصدر: ' : isFrench ? 'Source\u00a0: ' : 'Source: ') +
               '<a href="' + url + '">' +
               (isArabic ? 'زوروا الأحساء' : 'Visit Al-Ahsa') +
               '</a></small></p>'
