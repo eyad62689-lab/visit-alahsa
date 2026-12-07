@@ -76,7 +76,7 @@ const cols = [
       // الطوارئ والمساعدة باللغات التي مرّت نصوصها بخطوطها (src/data/emergency-i18n.ts)
       ...(EMERGENCY_LANGS.includes(lang) ? [{ label: t('foot.l.emergency'), href: emergencyHref(lang) }] : []),
       // ألعاب الاكتشاف عربي/إنجليزي فقط للسبب نفسه
-      ...(ar || lang === 'en' ? [{ label: t('foot.l.play'), href: playHref(lang) }] : []),
+      ...(ar || lang === 'en' || fr ? [{ label: t('foot.l.play'), href: playHref(lang) }] : []),
       { label: t('nav.myTrip'), href: ar ? '/رحلتي/' : zh ? '/zh/plan/' : de ? '/de/plan/' : ru ? '/ru/plan/' : ur ? '/ur/plan/' : lang === 'tr' ? '/tr/plan/' : '/en/plan/' },
       { label: t('nav.map'), href: ar ? '/خريطة/' : zh ? '/zh/map/' : de ? '/de/map/' : ru ? '/ru/map/' : ur ? '/ur/map/' : lang === 'tr' ? '/tr/map/' : '/en/map/' },
     ],

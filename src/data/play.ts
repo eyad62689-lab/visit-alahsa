@@ -1,7 +1,7 @@
 // فهرس «ألعاب الاكتشاف» — نصوص الصفحة وبطاقات الألعاب الأربع (عربي/إنجليزي فقط).
 // صورة كل بطاقة مسار /img بلا امتداد (Photo.astro)، والروابط من lib/routes.ts.
 
-export type PlayLang = 'ar' | 'en';
+export type PlayLang = 'ar' | 'en' | 'fr';
 export type GameId = 'alwan' | 'explorer' | 'merge' | 'blocks';
 export const GAME_IDS: readonly GameId[] = ['alwan', 'explorer', 'merge', 'blocks'];
 
@@ -41,4 +41,33 @@ export const PLAY_PAGE = {
       merge: ['2048 Oasis Journey', 'Merge matching numbers to unlock six stops across the oasis, with three difficulty levels and no timer.'],
     },
   },
+  // @fr-apply:begin PLAY_PAGE-fr
+  // fr-translation phase 5 (apply-games.mjs)
+  fr: {
+    seoTitle: "Jeux d’Al-Ahsa pour enfants : coloriage, mémoire et 2048",
+    seoDesc: "Quatre jeux gratuits en ligne, sans inscription, font découvrir Al-Ahsa aux enfants : coloriage, paires de photos de lieux, fusion de nombres et blocs.",
+    eyebrow: "Jouez et découvrez",
+    title: "Jeux de découverte",
+    lead: "Quatre jeux gratuits qui fonctionnent dans le navigateur, sans inscription, et dont chaque image provient de Visit Al-Ahsa. La progression n’est enregistrée que sur votre appareil.",
+    play: "Jouez maintenant",
+    games: {
+      alwan: [
+        "Couleurs d’Al-Ahsa",
+        "30 dessins à colorier sur les lieux, la nature, l’artisanat et les fruits de l’oasis, avec crayon de bois, craie grasse et aquarelle ; chaque dessin s’enregistre au nom de l’enfant.",
+      ],
+      explorer: [
+        "Le Petit Explorateur d’Al-Ahsa",
+        "Un jeu de mémoire en trois niveaux : associez les photos des lieux et collectionnez les tampons du passeport de l’explorateur.",
+      ],
+      blocks: [
+        "Blocs de l’oasis",
+        "Placez les blocs pour effacer lignes et colonnes et collectionner les tampons de 12 lieux, ou jouez sans objectif précis en mode Classique.",
+      ],
+      merge: [
+        "Voyage de fusion 2048",
+        "Fusionnez les nombres identiques pour débloquer six étapes de l’oasis, avec trois niveaux de difficulté et sans chronomètre.",
+      ],
+    },
+  },
+  // @fr-apply:end PLAY_PAGE-fr
 } as const;

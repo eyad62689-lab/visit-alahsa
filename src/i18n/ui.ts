@@ -2520,5 +2520,8 @@ export const ui = {
     'plan.tools.cta': "Ouvrir les outils",
     'plan.tableEvent': "événement",
     // @fr-apply:end p5-plan-trip-ui
+    // @fr-apply:begin p5-play-ui
+    'foot.l.play': "Jeux de découverte",
+    // @fr-apply:end p5-play-ui
   } as Record<string, string>,
 } as const;

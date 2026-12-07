@@ -17,17 +17,17 @@ import '../../styles/play-explorer.css';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: ExplorerLang = lang === 'ar' ? 'ar' : 'en';
+const L: ExplorerLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
 const t = useTranslations(lang);
 const C = EXPLORER_PAGE[L];
 const R = EXPLORER_RUNTIME[L];
 const selfPath = EXPLORER_ALT[L];
-const home = ar ? '/' : '/en/';
+const home = ar ? '/' : L === 'fr' ? '/fr/' : '/en/';
 
 const attractions = await getCollection('attractions');
 const refHref = (ref: (typeof EXPLORER_PLACES)[number]['ref']): string => {
-  if (ref === 'fruits') return ar ? '/ثمار/' : '/en/fruits/';
+  if (ref === 'fruits') return ar ? '/ثمار/' : L === 'fr' ? '/fr/fruits/' : '/en/fruits/';
   const entry = attractions.find((a) => a.id === ref.attraction);
   if (!entry) throw new Error(`play-explorer: unknown attraction ${ref.attraction}`);
   return attractionHref(entry.data, L);
@@ -116,7 +116,7 @@ const jsonLd = [
               <div class="passport-inner">
                 <div class="passport-brand">
                   <div class="brand" aria-hidden="true"><span class="wm-ar" lang="ar">{R.wmAr}</span><span class="wm-en" lang="en">{R.wmEn}</span></div>
-                  <div class="passport-kicker" lang="en" aria-hidden="true">LITTLE EXPLORER PASSPORT</div>
+                  {L === 'fr' ? <div class="passport-kicker" aria-hidden="true">PASSEPORT DU PETIT EXPLORATEUR</div> : <div class="passport-kicker" lang="en" aria-hidden="true">LITTLE EXPLORER PASSPORT</div>}
                   <h2 id="ex-passportH">{C.passport}</h2>
                   <p class="passport-desc">{C.passportIntro}</p>
                 </div>

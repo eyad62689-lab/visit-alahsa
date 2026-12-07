@@ -12,7 +12,7 @@ import { LEVELS, PIECES, CLASSIC_POOL, BLOCKS_COPY } from '../../data/play-block
 import { PLAY_PAGE } from '../../data/play';
 import '../../styles/play-blocks.css';
 
-interface Props { lang: 'ar' | 'en'; alt: AltLinks; }
+interface Props { lang: 'ar' | 'en' | 'fr'; alt: AltLinks; }
 const { lang, alt } = Astro.props;
 const t = useTranslations(lang);
 const C = BLOCKS_COPY[lang];
@@ -22,16 +22,17 @@ const levels = LEVELS.map(level => {
   const entry = attractions.find(item => item.id === level.attraction);
   if (!entry) throw new Error(`oasis-blocks: unknown attraction ${level.attraction}`);
   const { data } = entry;
-  const summary = lang === 'ar' ? data.summary : data.summary_en;
+  const summary = lang === 'ar' ? data.summary : lang === 'fr' ? data.summary_fr : data.summary_en;
   if (!summary?.trim()) throw new Error(`oasis-blocks: missing ${lang} summary for ${entry.id}`);
   const base = `/img/${level.img}`;
   const size = dimsFor(base);
   if (!size) throw new Error(`oasis-blocks: missing image dimensions for ${base}`);
   return {
     ...level,
-    name: lang === 'ar' ? data.title : data.title_en ?? data.title,
+    name: lang === 'ar' ? data.title : lang === 'fr' ? data.title_fr ?? data.title_en ?? data.title : data.title_en ?? data.title,
     summary,
-    href: attractionHref(data, lang),
+    // fr: an attraction page exists once it carries body_fr
+    href: attractionHref(data, lang === 'fr' && !data.body_fr ? 'en' : lang),
     photo: `${base}-800w.webp`,
     height: Math.round(800 * size.height / size.width),
   };
@@ -40,7 +41,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: C.title, description: C.description,
     url: `${SITE}${encodeURI(selfPath)}`, inLanguage: lang },
   breadcrumb([
-    { name: t('crumb.home'), path: lang === 'ar' ? '/' : '/en/' },
+    { name: t('crumb.home'), path: lang === 'ar' ? '/' : lang === 'fr' ? '/fr/' : '/en/' },
     { name: PLAY_PAGE[lang].title, path: playHref(lang) },
     { name: C.title, path: selfPath },
   ]),
