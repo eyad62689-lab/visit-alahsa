@@ -3,7 +3,7 @@
 // Reads fr-translation/output/<batch>/<page>/ar.json and final.json and merges
 // { page, key, ar, fr } into fr-translation/memory/tm.json (an existing page+key is replaced).
 // The argument is a batch name, not a path.
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,24 +17,37 @@ if (!/^[a-z0-9-]{1,60}$/.test(batch ?? '')) {
   process.exit(2);
 }
 const batchDir = path.join(root, 'output', batch);
-if (!existsSync(batchDir)) {
+// files and folders are read without a prior existence check: a missing one reads as null
+const MISSING = new Set(['ENOENT', 'ENOTDIR']);
+const readJsonOrNull = (file) => {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    if (MISSING.has(e.code)) return null;
+    throw e;
+  }
+};
+let pages;
+try {
+  pages = readdirSync(batchDir).sort();
+} catch (e) {
+  if (e.code !== 'ENOENT') throw e;
   console.error(`no batch ${batch}`);
   process.exit(2);
 }
 
-const tm = existsSync(TM_FILE) ? JSON.parse(readFileSync(TM_FILE, 'utf8')) : { pairs: [] };
+const tm = readJsonOrNull(TM_FILE) ?? { pairs: [] };
 if (!Array.isArray(tm.pairs)) tm.pairs = [];
 const index = new Map(tm.pairs.map((p, i) => [`${p.page}\u0000${p.key}`, i]));
 
 let added = 0;
 let replaced = 0;
 let frOnly = 0;
-for (const page of readdirSync(batchDir).sort()) {
-  const arFile = path.join(batchDir, page, 'ar.json');
-  const frFile = path.join(batchDir, page, 'final.json');
-  if (!existsSync(arFile) || !existsSync(frFile)) continue;
-  const ar = JSON.parse(readFileSync(arFile, 'utf8'));
-  const fr = JSON.parse(readFileSync(frFile, 'utf8'));
+for (const page of pages) {
+  const ar = readJsonOrNull(path.join(batchDir, page, 'ar.json'));
+  if (ar === null) continue;
+  const fr = readJsonOrNull(path.join(batchDir, page, 'final.json'));
+  if (fr === null) continue;
   const arKeys = Object.keys(ar);
   // final.json may add French-only SEO fields (phase 4 blog: fm.seoTitle / fm.seoDescription where the
   // Arabic has none); they have no Arabic side, so they are not memory pairs. Any other difference fails.
