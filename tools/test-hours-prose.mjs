@@ -103,26 +103,26 @@ const clean = (label, mutate) => {
 };
 
 console.log('break loop');
-inject('بند المواعيد بالإنجليزية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_en', '11:00 pm', '10:00 pm'), '«المواعيد» en يذكر');
-inject('بند المواعيد بالتركية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_tr', '23.00', '22.00'), '«المواعيد» tr يذكر');
-inject('بند المواعيد بالأوردو وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_ur', 'رات 11 بجے', 'رات 10 بجے'), '«المواعيد» ur يذكر');
+inject('بند المواعيد بالإنجليزية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_en', 'midnight', '10:00 pm'), '«المواعيد» en يذكر');
+inject('بند المواعيد بالتركية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_tr', '24.00', '22.00'), '«المواعيد» tr يذكر');
+inject('بند المواعيد بالأوردو وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value_ur', 'رات 12 بجے', 'رات 10 بجے'), '«المواعيد» ur يذكر');
 inject('بند المواعيد بالصينية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'qaisariyah')), 'value_zh', '8:00–11:30', '9:00–11:30'), '«المواعيد» zh يذكر');
 inject('بند المواعيد بالألمانية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'qasr-ibrahim')), 'value_de', '8–16 Uhr', '8–17 Uhr'), '«المواعيد» de يذكر');
 inject('بند المواعيد بالروسية وحدها تغيّر', (fs) => swap(hoursRow(file(fs, 'women-souq')), 'value_ru', '23:00', '22:00'), '«المواعيد» ru يذكر');
-inject('hoursSpec تغيّر والبند على حاله', (fs) => { file(fs, 'jabal-al-qarah').data.hoursSpec[0].closes = '22:00'; }, 'بند المواعيد يذكر 08:00 23:00 وhoursSpec 08:00 22:00');
+inject('hoursSpec تغيّر والبند على حاله', (fs) => { file(fs, 'jabal-al-qarah').data.hoursSpec[0].closes = '22:00'; }, 'بند المواعيد يذكر 08:00 24:00 وhoursSpec 08:00 22:00');
 inject('الموعد حُدِّث في البند وhoursSpec وبقي النثر', (fs) => {
   const f = file(fs, 'jabal-al-qarah');
   f.data.hoursSpec[0].closes = '22:00';
   const row = hoursRow(f);
-  swap(row, 'value', '11:00 م', '10:00 م'); swap(row, 'value_en', '11:00 pm', '10:00 pm');
-  for (const l of ['zh', 'de', 'ru']) swap(row, `value_${l}`, '23:00', '22:00');
-  swap(row, 'value_ur', 'رات 11 بجے', 'رات 10 بجے'); swap(row, 'value_tr', '23.00', '22.00');
-}, 'jabal-al-qarah: answer يذكر 23:00');
+  swap(row, 'value', '12 منتصف الليل', '10:00 م'); swap(row, 'value_en', 'midnight', '10:00 pm');
+  for (const l of ['zh', 'de', 'ru']) swap(row, `value_${l}`, '24:00', '22:00');
+  swap(row, 'value_ur', 'رات 12 بجے', 'رات 10 بجے'); swap(row, 'value_tr', '24.00', '22.00');
+}, 'jabal-al-qarah: answer يذكر 24:00');
 inject('جواب سؤال شائع بالألمانية يخالف البطاقة', (fs) => swap(file(fs, 'qaisariyah').data.faq[0], 'a_de', '11:30', '12:30'), 'faq[0].a_de يذكر 12:30');
 inject('المتن العربي يذكر موعداً ليس في البطاقة', (fs) => { file(fs, 'jabal-al-qarah').body += '\nيفتح الجبل أبوابه حتى 10 م.'; }, 'body يذكر 22:00');
 inject('المتن التركي يذكر موعداً ليس في البطاقة', (fs) => { file(fs, 'jabal-al-qarah').data.body_tr += ' Kapanış 21.30.'; }, 'body_tr يذكر 21:30');
 inject('hoursSpec يفتح القيصرية صباح الجمعة والبند يخصّها بالمساء', (fs) => { file(fs, 'qaisariyah').data.hoursSpec[0].days += ' Fr'; }, 'يخصّ Fr بالذكر');
-inject('جواب يخصّ الجمعة بالذكر وساعاتها كبقية الأيام', (fs) => swap(file(fs, 'jabal-al-qarah').data, 'answer', 'إلى 11:00 م', 'إلى 11:00 م (الجمعة مساءً فقط)'), 'answer يخصّ Fr بالذكر');
+inject('جواب يخصّ الجمعة بالذكر وساعاتها كبقية الأيام', (fs) => swap(file(fs, 'jabal-al-qarah').data, 'answer', 'إلى منتصف الليل', 'إلى منتصف الليل (الجمعة مساءً فقط)'), 'answer يخصّ Fr بالذكر');
 inject('جواب سؤال شائع بالروسية يخصّ يوماً ساعاته كغيره', (fs) => { file(fs, 'women-souq').data.faq[0].a_ru += ' По пятницам — только вечером.'; }, 'faq[0].a_ru يخصّ Fr بالذكر');
 inject('البند لا يسمّي يوم الإغلاق', (fs) => {
   const row = hoursRow(file(fs, 'qasr-ibrahim'));
@@ -131,7 +131,7 @@ inject('البند لا يسمّي يوم الإغلاق', (fs) => {
 inject('يوم تغيّر في لغة واحدة', (fs) => swap(hoursRow(file(fs, 'qaisariyah')), 'value_en', 'Sat–Thu', 'Sun–Thu'), '«المواعيد» en يسمّي');
 inject('«يومياً» سقطت من لغة واحدة', (fs) => swap(hoursRow(file(fs, 'women-souq')), 'value_de', 'Täglich ', ''), '«المواعيد» de يسمّي');
 // «8:00 – 11:00 م» يرث فيه الأول فترة الثاني (مدى)، فالمبهم هو الطرف الأخير بلا فترة
-inject('وقت بلا ص/م في البند العربي', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value', '11:00 م', '11:00'), 'وقت بلا فترة محسومة');
+inject('وقت بلا ص/م في البند العربي', (fs) => swap(hoursRow(file(fs, 'jabal-al-qarah')), 'value', '12 منتصف الليل', '11:00'), 'وقت بلا فترة محسومة');
 inject('بند المواعيد فقد توثيقه وhoursSpec قائم', (fs) => { hoursRow(file(fs, 'women-souq')).verified = false; }, 'يلزمه بند مواعيد موثّق واحد');
 inject('معلم بلا hoursSpec: الأوردو تخالف العربية', (fs) => swap(hoursRow(file(fs, 'national-park')), 'value_ur', 'شام 6 بجے', 'شام 7 بجے'), '«المواعيد» ur يذكر');
 inject('معلم بلا hoursSpec: جواب إنجليزي يخالف البطاقة', (fs) => swap(file(fs, 'jawatha-mosque').data, 'answer_en', '8 am', '9 am'), 'answer_en يذكر 09:00');
@@ -148,7 +148,7 @@ clean('معلم مفتوح 24 ساعة يحمل hoursSpec ليوم كامل', (f
   hours(f)[0].verified = true;
   f.data.hoursSpec = [{ days: 'Mo Tu We Th Fr Sa Su', opens: '00:00', closes: '23:59' }];
 });
-clean('النثر يذكر وقتاً من البطاقة', (fs) => { file(fs, 'jabal-al-qarah').body += '\nيغلق الجبل 11 م.'; });
+clean('النثر يذكر وقتاً من البطاقة', (fs) => { file(fs, 'jabal-al-qarah').body += '\nيغلق الجبل 12 منتصف الليل.'; });
 
 console.log(ok ? 'HOURS-PROSE TEST OK' : 'HOURS-PROSE TEST FAILED');
 process.exit(ok ? 0 : 1);
