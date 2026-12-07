@@ -30,6 +30,9 @@ export const GET: APIRoute = async () => {
         ...(e.data.title_zh ? { name_zh: e.data.title_zh, url_zh: attractionHref(e.data, 'zh') } : {}),
         ...(e.data.title_de ? { name_de: e.data.title_de, url_de: attractionHref(e.data, 'de') } : {}),
         ...(e.data.title_ru ? { name_ru: e.data.title_ru, url_ru: attractionHref(e.data, 'ru') } : {}),
+        // fr: the name from title_fr (cards), the link only for a built page (body_fr); otherwise url_en
+        ...(e.data.title_fr ? { name_fr: e.data.title_fr } : {}),
+        ...(e.data.body_fr ? { url_fr: attractionHref(e.data, 'fr') } : {}),
         thumb: e.data.heroImage ? `${e.data.heroImage}.webp` : null,
       },
     }));

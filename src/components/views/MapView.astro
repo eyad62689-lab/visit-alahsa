@@ -30,6 +30,8 @@ const ru = lang === 'ru';
 const ur = lang === 'ur';
 // التركية (tr-map-plan-1): المعالم الـ59 كلها تحمل title_tr/summary_tr — والتراجع حارسٌ لمعلم يُضاف بلا ترجمة.
 const tr = lang === 'tr';
+// fr (phase 5): all attractions carry title_fr/summary_fr; their pages are gated by body_fr
+const fr = lang === 'fr';
 // الألمانية (ج8): المعالم الـ58 كلها تحمل title_de — والتراجع حارسٌ لمعلم يُضاف بلا ترجمة.
 const de = lang === 'de';
 
@@ -41,25 +43,25 @@ const items = await getCollection('attractions');
 const points = items
   .filter((e) => e.data.location)
   .map((e) => ({
-    title: ar ? e.data.title : zh ? (e.data.title_zh ?? e.data.title_en ?? e.data.title) : de ? (e.data.title_de ?? e.data.title_en ?? e.data.title) : ru ? (e.data.title_ru ?? e.data.title_en ?? e.data.title) : ur ? (e.data.title_ur ?? e.data.title_en ?? e.data.title) : tr ? (e.data.title_tr ?? e.data.title_en ?? e.data.title) : (e.data.title_en ?? e.data.title),
+    title: ar ? e.data.title : zh ? (e.data.title_zh ?? e.data.title_en ?? e.data.title) : de ? (e.data.title_de ?? e.data.title_en ?? e.data.title) : ru ? (e.data.title_ru ?? e.data.title_en ?? e.data.title) : ur ? (e.data.title_ur ?? e.data.title_en ?? e.data.title) : tr ? (e.data.title_tr ?? e.data.title_en ?? e.data.title) : fr ? (e.data.title_fr ?? e.data.title_en ?? e.data.title) : (e.data.title_en ?? e.data.title),
     cat: e.data.category,
     catLabel: catLabel(e.data.category, lang),
     // معلم بلا ترجمة صينية معتمدة: رابطه يقصد النسخة الإنجليزية (سابقة الفهرس)
-    href: attractionHref(e.data, (zh && !e.data.title_zh) || (de && !e.data.title_de) || (ru && !e.data.title_ru) || (ur && !e.data.title_ur) || (tr && !e.data.title_tr) ? 'en' : lang),
+    href: attractionHref(e.data, (zh && !e.data.title_zh) || (de && !e.data.title_de) || (ru && !e.data.title_ru) || (ur && !e.data.title_ur) || (tr && !e.data.title_tr) || (fr && !e.data.body_fr) ? 'en' : lang),
     fav: e.data.slug_ar,
     // معرّف الرابط العميق (#slug) — لاتيني في كل اللغات (الخطوة 6 من خطة التفاعل العالمي)
     id: e.data.slug_en,
-    summary: ar ? e.data.summary : zh ? (e.data.summary_zh ?? e.data.summary_en ?? e.data.summary) : de ? (e.data.summary_de ?? e.data.summary_en ?? e.data.summary) : ru ? (e.data.summary_ru ?? e.data.summary_en ?? e.data.summary) : ur ? (e.data.summary_ur ?? e.data.summary_en ?? e.data.summary) : tr ? (e.data.summary_tr ?? e.data.summary_en ?? e.data.summary) : (e.data.summary_en ?? e.data.summary),
+    summary: ar ? e.data.summary : zh ? (e.data.summary_zh ?? e.data.summary_en ?? e.data.summary) : de ? (e.data.summary_de ?? e.data.summary_en ?? e.data.summary) : ru ? (e.data.summary_ru ?? e.data.summary_en ?? e.data.summary) : ur ? (e.data.summary_ur ?? e.data.summary_en ?? e.data.summary) : tr ? (e.data.summary_tr ?? e.data.summary_en ?? e.data.summary) : fr ? (e.data.summary_fr ?? e.data.summary_en ?? e.data.summary) : (e.data.summary_en ?? e.data.summary),
     img: e.data.heroImage ?? null,
     // مصغّر القائمة (72px) والبطاقة المنبثقة: أصغر نسخة مولَّدة لا الأصل الكامل.
     // 400w أول درجة في سلّم gen-image-widths فوجود أي نسخة يضمن وجودها.
     thumb: e.data.heroImage ? `${e.data.heroImage}${srcsetFor(e.data.heroImage) ? '-400w' : ''}.webp` : null,
     popImg: e.data.heroImage ? `${e.data.heroImage}${(srcsetFor(e.data.heroImage)?.webp ?? '').includes('-800w') ? '-800w' : ''}.webp` : null,
     // نصّ البحث: الاسمان معاً + المنطقة، فيجد الزائر المعلم بأي لغة
-    q: `${e.data.title} ${e.data.title_en ?? ''} ${e.data.title_zh ?? ''} ${e.data.title_de ?? ''} ${e.data.title_ru ?? ''} ${e.data.area ?? ''} ${e.data.area_en ?? ''}${de ? ` ${e.data.area_de ?? ''}` : ''}${ru ? ` ${e.data.area_ru ?? ''}` : ''}${ur ? ` ${e.data.title_ur ?? ''} ${e.data.area_ur ?? ''}` : ''}${tr ? ` ${e.data.title_tr ?? ''} ${e.data.area_tr ?? ''}` : ''}`,
+    q: `${e.data.title} ${e.data.title_en ?? ''} ${e.data.title_zh ?? ''} ${e.data.title_de ?? ''} ${e.data.title_ru ?? ''} ${e.data.area ?? ''} ${e.data.area_en ?? ''}${de ? ` ${e.data.area_de ?? ''}` : ''}${ru ? ` ${e.data.area_ru ?? ''}` : ''}${ur ? ` ${e.data.title_ur ?? ''} ${e.data.area_ur ?? ''}` : ''}${tr ? ` ${e.data.title_tr ?? ''} ${e.data.area_tr ?? ''}` : ''}${fr ? ` ${e.data.title_fr ?? ''}` : ''}`,
     lat: e.data.location!.lat, lng: e.data.location!.lng,
   }))
-  .sort((a, b) => a.title.localeCompare(b.title, ar ? 'ar' : zh ? 'zh' : de ? 'de' : ru ? 'ru' : ur ? 'ur' : tr ? 'tr' : 'en'));
+  .sort((a, b) => a.title.localeCompare(b.title, ar ? 'ar' : zh ? 'zh' : de ? 'de' : ru ? 'ru' : ur ? 'ur' : tr ? 'tr' : fr ? 'fr' : 'en'));
 const usedCats = CATEGORY_ORDER.filter((c) => points.some((p) => p.cat === c));
 const catCounts = Object.fromEntries(usedCats.map((c) => [c, points.filter((p) => p.cat === c).length]));
 const labels = {
@@ -91,6 +93,11 @@ const leadText = leadParts ? leadParts.join(String(points.length)) : `${points.l
 const mapH1 = lang === 'en' ? 'Al-Ahsa Attractions Map' : t('map.title');
 // the map also plots souqs, parks and farms, so it counts places, not sights (the attractions index's noun)
 const arPlacesN = arPlaces(points.length);
+// @fr-apply:begin MapView-fr
+// French lead (fr-translation phase 5, apply-maps-mytrip.mjs): pre/link from p5-maps-mytrip/final.json, the
+// count noun lieu/lieux from RULINGS.md (ruling 12), the link to the French getting-around page.
+const FR_LOC = { word: points.length === 1 ? 'lieu' : 'lieux', phrase: '', pre: " à Al-Ahsa, dans la Province orientale de l’Arabie saoudite : recherchez ou choisissez une catégorie, puis sélectionnez un lieu pour ouvrir sa fiche, et consultez ", link: "les moyens d’accès", post: '.', href: TRANSPORT_ALL.fr };
+// @fr-apply:end MapView-fr
 const loc = ar
   ? { word: /^\d/.test(arPlacesN) ? arPlacesN.replace(/^\d+ /, '') : null, phrase: arPlacesN, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }
   : lang === 'en'
@@ -99,7 +106,9 @@ const loc = ar
       ? { head: 'Аль-Ахса (или Эль-Хаса) — в Восточной провинции Саудовской Аравии. На карте — ', word: ruPlural(points.length, RU_NOUNS.place), phrase: '', pre: ': воспользуйтесь поиском или выберите категорию, затем нажмите на нужное место. Смотрите также: ', link: 'как добраться до Аль-Ахсы', post: '.', href: TRANSPORT_ALL.ru }
       : de
         ? { head: 'Al-Ahsa (auch: Al-Hasa) liegt in der Ostprovinz Saudi-Arabiens. Die Karte zeigt ', word: points.length === 1 ? DE_HUB_NOUNS.place[0] : DE_HUB_NOUNS.place[1], phrase: '', pre: ': Suchen Sie nach einem Namen oder wählen Sie eine Kategorie und klicken oder tippen Sie dann auf einen Ort. Siehe auch: ', link: 'Anreise und Mobilität in Al-Ahsa', post: '.', href: TRANSPORT_ALL.de }
-        : null;
+        : fr
+          ? FR_LOC
+          : null;
 
 // عنوان ووصف الرأس لـSEO (ar/en فقط): مفاتيح meta.* لا تتراجع إلى الإنجليزية في zh/de/ru/ur؛ والعدد مشتق من المعالم المعروضة.
 const hasMeta = Object.hasOwn(ui[lang], 'meta.map.title');
@@ -109,7 +118,7 @@ const headDesc = hasMeta ? fillCount(t('meta.map.desc'), points.length) : leadTe
 const siteUrl = 'https://visit-alahsa.com';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : '/en/', siteUrl).href },
+    { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/', siteUrl).href },
     { '@type': 'ListItem', position: 2, name: t('map.title'), item: new URL(altHref(alt, lang), siteUrl).href },
   ] },
 ];

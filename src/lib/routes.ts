@@ -181,8 +181,9 @@ const UR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco',
 const TR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco', 'report', 'reportThanks', 'terrainMap', 'legal']);
 
 /** Static pages built in French (fr-translation pipeline, batch by batch): the policies, the error report and its
- *  thank-you page since phase 2, the UNESCO components page since phase 3; any page not listed here links to English. */
-const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco']);
+ *  thank-you page since phase 2, the UNESCO components page since phase 3, the two maps since phase 5; any page not
+ *  listed here links to English. */
+const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco', 'map', 'terrainMap']);
 
 /** رابط صفحة ثابتة بلغة — بشرطة ختامية دائماً. الأوردو تقصد نسختها متى بُنيت (UR_STATIC) وإلا الإنجليزية،
  *  والتركية كذلك (TR_STATIC). */
