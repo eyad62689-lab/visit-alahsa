@@ -54,7 +54,7 @@ Les dates de l’édition en cours, les heures de visite, le prix des billets, l
 
 ## Le lomi et d’autres richesses à rapporter
 
-Le lomi, frais en saison ou séché toute l’année, compte parmi les meilleures choses à rapporter d’Al-Ahsa ; nous lui avons consacré, ainsi qu’aux autres richesses de l’oasis, un [guide des cadeaux et souvenirs](/fr/blog/al-ahsa-souvenirs-guide/). Et si vous préparez un voyage qui réunit jardins, souks et sites, commencez par la page [Préparer votre voyage](/en/plan-your-trip/).
+Le lomi, frais en saison ou séché toute l’année, compte parmi les meilleures choses à rapporter d’Al-Ahsa ; nous lui avons consacré, ainsi qu’aux autres richesses de l’oasis, un [guide des cadeaux et souvenirs](/fr/blog/al-ahsa-souvenirs-guide/). Et si vous préparez un voyage qui réunit jardins, souks et sites, commencez par la page [Préparer votre voyage](/fr/plan-your-trip/).
 
 ## En bref
 

@@ -12,6 +12,7 @@ export type LandmarkProps = {
   name_zh?: string; url_zh?: string;
   name_de?: string; url_de?: string;
   name_ru?: string; url_ru?: string;
+  name_fr?: string; url_fr?: string;
   thumb: string | null;
 };
 

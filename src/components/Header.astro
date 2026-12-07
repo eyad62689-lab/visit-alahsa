@@ -8,7 +8,7 @@ import type { Lang } from '../i18n/ui';
 import type { AltLinks } from '../i18n/utils';
 import { LANG_META } from '../i18n/langs';
 import { listedAlt } from '../i18n/unlisted';
-import { storesHref, marketsHref } from '../lib/routes';
+import { storesHref, marketsHref, staticHref, planTripHref, myTripHref } from '../lib/routes';
 import { TRANSPORT_LANGS, transportHref } from '../data/transport-i18n';
 import { EMERGENCY_LANGS, emergencyHref } from '../data/emergency-i18n';
 import { VISA_LANGS, visaHref } from '../lib/visa-guide.mjs';
@@ -42,15 +42,15 @@ const home = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : 
 const routes = {
   attractions: ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/',
   leisure: ar ? '/أسواق-ومنتزهات-ومزارع/' : zh ? '/zh/souqs-parks-farms/' : de ? '/de/souqs-parks-farms/' : ru ? '/ru/souqs-parks-farms/' : ur ? '/ur/souqs-parks-farms/' : tr ? '/tr/souqs-parks-farms/' : fr ? '/fr/souqs-parks-farms/' : '/en/souqs-parks-farms/',
-  map: ar ? '/خريطة/' : zh ? '/zh/map/' : de ? '/de/map/' : ru ? '/ru/map/' : ur ? '/ur/map/' : tr ? '/tr/map/' : '/en/map/',
+  map: staticHref('map', lang),
   events: ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/',
   fruits: ar ? '/ثمار/' : zh ? '/zh/fruits/' : de ? '/de/fruits/' : ru ? '/ru/fruits/' : ur ? '/ur/fruits/' : tr ? '/tr/fruits/' : fr ? '/fr/fruits/' : '/en/fruits/',
   food: ar ? '/أكلات/' : zh ? '/zh/food/' : de ? '/de/food/' : ru ? '/ru/food/' : ur ? '/ur/food/' : tr ? '/tr/food/' : fr ? '/fr/food/' : '/en/food/',
   dine: ar ? '/مطاعم-ومقاهي/' : zh ? '/zh/restaurants-cafes/' : de ? '/de/restaurants-cafes/' : ru ? '/ru/restaurants-cafes/' : ur ? '/ur/restaurants-cafes/' : tr ? '/tr/restaurants-cafes/' : fr ? '/fr/restaurants-cafes/' : '/en/restaurants-cafes/',
   stay: ar ? '/إقامة/' : zh ? '/zh/stay/' : de ? '/de/stay/' : ru ? '/ru/stay/' : ur ? '/ur/stay/' : tr ? '/tr/stay/' : fr ? '/fr/stay/' : '/en/stay/',
   discover: ar ? '/#experiences' : '/en/#experiences',
-  plan: ar ? '/خطط/' : zh ? '/zh/plan-your-trip/' : de ? '/de/plan-your-trip/' : ru ? '/ru/plan-your-trip/' : ur ? '/ur/plan-your-trip/' : tr ? '/tr/plan-your-trip/' : '/en/plan-your-trip/',
-  myTrip: ar ? '/رحلتي/' : zh ? '/zh/plan/' : de ? '/de/plan/' : ru ? '/ru/plan/' : lang === 'ur' ? '/ur/plan/' : tr ? '/tr/plan/' : '/en/plan/',
+  plan: planTripHref(lang),
+  myTrip: myTripHref(lang),
 };
 // التنقّل المجمَّع بكل اللغات: ثلاث مجموعات بعناوين بدل عشرة روابط متساوية. في القائمة المطويّة تُعرض
 // المجموعات بعناوينها وشبكة عمودين، وفي الشريط المبسوط تصير الأوليان قائمتين منسدلتين والثالثة روابط

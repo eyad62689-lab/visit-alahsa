@@ -6,7 +6,7 @@ const version = Date.now().toString(36);
 const pages = Object.values(BLOCKS_ALT).map(path => encodeURI(path));
 const icons = ['/icon-192.png', '/icon-512.png', '/maskable-512.png'];
 const images = LEVELS.flatMap(({ img }) => [400, 800].map(width => `/img/${img}-${width}w.webp`));
-const manifests = ['ar', 'en'].map(lang => `/oasis-blocks/manifest.${lang}.webmanifest`);
+const manifests = ['ar', 'en', 'fr'].map(lang => `/oasis-blocks/manifest.${lang}.webmanifest`);
 
 export const GET: APIRoute = () => new Response(`
 const prefix = 'oasis-blocks-';

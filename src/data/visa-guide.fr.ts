@@ -34,7 +34,7 @@ export const VISA_FR: VisaGuideContent = {
       ", puis ",
       {
         "t": "préparez votre voyage",
-        "href": "/en/plan-your-trip/"
+        "href": "/fr/plan-your-trip/"
       },
       " en détail. Si c’est un visa touristique pour Al-Ahsa en particulier que vous cherchez, Al-Ahsa est une ville saoudienne, et c’est le visa de visite saoudien qu’il vous faut."
     ]
@@ -232,7 +232,7 @@ export const VISA_FR: VisaGuideContent = {
       "Les détails de l’accès en train et en voiture, ainsi que les distances depuis Riyad et Dammam, figurent dans ",
       {
         "t": "Comment venir ?",
-        "href": "/en/plan-your-trip/#getting-there"
+        "href": "/fr/plan-your-trip/#getting-there"
       },
       "."
     ]
@@ -245,7 +245,7 @@ export const VISA_FR: VisaGuideContent = {
         "parts": [
           {
             "t": "routes, aéroports et train",
-            "href": "/en/plan-your-trip/#getting-there"
+            "href": "/fr/plan-your-trip/#getting-there"
           },
           "."
         ]
@@ -265,7 +265,7 @@ export const VISA_FR: VisaGuideContent = {
         "parts": [
           {
             "t": "la meilleure saison pour une visite",
-            "href": "/en/plan-your-trip/#practical"
+            "href": "/fr/plan-your-trip/#practical"
           },
           "."
         ]
@@ -285,7 +285,7 @@ export const VISA_FR: VisaGuideContent = {
           " et ",
           {
             "t": "la carte interactive",
-            "href": "/en/map/"
+            "href": "/fr/map/"
           },
           "."
         ]
@@ -296,7 +296,7 @@ export const VISA_FR: VisaGuideContent = {
           "enregistrez ce qui vous plaît dans ",
           {
             "t": "Mes lieux enregistrés",
-            "href": "/en/plan/"
+            "href": "/fr/plan/"
           },
           " et obtenez un itinéraire tout prêt."
         ]

@@ -17,8 +17,9 @@ import '../../styles/play-merge.css';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: MergeLang = lang === 'ar' ? 'ar' : 'en';
+const L: MergeLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
+const home = ar ? '/' : L === 'fr' ? '/fr/' : '/en/';
 const t = useTranslations(lang);
 const C = MERGE_PAGE[L];
 const R = MERGE_RUNTIME[L];
@@ -26,7 +27,7 @@ const selfPath = MERGE_ALT[L];
 
 const attractions = await getCollection('attractions');
 const refHref = (ref: (typeof MERGE_STAGES)[number]['ref']): string => {
-  if (ref === 'home') return ar ? '/' : '/en/';
+  if (ref === 'home') return home;
   const entry = attractions.find((a) => a.id === ref.attraction);
   if (!entry) throw new Error(`play-merge: unknown attraction ${ref.attraction}`);
   return attractionHref(entry.data, L);
@@ -54,7 +55,7 @@ const jsonLd = [
     inLanguage: L,
   },
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : '/en/' },
+    { name: t('crumb.home'), path: home },
     { name: PLAY_PAGE[L].title, path: playHref(lang) },
     { name: C.title, path: selfPath },
   ]),

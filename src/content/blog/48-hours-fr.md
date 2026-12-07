@@ -57,7 +57,7 @@ Terminez votre voyage sur la côte du golfe Arabique, à l’est d’Al-Ahsa, à
 
 ## Conseils pratiques
 
-- **Organisez votre itinéraire avant de partir** : ajoutez les étapes à [Mes lieux enregistrés](/en/plan/) depuis la page de chaque lieu, et obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps.
+- **Organisez votre itinéraire avant de partir** : ajoutez les étapes à [Mes lieux enregistrés](/fr/plan/) depuis la page de chaque lieu, et obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps.
 - **Sans voiture ?** La page [Accès et déplacements](/fr/getting-around/) réunit les bus, les taxis, les applications de transport et la location de voitures.
-- **Aidez-vous de la carte** : la [carte des lieux](/en/map/) montre toutes les étapes à leur emplacement et vous aide à décider de l’ordre de votre journée.
-- **Première fois à Al-Ahsa ?** La page [Préparer votre voyage](/en/plan-your-trip/) réunit pour vous l’essentiel pour venir et circuler sur place.
+- **Aidez-vous de la carte** : la [carte des lieux](/fr/map/) montre toutes les étapes à leur emplacement et vous aide à décider de l’ordre de votre journée.
+- **Première fois à Al-Ahsa ?** La page [Préparer votre voyage](/fr/plan-your-trip/) réunit pour vous l’essentiel pour venir et circuler sur place.

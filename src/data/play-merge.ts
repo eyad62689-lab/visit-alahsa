@@ -2,7 +2,7 @@
 // لكل محطة هدف (64…2048) وصورة من صور الموقع (img: اسم /img بلا لاحقة العرض) وصفحتها (ref):
 // معرّف معلم في مجموعة attractions أو الرئيسية — تُحل الروابط وقت البناء.
 
-export type MergeLang = 'ar' | 'en';
+export type MergeLang = 'ar' | 'en' | 'fr';
 export type MergeRef = { attraction: string } | 'home';
 export type MergeLevel = 'easy' | 'normal' | 'hard';
 
@@ -20,36 +20,43 @@ export const MERGE_STAGES: readonly {
   target: number; img: string; h800: number; ref: MergeRef;
   ar: { name: string; note: string; tip: string };
   en: { name: string; note: string; tip: string };
+  fr: { name: string; note: string; tip: string };
 }[] = [
   {
     target: 64, img: 'hero-home', h800: 450, ref: 'home',
     ar: { name: 'واحة النخيل', note: 'بداية خضراء بين النخيل. كوّن 64 لتحصل على أول ختم في رحلتك.', tip: 'اختر زاوية للرقم الأكبر، وحاول إبقاءه فيها.' },
     en: { name: 'Palm oasis', note: 'A green start among the palms. Make 64 to earn the first stamp of your journey.', tip: 'Pick a corner for your biggest number and try to keep it there.' },
+    fr: { name: "Oasis de palmiers", note: "Un départ verdoyant au milieu des palmiers. Formez 64 pour obtenir le premier tampon de votre voyage.", tip: "Choisissez un coin pour le plus grand nombre et essayez de l’y garder." },
   },
   {
     target: 128, img: 'jabal-al-qarah', h800: 599, ref: { attraction: 'jabal-al-qarah' },
     ar: { name: 'جبل القارة', note: 'محطتك التالية بين تشكيلات جبل القارة. واصل الدمج حتى تصل إلى 128.', tip: 'رتّب الأرقام الكبيرة قرب بعضها، واترك مساحة للأرقام الصغيرة.' },
     en: { name: 'Jabal Al-Qarah', note: 'Your next stop is among the rock formations of Jabal Al-Qarah. Keep merging until you reach 128.', tip: 'Keep the big numbers close together and leave room for the small ones.' },
+    fr: { name: "Jabal Al-Qarah", note: "Votre étape suivante se trouve parmi les formations du Jabal Al-Qarah. Continuez à fusionner jusqu’à atteindre 128.", tip: "Rapprochez les grands nombres les uns des autres et laissez de la place aux petits." },
   },
   {
     target: 256, img: 'qaisariyah', h800: 450, ref: { attraction: 'qaisariyah' },
     ar: { name: 'سوق القيصرية', note: 'محطة من أجواء التراث والأسواق. هدف هذه الجولة هو البلاطة 256.', tip: 'فكّر في الحركة التالية قبل أن تختار اتجاه السحب.' },
     en: { name: 'Qaisariyah Souq', note: 'A stop with the feel of heritage and old markets. This round’s goal is the 256 tile.', tip: 'Think about your next move before you choose which way to swipe.' },
+    fr: { name: "Souk Al-Qaisariyah", note: "Une étape dans l’atmosphère du patrimoine et des souks. L’objectif de cette manche est la tuile 256.", tip: "Pensez au coup suivant avant de choisir le sens du glissement." },
   },
   {
     target: 512, img: 'qasr-ibrahim', h800: 450, ref: { attraction: 'qasr-ibrahim' },
     ar: { name: 'قصر إبراهيم', note: 'من معالم الأحساء التاريخية. اختبر تخطيطك واصنع البلاطة 512.', tip: 'حافظ على صف مرتب من الأرقام الكبيرة إلى الصغيرة.' },
     en: { name: 'Qasr Ibrahim', note: 'One of Al-Ahsa’s historic landmarks. Test your planning and make the 512 tile.', tip: 'Keep a tidy row running from the biggest numbers to the smallest.' },
+    fr: { name: "Qasr Ibrahim", note: "L’un des lieux historiques d’Al-Ahsa. Mettez votre stratégie à l’épreuve et formez la tuile 512.", tip: "Gardez une rangée ordonnée, des plus grands nombres aux plus petits." },
   },
   {
     target: 1024, img: 'asfar', h800: 533, ref: { attraction: 'asfar' },
     ar: { name: 'بحيرة الأصفر', note: 'محطة هادئة يلتقي فيها الماء بالصحراء. اقترب من النهاية بتكوين 1024.', tip: 'وجود خانات فارغة يمنحك خيارات أكثر. لا تدمج بلا خطة.' },
     en: { name: 'Al-Asfar Lake', note: 'A quiet stop where water meets the desert. Get close to the end by making 1024.', tip: 'Empty squares give you more choices. Don’t merge without a plan.' },
+    fr: { name: "Lac Al-Asfar", note: "Une étape paisible où l’eau rencontre le désert. Approchez-vous de la fin en formant 1024.", tip: "Les cases vides vous laissent plus de choix. Ne fusionnez pas sans stratégie." },
   },
   {
     target: 2048, img: 'al-uqair', h800: 575, ref: { attraction: 'al-uqair' },
     ar: { name: 'العُقير', note: 'ختام الرحلة عند العُقير. كوّن 2048 وأكمل أختام الأحساء الستة.', tip: 'خذ وقتك. لا يوجد مؤقت، والحركة المدروسة أقوى من الحركة السريعة.' },
     en: { name: 'Al-Uqair', note: 'The journey ends at Al-Uqair. Make 2048 and collect all six Al-Ahsa stamps.', tip: 'Take your time. There is no timer, and a thoughtful move beats a fast one.' },
+    fr: { name: "Al-Uqair", note: "Le voyage s’achève à Al-Uqair. Formez 2048 et réunissez les six tampons d’Al-Ahsa.", tip: "Prenez votre temps. Il n’y a pas de minuteur, et un coup réfléchi vaut mieux qu’un coup rapide." },
   },
 ];
 
@@ -131,6 +138,79 @@ export const MERGE_PAGE = {
     resultEyebrow: '2048 Oasis Journey', resultClose: 'Close the result', moves: 'Moves', resultUndo: 'Undo and carry on',
     confirmYes: 'Start again', cancel: 'Cancel',
   },
+  // @fr-apply:begin MERGE_PAGE-fr
+  // fr-translation phase 5 (apply-games.mjs)
+  fr: {
+    seoTitle: "Voyage de fusion 2048 : un jeu de nombres à travers Al-Ahsa",
+    seoDesc: "Jeu 2048 gratuit en ligne : fusionnez les nombres égaux et ouvrez six étapes d’Al-Ahsa, de l’oasis de palmiers à Al-Uqair. Trois niveaux, sans minuteur.",
+    eyebrow: "Jeux de découverte",
+    title: "Voyage de fusion 2048",
+    lead: "Fusionnez les nombres et découvrez Al-Ahsa : six étapes, des photos de l’oasis et un défi qui vous mène jusqu’à 2048.",
+    noscript: "Le jeu nécessite un navigateur où JavaScript est activé.",
+    headH: "Votre voyage commence par un premier pas",
+    headP: "Fusionnez les tuiles identiques et gagnez un tampon pour chaque étape.",
+    meter: "Tampons du voyage",
+    help: "Comment jouer ?",
+    playArea: "Zone de jeu",
+    stageLabel: "Étape 1 sur 6",
+    score: "Points",
+    best: "Record",
+    levelLabel: "Choisissez votre niveau",
+    levels: { easy: "Explorateur · facile", normal: "Voyageur · moyen", hard: "Expert · difficile" },
+    goal: "Objectif : la tuile",
+    highest: "Plus grande tuile",
+    progress: "Progression vers la tuile objectif",
+    boardCaption: "Voyage de fusion · Visit Al-Ahsa",
+    board: "Plateau de fusion. Utilisez les flèches ou faites glisser pour déplacer les tuiles.",
+    photos: "Photos des lieux",
+    undo: "Annuler le coup",
+    restart: "Rejouer l’étape",
+    next: "Étape suivante →",
+    keys: "Glissez ou utilisez les flèches",
+    dpad: "Boutons de direction",
+    dirs: { left: "Vers la gauche", up: "Vers le haut", down: "Vers le bas", right: "Vers la droite" },
+    youAreIn: "Vous êtes à l’étape",
+    passport: "Votre passeport de voyage",
+    stagesNav: "Étapes du voyage",
+    tipH: "Conseil du voyageur",
+    discover: "Découvrez cette étape sur le site",
+    stripH: ["Deux nombres identiques,", "un nouveau pas."],
+    stripP: "Faites glisser pour fusionner les deux nombres égaux. Quand vous atteignez la tuile objectif, une nouvelle étape d’Al-Ahsa s’ouvre. Prenez votre temps ; il n’y a pas de minuteur.",
+    miniMerge: "2 et 2 donnent 4",
+    helpH: "Deux nombres… et une histoire qui grandit",
+    helpClose: "Fermer l’explication",
+    helpP: "Déplacez les tuiles dans une seule direction et réunissez les nombres égaux pour atteindre l’objectif de l’étape.",
+    demo: "Essayez la fusion",
+    demoNote: "Regardez comment deux nombres égaux deviennent un nombre plus grand.",
+    howList: [
+      ["Glissez sur le plateau", " ou utilisez les flèches du clavier ou les boutons de direction."],
+      [
+        "",
+        "Par exemple, 2 et 2 donnent 4, et 4 et 4 donnent 8. Chaque tuile ne fusionne qu’une fois par coup.",
+      ],
+      [
+        "",
+        "Une tuile 2 ou 4 apparaît après chaque coup qui modifie le plateau. Un coup impossible ne compte pas.",
+      ],
+      [
+        "Formez la tuile objectif",
+        " pour obtenir un tampon et ouvrir l’étape suivante. Les points seuls ne suffisent pas, et chaque étape commence sur un nouveau plateau.",
+      ],
+      [
+        "",
+        "La tentative prend fin quand le plateau est plein et qu’aucune fusion n’est possible. Vous pouvez rejouer l’étape ou annuler un coup s’il vous reste des annulations.",
+      ],
+    ],
+    helpNote: "Explorateur : plateau 5 × 5 et 20 annulations. Voyageur : 4 × 4 et 3 annulations. Expert : 4 × 4 sans annulation, et le 4 apparaît plus souvent. Chaque niveau a sa propre progression, et il n’y a pas de minuteur.",
+    ready: "Prêt à partir",
+    resultEyebrow: "Voyage de fusion",
+    resultClose: "Fermer le résultat",
+    moves: "Coups",
+    resultUndo: "Annuler et continuer",
+    confirmYes: "Recommencer",
+    cancel: "Annuler",
+  },
+  // @fr-apply:end MERGE_PAGE-fr
 } as const;
 
 /** نصوص يحتاجها السكربت وقت التشغيل. القوالب: {n} {m} {t} {s} {x} {r} {c} {v} {a} {b}. */
@@ -207,5 +287,56 @@ export const MERGE_RUNTIME = {
     welcome: 'Welcome back! Carry on from where you stopped.',
     demoNote: 'Merging {a} with {a} gives {b} and adds {b} points.',
   },
+  // @fr-apply:begin MERGE_RUNTIME-fr
+  // fr-translation phase 5 (apply-games.mjs)
+  fr: {
+    saved: "Votre progression est enregistrée automatiquement dans ce navigateur.",
+    noSave: "L’enregistrement n’est pas disponible ici ; la partie se poursuivra pendant cette session seulement.",
+    start: "Faites glisser sur le plateau et réunissez les deux nombres égaux.",
+    noChange: "Cette direction ne modifie pas le plateau. Essayez une autre direction.",
+    gained: "Belle fusion ! +{n} points.",
+    step: "Un pas de plus… cherchez deux nombres égaux.",
+    undone: "Un pas en arrière. Essayez une autre direction.",
+    stageLabel: "Étape {n} sur 6",
+    progressText: "Plus grande tuile {m}, objectif {t}",
+    cell: "Ligne {r}, colonne {c} : {v}",
+    empty: "vide",
+    moves: "{n} coups",
+    movesOne: "1 coup",
+    undoN: "Annuler le coup ({n})",
+    undoNone: "Pas d’annulation",
+    modeDesc: {
+      easy: "Plateau 5 × 5 · 20 annulations par tentative · plus d’espace pour apprendre",
+      normal: "Plateau 4 × 4 · 3 annulations par tentative · le défi classique",
+      hard: "Plateau 4 × 4 · sans annulation · un 4 dans 20 % des cas",
+    },
+    stampCount: "{n} / 6 tampons",
+    locked: "Verrouillée · ",
+    done: "Terminée · ",
+    goal: "Objectif {n}",
+    nextStage: "Passez à l’étape suivante →",
+    nextFinal: "Voyage terminé ! Découvrez le résultat ✦",
+    switchH: "Passer à une autre étape ?",
+    switchP: "L’étape choisie commencera sur un nouveau plateau. Les tampons et les étapes ouvertes restent enregistrés.",
+    restartH: "Rejouer cette étape ?",
+    restartP: "L’étape recommencera sur un nouveau plateau. Les tampons et les étapes ouvertes restent enregistrés.",
+    winFinalH: "Vous avez terminé le voyage d’Al-Ahsa !",
+    winH: "Un nouveau tampon pour votre voyage !",
+    loseH: "À chaque voyage, un nouvel essai",
+    winFinalP: "Vous avez atteint 2048 et réuni les six tampons. Vous pouvez rejouer les étapes ou tenter un autre niveau de difficulté.",
+    winP: "Vous avez formé {t} et terminé l’étape {s}. Étape suivante : {x}.",
+    loseP: "Le plateau est plein et aucune fusion n’est plus possible. Essayez une nouvelle stratégie.",
+    back: "Retour à mon voyage",
+    nextBtn: "Étape suivante →",
+    retry: "Réessayer",
+    winStatus: "Étape terminée. Un nouveau tampon s’ajoute à votre voyage !",
+    loseStatus: "Plus aucun coup possible. Réessayez ou annulez un coup.",
+    levelDone: "Étape terminée. Vous pouvez passer à la suivante.",
+    levelRestored: "Votre progression à ce niveau a été restaurée.",
+    welcomeDone: "Étape terminée. Poursuivez votre voyage jusqu’à l’étape suivante.",
+    welcome: "Bon retour parmi nous ! Reprenez votre voyage là où vous l’avez laissé.",
+    demoNote: "Fusionner {a} avec {a} donne {b} et ajoute {b} points.",
+  },
+  // @fr-apply:end MERGE_RUNTIME-fr
 } as const;
 export type MergeRuntime = (typeof MERGE_RUNTIME)[MergeLang];

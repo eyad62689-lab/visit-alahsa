@@ -22,7 +22,7 @@ import { isThinAttraction, hasDiningPage } from '../../lib/publish';
 import { eventsFor, eventAlt, evView, venueEditionOver } from '../../data/events';
 import { TRAILS, trailText, stopText, type TrailLang } from '../../data/trails';
 import { trailHref, trailsIndexHref } from '../../lib/trails';
-import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_RU, DISH_GROUPS_DE, DISH_GROUPS_UR, DISH_GROUPS_TR, type DishGroup } from '../../data/dishes';
+import { DISH_GROUPS_AR, DISH_GROUPS_EN, DISH_GROUPS_ZH, DISH_GROUPS_RU, DISH_GROUPS_DE, DISH_GROUPS_UR, DISH_GROUPS_TR, DISH_GROUPS_FR, type DishGroup } from '../../data/dishes';
 import { fruitGroupsFor } from '../../data/fruits';
 import { visaHref } from '../../lib/visa-guide.mjs';
 import { storesPage, storesLangs } from '../../lib/stores';
@@ -59,10 +59,8 @@ export type KbEntry = {
   stops?: L[];
 };
 
-// اللغات السبع كلها في قاعدة المعرفة (التركية منذ دفعة advisor-ui بخطها).
-// fr stays out of the knowledge base until its advisor batch lands: the advisor talks English on /fr/
-// (Advisor.astro), and no French entries are written before that.
-const L_ALL: readonly Lang[] = LANGS.filter((l) => l !== 'fr');
+// اللغات الثماني كلها في قاعدة المعرفة (التركية منذ دفعة advisor-ui بخطها، والفرنسية منذ دفعة p5-advisor).
+const L_ALL: readonly Lang[] = LANGS;
 const SUF: Record<Lang, string> = { ar: '', en: '_en', zh: '_zh', de: '_de', ru: '_ru', ur: '_ur', tr: '_tr', fr: '_fr' };
 
 /** يجمع حقل `base` بلواحق اللغات من كائن بيانات (title, title_en, title_zh …) */
@@ -108,6 +106,8 @@ function attractionEntry(e: Att): KbEntry {
       if (!isUnlisted(h)) href[l] = h;
     }
   }
+  // fr: an attraction page exists once it carries body_fr (title_fr alone is a translated card)
+  if (e.data.body_fr) { const h = attractionHref(e.data, 'fr'); if (!isUnlisted(h)) href.fr = h; }
   const thin = isThinAttraction(e);
   const facts = e.data.practical
     .filter((p) => p.verified)
@@ -139,15 +139,15 @@ function attractionEntry(e: Att): KbEntry {
 }
 
 // ── المطاعم والمقاهي وأماكن الإقامة ──────────────────────────────────────────
-const DINE_INDEX: Record<Lang, string> = { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/', fr: '/en/restaurants-cafes/' }; // fr: falls back to English until its batch lands
-const STAY_INDEX: Record<Lang, string> = { ar: '/إقامة/', en: '/en/stay/', zh: '/zh/stay/', de: '/de/stay/', ru: '/ru/stay/', ur: '/ur/stay/', tr: '/tr/stay/', fr: '/en/stay/' };
+const DINE_INDEX: Record<Lang, string> = { ar: '/مطاعم-ومقاهي/', en: '/en/restaurants-cafes/', zh: '/zh/restaurants-cafes/', de: '/de/restaurants-cafes/', ru: '/ru/restaurants-cafes/', ur: '/ur/restaurants-cafes/', tr: '/tr/restaurants-cafes/', fr: '/fr/restaurants-cafes/' };
+const STAY_INDEX: Record<Lang, string> = { ar: '/إقامة/', en: '/en/stay/', zh: '/zh/stay/', de: '/de/stay/', ru: '/ru/stay/', ur: '/ur/stay/', tr: '/tr/stay/', fr: '/fr/stay/' };
 
 function diningEntry(e: CollectionEntry<'dining'>): KbEntry {
   const d = e.data as unknown as Record<string, unknown>;
   const href: L = {};
   // الصفحة المفردة تُبنى فوق عتبة الكلمات فقط (publish.ts)؛ دونها يُحال إلى الفهرس
   for (const l of ['ar', 'en'] as const) href[l] = hasDiningPage(e, l) ? diningHref(e.data, l) : DINE_INDEX[l];
-  for (const l of ['zh', 'de', 'ru', 'ur', 'tr'] as const) {
+  for (const l of ['zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const) {
     const body = d[`body_${l}`];
     href[l] = typeof body === 'string' && body.trim() && hasDiningPage(e, 'en') ? diningHref(e.data, l) : DINE_INDEX[l];
   }
@@ -184,7 +184,6 @@ function stayEntry(e: CollectionEntry<'stay'>): KbEntry {
 function postEntries(posts: CollectionEntry<'blog'>[]): KbEntry[] {
   const byKey = new Map<string, CollectionEntry<'blog'>[]>();
   for (const p of posts) {
-    // a language outside L_ALL (fr) stays out of the knowledge base with the rest of its pages
     if (p.data.draft || !L_ALL.includes(p.data.lang as Lang)) continue;
     const list = byKey.get(p.data.key) ?? [];
     list.push(p);
@@ -227,7 +226,7 @@ function eventEntries(): KbEntry[] {
 
 // ── المسارات المقترحة ────────────────────────────────────────────────────────
 function trailEntries(): KbEntry[] {
-  const langs: TrailLang[] = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'];
+  const langs: TrailLang[] = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'];
   return TRAILS.map((t) => {
     const name: L = {}; const summary: L = {}; const href: L = {};
     const stops: L[] = t.stops.map(() => ({}));
@@ -243,9 +242,9 @@ function trailEntries(): KbEntry[] {
 }
 
 // ── المطبخ والثمار: بطاقاتهما بلغة كل نسخة، والرابط صفحة القسم ───────────────
-const FOOD_INDEX: Record<Lang, string> = { ar: '/أكلات/', en: '/en/food/', zh: '/zh/food/', de: '/de/food/', ru: '/ru/food/', ur: '/ur/food/', tr: '/tr/food/', fr: '/en/food/' };
-const FRUITS_INDEX: Record<Lang, string> = { ar: '/ثمار/', en: '/en/fruits/', zh: '/zh/fruits/', de: '/de/fruits/', ru: '/ru/fruits/', ur: '/ur/fruits/', tr: '/tr/fruits/', fr: '/en/fruits/' };
-const DISHES: Record<Lang, DishGroup[]> = { ar: DISH_GROUPS_AR, en: DISH_GROUPS_EN, zh: DISH_GROUPS_ZH, de: DISH_GROUPS_DE, ru: DISH_GROUPS_RU, ur: DISH_GROUPS_UR, tr: DISH_GROUPS_TR, fr: DISH_GROUPS_EN };
+const FOOD_INDEX: Record<Lang, string> = { ar: '/أكلات/', en: '/en/food/', zh: '/zh/food/', de: '/de/food/', ru: '/ru/food/', ur: '/ur/food/', tr: '/tr/food/', fr: '/fr/food/' };
+const FRUITS_INDEX: Record<Lang, string> = { ar: '/ثمار/', en: '/en/fruits/', zh: '/zh/fruits/', de: '/de/fruits/', ru: '/ru/fruits/', ur: '/ur/fruits/', tr: '/tr/fruits/', fr: '/fr/fruits/' };
+const DISHES: Record<Lang, DishGroup[]> = { ar: DISH_GROUPS_AR, en: DISH_GROUPS_EN, zh: DISH_GROUPS_ZH, de: DISH_GROUPS_DE, ru: DISH_GROUPS_RU, ur: DISH_GROUPS_UR, tr: DISH_GROUPS_TR, fr: DISH_GROUPS_FR };
 
 function dishEntries(): KbEntry[] {
   // الطبق يُعرَّف بترتيبه داخل القائمة؛ القوائم بكل لغة بالترتيب نفسه (مصدر واحد، dishes.ts)
@@ -407,12 +406,12 @@ function marketEntries(): KbEntry[] {
 
 // ── صفحات الأقسام: الروابط كما يبنيها الشريط العلوي (Header.astro) ────────────
 const SECTION = (ar: string, latin: string): Record<Lang, string> => ({
-  ar, en: `/en/${latin}`, zh: `/zh/${latin}`, de: `/de/${latin}`, ru: `/ru/${latin}`, ur: `/ur/${latin}`, tr: `/tr/${latin}`, fr: `/en/${latin}`,
+  ar, en: `/en/${latin}`, zh: `/zh/${latin}`, de: `/de/${latin}`, ru: `/ru/${latin}`, ur: `/ur/${latin}`, tr: `/tr/${latin}`, fr: `/fr/${latin}`,
 });
 function pageEntries(): KbEntry[] {
   // الاسم من مفتاح ui.ts بكل لغة له فيها نصّ معتمد (zh/de/ru/ur مرّت بخطوطها)، والإنجليزية احتياط الدالة
   const pages: { id: string; key: string; href: Partial<Record<Lang, string>> }[] = [
-    { id: 'page/home', key: 'site.brand', href: { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/tr/' } },
+    { id: 'page/home', key: 'site.brand', href: { ar: '/', en: '/en/', zh: '/zh/', de: '/de/', ru: '/ru/', ur: '/ur/', tr: '/tr/', fr: '/fr/' } },
     { id: 'page/attractions', key: 'nav.attractions', href: SECTION('/معالم/', 'attractions/') },
     { id: 'page/leisure', key: 'nav.leisure', href: SECTION('/أسواق-ومنتزهات-ومزارع/', 'souqs-parks-farms/') },
     { id: 'page/map', key: 'nav.map', href: Object.fromEntries(L_ALL.map((l) => [l, staticHref('map', l)])) },
@@ -422,14 +421,14 @@ function pageEntries(): KbEntry[] {
     { id: 'page/dining', key: 'nav.dining', href: DINE_INDEX },
     { id: 'page/stay', key: 'nav.stay', href: STAY_INDEX },
     { id: 'page/plan', key: 'nav.plan', href: SECTION('/خطط/', 'plan-your-trip/') },
-    { id: 'page/my-trip', key: 'nav.myTrip', href: { ar: '/رحلتي/', en: '/en/plan/', zh: '/zh/plan/', de: '/de/plan/', ru: '/ru/plan/', tr: '/tr/plan/' } },
+    { id: 'page/my-trip', key: 'nav.myTrip', href: { ar: '/رحلتي/', en: '/en/plan/', zh: '/zh/plan/', de: '/de/plan/', ru: '/ru/plan/', tr: '/tr/plan/', fr: '/fr/plan/' } },
     { id: 'page/visa', key: 'foot.l.visa', href: Object.fromEntries(L_ALL.map((l) => [l, visaHref(l)])) },
     { id: 'page/unesco', key: 'foot.l.unesco', href: Object.fromEntries(L_ALL.map((l) => [l, staticHref('unesco', l)])) },
-    { id: 'page/trails', key: 'nav.trails', href: Object.fromEntries((['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as TrailLang[]).map((l) => [l, trailsIndexHref(l)])) },
-    { id: 'page/blog', key: 'nav.blog', href: { ar: '/مدونة/', en: '/en/blog/', zh: '/zh/blog/', de: '/de/blog/', ru: '/ru/blog/', tr: '/tr/blog/' } },
+    { id: 'page/trails', key: 'nav.trails', href: Object.fromEntries((['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr'] as TrailLang[]).map((l) => [l, trailsIndexHref(l)])) },
+    { id: 'page/blog', key: 'nav.blog', href: { ar: '/مدونة/', en: '/en/blog/', zh: '/zh/blog/', de: '/de/blog/', ru: '/ru/blog/', tr: '/tr/blog/', fr: '/fr/blog/' } },
     { id: 'page/stores', key: 'nav.stores', href: Object.fromEntries(L_ALL.map((l) => [l, storesHref(l)])) },
     { id: 'page/guides', key: 'guides.nav', href: { ar: guidesHref('ar'), en: guidesHref('en') } },
-    { id: 'page/about', key: 'foot.l.about', href: { ar: aboutHref('ar'), en: aboutHref('en') } },
+    { id: 'page/about', key: 'foot.l.about', href: { ar: aboutHref('ar'), en: aboutHref('en'), fr: aboutHref('fr') } },
     { id: 'page/report', key: 'foot.l.report', href: Object.fromEntries(L_ALL.map((l) => [l, staticHref('report', l)])) },
   ];
   return pages.map((p) => {

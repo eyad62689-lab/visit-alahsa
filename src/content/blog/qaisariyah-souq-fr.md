@@ -103,7 +103,7 @@ Les deux souks ont brûlé et ont été reconstruits. Ils ont en commun le nom e
 
 - **Les horaires changent.** Vous les trouverez à jour sur la [page du souk Al-Qaisariyah](/fr/attractions/qaisariyah/). Consultez-la avant d’y aller, surtout le vendredi, car ses horaires diffèrent de ceux des autres jours.
 - **Gardez-le pour la fin de votre journée.** Le programme [Une journée à Al-Ahsa](/fr/blog/one-day-in-al-ahsa/) place le souk Al-Qaisariyah en soirée, et celui de [48 heures à Al-Ahsa](/fr/blog/48-hours-in-al-ahsa/) en fait la dernière étape de sa première journée.
-- **Si vous venez faire des achats**, lisez avant votre visite notre article [Que rapporter d’Al-Ahsa](/fr/blog/al-ahsa-souvenirs-guide/), et ouvrez la [carte des lieux](/en/map/) pour voir ce qui se trouve près du souk.
+- **Si vous venez faire des achats**, lisez avant votre visite notre article [Que rapporter d’Al-Ahsa](/fr/blog/al-ahsa-souvenirs-guide/), et ouvrez la [carte des lieux](/fr/map/) pour voir ce qui se trouve près du souk.
 
 ## En bref
 

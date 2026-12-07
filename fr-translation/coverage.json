@@ -1,5 +1,5 @@
 {
- "_doc": "بيان تغطية الفرنسية لـtools/check-fr-coverage.mjs. modules: وحدات بيانات وواجهات مضمّنة (الفرنسية حاضرة بملف frFile أو بنمط frPattern في المصدر). exclude: ما يبقى خارج الفرنسية بقرار، بسببه — في id نجمة واحدة على الأكثر: ما قبلها بادئة وما بعدها لاحقة.",
+ "_doc": "بيان تغطية الفرنسية لـtools/check-fr-coverage.mjs. modules: وحدات بيانات وواجهات مضمّنة (الفرنسية حاضرة بملف frFile أو بنمط frPattern في المصدر). exclude: ما يبقى خارج الفرنسية بقرار، بسببه — في id نجمة واحدة على الأكثر: ما قبلها بادئة وما بعدها لاحقة. واجهة نصوصها مفاتيح ui أو وحدة بياناتها وحدها (بلا كتلة فرنسية مضمّنة): frFile صفحتها الفرنسية، كسابقة view:BlogIndexView.",
  "exclude": [
   {
    "id": "ui:guides.*",
@@ -265,32 +265,32 @@
   {
    "id": "view:PlanView",
    "source": "src/components/views/PlanView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/plan/index.astro"
   },
   {
    "id": "view:PlayAlwanView",
    "source": "src/components/views/PlayAlwanView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/play/colours-of-al-ahsa/index.astro"
   },
   {
    "id": "view:PlayBlocksView",
    "source": "src/components/views/PlayBlocksView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/play/oasis-blocks/index.astro"
   },
   {
    "id": "view:PlayExplorerView",
    "source": "src/components/views/PlayExplorerView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/play/little-explorer/index.astro"
   },
   {
    "id": "view:PlayHubView",
    "source": "src/components/views/PlayHubView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/play/index.astro"
   },
   {
    "id": "view:PlayMergeView",
    "source": "src/components/views/PlayMergeView.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/play/2048-oasis-journey/index.astro"
   },
   {
    "id": "view:ReportThanksView",
@@ -355,17 +355,17 @@
   {
    "id": "cmp:Header",
    "source": "src/components/Header.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/index.astro"
   },
   {
    "id": "cmp:Footer",
    "source": "src/components/Footer.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/index.astro"
   },
   {
    "id": "cmp:Advisor",
    "source": "src/components/Advisor.astro",
-   "frPattern": "(?:\\bfr:\\s*(?:[{[]|['\"`](?!\\/))|_FR\\b)"
+   "frFile": "src/pages/fr/index.astro"
   },
   {
    "id": "cmp:Search",

@@ -37,4 +37,4 @@ Au cœur d’Al-Hofuf historique, le [souk des artisans](/fr/attractions/craftsm
 
 ## Faites-en une excursion d’une journée
 
-Les trois étapes se complètent : l’atelier près du Jabal Al-Qarah en journée, puis le souk des artisans et Al-Qaisariyah, au centre d’Al-Hofuf, le soir, quand les boutiques ouvrent leurs portes. Ajoutez-les à [Mes lieux enregistrés](/en/plan/) pour obtenir un itinéraire tout prêt, ou intégrez-les au [programme de deux jours](/fr/blog/48-hours-in-al-ahsa/). Le [guide des cadeaux et souvenirs](/fr/blog/al-ahsa-souvenirs-guide/) détaille ce qui mérite d’être rapporté de cette visite.
+Les trois étapes se complètent : l’atelier près du Jabal Al-Qarah en journée, puis le souk des artisans et Al-Qaisariyah, au centre d’Al-Hofuf, le soir, quand les boutiques ouvrent leurs portes. Ajoutez-les à [Mes lieux enregistrés](/fr/plan/) pour obtenir un itinéraire tout prêt, ou intégrez-les au [programme de deux jours](/fr/blog/48-hours-in-al-ahsa/). Le [guide des cadeaux et souvenirs](/fr/blog/al-ahsa-souvenirs-guide/) détaille ce qui mérite d’être rapporté de cette visite.

@@ -63,6 +63,15 @@
 | 2026-12-06 | `palm-village` | «وسط نخيل الواحة» والموضع في المسرد حي محيرس بالمبرز |
 | 2026-12-06 | `zaki-alsalem-farm` | «من أكبر مزارع الأرز الأحسائي في الأحساء» تكرار |
 
+**phase-5 (2026-12-07، صفحة «خطّط لرحلتك»؛ تُسجَّل ولا تُصلَح):**
+
+- `faq.0.a`: مسجد جواثا مذكور ضمن «تراث الهفوف» وهو خارجها.
+- `faq.2.a`: «وقد تُكتب Al-Hasa، ومن أسمائها الشائعة بين أهلها «الحسا»» يكرر الاسم الواحد برسمين.
+- `faq.3.a`: «وإن كان معك ثلاثة أيام، فمخطّط الرحلة يرتّب لك مساراً من يوم إلى ثلاثة أيام»: الشرط لا يناسب جواباً يغطي يوماً إلى ثلاثة (أسلوبية لا واقعة).
+- `faq.13.a` و`faq.16.a`: «الأرز الأحسائي الأحمر» يخالف وصف `dishes.ts` (اللون بعد الطهي)؛ نُقل `le riz Hasawi rouge`.
+- `faq.13.a`: «… والبخور والعطور من سوق القيصرية»: لا يتبين أيعود الجار على الحِرف كلها أم على البخور والعطور وحدها.
+- `faq.7.a`: «مهرجان التمور» بلا «المصنّعة»، والمسرد يعرف «مهرجان التمور المصنّعة».
+
 ## صيغ أسماء غير مؤكدة تنتظر قرار المالك
 
 - `le parc environnemental Roi-Abdullah` · `la couture Hasawi` · `le bambar d’Al-Ahsa` · `le kanar d’Al-Ahsa` · `Festival des produits à base de dattes` · `Festival Al-Ahsa créative` · `l’Autorité saoudienne du tourisme` (من التقرير الأولي للمسرد).
@@ -75,11 +84,15 @@
 - **`foot.l.unesco`**: العربية «واحة الأحساء في اليونسكو» والمسرد واللغات الست `Patrimoine mondial de l’UNESCO`؛ إن أراد المالك ذكر الواحة فلكل اللغات.
 - **`le Sharq Restaurant`** (cards-a، phase-2 r1): الاسم كما تسمّي المنشأة نفسها (مدخل مؤكد) بأداة فرنسية؛ اعترض المقيّمان بـ`le restaurant Sharq`.
 
+- **phase-5 (للمالك):** `grenade Suwari` · `Safsif de Razeez` (ثقة منخفضة) · `Kanar` و`Bambar` عنوانَي رسمتين بلا شرح · `Poste saoudienne (SPL)` · `annuaire de l’Adresse nationale` · `Guide de l’accès et des déplacements` · `balaleet` و`zari` بلا شرح في المسرد · شرح الشاليه `villas de location privées avec piscine` · `tableau` لـ«لوحتك» في «ألوان الأحساء».
+
 ## صور ومقاطع بنص عربي مدموج
 
 - صور المشاركة الافتراضية `og-default*.png` (تُولَّد بـ`tools/gen-og-images.mjs`؛ الفرنسية غير مولَّدة بعد).
 - ملصقات الفعاليات من الجهات المنظِّمة (نص عربي مدموج).
 - غير مفحوصة بصرياً بعد: صور الأطباق (مقصوصة من لوحة المالك)، ملفات PDF، مقاطع الهيرو، ملصق الخريطة، صور الألعاب.
+
+- **phase-5:** ملصق الخريطة `public/img/map-poster*` · غلاف كتاب التلوين `public/img/play/alwan/book-cover.webp` · كتاب التلوين `public/downloads/colours-of-al-ahsa-colouring-book.pdf` · كلمة «الأحساء» المرسومة على لوحة التصدير في `play-alwan.js` · العلامة المائية `explorer:runtime.wmAr`. لم تُمسّ.
 
 ## مقترحات مقيّمين رُفضت وسببها
 
@@ -136,3 +149,18 @@
 | حدّ مقيس لا ينطبق، أو يُكسر | حدّ 45 كلمة على ملخص بطاقة (CG)؛ «touristique» في `about:seoDesc` (167 > 155) | الحد لفقرة الإجابة وحدها؛ الوصف ≤ 155. |
 | خلاف المسرد في الأداة والصيغة | `quartier d’Al-Koot`، `mosquée de Jawatha`، `de Qasr Ibrahim`، `Qasr Sahood`، `Premier État saoudien`، `Al-Rifaa` جنوبية بصيغة أخرى | قاعدة النقل 4 والمداخل (`alkoot`، `qasr-ibrahim`، `first-saudi-state`، `rifaa-north`). |
 | ذوق يبدّل صحيحاً | `Organisez`، `partir à la découverte`، `village traditionnel`، `couvrent`→`retracent`، `fêtes de la récolte`، `pertinentes`→`applicables` | الصيغة الحالية سليمة وأمينة. |
+
+### phase-5 / r1 (2026-12-07) — ChatGPT وGemini وLe Chat لست صفحات (المتوسط 8.87)
+
+المقترحات 185: قُبل 59 ورُفض 126 (ChatGPT 39/90 · Gemini 12/11 · Le Chat 8/25)، والتعديلات المطبَّقة 45، ومعها 4 من حكمَي المدير بعد الجولة (`crayon de couleur`، وتوحيد `rangées` بين مركز الألعاب وكتل الواحة). الصفوف كاملة في `output/phase-5-eval/_eval/r1/verdicts.md`.
+
+| النمط | أمثلة | سبب الرفض |
+|---|---|---|
+| خلاف المسرد أو أحكام المرحلة | `Préparez votre voyage`؛ `le pont du Roi-Fahd`؛ `spécialités`؛ `Livre Guinness des records`؛ `riz rouge d’Al-Ahsa`؛ `province orientale`؛ `Annuler` للتراجع والإلغاء معاً؛ `Blocs de l’oasis` في `short_name` | `nav-plan`، `popular-dishes`، `guinness`، `hasawi-rice`، `eastern-province`، حكم 14، وحدّ 12 محرفاً تحت أيقونة الهاتف. |
+| شرح باطل وقائعياً | «le site officiel du tourisme» لـVisit Al-Ahsa | الموقع مبادرة مستقلة لا جهة رسمية. |
+| تجاوز حدّ مقيس | `informations pratiques` في `seoDesc` (159)؛ `palmiers et sables` في `seoCore` (61–62)؛ `Afficher sur la carte`، `Carte du relief en 3D`، `Appuyez pour révéler` | حدّا 60 و155، وحكم 9 للتسميات القصيرة. |
+| قراءة خاطئة للقالب | `événement` بحرف صغير؛ `Ligne {r}, colonne {c} : {v}`؛ بداية `map.lead.a` بحرف صغير؛ أسماء الأشكال الصغيرة | وسم بين قوسين، ونوائب، ونص يسبقه الكود بعدد أو بنقطتين. |
+| زيادة أو حذف معلومة | `environ` لـ«قرابة»؛ حذف «الآن»؛ `le vieux Al-Hofuf`؛ `les plus connues`؛ شرح للبلاليط والزري؛ `Découvrez les événements…` | STYLE §8.2 و§8.3 و§9.8. |
+| ذوق يبدّل صحيحاً | `Caractère`→`Esprit`، `Rejouer`، `sauvegarde`، `Saisissez`، `tuile cible`، `étapes débloquées` | الصيغة القائمة سليمة وأمينة ومتسقة داخل الصفحة. |
+
+مفتوح عند المالك من هذه الجولة: شرح الشاليه «avec piscine»، وإسقاط سوق القيصرية من وصف «المستكشف الصغير» لضيق 155، و`tableau` لـ«لوحتك»، وشرح البلاليط والزري.

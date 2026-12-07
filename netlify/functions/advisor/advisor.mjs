@@ -148,7 +148,7 @@ export default async function advisor(req, context) {
         state.logged = true
         send('cards', { cards: state.cards })
         // المواضيع (تسميات لا نصّ) تعود للواجهة فتُرسلها حدثاً advisor_answer إلى Analytics
-        send('done', { stop: final.stop_reason, model: final.model, topics: classifyTopics(messages[messages.length - 1].content) })
+        send('done', { stop: final.stop_reason, model: final.model, topics: classifyTopics(messages[messages.length - 1].content, lang) })
       } catch (err) {
         if (!closed) {
           const kind = errorKind(err)

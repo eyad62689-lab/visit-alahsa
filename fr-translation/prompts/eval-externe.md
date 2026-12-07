@@ -28,7 +28,11 @@ Consignes de la commande (à ne pas compter comme des fautes) :
 - dans les listes de sources, le titre d'un ouvrage non arabe reste dans sa langue d'origine, avec sa ponctuation d'origine ; le titre d'un ouvrage arabe est traduit et suivi de « (en arabe) » ;
 - les dates de l'hégire s'écrivent « en 1238 de l'hégire (1822) » ;
 - « lomi » rend « اللومي » et « citron vert » rend « الليمون », « Hasawi » rend « الحساوي » et « d'Al-Ahsa » rend « الأحسائي » : la traduction suit la graphie de l'original ;
-- les champs `fm.seoTitle` et `fm.seoDescription`, sans équivalent arabe, sont des condensés voulus du titre et de la description.
+- les champs `fm.seoTitle` et `fm.seoDescription`, sans équivalent arabe, sont des condensés voulus du titre et de la description ;
+- dans les jeux, la carte et le planificateur, la plupart des segments sont des libellés très courts contraints par la place (boutons, états, infobulles) ; les jetons entre accolades (`{n}`, `{s}`…) sont des variables à conserver telles quelles ; les noms des jeux (« Couleurs d'Al-Ahsa », « Le Petit Explorateur d'Al-Ahsa », « Blocs de l'oasis », « Voyage de fusion 2048 ») et le nom de l'assistant (« Bulbul ») sont fixés par le glossaire ;
+- l'arabe distingue singulier, duel et pluriels : plusieurs segments arabes différents reçoivent donc volontairement le même pluriel français ;
+- une flèche « ← » de l'arabe (lecture de droite à gauche) devient « → » en français ;
+- les champs `seoTitle`, `seoDesc`, `meta.*.title`, `meta.*.desc` et la description d'un manifeste d'application sont soumis aux limites de 60 et 155 caractères : une condensation sans affirmation fausse y est voulue.
 
 Pour CHAQUE page ci-dessous, notez la traduction sur 10 pour chacun des six critères, puis donnez une note finale sur 10 pour la page :
 1. Exactitude et fidélité à l'original arabe (ni ajout, ni omission, ni contresens)

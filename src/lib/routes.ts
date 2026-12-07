@@ -150,16 +150,22 @@ export const TRANSPORT_ALL = { ar: '/النقل-والمواصلات/', en: '/en
 
 /** الطوارئ والمساعدة (2026-11-15) — مسارات كل اللغات؛ المبنيّ منها فعلاً يقرّره
  *  src/data/emergency-i18n.ts (EMERGENCY_LANGS) بعد اعتماد خط كل لغة. */
+/** «خطّط لرحلتك» and «رحلتي» (saved places) in every language, with trailing slash. */
+export const PLAN_TRIP_ALL = { ar: '/خطط/', en: '/en/plan-your-trip/', zh: '/zh/plan-your-trip/', de: '/de/plan-your-trip/', ru: '/ru/plan-your-trip/', ur: '/ur/plan-your-trip/', tr: '/tr/plan-your-trip/', fr: '/fr/plan-your-trip/' } as const;
+export const planTripHref = (lang: Lang): string => PLAN_TRIP_ALL[lang];
+export const MY_TRIP_ALL = { ar: '/رحلتي/', en: '/en/plan/', zh: '/zh/plan/', de: '/de/plan/', ru: '/ru/plan/', ur: '/ur/plan/', tr: '/tr/plan/', fr: '/fr/plan/' } as const;
+export const myTripHref = (lang: Lang): string => MY_TRIP_ALL[lang];
+
 export const EMERGENCY_ALL = { ar: '/الطوارئ/', en: '/en/emergency/', zh: '/zh/emergency/', de: '/de/emergency/', ru: '/ru/emergency/', ur: '/ur/emergency/', tr: '/tr/emergency/', fr: '/fr/emergency/' } as const;
 
 /** ألعاب الاكتشاف (التلوين والذاكرة و2048) وفهرسها — عربي/إنجليزي فقط كأدوات السفر،
- *  فلا تُربط من اللغات الأخرى حتى تمرّ نصوصها بخطوط الترجمة. */
-export const PLAY_ALT = { ar: '/ألعاب/', en: '/en/play/' } as const;
-export const ALWAN_ALT = { ar: '/ألعاب/ألوان-الأحساء/', en: '/en/play/colours-of-al-ahsa/' } as const;
-export const EXPLORER_ALT = { ar: '/ألعاب/المستكشف-الصغير/', en: '/en/play/little-explorer/' } as const;
-export const MERGE_ALT = { ar: '/ألعاب/رحلة-الدمج-2048/', en: '/en/play/2048-oasis-journey/' } as const;
-export const BLOCKS_ALT = { ar: '/ألعاب/كتل-الواحة/', en: '/en/play/oasis-blocks/' } as const;
-export const playHref = (lang: Lang): string => (lang === 'ar' ? PLAY_ALT.ar : PLAY_ALT.en);
+ *  فلا تُربط من اللغات الأخرى حتى تمرّ نصوصها بخطوط الترجمة. French since fr-translation phase 5. */
+export const PLAY_ALT = { ar: '/ألعاب/', en: '/en/play/', fr: '/fr/play/' } as const;
+export const ALWAN_ALT = { ar: '/ألعاب/ألوان-الأحساء/', en: '/en/play/colours-of-al-ahsa/', fr: '/fr/play/colours-of-al-ahsa/' } as const;
+export const EXPLORER_ALT = { ar: '/ألعاب/المستكشف-الصغير/', en: '/en/play/little-explorer/', fr: '/fr/play/little-explorer/' } as const;
+export const MERGE_ALT = { ar: '/ألعاب/رحلة-الدمج-2048/', en: '/en/play/2048-oasis-journey/', fr: '/fr/play/2048-oasis-journey/' } as const;
+export const BLOCKS_ALT = { ar: '/ألعاب/كتل-الواحة/', en: '/en/play/oasis-blocks/', fr: '/fr/play/oasis-blocks/' } as const;
+export const playHref = (lang: Lang): string => (lang === 'ar' ? PLAY_ALT.ar : lang === 'fr' ? PLAY_ALT.fr : PLAY_ALT.en);
 
 type GuideSlugs = { slug_ar: string; slug_en: string };
 
@@ -181,8 +187,9 @@ const UR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco',
 const TR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['map', 'unesco', 'report', 'reportThanks', 'terrainMap', 'legal']);
 
 /** Static pages built in French (fr-translation pipeline, batch by batch): the policies, the error report and its
- *  thank-you page since phase 2, the UNESCO components page since phase 3; any page not listed here links to English. */
-const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco']);
+ *  thank-you page since phase 2, the UNESCO components page since phase 3, the two maps since phase 5; any page not
+ *  listed here links to English. */
+const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco', 'map', 'terrainMap']);
 
 /** رابط صفحة ثابتة بلغة — بشرطة ختامية دائماً. الأوردو تقصد نسختها متى بُنيت (UR_STATIC) وإلا الإنجليزية،
  *  والتركية كذلك (TR_STATIC). */

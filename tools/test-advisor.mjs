@@ -27,8 +27,9 @@ console.log(existsSync(KB_PATH) ? `· البطاقة الفعلية: ${kb.entrie
 console.log('\n[1] validateRequest');
 const good = { lang: 'ar', page: '/معالم/جبل-القارة/', messages: [{ role: 'user', content: 'متى يفتح؟' }] };
 ok(validateRequest(good).ok, 'طلب سليم يُقبل');
-ok(!validateRequest({ ...good, lang: 'fr' }).ok, 'لغة خارج السبع تُرفض');
-ok(LANGS.length === 7 && validateRequest({ ...good, lang: 'tr', page: '/tr/attractions/jabal-al-qarah/' }).lang === 'tr', 'التركية لغة سابعة مقبولة');
+ok(!validateRequest({ ...good, lang: 'it' }).ok, 'لغة خارج الثماني تُرفض');
+ok(LANGS.length === 8 && validateRequest({ ...good, lang: 'tr', page: '/tr/attractions/jabal-al-qarah/' }).lang === 'tr', 'التركية لغة سابعة مقبولة');
+ok(validateRequest({ ...good, lang: 'fr', page: '/fr/attractions/jabal-al-qarah/' }).lang === 'fr', 'الفرنسية لغة ثامنة مقبولة');
 ok(!validateRequest({ ...good, messages: [] }).ok, 'بلا رسائل يُرفض');
 ok(!validateRequest({ ...good, messages: [{ role: 'assistant', content: 'x' }] }).ok, 'أول دور ليس الزائر يُرفض');
 ok(!validateRequest({ ...good, messages: [{ role: 'user', content: 'a' }, { role: 'user', content: 'b' }] }).ok, 'دوران متتاليان للزائر يُرفضان');
@@ -60,6 +61,11 @@ ok(sysTr[0].text.includes('Reply in Turkish') && sysTr[1].text.includes('languag
 const trCard = renderKb(kb, 'tr');
 ok(trCard.includes('/tr/attractions/') && !/\/en\/(attractions|events|plan-your-trip|souqs-parks-farms)\/(?=[\s)\]]|$)/m.test(trCard), 'بطاقة التركية تحيل إلى فهارسها لا إلى الإنجليزية');
 ok(pageContext(kb, 'tr', '/tr/attractions/jabal-al-qarah/').includes('[jabal-al-qarah]'), 'سياق الصفحة التركية يطابق معلمها');
+const sysFr = buildSystem('fr', 'KB');
+ok(sysFr[0].text.includes('Reply in French') && sysFr[1].text.includes('language: French'), 'الفرنسية تُسمّى في القواعد وفي رأس البطاقة');
+const frCard = renderKb(kb, 'fr');
+ok(frCard.includes('/fr/attractions/') && !/\/en\/(attractions|events|plan-your-trip|souqs-parks-farms|food|fruits|stay|restaurants-cafes)\/(?=[\s)\]]|$)/m.test(frCard), 'بطاقة الفرنسية تحيل إلى فهارسها لا إلى الإنجليزية');
+ok(pageContext(kb, 'fr', '/fr/attractions/jabal-al-qarah/').includes('[jabal-al-qarah]'), 'سياق الصفحة الفرنسية يطابق معلمها');
 ok(pageContext(kb, 'ar', '/معالم/جبل-القارة/?x=1#y').includes('[jabal-al-qarah]'), 'سياق الصفحة يطابق الرابط بلا استعلام أو علامة');
 ok(pageContext(kb, 'ar', '/لا-شيء/') === '', 'صفحة بلا مدخل → بلا سياق');
 
@@ -202,6 +208,38 @@ const FALSE_FRIENDS = [
 const wrong = FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q).includes(topic)).map(([q, topic]) => `${topic}: ${q}`);
 ok(wrong.length === 0, `لا وسم بمقطع داخل كلمة شائعة (${FALSE_FRIENDS.length} حالة)`, wrong.join(' | '));
 ok(classifyTopics('Merhaba').length === 0 && classifyTopics('Привет').length === 0 && classifyTopics('你好').length === 0, 'تحيات بلا موضوع في tr/ru/zh → []');
+// @fr-apply:begin advisor-fr-topics-test
+// French questions are classified with lang fr against the French keyword list (classifyTopics(text, 'fr'))
+const FR_TOPIC_CASES = {
+  plan: "Pouvez-vous proposer un programme de deux jours ?",
+  hours: "Quels sont les horaires du musée ?",
+  food: "Où trouver un bon restaurant ?",
+  shopping: "Où acheter des dattes ?",
+  events: "Quels événements ce mois-ci ?",
+  stay: "Pouvez-vous conseiller un hôtel ?",
+  transport: "Comment venir depuis l’aéroport ?",
+  family: "Est-ce adapté aux enfants ?",
+  sights: "Quels musées visiter ?",
+  nature: "Y a-t-il des parcs ou un lac ?",
+  weather: "Fait-il froid en hiver ?",
+  contact: "Comment vous contacter ?",
+  visa: "Ai-je besoin d’un visa ?",
+};
+const frMissed = Object.entries(FR_TOPIC_CASES).filter(([topic, q]) => !classifyTopics(q, 'fr').includes(topic)).map(([topic, q]) => `${topic}: ${q}`);
+ok(frMissed.length === 0, `كل موضوع يُلتقط بالفرنسية (${Object.keys(FR_TOPIC_CASES).length} موضوعاً)`, frMissed.join(' | '));
+const FR_FALSE_FRIENDS = [
+  ["Le musée ferme à quelle heure ?", "nature"],
+  ["Quelle est l’heure d’ouverture du musée ?", "nature"],
+  ["Quel temps fait-il ?", "nature"],
+  ["Il a été fermé hier", "weather"],
+  ["Un parcours à pied", "nature"],
+];
+const frWrong = FR_FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q, 'fr').includes(topic)).map(([q, topic]) => `${topic}: ${q}`);
+ok(frWrong.length === 0, `لا وسم فرنسي بكلمة لغة أخرى أو بكلمة شائعة (${FR_FALSE_FRIENDS.length} حالة)`, frWrong.join(' | '));
+ok(classifyTopics("Quelle est l’heure d’ouverture du musée ?", 'fr').includes('hours'), 'سؤال «Quelle est…» عن المواعيد يُوسم hours لا nature');
+ok(classifyTopics('Quelle est la plus belle source ?', 'de').includes('nature'), 'بلا lang fr تبقى القوائم كما هي (quelle* الألمانية)');
+ok(classifyTopics('Le prix du vol', 'en').length === 0 && classifyTopics('Le prix du vol', 'fr').length === 2, 'القائمة الفرنسية لا توسم لغة أخرى');
+// @fr-apply:end advisor-fr-topics-test
 const secret = 'رقمي 0551234567 وأبي مطعم';
 const fakeCards = [{ id: 'jabal-al-qarah', kind: 'attraction', name: 'جبل القارة', href: '/x/' }];
 const statObj = usageStat({ src: 'web', env: 'production', lang: 'ar', page: '/', messages: [{ role: 'user', content: secret }], cards: fakeCards, outcome: 'ok', usage: { output_tokens: 120 } });

@@ -7,9 +7,9 @@
 import { isIP } from 'node:net'
 import { randomInt, hkdfSync } from 'node:crypto'
 
-/** اللغات السبع — بالترتيب نفسه في src/i18n/langs.ts */
-export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr']
-const LANG_NAME = { ar: 'Arabic', en: 'English', zh: 'Simplified Chinese', de: 'German', ru: 'Russian', ur: 'Urdu', tr: 'Turkish' }
+/** اللغات الثماني — بالترتيب نفسه في src/i18n/langs.ts */
+export const LANGS = ['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr', 'fr']
+const LANG_NAME = { ar: 'Arabic', en: 'English', zh: 'Simplified Chinese', de: 'German', ru: 'Russian', ur: 'Urdu', tr: 'Turkish', fr: 'French' }
 
 /** الأسعار بالدولار لكل مليون رمز (Claude API، 2026-10) — لتقدير الإنفاق الشهري من حقول usage.
  *  التقدير محافظ: ما يغيب نموذجه هنا يُحسب بسعر Sonnet. */
@@ -177,7 +177,7 @@ SHOPPING
 - When the visitor asks where to buy dates, handicrafts, sweets, gifts or local products, answer from the ONLINE STORES section: name 2 or 3 stores with what they sell, and link the stores page [page/stores] first, then the store ids. A rotating selection of stores is attached to the visitor's message: choose from it (matched to what the visitor wants) rather than always the first stores of the list, so different visitors hear about different stores. A heritage souq is a place to visit, not the answer to "where do I buy"; mention it only if the visitor asks about visiting a market.
 
 LANGUAGE AND STYLE
-- Reply in {LANG_NAME}. If the visitor clearly writes in another of these languages (Arabic, English, Chinese, German, Russian, Urdu, Turkish), reply in the visitor's language instead.
+- Reply in {LANG_NAME}. If the visitor clearly writes in another of these languages (Arabic, English, Chinese, German, Russian, Urdu, Turkish, French), reply in the visitor's language instead.
 - Be warm, concise and concrete: usually 2-5 short sentences, at most about 120 words. In Arabic a light, friendly Gulf touch in greetings (يا هلا، حيّاك) is welcome, but the information itself stays in clear standard Arabic; no emoji. A day plan may be longer, organised as morning / afternoon / evening using only card entries.
 - Plain text only: no markdown, no bullet symbols, no URLs, no headings. Links are added by the interface from your [[links]] line.
 - Arabic terminology: the adjective is «الأحسائي» not «الحساوي» except in proper names (البشت الحساوي, اللومي الحساوي); Al-Ahsa is «أكبر واحة في العالم» without adding "نخيل" or "طبيعية"; the caves of Jabal Al-Qarah are warm in winter (not "at night"); dried lime is never called black.
@@ -371,7 +371,7 @@ export function ipBucket(ip) {
 // يُطبع سطراً واحداً «advisor-stat {...}» في سجل الدالة (نتلايفي يحفظه 7 أيام)، فيُعرف ما يهتم به
 // الزوار دون حفظ أسئلتهم: التصنيف يجري في الذاكرة على كلمات مفتاحية ثم يُرمى النص.
 // قواعد المطابقة (classifyTopics):
-// - كلمة لاتينية (en/de/tr) تطابق كلمة كاملة؛ وإن خُتمت بـ* طابقت كل كلمة تبدأ بها (لواحق التركية والألمانية).
+// - كلمة لاتينية (en/de/tr/fr) تطابق كلمة كاملة؛ وإن خُتمت بـ* طابقت كل كلمة تبدأ بها (لواحق التركية والألمانية).
 // - ما سواها (العربية والأوردية والروسية والصينية، وكل عبارة فيها مسافة) يطابق بالاحتواء بعد التطبيع.
 // - الكلمات تُطبَّع عند التحميل بالدالة نفسها، فتُكتب بإملائها الطبيعي (أ/ة/ى، ی/ک/ہ الأوردية).
 // تجنّب المقاطع العربية القصيرة التي تحتويها كلمات شائعة: «الجو» في «الجوف»، «عشا» في «عشان»، «الحر» في «الحرف»،
@@ -499,6 +499,27 @@ const TOPIC_WORDS = {
   ],
 }
 
+// @fr-apply:begin advisor-fr-topics
+// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json.
+// A French question (lang fr) is matched against this list alone, and this list never tags another language:
+// keywords of other languages (German quelle*, English site) would otherwise tag common French words.
+const TOPIC_WORDS_FR = {
+  plan: ['itinéraire*', 'programme*', 'voyage*', 'visiter', 'visite*', 'journée*', 'vacances'],
+  hours: ['horaire*', 'tarif*', 'ouvert*', 'fermé*', 'gratuit*', 'entrée', 'prix'],
+  food: ['restaurant*', 'cuisine', 'café*', 'plats', 'repas'],
+  shopping: ['souk*', 'boutique*', 'dattes', 'datte', 'marché*', 'cadeau*', 'achat*', 'bisht', 'poterie'],
+  events: ['événement*', 'festival*', 'exposition*', 'saison*', 'tournoi*'],
+  stay: ['hôtel*', 'séjourner', 'séjour', 'chalet*', 'chambre*', 'nuits'],
+  transport: ['aéroport*', 'gare', 'autoroute', 'route', 'accès', 'déplacements', 'transport*', 'vol'],
+  family: ['enfant*', 'famille*'],
+  sights: ['musée*', 'palais', 'mosquée*', 'grotte*', 'patrimoine', 'historique*', 'forteresse*', 'site', 'sites', 'montagne', 'archéolog*'],
+  nature: ['parc', 'parcs', 'jardin*', 'oasis', 'palmier*', 'palmeraie*', 'fermes', 'source*', 'lac', 'désert*', 'dune*', 'plage*', 'nature', 'oiseaux', 'sable*', 'mer', 'puits'],
+  weather: ['hiver'],
+  contact: ['contact*', 'signaler', 'erreur*', 'numéro*'],
+  visa: ['visa*'],
+}
+
+// @fr-apply:end advisor-fr-topics
 /** تطبيع للمطابقة: حروف صغيرة، وحذف التشكيل والتطويل والنقطة المركّبة (İ التركية)، وتوحيد الألف والتاء
  *  المربوطة والألف المقصورة، وحروف الأوردية (ی ک ہ ھ ۃ) إلى نظائرها العربية، وё الروسية إلى е */
 const FOLD = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ة': 'ه', 'ى': 'ي', 'ی': 'ي', 'ک': 'ك', 'ہ': 'ه', 'ھ': 'ه', 'ۃ': 'ه', 'ё': 'е' }
@@ -514,11 +535,14 @@ function normalizeAr(s) {
 
 const LATIN_WORD = /^[\p{Script=Latin}-]+\*?$/u
 /** كل كلمة مطبَّعة مرة واحدة مع طريقة مطابقتها: كلمة كاملة، أو بادئة، أو احتواء */
-const TOPIC_MATCHERS = Object.entries(TOPIC_WORDS).map(([topic, words]) => [topic, words.map((w) => {
+const toMatchers = (table) => Object.entries(table).map(([topic, words]) => [topic, words.map((w) => {
   const n = normalizeAr(w)
   if (!LATIN_WORD.test(n)) return { mode: 'sub', w: n }
   return n.endsWith('*') ? { mode: 'prefix', w: n.slice(0, -1) } : { mode: 'word', w: n }
 })])
+const TOPIC_MATCHERS = toMatchers(TOPIC_WORDS)
+// fr: French questions use the French list alone (TOPIC_WORDS_FR)
+const TOPIC_MATCHERS_FR = toMatchers(TOPIC_WORDS_FR)
 
 function matches(m, norm, tokens) {
   if (m.mode === 'sub') return norm.includes(m.w)
@@ -527,11 +551,11 @@ function matches(m, norm, tokens) {
   return false
 }
 
-/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS) */
-export function classifyTopics(text) {
+/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS); lang 'fr' uses TOPIC_WORDS_FR alone */
+export function classifyTopics(text, lang) {
   const norm = normalizeAr(text)
   const tokens = new Set(norm.split(/[^\p{L}\p{M}-]+/u).filter(Boolean))
-  return TOPIC_MATCHERS.filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)
+  return (lang === 'fr' ? TOPIC_MATCHERS_FR : TOPIC_MATCHERS).filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)
 }
 
 /** سطر الإحصاء: لا نصّ سؤال ولا جواب ولا عنوان ولا تجزئة عنوان */
@@ -544,7 +568,7 @@ export function usageStat({ src, env, lang, page, messages = [], cards = [], out
     lang,
     page: typeof page === 'string' && page.startsWith('/') ? page.split(/[?#]/)[0] : '',
     turn: messages.filter((m) => m.role === 'user').length,
-    topics: classifyTopics(last),
+    topics: classifyTopics(last, lang),
     kinds: [...new Set(cards.map((c) => c.kind))],
     ids: cards.map((c) => c.id),
     outcome,

@@ -17,6 +17,7 @@ import { altHref, localize, titleSep, useTranslations, type AltLinks } from '../
 import { ui, type Lang } from '../../i18n/ui';
 import { EVENTS_AR, EVENTS_DE, EVENTS_EN, EVENTS_RU, EVENTS_TR, EVENTS_UR, EVENTS_ZH, EVENTS_FR, evStatus, evView, type Ev } from '../../data/events';
 import { SITE, absUrl, breadcrumb } from '../../lib/schema';
+import { planTripHref } from '../../lib/routes';
 import { arCount, enCount, joinList, AR_NOUNS } from '../../lib/ar-count';
 import { ruCount } from '../../lib/ru-count';
 import { RU_NOUNS, joinRu } from '../../data/ru-nouns';
@@ -448,7 +449,7 @@ const tr = lang === 'tr';
 const de = lang === 'de';
 const browseHref = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : lang === 'fr' ? '/fr/attractions/' : '/en/attractions/';
 const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : lang === 'fr' ? '/fr/events/' : '/en/events/';
-const planHref = ar ? '/خطط/' : zh ? '/zh/plan-your-trip/' : de ? '/de/plan-your-trip/' : ru ? '/ru/plan-your-trip/' : ur ? '/ur/plan-your-trip/' : tr ? '/tr/plan-your-trip/' : '/en/plan-your-trip/';
+const planHref = planTripHref(lang);
 const siteUrl = SITE;
 const jsonLd = [
   breadcrumb([

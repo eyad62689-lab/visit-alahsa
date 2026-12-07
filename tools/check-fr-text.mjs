@@ -21,9 +21,9 @@ import { cutBlocks } from './check-visit-card.mjs';
 import { stripLangElements } from './check-ur-text.mjs';
 
 /** الحدّ الأدنى لصفحات /fr/ المبنية — يرتفع مع كل دفعة ولا ينزل (حارس فارغ يمرّ بصمت). */
-export const MIN_FR_PAGES = 127; // phase 4 (2026-12-06): 127 built (+ blog index, 12 articles, food)
+export const MIN_FR_PAGES = 136; // phase 5 (2026-12-07): 136 built (+ map, terrain map, my-trip, plan-your-trip, games hub and 4 games)
 /** الحدّ الأدنى لصفحات /fr/ المعلَنة المفحوصة في (ب) — يمنع أن يمرّ الفحص لأن كل الصفحات صارت غير معلَنة. */
-export const MIN_FR_LISTED = 120; // phase 4 (2026-12-06): 120 advertised
+export const MIN_FR_LISTED = 128; // phase 5 (2026-12-07): 128 advertised (my-trip is noindex)
 
 /** أعلام لاتينية مشتركة بين الفرنسية والإنجليزية بالتصميم (تُضاف إليها أسماء المصدر وقت التحميل). */
 export const FR_NAMES = ['Visit Al-Ahsa', 'VISIT AL-AHSA', 'Al-Ahsa', 'visit-alahsa.com', 'Ctrl K', 'Esc', 'OpenStreetMap',

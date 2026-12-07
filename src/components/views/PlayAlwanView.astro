@@ -18,8 +18,9 @@ import '../../styles/play-alwan.css';
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: AlwanLang = lang === 'ar' ? 'ar' : 'en';
+const L: AlwanLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
+const home = ar ? '/' : L === 'fr' ? '/fr/' : '/en/';
 const t = useTranslations(lang);
 const C = ALWAN_PAGE[L];
 const R = ALWAN_RUNTIME[L];
@@ -29,8 +30,8 @@ const BOOK_PDF = '/downloads/colours-of-al-ahsa-colouring-book.pdf';
 
 const attractions = await getCollection('attractions');
 const refHref = (ref: (typeof ALWAN_ART)[number]['ref']): string => {
-  if (ref === 'home') return ar ? '/' : '/en/';
-  if (ref === 'fruits') return ar ? '/ثمار/' : '/en/fruits/';
+  if (ref === 'home') return home;
+  if (ref === 'fruits') return ar ? '/ثمار/' : L === 'fr' ? '/fr/fruits/' : '/en/fruits/';
   const entry = attractions.find((a) => a.id === ref.attraction);
   if (!entry) throw new Error(`play-alwan: unknown attraction ${ref.attraction}`);
   return attractionHref(entry.data, L);
@@ -57,7 +58,7 @@ const jsonLd = [
     inLanguage: L,
   },
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : '/en/' },
+    { name: t('crumb.home'), path: home },
     { name: PLAY_PAGE[L].title, path: playHref(lang) },
     { name: C.title, path: selfPath },
   ]),
@@ -172,7 +173,7 @@ const jsonLd = [
       <dialog id="aw-sourceDialog" class="source-dialog" aria-labelledby="aw-sourceTitle">
         <div class="dialog-head"><h2 id="aw-sourceTitle">{C.sourceH}</h2><button type="button" id="aw-closeSource" class="btn" aria-label={C.sourceCloseLabel}>{C.sourceClose}</button></div>
         <figure><img id="aw-sourcePhoto" alt="" width="800" height="600" /><figcaption>{C.sourceCaption}</figcaption></figure>
-        <a id="aw-sourceLink" class="source-link" href={ar ? '/' : '/en/'}>{C.sourceLink}</a>
+        <a id="aw-sourceLink" class="source-link" href={home}>{C.sourceLink}</a>
       </dialog>
       <dialog id="aw-confirm" aria-labelledby="aw-confirm-h">
         <h3 id="aw-confirm-h">{C.clearH}</h3>

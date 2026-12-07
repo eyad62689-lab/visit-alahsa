@@ -14,7 +14,7 @@ import { GAME_IDS, GAME_IMAGES, PLAY_PAGE, type GameId, type PlayLang } from '..
 
 interface Props { lang: Lang; alt: AltLinks; }
 const { lang, alt } = Astro.props;
-const L: PlayLang = lang === 'ar' ? 'ar' : 'en';
+const L: PlayLang = lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en';
 const ar = L === 'ar';
 const t = useTranslations(lang);
 const C = PLAY_PAGE[L];
@@ -32,7 +32,7 @@ const jsonLd = [
     hasPart: GAME_IDS.map((id) => ({ '@type': 'WebPage', name: C.games[id][0], url: `${SITE}${encodeURI(HREF[id])}` })),
   },
   breadcrumb([
-    { name: t('crumb.home'), path: ar ? '/' : '/en/' },
+    { name: t('crumb.home'), path: ar ? '/' : L === 'fr' ? '/fr/' : '/en/' },
     { name: C.title, path: selfPath },
   ]),
 ];

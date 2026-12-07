@@ -1,0 +1,7 @@
+---
+// French map of the attractions: map.* keys of ui.fr (fr-translation phase 5, batch p5-maps-mytrip),
+// attraction names and summaries from title_fr/summary_fr.
+import MapView from '../../../components/views/MapView.astro';
+const alt = { ar: '/خريطة/', en: '/en/map/', zh: '/zh/map/', de: '/de/map/', ru: '/ru/map/', ur: '/ur/map/', tr: '/tr/map/', fr: '/fr/map/' };
+---
+<MapView lang="fr" alt={alt} />

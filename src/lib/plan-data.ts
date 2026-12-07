@@ -17,8 +17,7 @@ const FRIDAY_WORD: Record<HomeLang, string> = { ar: 'الجمعة', en: 'Friday'
 export async function planData(lang: HomeLang) {
   const H = HOME_COPY[lang];
   const L = lang as Lang;
-  // fr: no French trail texts yet, so trail names and the Friday sentence fall back to English
-  const trailLang: TrailLang = lang === 'fr' ? 'en' : lang;
+  const trailLang: TrailLang = lang;
   const xl = (d: Loc): string | undefined => (L === 'zh' ? d.title_zh : L === 'de' ? d.title_de : L === 'ru' ? d.title_ru : L === 'ur' ? d.title_ur : L === 'tr' ? d.title_tr : L === 'fr' ? d.title_fr : undefined);
   const own = (d: Loc) => L === 'ar' || L === 'en' || xl(d) !== undefined;
   const locTitle = (d: Loc) => (L === 'ar' ? d.title : xl(d) ?? d.title_en ?? d.title);
