@@ -499,6 +499,9 @@ const dining = defineCollection({
     // title and the card blurb as its description.
     seoTitle_de: z.string().refine((s) => titleLen(s) >= SEO_LIMITS.titleMin && titleLen(s) <= SEO_LIMITS.titleMax, { message: 'seoTitle_de between 30 and 60 code points (C72 bounds)' }).optional(),
     description_de: z.string().refine((s) => cp(s) >= DESC_MIN && cp(s) <= SEO_LIMITS.descMax, { message: `description_de between ${DESC_MIN} and ${SEO_LIMITS.descMax} code points` }).optional(),
+    // fr meta description (fr line, fr-translation/output/phase-6/apply-dining-desc.mjs), on the description_de model:
+    // within 120–160 (C72 ceiling). Without it the fr page keeps blurb_fr as its description.
+    description_fr: z.string().refine((s) => cp(s) >= DESC_MIN && cp(s) <= SEO_LIMITS.descMax, { message: `description_fr between ${DESC_MIN} and ${SEO_LIMITS.descMax} code points` }).optional(),
     // الأوردو: الحقول نفسها بوابةً لدفعتها من خط ur-translation-pipeline حصراً.
     blurb_ur: z.string().optional(),
     blurb_tr: z.string().optional(),
