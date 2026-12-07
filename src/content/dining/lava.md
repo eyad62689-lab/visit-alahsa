@@ -14,6 +14,7 @@ description: "لافا مطعم ومقهى على طريق الخليج في ح�
 description_en: "Lava is a restaurant and café on Al-Khaleej Road in the Al-Olaya district of Hofuf, bringing food, coffee and desserts together in one place."
 seoTitle_de: "Lava: Restaurant und Café in Hofuf"
 description_de: "Lava ist ein Restaurant und Café an der Al-Khaleej-Straße im Stadtteil Al-Olaya von Hofuf und vereint Essen, Kaffee und Süßspeisen an einem Ort."
+description_fr: "Sur la route Al-Khaleej, quartier Al-Olaya à Al-Hofuf, le restaurant-café Lava réunit cuisine, café et desserts. La marque a plusieurs adresses à Al-Ahsa."
 alt: "أطباق متنوعة على طاولة رخامية في مطعم لافا"
 alt_en: "Assorted dishes on a marble table at Lava"
 blurb_zh: "菜肴盛在铁煎锅里热腾腾地端上大理石桌。"

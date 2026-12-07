@@ -14,6 +14,7 @@ description: "في حي الرفعة الشمالية بالهفوف يشغل م
 description_en: "In North Al-Rifaa in Hofuf, Sharq Restaurant occupies the building of the historic Hamidiyah Souq. Its Al-Ahsa branch was the brand's first."
 seoTitle_de: "Sharq Restaurant im Al-Hamidiyah-Souk, Hofuf"
 description_de: "Im Gebäude des historischen Al-Hamidiyah-Souks in Hofuf bietet das Sharq-Restaurant zeitgenössische Küche aus Al-Ahsa – von Hasawi-Reis bis Dattelkuchen."
+description_fr: "À Al-Hofuf, le Sharq Restaurant occupe le bâtiment historique du souk Al-Hamidiyah. « Al-Qaisariyah » désigne sa succursale, non une partie de son nom."
 alt: "مدخل مطعم شرق القيصرية بقوسه المزخرف وجلساته الخارجية"
 alt_en: "The ornate arched entrance and outdoor seating of Sharq Al-Qaisariyah"
 blurb_zh: "饰有花纹的拱门，通向传统风格的座位区。"

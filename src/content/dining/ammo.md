@@ -14,6 +14,7 @@ description: "آمو مطعم على طريق الملك عبدالله في ح�
 description_en: "Ammo is a restaurant on King Abdullah Road in the Al-Mazrou' district of Hofuf. It opened in 2024. It presents itself around an international kitchen."
 seoTitle_de: "Ammo: Restaurant in Al-Mazrou', Hofuf"
 description_de: "Ammo ist ein Restaurant an der König-Abdullah-Straße im Stadtteil Al-Mazrou' von Hofuf. Es wurde 2024 eröffnet und setzt auf internationale Küche."
+description_fr: "Ammo, restaurant d’Al-Hofuf ouvert en 2024 sur la route du Roi-Abdullah, met en avant une cuisine internationale variée et sert brunch, déjeuner et dîner."
 alt: "واجهة مطعم آمو الزجاجية بشعاره المضيء ليلاً"
 alt_en: "Ammo’s glass façade with its illuminated sign at night"
 blurb_zh: "现代风格的玻璃门面，顶端是发光招牌。"
@@ -50,7 +51,7 @@ body_zh: "Ammo 是胡富夫马兹鲁阿区阿卜杜拉国王路上的一家餐�
 area_fr: "Route du Roi-Abdullah, quartier Al-Mazrou’"
 blurb_fr: "Une façade vitrée moderne, couronnée de son logo lumineux."
 alt_fr: "Façade vitrée du restaurant Ammo et son logo lumineux, la nuit"
-body_fr: "Ammo est un restaurant sur la route du Roi-Abdullah, dans le quartier Al-Mazrou’ à Al-Hofuf ; il a ouvert en 2024 et occupe un bâtiment luxueux à façade vitrée, couronnée de son enseigne lumineuse.\n\nIl se présente par une cuisine internationale variée, avec cette formule sur ses profils : « Des saveurs différentes du monde entier ». Il sert le brunch, le déjeuner et le dîner, et dispose d’une carte numérique.\n\nSon adresse déclarée est le 5616, route du Roi-Abdullah, à Al-Mazrou’ 2 : c’est la route même où se trouve le restaurant-café Code, qui figure dans cette liste, si bien que les deux établissements sont voisins pour qui veut choisir entre eux.\n\nQuant au sens de son nom, nous n’en avons trouvé aucune explication, ni de la part de l’établissement ni dans une source fiable ; nous ne lui avons donc attribué aucune origine. L’établissement écrit son nom « Amo » en arabe et « AMMO » en caractères latins."
+body_fr: "Ammo est un restaurant sur la route du Roi-Abdullah, dans le quartier Al-Mazrou’ à Al-Hofuf ; il a ouvert en 2024 et occupe un bâtiment luxueux à façade vitrée, couronnée de son enseigne lumineuse.\n\nIl met en avant une cuisine internationale variée, avec cette formule sur ses profils : « Des saveurs différentes du monde entier ». Il sert le brunch, le déjeuner et le dîner, et dispose d’une carte numérique.\n\nSon adresse déclarée est le 5616, route du Roi-Abdullah, à Al-Mazrou’ 2 : c’est la route même où se trouve le restaurant-café Code, qui figure dans cette liste, si bien que les deux établissements sont voisins pour qui veut choisir entre eux.\n\nQuant au sens de son nom, nous n’en avons trouvé aucune explication, ni de la part de l’établissement ni dans une source fiable ; nous ne lui avons donc attribué aucune origine. L’établissement écrit son nom « Amo » en arabe et « AMMO » en caractères latins."
 # @fr-apply:end fr
 ---
 
