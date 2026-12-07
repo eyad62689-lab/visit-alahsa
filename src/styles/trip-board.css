@@ -1,0 +1,154 @@
+/* Trip board of the concierge — loaded with src/scripts/trip-board.ts on first use, never with the page.
+   The board is built by script, so every rule here is global and anchored on #advisor (the chat root) or on
+   #va-trip-print (the print view). Colours, radii and fonts are the site tokens (tokens.css): no new identity. */
+
+#advisor .adv-board { display: none; flex-direction: column; background: var(--c-surface); border: 1px solid var(--c-line); overflow: hidden; color: var(--c-ink); font-family: var(--font-body); }
+#advisor .adv-board[hidden] { display: none; }
+.trip-sr { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ── Wide screens: a second column beside the chat ── */
+@media (min-width: 900px) {
+  #advisor.is-open[data-board='open'] { display: flex; align-items: flex-end; gap: 12px; }
+  #advisor.is-open[data-board='open'] .adv-board { display: flex; inline-size: min(440px, calc(100vw - 400px - 12px - 2 * var(--s-3))); block-size: min(620px, calc(100dvh - 2 * var(--s-3) - env(safe-area-inset-bottom, 0px))); border-radius: var(--radius-lg); box-shadow: var(--shadow-hover); }
+  #advisor .trip-grip { cursor: default; }
+  #advisor .trip-grip-bar, #advisor .trip-sum { display: none; }
+}
+
+/* ── Narrow screens: a bottom sheet over the chat. Closed, it is a 56px handle showing the day's summary
+      (only when there is a plan); open, it covers most of the panel. The header is the drag handle. ── */
+@media (max-width: 899px) {
+  #advisor.is-open.has-plan .adv-board, #advisor.is-open[data-board='open'] .adv-board { display: flex; position: absolute; z-index: 2; inset-inline: 0; inset-block-end: 0; block-size: 56px; max-block-size: 92%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-block-end: 0; box-shadow: 0 -10px 28px rgba(21, 33, 30, .18); transition: block-size .28s var(--ease); }
+  #advisor.is-open[data-board='open'] .adv-board { block-size: 86%; }
+  #advisor .adv-board.is-dragging { transition: none; }
+  #advisor:not([data-board='open']) .adv-board:not(.is-dragging) .trip-body { display: none; }
+  #advisor:not([data-board='open']) .trip-close { display: none; }
+  #advisor[data-board='open'] .adv-board:not(.is-dragging) .trip-sum { display: none; }
+  /* room for the drag bar above the title */
+  #advisor .trip-grip { padding-block-start: 16px; }
+  /* the chat form stays reachable above the closed handle */
+  #advisor.is-open.has-plan .adv { padding-block-end: 56px; }
+  #advisor .trip-grip { touch-action: none; cursor: grab; }
+  #advisor .trip-grip:active { cursor: grabbing; }
+}
+@media (prefers-reduced-motion: reduce) { #advisor .adv-board, #advisor .trip-btn, #advisor .trip-act { transition: none !important; } }
+
+/* ── Header ── */
+#advisor .trip-hd { display: flex; align-items: stretch; background: var(--c-turq-deep); color: var(--c-sand); flex-shrink: 0; }
+#advisor .trip-grip { position: relative; flex: 1; min-inline-size: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-block-size: 56px; padding: 10px 16px 8px; border: 0; background: transparent; color: inherit; text-align: start; font: inherit; }
+#advisor .trip-grip-bar { position: absolute; inset-block-start: 6px; inset-inline-start: calc(50% - 20px); inline-size: 40px; block-size: 4px; border-radius: 2px; background: rgba(247, 243, 234, .55); }
+#advisor .trip-title { margin: 0; font: 700 var(--t-base)/1.25 var(--font-heading); letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; }
+#advisor .trip-sum { font-size: var(--t-xs); line-height: 1.3; color: var(--c-sand); opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#advisor .trip-close { display: grid; place-items: center; inline-size: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+#advisor .trip-close:hover, #advisor .trip-close:active { background: rgba(255, 255, 255, .12); }
+#advisor .trip-grip:focus-visible, #advisor .trip-close:focus-visible { outline: 2px solid var(--c-gold-bright); outline-offset: -3px; }
+
+/* ── Body ── */
+#advisor .trip-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--c-sand); font-size: var(--t-sm); line-height: 1.6; }
+#advisor .trip-body > * { flex-shrink: 0; }
+#advisor .trip-body p { margin: 0; }
+#advisor .trip-empty { padding: 24px 8px; text-align: center; color: var(--c-ink-soft); }
+#advisor .trip-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; background: var(--c-surface); border: 1px solid var(--c-line); border-inline-start: 3px solid var(--c-gold); border-radius: var(--radius-sm); }
+#advisor .trip-banner p { flex: 1 1 100%; }
+
+/* the 4px padding keeps the focus ring inside the scroll box; the negative margin puts the pills back on the body's edge */
+#advisor .trip-tabs { display: flex; gap: 8px; overflow-x: auto; margin: -4px; padding: 4px; scrollbar-width: thin; }
+#advisor .trip-tab { flex-shrink: 0; min-block-size: 44px; padding: 6px 18px; border: 1px solid var(--c-turq); border-radius: var(--radius-pill); background: var(--c-surface); color: var(--c-turq-deep); font: 600 var(--t-xs)/1.2 var(--font-body); cursor: pointer; }
+#advisor .trip-tab:hover { background: var(--c-sand-2); }
+#advisor .trip-tab[aria-selected='true'] { background: var(--c-turq); color: var(--c-sand); }
+#advisor .trip-dayhd { display: flex; flex-direction: column; gap: 2px; }
+#advisor .trip-daylabel { margin: 0; font: 700 var(--t-base)/1.3 var(--font-heading); color: var(--c-turq-deep); letter-spacing: 0; }
+#advisor .trip-tot { font-size: var(--t-xs); color: var(--c-ink-soft); }
+
+#advisor .trip-list, #va-trip-print .trip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+#advisor .trip-list { gap: 8px; }
+.trip-stop { position: relative; }
+.trip-leg { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 0 4px 0; padding-inline-start: 46px; font-size: var(--t-xs); color: var(--c-ink-soft); }
+/* the drive between two stops: a dotted thread under the numbers, from the card above to the card below */
+#advisor .trip-leg { position: relative; padding-block: 2px 10px; }
+#advisor .trip-leg::before { content: ''; position: absolute; inset-block: -8px 0; inset-inline-start: 22px; border-inline-start: 2px dotted var(--c-gold); }
+/* The card is a grid: number, time and name, then the three controls on the same line; everything else in the
+   stop runs underneath at full width, so the controls never add height to the card. */
+#advisor .trip-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: start; padding: 10px; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-sm); }
+#advisor .trip-main { display: contents; }
+#advisor .trip-num { grid-column: 1; grid-row: 1; margin-block-start: 3px; }
+#advisor .trip-head { grid-column: 2; grid-row: 1; min-block-size: 32px; align-content: center; }
+#advisor .trip-main > :not(.trip-head) { grid-column: 2 / -1; }
+.trip-num { flex-shrink: 0; display: grid; place-items: center; inline-size: 26px; block-size: 26px; margin-block-start: 1px; border-radius: 50%; background: var(--c-turq); color: var(--c-sand); font: 700 var(--t-xs)/1 var(--font-body); }
+.trip-stop--break .trip-num { background: transparent; border: 1.5px dashed var(--c-gold-deep); }
+#advisor .trip-stop--break .trip-row { background: transparent; border-style: dashed; border-color: var(--c-ink-60); }
+.trip-main { flex: 1; min-inline-size: 0; }
+.trip-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.trip-time { font: 700 var(--t-sm)/1.4 var(--font-body); color: var(--c-gold-deep); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.trip-name { font-weight: 700; color: var(--c-ink); overflow-wrap: anywhere; }
+a.trip-name { color: var(--c-turq-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.trip-meta { font-size: var(--t-xs); color: var(--c-ink-soft); }
+.trip-note { margin-block-start: 2px !important; font-size: var(--t-xs); color: var(--c-ink); overflow-wrap: anywhere; }
+.trip-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 4px !important; font-size: var(--t-xs); }
+.trip-tag { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--c-sand-2); border: 1px solid var(--c-gold); color: var(--c-ink); font: 600 var(--t-xs)/1.5 var(--font-body); white-space: nowrap; }
+.trip-ext { display: inline-flex; align-items: center; gap: 4px; color: var(--c-turq-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#advisor a.trip-name:hover, #advisor .trip-ext:not(.trip-act):hover, #advisor .trip-fine a:hover { text-decoration-thickness: 2px; }
+#advisor .trip-links .trip-ext { min-block-size: 32px; }
+.trip-ext svg { flex-shrink: 0; }
+[dir='rtl'] .trip-ext svg { transform: scaleX(-1); }
+
+/* 32px discs 12px apart: each one's ::before widens the touch target to 44px without the targets overlapping */
+#advisor .trip-tools { grid-column: 3; grid-row: 1; display: flex; gap: 12px; }
+#advisor .trip-btn { position: relative; display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border: 1px solid var(--c-line); border-radius: 50%; background: var(--c-surface); color: var(--c-turq-deep); cursor: pointer; transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+#advisor .trip-btn::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+#advisor .trip-btn:hover:not(:disabled), #advisor .trip-btn:active:not(:disabled) { background: var(--c-sand-2); border-color: currentColor; }
+#advisor .trip-btn:disabled { opacity: .35; cursor: default; }
+#advisor .trip-btn--del { color: #8a2d22; }
+#advisor .trip-btn:focus-visible, #advisor .trip-tab:focus-visible, #advisor .trip-act:focus-visible, #advisor .trip-clear:focus-visible, #advisor .trip-body a:focus-visible, #advisor .trip-date input:focus-visible { outline: 2px solid var(--c-turq); outline-offset: 2px; }
+
+#advisor .trip-map { display: flex; flex-direction: column; gap: 8px; }
+#advisor .trip-maprow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--t-xs); }
+#advisor .trip-maprow .trip-ext { min-block-size: 44px; }
+#advisor .trip-frame { inline-size: 100%; block-size: 260px; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-sand-2); }
+#advisor .trip-fine { font-size: var(--t-xs); line-height: 1.5; color: var(--c-ink-soft); }
+#advisor .trip-fine a { color: var(--c-turq-deep); }
+
+#advisor .trip-out { display: flex; flex-direction: column; gap: 10px; padding-block-start: 12px; border-block-start: 1px solid var(--c-line); }
+#advisor .trip-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--t-xs); color: var(--c-ink-soft); }
+#advisor .trip-date input { flex: 1 1 150px; min-inline-size: 0; min-block-size: 44px; padding: 4px 10px; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); font: 400 var(--t-sm)/1.2 var(--font-body); color: var(--c-ink); }
+/* outputs: an even grid (two columns in the sheet and in the side column) instead of a ragged wrap */
+#advisor .trip-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+#advisor .trip-acts .trip-act { justify-content: center; text-align: center; }
+#advisor .trip-acts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+#advisor .trip-act { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 6px 16px; border: 1px solid var(--c-turq); border-radius: var(--radius-pill); background: var(--c-surface); color: var(--c-turq-deep); font: 600 var(--t-xs)/1.3 var(--font-body); text-decoration: none; cursor: pointer; text-align: start; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+#advisor .trip-act:hover:not(:disabled), #advisor .trip-act:active:not(:disabled) { background: var(--c-turq); color: var(--c-sand); }
+#advisor .trip-act:disabled { opacity: .45; cursor: default; }
+#advisor .trip-clear { align-self: flex-start; min-block-size: 44px; padding: 6px 0; border: 0; background: transparent; color: var(--c-ink-soft); font: 400 var(--t-xs)/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#advisor .trip-clear:hover { color: var(--c-ink); }
+#advisor .trip-flash { position: absolute; inset-inline: 14px; inset-block-end: 14px; z-index: 3; margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--c-turq-deep); color: var(--c-sand); font-size: var(--t-xs); text-align: center; box-shadow: var(--shadow); }
+#advisor .adv-board { position: relative; }
+
+/* ── Print view (the PDF output): the site's own fonts and colours, direction from the page language ── */
+#va-trip-print { display: none; }
+@media print {
+  body.va-trip-print > *:not(#va-trip-print) { display: none !important; }
+  body.va-trip-print { background: #fff !important; }
+  #va-trip-print { display: block; padding: 0; color: var(--c-ink); font: 400 11pt/1.6 var(--font-body); }
+  #va-trip-print .tp-hd { display: flex; align-items: center; gap: 12px; padding-block-end: 10pt; border-block-end: 2pt solid var(--c-gold); }
+  #va-trip-print .tp-hd img { inline-size: 40px; block-size: 40px; border-radius: 50%; }
+  #va-trip-print .tp-brand { margin: 0; font: 600 10pt/1.2 var(--font-heading); color: var(--c-gold-deep); }
+  #va-trip-print .tp-title { margin: 0; font: 700 20pt/1.25 var(--font-heading); color: var(--c-turq-deep); letter-spacing: 0; }
+  #va-trip-print .tp-date { margin: 8pt 0 0; font-size: 10pt; color: var(--c-ink-soft); }
+  #va-trip-print .tp-day { margin-block-start: 16pt; break-inside: avoid-page; }
+  #va-trip-print .tp-day h2 { margin: 0; font: 700 14pt/1.3 var(--font-heading); color: var(--c-turq-deep); letter-spacing: 0; }
+  #va-trip-print .tp-tot { margin: 2pt 0 8pt; font-size: 9.5pt; color: var(--c-ink-soft); }
+  #va-trip-print .trip-stop { break-inside: avoid; }
+  #va-trip-print .trip-row { display: flex; gap: 10px; padding: 6pt 0; border-block-end: .5pt solid var(--c-line); }
+  #va-trip-print .trip-main { flex: 1; min-inline-size: 0; }
+  #va-trip-print .trip-leg { padding-inline-start: 36px; font-size: 9pt; }
+  #va-trip-print .trip-num { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #va-trip-print .trip-meta, #va-trip-print .trip-note, #va-trip-print .trip-links { margin: 0; font-size: 9.5pt; }
+  #va-trip-print a { color: var(--c-turq-deep); text-decoration: none; }
+  #va-trip-print a.trip-name[data-url]::after { content: attr(data-url); display: block; font-weight: 400; font-size: 8.5pt; color: var(--c-ink-soft); direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+  /* the address is a left-to-right run on its own line: in a right-to-left plan it still starts at the page's start edge */
+  #va-trip-print[dir='rtl'] a.trip-name[data-url]::after { text-align: right; }
+  #va-trip-print .trip-ext svg, #va-trip-print .trip-sr { display: none; }
+  #va-trip-print .tp-ft { margin-block-start: 18pt; padding-block-start: 8pt; border-block-start: .5pt solid var(--c-line); font-size: 9pt; color: var(--c-ink-soft); }
+  #va-trip-print .tp-ft p { margin: 0 0 2pt; }
+  #va-trip-print .tp-url { display: inline-block; direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--c-turq-deep); }
+  @page { margin: 16mm; }
+}

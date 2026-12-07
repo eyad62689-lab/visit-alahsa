@@ -1,0 +1,88 @@
+{
+  "batch": "concierge-ui",
+  "stage": "2+3",
+  "strings": {
+    "advisor.notice": "Antworten stammen zuerst aus den Inhalten dieser Website; was von außerhalb kommt, ist mit seiner Quelle gekennzeichnet. Fragen werden über den Dienst von Anthropic verarbeitet. Ihre Unterhaltung und Ihr Plan bleiben in Ihrem Browser; wir speichern eine Zusammenfassung ohne personenbezogene Daten (Themen und Sprache), um die Website zu verbessern.",
+    "advisor.ext": "Externe Quelle",
+    "advisor.extLink": "externer Link",
+    "advisor.reduced": "Bulbul arbeitet derzeit im eingeschränkten Modus: Antworten stammen nur aus den Inhalten dieser Website, ohne externe Suche und ohne Entfernungen.",
+    "advisor.stSearch": "Bulbul sucht außerhalb der Website …",
+    "advisor.stPlace": "Bulbul sucht auf der Karte …",
+    "advisor.stRoute": "Bulbul berechnet die Entfernung …",
+    "advisor.stPlan": "Bulbul stellt den Reiseplan zusammen …",
+    "advisor.chip4": "Planen Sie mir eine zweitägige Reise",
+    "trip.title": "Reiseplan",
+    "trip.empty": "Noch kein Plan. Bitten Sie Bulbul, Ihre Reise zu planen – der Plan erscheint dann hier.",
+    "trip.day": "Tag {n}",
+    "trip.stops": "Stationen: {n}",
+    "trip.drive": "Fahrt: {km} km, {min} Min.",
+    "trip.leg": "{km} km, {min} Min. mit dem Auto",
+    "trip.mins": "Aufenthalt: {n} Min.",
+    "trip.up": "Früher besuchen",
+    "trip.down": "Später besuchen",
+    "trip.remove": "Station entfernen",
+    "trip.map": "Route auf der Karte anzeigen",
+    "trip.mapHide": "Karte ausblenden",
+    "trip.gmaps": "Route in Google Maps öffnen",
+    "trip.google": "Entfernungen und Fahrzeiten stammen von Google Maps, ohne aktuelle Verkehrslage.",
+    "trip.verify": "Öffnungszeiten und Preise, die nicht von dieser Website stammen, klären Sie bitte vor Ihrem Besuch mit dem jeweiligen Betreiber.",
+    "trip.pdf": "Drucken oder als PDF speichern",
+    "trip.share": "Freigabelink kopieren",
+    "trip.copied": "Link kopiert",
+    "trip.wa": "Auf WhatsApp teilen",
+    "trip.ics": "Zum Kalender hinzufügen",
+    "trip.date": "Datum des ersten Tages",
+    "trip.save": "Sehenswürdigkeiten auf meine Merkliste setzen",
+    "trip.saved": "Sehenswürdigkeiten auf Ihre Merkliste gesetzt: {n}",
+    "trip.clear": "Plan löschen",
+    "trip.clearAsk": "Der Plan wird aus diesem Browser gelöscht. Fortfahren?",
+    "trip.shared": "Diesen Plan haben Sie über einen Freigabelink erhalten.",
+    "trip.useShared": "Als meinen Plan übernehmen",
+    "trip.keepMine": "Meinen Plan behalten",
+    "trip.book": "Zur Buchung: Seite des Betreibers",
+    "trip.updating": "Route wird aktualisiert …",
+    "trip.stored": "Der Plan ist in Ihrem Browser gespeichert.",
+    "trip.card": "Sie haben einen Reiseplan, den Bulbul zusammengestellt hat.",
+    "trip.cardOpen": "Reiseplan öffnen"
+  },
+  "changes": [
+    {
+      "key": "advisor.notice",
+      "before": "… was von außerhalb stammt, ist mit seiner Quelle gekennzeichnet.",
+      "after": "… was von außerhalb kommt, ist mit seiner Quelle gekennzeichnet.",
+      "why": "„stammen … stammt“ twice in one sentence; the second verb varied, nothing else touched."
+    },
+    {
+      "key": "trip.verify",
+      "before": "Öffnungszeiten und Preise, die nicht von dieser Website stammen, klären Sie bitte vor dem Besuch mit dem jeweiligen Anbieter.",
+      "after": "Öffnungszeiten und Preise, die nicht von dieser Website stammen, klären Sie bitte vor Ihrem Besuch mit dem jeweiligen Betreiber.",
+      "why": "Precedent: published det.hoursNotice „erkundigen Sie sich vor Ihrem Besuch beim Betreiber“ renders «الجهة» as „Betreiber“; the termbase note on det.hoursNotice.op rules out „Anbieter“ (tour/service provider). „vor Ihrem Besuch“ is the published wording (det.hoursNotice, plan.printNote)."
+    },
+    {
+      "key": "trip.book",
+      "before": "Zur Buchung: Seite des Anbieters",
+      "after": "Zur Buchung: Seite des Betreibers",
+      "why": "Same party as in trip.verify must carry the same name inside the batch; „Betreiber“ per precedent."
+    },
+    {
+      "key": "trip.save",
+      "before": "Sehenswürdigkeiten des Plans auf meine Merkliste setzen",
+      "after": "Sehenswürdigkeiten auf meine Merkliste setzen",
+      "why": "Button in a 400px panel: 55 characters ran to three lines. The button sits on the plan itself, so „des Plans“ is carried by its position; object, target (Merkliste) and verb are kept."
+    },
+    {
+      "key": "trip.saved",
+      "before": "Sehenswürdigkeiten auf Ihrer Merkliste gespeichert: {n}",
+      "after": "Sehenswürdigkeiten auf Ihre Merkliste gesetzt: {n}",
+      "why": "Confirmation of the trip.save button: same verb as the button and the termbase phrasing („auf Ihre Merkliste setzen“)."
+    }
+  ],
+  "notes": [
+    "37 of 42 draft strings stand unchanged: they already follow the published advisor/plan/trails wording (Bulbul without article, Sie, „ …“, Station, Route, Merkliste, Freigabelink, „Auf WhatsApp teilen“, „Route in Google Maps öffnen“).",
+    "Localizer pass: no gloss needed (no Arabic term, no Hijri date, no administrative unit in the batch); nothing added under the fact fence.",
+    "«لوحة الرحلة» / trip board = „Reiseplan“, the plan inside it = „Plan“. German has no natural word for the board as a container apart from its content (Board/Tafel rejected); the two names never appear in a way that makes the reader choose between two objects.",
+    "advisor.chip4 kept in the Sie imperative: it is the visitor's own message to Bulbul, and the site rule allows no du.",
+    "trip.up / trip.down kept as „Früher besuchen“ / „Später besuchen“: Arabic names the stop, English does not; the buttons sit on the stop row beside „Station entfernen“, so the object is clear.",
+    "advisor.ext kept as „Externe Quelle“: in the board it stands as a tag directly before the link „Google Maps“, where it reads correctly, and it is the shortest idiomatic form."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "models": { "fast": "claude-haiku-5-5", "planner": "claude-sonnet-5-5" },
+  "effort": { "fast": "low", "planner": "low" },
+  "maxOutputTokens": { "fast": 4000, "planner": 8000 },
+  "pricesUsdPerMTok": {
+    "claude-haiku-5-5": { "input": 0.10, "output": 0.50, "cacheRead": 0.01, "cacheWrite": 0.125 },
+    "claude-sonnet-5-5": { "input": 2.00, "output": 10.00, "cacheRead": 0.20, "cacheWrite": 2.50 },
+    "claude-opus-5-5": { "input": 4.00, "output": 20.00, "cacheRead": 0.20, "cacheWrite": 5.00 }
+  },
+  "fallbackPriceModel": "claude-sonnet-5-5",
+  "toolPricesUsd": { "webSearch": 0.01, "googleRoutes": 0.005, "googlePlacesText": 0.032 },
+  "budget": { "monthlyUsd": 100, "alertAt": [0.7, 0.9], "reducedAt": 0.94, "stopAt": 0.99 },
+  "limits": {
+    "dailyPerIp": 40,
+    "dailyPerIpPreview": 400,
+    "dailyPlanOpsPerIp": 60,
+    "historyMessages": 8,
+    "toolIterations": 5,
+    "perTurn": { "find_place": 2, "route": 3, "update_plan": 3 },
+    "plan": { "days": 7, "stopsPerDay": 10, "title": 80, "prefs": 400, "label": 60, "name": 80, "note": 160 }
+  },
+  "webSearch": { "type": "web_search_20250305", "maxUses": 2, "country": "SA", "timezone": "Asia/Riyadh" },
+  "area": { "low": { "latitude": 24.95, "longitude": 49.0 }, "high": { "latitude": 25.85, "longitude": 50.35 } },
+  "timezone": "Asia/Riyadh"
+}

@@ -1,0 +1,386 @@
+{
+  "lang": "ur",
+  "batch": "concierge-ui",
+  "date": "2026-12-07",
+  "context": "Interface strings of the site chat advisor «بلبل» (Bulbul, the site mascot; feminine in Urdu as published) and its new \"trip board\": a day-by-day itinerary panel beside the chat, with stops, driving legs, a map button, print/PDF, share link, WhatsApp, calendar file and saving the sights to the saved-places list. English is the working source, Arabic the authority. Plain text only. Placeholders {n} {km} {min} stay byte-identical. Latin digits. The panel is 400px wide and Nastaliq is tall: buttons and tags stay short. Published neighbours that bind: nav.myTrip «میرے محفوظ کردہ مقامات», plan.route «گوگل میپس پر راستہ کھولیں», plan.copy «اشتراک کا لنک کاپی کریں», plan.copied «لنک کاپی ہو گیا ✓», plan.share «واٹس ایپ پر اشتراک کریں», plan.shared.d «یہ فہرست آپ کو اشتراک کے لنک سے ملی ہے۔», plan.remove «ہٹائیں», plan.print «فہرست چھاپیں», plan.printNote «اوقات اور فیس میں تبدیلی ہو سکتی ہے، اس لیے جانے سے پہلے سرکاری ذرائع سے تصدیق کر لیں۔», ev.shop «(بیرونی لنک)», advisor.thinking «بلبل لکھ رہی ہے…», advisor.notice (old) «بلبل صرف اس ویب سائٹ کے مواد سے جواب دیتی ہے۔ آپ کے سوالات کی پراسیسنگ Anthropic کی سروس کے ذریعے کی جاتی ہے اور انہیں محفوظ نہیں کیا جاتا۔», advisor.chip1 «ایک دن میں کیا دیکھوں؟», nav.plan «سفر کا منصوبہ بنائیں». Termbase: «سفری منصوبہ» (itinerary, N612/N790), «پڑاؤ» (stop, N526/N790), «گوگل میپس», «واٹس ایپ», «لنک», «کاپی», «براؤزر», «منٹ», «بکنگ», «پراسیسنگ», traffic in running text «گاڑیوں کی آمد و رفت».",
+  "keys": [
+    {
+      "id": "ur-advisor.notice",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.notice']",
+      "key": "advisor.notice",
+      "role": "VISIBLE small note under the message box of the chat panel. Replaces the older, shorter note.",
+      "ar": "يجيب من محتوى الموقع أولاً، وما جاء من خارجه يظهر موسوماً بمصدره. تُعالَج الأسئلة عبر خدمة Anthropic. محادثتك وخطتك تبقيان في متصفحك، ونحفظ ملخصاً بلا بيانات شخصية (المواضيع واللغة) لتحسين الموقع.",
+      "en": "Answers come from this site first; anything from outside it is labelled with its source. Questions are processed by Anthropic’s service. Your conversation and plan stay in your browser, and we keep a summary with no personal data (topics and language) to improve the site."
+    },
+    {
+      "id": "ur-advisor.ext",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.ext']",
+      "key": "advisor.ext",
+      "role": "VISIBLE small tag placed before a fact in an answer that comes from outside the website. Must be very short.",
+      "ar": "من خارج الموقع",
+      "en": "From outside the site"
+    },
+    {
+      "id": "ur-advisor.extLink",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.extLink']",
+      "key": "advisor.extLink",
+      "role": "NOT VISIBLE (screen reader only): read after a link in an answer that leads to another website.",
+      "ar": "رابط خارجي",
+      "en": "external link"
+    },
+    {
+      "id": "ur-advisor.reduced",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.reduced']",
+      "key": "advisor.reduced",
+      "role": "VISIBLE notice in the chat when the outside tools are switched off for now.",
+      "ar": "بلبل يعمل الآن بوضع مخفّف: يجيب من محتوى الموقع وحده، بلا بحث خارجي ولا مسافات.",
+      "en": "Bulbul is in light mode for now: answers come from the site only, with no outside search or distances."
+    },
+    {
+      "id": "ur-advisor.stSearch",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.stSearch']",
+      "key": "advisor.stSearch",
+      "role": "VISIBLE short status line while the bird searches the web. Subject is the bird (Bulbul, feminine in Urdu). Ends with the ellipsis character.",
+      "ar": "يبحث خارج الموقع…",
+      "en": "Searching outside the site…"
+    },
+    {
+      "id": "ur-advisor.stPlace",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.stPlace']",
+      "key": "advisor.stPlace",
+      "role": "VISIBLE short status line while the bird looks a place up on the map service. Ends with the ellipsis character.",
+      "ar": "يبحث في الخرائط…",
+      "en": "Looking on the map…"
+    },
+    {
+      "id": "ur-advisor.stRoute",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.stRoute']",
+      "key": "advisor.stRoute",
+      "role": "VISIBLE short status line while the bird computes a driving distance. Ends with the ellipsis character.",
+      "ar": "يحسب المسافة…",
+      "en": "Working out the distance…"
+    },
+    {
+      "id": "ur-advisor.stPlan",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.stPlan']",
+      "key": "advisor.stPlan",
+      "role": "VISIBLE short status line while the bird fills the trip board. Ends with the ellipsis character.",
+      "ar": "يرتّب لوحة الرحلة…",
+      "en": "Arranging the trip board…"
+    },
+    {
+      "id": "ur-advisor.chip4",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['advisor.chip4']",
+      "key": "advisor.chip4",
+      "role": "VISIBLE suggestion button (fourth); pressing it sends its text as the visitor's own question to the bird. Short.",
+      "ar": "رتّب لي رحلة يومين",
+      "en": "Plan me a two-day trip"
+    },
+    {
+      "id": "ur-trip.title",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.title']",
+      "key": "trip.title",
+      "role": "VISIBLE heading of the panel beside the chat that shows the day-by-day plan (the \"trip board\"). Short, no final stop.",
+      "ar": "لوحة الرحلة",
+      "en": "Trip board"
+    },
+    {
+      "id": "ur-trip.empty",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.empty']",
+      "key": "trip.empty",
+      "role": "VISIBLE text in the board when no plan exists yet.",
+      "ar": "لا خطة بعد. اطلب من بلبل أن يرتّب لك رحلة وستظهر هنا.",
+      "en": "No plan yet. Ask Bulbul to plan your trip and it will appear here."
+    },
+    {
+      "id": "ur-trip.day",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.day']",
+      "key": "trip.day",
+      "role": "VISIBLE heading of each day; {n} is the day number.",
+      "ar": "اليوم {n}",
+      "en": "Day {n}"
+    },
+    {
+      "id": "ur-trip.stops",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.stops']",
+      "key": "trip.stops",
+      "role": "VISIBLE summary label; {n} is the number of stops in the day.",
+      "ar": "المحطات: {n}",
+      "en": "Stops: {n}"
+    },
+    {
+      "id": "ur-trip.drive",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.drive']",
+      "key": "trip.drive",
+      "role": "VISIBLE summary of a day: total driving; {km} and {min} are numbers.",
+      "ar": "القيادة: {km} كم، {min} دقيقة",
+      "en": "Driving: {km} km, {min} min"
+    },
+    {
+      "id": "ur-trip.leg",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.leg']",
+      "key": "trip.leg",
+      "role": "VISIBLE small line between two stops: the drive from one to the next.",
+      "ar": "{km} كم، {min} دقيقة بالسيارة",
+      "en": "{km} km, {min} min by car"
+    },
+    {
+      "id": "ur-trip.mins",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.mins']",
+      "key": "trip.mins",
+      "role": "VISIBLE on a stop: how long the visit at this stop takes; {n} minutes.",
+      "ar": "المدة: {n} دقيقة",
+      "en": "Time there: {n} min"
+    },
+    {
+      "id": "ur-trip.up",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.up']",
+      "key": "trip.up",
+      "role": "Button on a stop (name for screen readers / tooltip): move this stop one place earlier in the day.",
+      "ar": "قدّم المحطة",
+      "en": "Move earlier"
+    },
+    {
+      "id": "ur-trip.down",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.down']",
+      "key": "trip.down",
+      "role": "Button on a stop: move this stop one place later in the day.",
+      "ar": "أخّر المحطة",
+      "en": "Move later"
+    },
+    {
+      "id": "ur-trip.remove",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.remove']",
+      "key": "trip.remove",
+      "role": "Button on a stop: remove this stop from the plan.",
+      "ar": "احذف المحطة",
+      "en": "Remove stop"
+    },
+    {
+      "id": "ur-trip.map",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.map']",
+      "key": "trip.map",
+      "role": "VISIBLE button: show the day's route on a map inside the board.",
+      "ar": "اعرض المسار على الخريطة",
+      "en": "Show the route on the map"
+    },
+    {
+      "id": "ur-trip.mapHide",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.mapHide']",
+      "key": "trip.mapHide",
+      "role": "VISIBLE button: hide that map again.",
+      "ar": "أخفِ الخريطة",
+      "en": "Hide the map"
+    },
+    {
+      "id": "ur-trip.gmaps",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.gmaps']",
+      "key": "trip.gmaps",
+      "role": "VISIBLE link: open the day's route in the Google Maps service.",
+      "ar": "افتح المسار في خرائط Google",
+      "en": "Open the route in Google Maps"
+    },
+    {
+      "id": "ur-trip.google",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.google']",
+      "key": "trip.google",
+      "role": "VISIBLE small attribution note under the distances.",
+      "ar": "المسافات وأزمنة القيادة من خرائط Google، بلا حركة السير الحية.",
+      "en": "Distances and driving times are from Google Maps, without live traffic."
+    },
+    {
+      "id": "ur-trip.verify",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.verify']",
+      "key": "trip.verify",
+      "role": "VISIBLE small caution note under the plan.",
+      "ar": "ما جاء من خارج الموقع من أوقات وأسعار يُراجَع مع الجهة قبل الذهاب.",
+      "en": "Check opening hours and prices that come from outside the site with the venue before you go."
+    },
+    {
+      "id": "ur-trip.pdf",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.pdf']",
+      "key": "trip.pdf",
+      "role": "VISIBLE button: opens the browser print dialog (print on paper or save as a PDF file). Short.",
+      "ar": "اطبع أو احفظ PDF",
+      "en": "Print or save as PDF"
+    },
+    {
+      "id": "ur-trip.share",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.share']",
+      "key": "trip.share",
+      "role": "VISIBLE button: copies a link to this plan. Short.",
+      "ar": "انسخ رابط المشاركة",
+      "en": "Copy share link"
+    },
+    {
+      "id": "ur-trip.copied",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.copied']",
+      "key": "trip.copied",
+      "role": "VISIBLE confirmation after the link was copied.",
+      "ar": "نُسخ الرابط",
+      "en": "Link copied"
+    },
+    {
+      "id": "ur-trip.wa",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.wa']",
+      "key": "trip.wa",
+      "role": "VISIBLE button: share the plan through WhatsApp. Short.",
+      "ar": "شارك عبر واتساب",
+      "en": "Share on WhatsApp"
+    },
+    {
+      "id": "ur-trip.ics",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.ics']",
+      "key": "trip.ics",
+      "role": "VISIBLE button: downloads a calendar file so the plan lands in the phone calendar. Short.",
+      "ar": "أضف إلى التقويم",
+      "en": "Add to calendar"
+    },
+    {
+      "id": "ur-trip.date",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.date']",
+      "key": "trip.date",
+      "role": "VISIBLE label of a date field: the calendar date of day 1 of the trip.",
+      "ar": "تاريخ اليوم الأول",
+      "en": "Date of the first day"
+    },
+    {
+      "id": "ur-trip.save",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.save']",
+      "key": "trip.save",
+      "role": "VISIBLE button: adds the sights of the plan to the visitor's list of saved places (the list is named in the site menu).",
+      "ar": "احفظ معالم الخطة في محفوظاتي",
+      "en": "Save the plan’s sights to my saved places"
+    },
+    {
+      "id": "ur-trip.saved",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.saved']",
+      "key": "trip.saved",
+      "role": "VISIBLE confirmation after that; {n} is how many sights were added.",
+      "ar": "حُفظت معالم الخطة في محفوظاتك: {n}",
+      "en": "Sights saved to your places: {n}"
+    },
+    {
+      "id": "ur-trip.clear",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.clear']",
+      "key": "trip.clear",
+      "role": "VISIBLE button: delete the plan.",
+      "ar": "امسح الخطة",
+      "en": "Clear the plan"
+    },
+    {
+      "id": "ur-trip.clearAsk",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.clearAsk']",
+      "key": "trip.clearAsk",
+      "role": "Confirmation question before deleting.",
+      "ar": "ستُمسح الخطة من هذا المتصفح. هل تتابع؟",
+      "en": "The plan will be removed from this browser. Continue?"
+    },
+    {
+      "id": "ur-trip.shared",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.shared']",
+      "key": "trip.shared",
+      "role": "VISIBLE notice when the board shows a plan opened from someone else's share link.",
+      "ar": "هذه خطة وصلتك برابط مشاركة.",
+      "en": "This plan reached you through a share link."
+    },
+    {
+      "id": "ur-trip.useShared",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.useShared']",
+      "key": "trip.useShared",
+      "role": "VISIBLE button under that notice: adopt the shared plan as my own.",
+      "ar": "اجعلها خطتي",
+      "en": "Make it my plan"
+    },
+    {
+      "id": "ur-trip.keepMine",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.keepMine']",
+      "key": "trip.keepMine",
+      "role": "VISIBLE button under that notice: discard the shared plan, keep my own.",
+      "ar": "أبقِ خطتي",
+      "en": "Keep my plan"
+    },
+    {
+      "id": "ur-trip.book",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.book']",
+      "key": "trip.book",
+      "role": "VISIBLE small label before a link on a stop that is a business (restaurant, lodging): the link goes to that business's page on this site, where its booking contact is.",
+      "ar": "للحجز: صفحة المنشأة",
+      "en": "To book: the venue’s page"
+    },
+    {
+      "id": "ur-trip.updating",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.updating']",
+      "key": "trip.updating",
+      "role": "VISIBLE short status while the route is recomputed after a change. Ends with the ellipsis character.",
+      "ar": "يُحدَّث المسار…",
+      "en": "Updating the route…"
+    },
+    {
+      "id": "ur-trip.stored",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.stored']",
+      "key": "trip.stored",
+      "role": "VISIBLE small note: where the plan is kept.",
+      "ar": "الخطة محفوظة في متصفحك.",
+      "en": "The plan is saved in your browser."
+    },
+    {
+      "id": "ur-trip.card",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.card']",
+      "key": "trip.card",
+      "role": "VISIBLE on the saved-places page: a card telling the visitor a plan exists.",
+      "ar": "لديك خطة رحلة رتّبها بلبل.",
+      "en": "You have a trip plan arranged with Bulbul."
+    },
+    {
+      "id": "ur-trip.cardOpen",
+      "file": "src/i18n/ui.ts",
+      "field": "ui.ur['trip.cardOpen']",
+      "key": "trip.cardOpen",
+      "role": "VISIBLE button on that card: opens the trip board.",
+      "ar": "افتح لوحة الرحلة",
+      "en": "Open the trip board"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "stage": "4+5",
+  "batch": "concierge-ui",
+  "date": "2026-12-07",
+  "strings": {
+    "advisor.notice": "بلبل پہلے اس ویب سائٹ کے مواد سے جواب دیتی ہے، اور جو بات ویب سائٹ کے باہر سے آئے اس کے ساتھ اس کا ماخذ درج ہوتا ہے۔ آپ کے سوالات کی پراسیسنگ Anthropic کی سروس کے ذریعے کی جاتی ہے۔ آپ کی گفتگو اور سفری منصوبہ آپ کے براؤزر میں رہتے ہیں، اور ویب سائٹ کو بہتر بنانے کے لیے ہم ایک خلاصہ (موضوعات اور زبان) محفوظ کرتے ہیں، جس میں کوئی ذاتی ڈیٹا نہیں ہوتا۔",
+    "advisor.ext": "ویب سائٹ کے باہر سے",
+    "advisor.extLink": "بیرونی لنک",
+    "advisor.reduced": "بلبل ابھی محدود انداز میں کام کر رہی ہے: صرف ویب سائٹ کے مواد سے جواب دیتی ہے، ویب سائٹ کے باہر تلاش نہیں کرتی اور فاصلے نہیں بتاتی۔",
+    "advisor.stSearch": "ویب سائٹ کے باہر تلاش کر رہی ہے…",
+    "advisor.stPlace": "نقشے پر تلاش کر رہی ہے…",
+    "advisor.stRoute": "فاصلہ معلوم کر رہی ہے…",
+    "advisor.stPlan": "سفر کا خاکہ ترتیب دے رہی ہے…",
+    "advisor.chip4": "دو دن کا سفری منصوبہ بنا دیں",
+    "trip.title": "سفر کا خاکہ",
+    "trip.empty": "ابھی کوئی سفری منصوبہ نہیں بنا۔ بلبل سے کہیں کہ آپ کے لیے منصوبہ بنا دے، پھر وہ یہاں نظر آئے گا۔",
+    "trip.day": "دن {n}",
+    "trip.stops": "پڑاؤ: {n}",
+    "trip.drive": "گاڑی کا سفر: {km} کلومیٹر، {min} منٹ",
+    "trip.leg": "گاڑی سے {km} کلومیٹر، {min} منٹ",
+    "trip.mins": "ٹھہرنے کا وقت: {n} منٹ",
+    "trip.up": "پڑاؤ پہلے رکھیں",
+    "trip.down": "پڑاؤ بعد میں رکھیں",
+    "trip.remove": "پڑاؤ ہٹائیں",
+    "trip.map": "نقشے پر راستہ دکھائیں",
+    "trip.mapHide": "نقشہ چھپائیں",
+    "trip.gmaps": "گوگل میپس پر راستہ کھولیں",
+    "trip.google": "فاصلے اور گاڑی کے سفر کا وقت گوگل میپس سے لیے گئے ہیں۔ ان میں گاڑیوں کی اس وقت کی آمد و رفت شامل نہیں۔",
+    "trip.verify": "جو اوقات اور قیمتیں ویب سائٹ کے باہر سے آئی ہیں، جانے سے پہلے خود اس جگہ سے ان کی تصدیق کر لیں۔",
+    "trip.pdf": "چھاپیں یا PDF محفوظ کریں",
+    "trip.share": "اشتراک کا لنک کاپی کریں",
+    "trip.copied": "لنک کاپی ہو گیا",
+    "trip.wa": "واٹس ایپ پر اشتراک کریں",
+    "trip.ics": "تقویم میں شامل کریں",
+    "trip.date": "پہلے دن کی تاریخ",
+    "trip.save": "منصوبے کے مقامات میرے محفوظ کردہ مقامات میں شامل کریں",
+    "trip.saved": "منصوبے کے مقامات آپ کے محفوظ کردہ مقامات میں شامل ہو گئے: {n}",
+    "trip.clear": "منصوبہ مٹائیں",
+    "trip.clearAsk": "یہ منصوبہ اس براؤزر سے مٹ جائے گا۔ کیا آپ اسے مٹانا چاہتے ہیں؟",
+    "trip.shared": "یہ منصوبہ آپ کو اشتراک کے لنک سے ملا ہے۔",
+    "trip.useShared": "اسے میرا منصوبہ بنائیں",
+    "trip.keepMine": "میرا منصوبہ رہنے دیں",
+    "trip.book": "بکنگ کے لیے: اس جگہ کا صفحہ",
+    "trip.updating": "راستہ تازہ ہو رہا ہے…",
+    "trip.stored": "منصوبہ آپ کے براؤزر میں محفوظ ہے۔",
+    "trip.card": "آپ کے پاس بلبل کا بنایا ہوا ایک سفری منصوبہ ہے۔",
+    "trip.cardOpen": "سفر کا خاکہ کھولیں"
+  },
+  "changed": [
+    {
+      "key": "trip.save",
+      "before": "میرے محفوظ کردہ مقامات میں شامل کریں",
+      "after": "منصوبے کے مقامات میرے محفوظ کردہ مقامات میں شامل کریں",
+      "why": "Stage 4, fact fence (dropped content restored). The Arabic authority «احفظ معالم الخطة في محفوظاتي» and the English both name the object: the plan's sights. The object is content, not ornament: the plan holds stops that are not sights (restaurants, lodging: see trip.book), and the board's other buttons act on the plan as a whole (share, print, clear), so a bare «میرے محفوظ کردہ مقامات میں شامل کریں» under the plan reads as 'add the plan' and does not say that only its sights are saved. The published plan.shared.import carries the bare form because there the object is the list named in the sentence directly above it (plan.shared.d); here nothing above the button names it, and the confirmation trip.saved comes only after the press. The stage-3 ground was length (an estimate of three Nastaliq lines, not a measurement in the built panel); length is a layout matter and does not outweigh the authority's content. «منصوبے کے مقامات» is the wording trip.saved already uses, so button and confirmation now match. The list name stays byte-identical to nav.myTrip."
+    },
+    {
+      "key": "trip.google",
+      "before": "فاصلے اور گاڑی کے سفر کا وقت گوگل میپس سے لیے گئے ہیں۔ ان میں سڑکوں پر گاڑیوں کی اس وقت کی آمد و رفت شامل نہیں۔",
+      "after": "فاصلے اور گاڑی کے سفر کا وقت گوگل میپس سے لیے گئے ہیں۔ ان میں گاڑیوں کی اس وقت کی آمد و رفت شامل نہیں۔",
+      "why": "Stage 4, fence and termbase: «سڑکوں پر» (on the roads) stands in neither source («بلا حركة السير الحية» / 'without live traffic'). The termbase's running-text rendering of traffic is «گاڑیوں کی آمد و رفت» (note of the entry «ٹریفک پولیس»), which is complete without it. Two words shorter in a small note; «اس وقت کی» still stands directly before «آمد و رفت», so it cannot attach to «شامل نہیں»."
+    }
+  ],
+  "fence_removed": [
+    {
+      "key": "trip.google",
+      "removed": "«سڑکوں پر»",
+      "origin": "stage 1 draft, carried through stages 2+3",
+      "kind": "wording the sources do not carry (no fact, number or claim); removed as padding around the termbase phrase"
+    }
+  ],
+  "fence_kept": [
+    "advisor.notice: the subject «بلبل» and «آپ کے سوالات» are not in the Arabic sentence (implicit subject, «الأسئلة»); both are the published advisor.notice wording, form only. Sentence 2 is the published sentence up to «کی جاتی ہے» byte for byte; its passive is precedent (four reader rounds), not reopened by the translationese check.",
+    "advisor.reduced: «فاصلے نہیں بتاتی» resolves «ولا مسافات» into a finite clause (form, not content: P23).",
+    "trip.mins: «ٹھہرنے کا وقت» follows the English 'Time there' and the key's role (the visit at this stop); the Arabic «المدة» does not say of what. No contradiction between the sources, only less detail in the Arabic; nothing measurable enters. Logged as an open item.",
+    "trip.clearAsk: «کیا آپ اسے مٹانا چاہتے ہیں؟» for «هل تتابع؟» / 'Continue?': same question, form of the published plan.clearConfirm.",
+    "trip.verify: the Arabic passive «يُراجَع مع الجهة» is written as the honorific imperative, as the published plan.printNote and det.hoursNotice do; «خود» belongs to «اس جگہ» (the place itself) and adds no claim.",
+    "trip.card: «بلبل کا بنایا ہوا» follows the Arabic «رتّبها بلبل» (by Bulbul) against the English 'with Bulbul' (the Arabic wins). «ایک» kept: exactly one plan can exist in the browser, and the sentence announces its existence.",
+    "trip.saved: «منصوبے کے مقامات» follows the Arabic «معالم الخطة» against the English bare 'Sights'.",
+    "No superlative, absolute, tip, number, time, price or place name entered any string. No proper noun except the persona «بلبل» and the brands."
+  ],
+  "open_items": [
+    "trip.save LENGTH: the restored button has eight words. Its width in the 400px panel was not measured at this stage (no build). If the built panel shows it cannot stand, the choice goes to the judge with both candidates on record: (A, written) «منصوبے کے مقامات میرے محفوظ کردہ مقامات میں شامل کریں»; (B, stage 3) «میرے محفوظ کردہ مقامات میں شامل کریں», which drops the Arabic's object. A third form, «منصوبے کے مقامات محفوظ کریں», keeps the object and drops the list name; it is recorded, not written.",
+    "TRIP BOARD «سفر کا خاکہ»: new term, proposed in termbase-additions.json as pending. «خاکہ» is a verified masculine headword (outline, rough plan); the compound has one page on ur.wikipedia and in a figurative sense. Open for the blind reader, as stage 2+3 raised it: whether «خاکہ» and «منصوبہ» are read as two things (the panel and the plan) or one.",
+    "CALENDAR «تقویم» (trip.ics): the termbase entry is verified and bars the loan «کیلنڈر» (P16). ur.wikipedia redirects «کیلنڈر» to «تقویم». Whether a reader recognises the phone calendar in «تقویم میں شامل کریں» is condition 2 of P16-test and belongs to the blind reader; nothing is settled here.",
+    "«بکنگ» (trip.book): pending loan from the emergency batch, used here outside the batch that admitted it. N769 refused it on /ur/legal/ only. The native «جگہ محفوظ کرانا» (N140) is a verb phrase and would put «محفوظ» to a second use beside «محفوظ کردہ مقامات». For the judge.",
+    "«سروس» (advisor.notice): published since advisor-ui, but it has no termbase entry and no Urdu headword was read for it at this stage. Proposed as pending in termbase-additions.json; a loan under P16-test condition 3 with reference attestation only.",
+    "advisor.stPlace: «نقشے پر» (singular, as the English 'on the map') against the Arabic «في الخرائط» (the map service). No fact differs. The singular may be read as the board's own map (trip.map); for the blind reader.",
+    "trip.mins: see fence_kept; if the judge holds the Arabic to the letter, the form is «دورانیہ: {n} منٹ» (published trails.duration «تجویز کردہ دورانیہ»)."
+  ],
+  "checklist": {
+    "1": "PASS. Scripted scan, character by character, over all 42 strings (1691 characters): U+064A, U+0643, U+0629, U+0647, U+0649, U+0623, U+0625, U+06C3: none. Every U+06BE follows an aspirate base. No invisible characters (U+00A0, U+200B–U+200F, U+202F, U+FEFF).",
+    "2": "PASS. No place name in the batch. Persona «بلبل» bare, as its termbase entry and the published advisor.* strings write it. Brands «گوگل میپس» (trip.gmaps, trip.google) and «واٹس ایپ» (trip.wa) byte-identical to their termbase keys; Latin tokens are «Anthropic» (advisor.notice) and «PDF» (trip.pdf) only. Pleonasm and banned press variants: not applicable.",
+    "3": "PASS. Feminine agreement with «بلبل»: «دیتی ہے», «کر رہی ہے», «نہیں کرتی», «نہیں بتاتی», and the four status lines end «رہی ہے…»; in trip.card «کا» agrees with «منصوبہ», not with «بلبل». «خاکہ», «منصوبہ», «راستہ», «لنک», «خلاصہ», «ڈیٹا», «ماخذ» masculine («ملا ہے», «مٹ جائے گا», «تازہ ہو رہا ہے», «کاپی ہو گیا», «درج ہوتا ہے»); «قیمتیں … آئی ہیں» agrees with the nearer feminine noun; mixed subjects take the masculine plural («رہتے ہیں», «لیے گئے ہیں»). Honorific forms throughout («کہیں», «کر لیں», «بنائیں», «چاہتے ہیں»). Numerals: placeholders only, before their unit («{km} کلومیٹر», «{min} منٹ»).",
+    "4": "PASS. «آپ» with honorific forms only; no «تم», pronoun «تو», «تمہارا» or «تیرا»; the particle «تو» does not occur either. First-person buttons «میرا / میرے» follow the published plan.shared.import pattern.",
+    "5": "PASS. No final «۔» on any heading, button, label, tag, link, summary or status line (33 keys); the nine keys that are full sentences or notes (advisor.notice, advisor.reduced, trip.empty, trip.google, trip.verify, trip.clearAsk, trip.shared, trip.stored, trip.card) close with «۔» or «؟», matching the English final stop key by key. No gloss in any heading.",
+    "6": "PASS with entries proposed. In the termbase and applied: «بلبل», «سفری منصوبہ» (first mention in a field read alone, then «منصوبہ»), «پڑاؤ», «گوگل میپس», «واٹس ایپ», «لنک», «کاپی», «براؤزر», «منٹ», «ویب سائٹ», «ذاتی ڈیٹا», «تقویم», «بکنگ» (pending), «پراسیسنگ» (pending), «ماخذ». Not yet in it and proposed in termbase-additions.json: «سفر کا خاکہ», «کلومیٹر», «PDF», «سروس», «گاڑیوں کی آمد و رفت», «محفوظ کردہ مقامات». FIXED under this item: trip.google brought to the termbase phrase «گاڑیوں کی آمد و رفت» without «سڑکوں پر».",
+    "7": "PASS. No Latin «.» «,» «?» «;» «!» after an Urdu word; «،» U+060C and «۔» U+06D4 only, no space before either and one space after; no straight quote, no «» inside any string, no quotation marks needed; brackets once (advisor.notice); the ellipsis is the single character U+2026, final, in exactly the five keys whose English has it (advisor.stSearch, stPlace, stRoute, stPlan, trip.updating) and nowhere else; no three-dot sequence; no U+00A0. The Latin colon after a label («پڑاؤ: {n}») is the published form (trails.progress).",
+    "8": "PASS. No digit in any string except through the placeholders; zero characters in U+06F0–06F9 and U+0660–0669. Placeholder sets identical to the English and the Arabic of the same key: {n} in trip.day, trip.stops, trip.mins, trip.saved; {km} and {min} in trip.drive and trip.leg. Dates, clock times, currency, Hijri years, large numbers: not applicable (none in the batch).",
+    "9": "PASS with two items raised. Banned lists: zero hits (no «فیملی», «فوٹوگرافی», «لوکیشن», «گائیڈ», «ہال», «شیئر», «کیلنڈر», «ٹریفک», «بورڈ»). Loans in Urdu letters, each with its ground: «لنک», «کاپی», «براؤزر» (P16-test), «منٹ», «ویب سائٹ» (verified entries), «ڈیٹا» (N769), «کلومیٹر» (style_rules.edinicy; dictionary headword read at this stage), «پراسیسنگ» (pending, N769 provisional, published). RAISED: «بکنگ» (pending, outside its batch) and «سروس» (no entry until the proposal is accepted). No verbal-noun + passive chain except the published sentence of advisor.notice («پراسیسنگ … کی جاتی ہے», precedent). No «موجود ہے», no «پایا جاتا ہے», no «ہوئے» chain.",
+    "10": "PASS. No gloss anywhere, as P3c-labels rules for interface strings; no name with a non-null `gloss` occurs. Page-level glossing rules (first mention in render order, «نامی»): not applicable to interface strings.",
+    "11": "PASS. 42 keys, identical in set and order to pack.json; placeholders byte-identical; plain text, no markdown, no links. Frontmatter, image paths, visit card (`area_ur`, `practical`, the Good-for label), alt texts and meta description: not applicable (interface strings, no page)."
+  },
+  "codepoints_found": "none",
+  "notes": [
+    "Scan method: node script over the 42 strings (forbidden code points, digit ranges, invisible characters, Latin punctuation after Urdu letters, quotes, placeholder sets against en and ar, ellipsis count and position against en, final stop against the English final stop and the key's role, pronouns, feminine verbs beside «بلبل», saved-places wording, Latin tokens, brand forms, banned words). One hit, read and dismissed: trip.card «بلبل کا بنایا ہوا» (the genitive agrees with «منصوبہ»). The file as written was scanned again after writing.",
+    "Saved-places wording: «میرے محفوظ کردہ مقامات» (trip.save) and «آپ کے محفوظ کردہ مقامات» (trip.saved), byte-identical to nav.myTrip and its second-person form.",
+    "Neighbours left byte for byte: trip.gmaps = plan.route; trip.share = plan.copy; trip.wa = plan.share; trip.copied = plan.copied without «✓» (the source has none); advisor.extLink = ev.shop without its brackets; trip.shared on the pattern of plan.shared.d.",
+    "Translationese check (stage 4c): no stranded verb, no «موجود ہے» / «پایا جاتا ہے», no stacked «ہوئے», no calqued postposition, no demonstrative for an article («اس جگہ» in trip.verify and trip.book points at the stop, «یہ منصوبہ» at the plan on screen). The one passive («کی جاتی ہے», advisor.notice) is the published sentence.",
+    "Web verification at this stage (2026-12-07, pages fetched and read; HTTP status codes were not shown by the fetch tool and are not claimed): rekhtadictionary.com/meaning-of-khaaka («خَاکَہ — اسم، مذکر»), rekhtadictionary.com/meaning-of-kilometer («کِلو مِیٹر — اسم، مذکر»), rekhtadictionary.com/meaning-of-aamad-o-raft («آمَد و رَفْت — اسم، مؤنث»); ur.wikipedia API: redirects «کلومیٹر» → «کلو میٹر», «کیلنڈر» → «تقویم», «خاکہ» → «خاکہ نگاری», article «پی ڈی ایف»; exact-phrase totals «کلومیٹر» 68,479, «کلو میٹر» 56, «سفر کا خاکہ» 1, «ابتدائی خاکہ» 10, «پی ڈی ایف» 242, «گاڑیوں کی آمد و رفت» 6, «کی سروس» 108. NOT verified: an Urdu headword and gender label for «سروس» (the page for the English word 'service' lists native equivalents only) and the gender of «PDF» (not exposed in the text)."
+  ]
+}

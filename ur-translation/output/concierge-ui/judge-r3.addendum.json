@@ -1,0 +1,18 @@
+{
+  "round": "3 addendum (post-judge verification)",
+  "date": "2026-12-07",
+  "why": "The round-3 judge changed two keys (trip.up, trip.down) after the last blind read. Judge edits are unverified until a proofread and a fresh blind reader pass over them.",
+  "proofread": "scan.cjs over judge-r3.json and strings.json: CLEAN, 42 keys (forbidden code points, non-Latin digits, invisible characters, izafat marks, placeholders, ellipsis and final-stop parity with the English, Latin tokens, brands, list names). Break-tested on an in-memory copy (U+06F3, U+064A, a dropped placeholder: all three caught).",
+  "fresh_reader": "blind-reader.r4.md (input blind-input.r4.txt, Urdu only): 16 observations, 0 A, 5 B, 11 C; 20 of 42 items named clear and natural; no contradiction found between items.",
+  "rulings": [
+    {"obs": 5, "weight": "B, light", "keys": ["trip.up", "trip.down"], "ruling": "rejected, no edit", "reason": "The two keys under verification. The reader understood the action (one place up / down in the list) and no longer read 'postpone', the misreading of rounds 1-3; his remark is on the word «درجہ» (first heard as rank). His «ایک جگہ اوپر» would put «جگہ» (the venue word of trip.book / trip.verify) on a stop, and a further change would again be unread with no loop left. Recorded as an owner option."},
+    {"obs": 1, "keys": ["trip.useShared", "trip.keepMine"], "ruling": "source", "reason": "SD-C4."},
+    {"obs": 2, "keys": ["trip.book"], "ruling": "source", "reason": "SD-C5."},
+    {"obs": 3, "keys": ["advisor.stPlan", "trip.title", "trip.cardOpen"], "ruling": "rejected", "reason": "Resolved at the heading, marks help; one word for board and plan is owner option 4."},
+    {"obs": 4, "keys": ["advisor.notice"], "ruling": "source", "reason": "SD-C1; sentence 2 is the published pair."},
+    {"obs": "6-16", "ruling": "rejected or source as in judge-r3.json", "reason": "All C, all repeats of observations already ruled (پڑاؤ, اشتراک, چھاپیں, دن {n}, کل, tag form, محدود انداز میں, گوگل میپس پر, ٹریفک, کیلنڈر)."}
+  ],
+  "edits": 0,
+  "score": 91,
+  "decision": "APPROVE (candidate unchanged)"
+}

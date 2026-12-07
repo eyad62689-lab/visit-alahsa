@@ -1,0 +1,59 @@
+{
+  "_meta": "Proposed additions, batch concierge-ui 2026-12-07 (stage 4, revised by the judge in correction loop 1). termbase.json NOT edited.",
+  "terms": [
+    {
+      "en": "UI: trip board (panel beside the advisor chat with the day-by-day itinerary)",
+      "ar": "لوحة الرحلة",
+      "ru": "План по дням",
+      "rod": "м (по главному слову «план»)",
+      "sklonenie": "склоняется главное слово, «по дням» неизменно: План по дням, открыть план по дням. С заглавной только в начале подписи; без кавычек. В строке состояния имя заменено глагольной фразой: «Раскладывает поездку по дням…».",
+      "source": "Editorial; judge ruling 2026-12-07 on blind-reader observations 12 and 31 (replaces the stage 2–4 proposal «Поездка по дням»). Keys trip.title, trip.cardOpen; advisor.stPlan shares «по дням».",
+      "note": "Rejected: «Поездка по дням» («Открыть поездку по дням» reads as foreign; third name beside план and маршрут); «План поездки» (published page nav.plan, must stay distinct); «Доска поездки», «Панель поездки» (calques); «Маршрут по дням» («маршрут» is the day driving route inside the board and the trails on the site); «Программа поездки»; «Планировщик» (the home-page planner)."
+    },
+    {
+      "en": "UI: stop (one point of a day in the trip plan)",
+      "ar": "محطة",
+      "ru": "точка маршрута",
+      "rod": "ж",
+      "sklonenie": "склоняется: точка маршрута, точку, точки маршрута; в кнопках допустимо краткое «точка» (Удалить точку, Передвинуть точку раньше / позже). Не «сдвинуть раньше», не «поставить точку» (устойчивое выражение с другим смыслом).",
+      "source": "src/i18n/ui.ts, ru trails.stopsCount «Точки маршрута» and home.route.lead «поменяйте точки маршрута на свой вкус». Batch concierge-ui: trip.stops, trip.up, trip.down, trip.remove.",
+      "note": "Rejected «остановка» (reads as a bus stop), «пункт» (канцелярит), «локация» (banned anglicism). Counter form is label + colon + number («Точки маршрута: {n}») so that no agreement with the number is needed."
+    },
+    {
+      "en": "UI: plan (the itinerary itself, the content of the trip board)",
+      "ar": "خطة",
+      "ru": "план",
+      "rod": "м",
+      "sklonenie": "склоняется: план, плана, в плане, из плана; «план поездки» в trip.card.",
+      "source": "Editorial; consistent with the old published advisor wording. Batch concierge-ui: advisor.notice, trip.empty, trip.clear, trip.clearAsk, trip.shared, trip.useShared, trip.keepMine, trip.stored, trip.card, trip.share, trip.save, trip.saved.",
+      "note": "Lowercase common noun. Not the page «План поездки» (nav.plan) and not the list «Сохранённые места» (nav.myTrip)."
+    },
+    {
+      "en": "UI: advisor chat (your conversation)",
+      "ar": "محادثة",
+      "ru": "разговор",
+      "rod": "м",
+      "sklonenie": "склоняется",
+      "source": "ru-translation/output/advisor-ui/termbase-additions.json («Новый разговор»; «беседа» and «чат» rejected). Batch concierge-ui: advisor.notice.",
+      "note": "Stage 4 replaced «Беседа» with «Разговор» in advisor.notice for this reason."
+    },
+    {
+      "en": "UI: from outside the site (tag before an outside fact or link)",
+      "ar": "من خارج الموقع",
+      "ru": "Внешний источник",
+      "rod": "— (подпись интерфейса)",
+      "sklonenie": "фиксированная подпись; в тексте — «из внешних источников» (trip.verify), «за пределами сайта» (advisor.stSearch, advisor.reduced: «не ищет за его пределами»), «внешняя ссылка» (advisor.extLink, как в ev.shop).",
+      "source": "Editorial (stage 2). Batch concierge-ui: advisor.ext.",
+      "note": "Rejected «Не с сайта» (reads as a denial rather than a label); «вне сайта» replaced by «за пределами сайта» (judge, observation 6); «в интернете» rejected (the source says only “outside the site”)."
+    },
+    {
+      "en": "UI: venue (in the booking link of a stop only)",
+      "ar": "المنشأة",
+      "ru": "заведение",
+      "rod": "с",
+      "sklonenie": "склоняется: на странице заведения.",
+      "source": "Judge addendum 2026-12-07, second blind reader obs 3. Key trip.book only.",
+      "note": "Only where the stop is a bookable establishment (restaurant, hotel). Everywhere else a venue is «место» (published interface); «заведение» does not cover a fort, a farm or a museum. «Сайт заведения» rejected: the source says page."
+    }
+  ]
+}

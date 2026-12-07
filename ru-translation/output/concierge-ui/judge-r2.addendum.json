@@ -1,0 +1,49 @@
+{
+  "batch": "concierge-ui (ru): 42 interface strings, scored as one page",
+  "date": "2026-12-07",
+  "text_scored": "final.json after the 7 addendum edits (second blind reader, blind-reader.r2.md, readability 8/10, 14 observations)",
+  "score": 93,
+  "breakdown": {
+    "accuracy": 29,
+    "nativeness": 27,
+    "compliance": 19,
+    "traveller_fit": 8,
+    "structure": 10
+  },
+  "breakdown_reasons": {
+    "accuracy": "No claim added. Minus 1: trip.verify now renders “with the venue” by «напрямую» alone (implied by the contrast with «из внешних источников», not named); advisor.notice still folds “labelled” and “with its source” into «указан источник».",
+    "nativeness": "The second reader read most of the set cleanly; his three worst strings are rewritten. Minus 3: trip.saved keeps a form-like shape because the fence requires the sights and the list name and the count needs no agreement; «Этот план пришёл к вам по ссылке» stays for published parity; the 7 addendum edits have not been read by a third reader.",
+    "compliance": "Binding items intact. trip.up / trip.down again carry «точку», as trip.remove does. Minus 1: advisor.stPlan is a verb phrase, not the board name word for word; trip.save is back at 59 characters.",
+    "traveller_fit": "Booking link and shared-plan buttons are now plain. Minus 2: what happens to the visitor's own plan and why only sights are saved remain unsaid in the source; trip.save wraps to two lines at 400px.",
+    "structure": "node check on the new final.json: 42 keys in pack order, placeholders identical to en per key, … on exactly the five status strings, no U+00A0, no capital Вы, no ASCII quotes, no markdown characters, Latin digits only. 0 issues."
+  },
+  "approve_stands": true,
+  "decision": "APPROVE",
+  "rulings_r2_reader": [
+    { "n": 1, "ruling": "source_defect", "reason": "Same three points as round 1 (Anthropic against “stays in your browser”, Anthropic unexplained, summary of what): already logged, items B1–B3. The stumble on «у всего, что взято извне, указан источник» is noted; the reader himself found no better wording, so no edit." },
+    { "n": 2, "ruling": "source_defect", "reason": "No reason, no duration, no “try later” in the source. Already logged, item B4." },
+    { "n": 3, "ruling": "applied", "reason": "«Самого места» is too abstract. «Заведение» is the direct equivalent of the Arabic «المنشأة» and the link appears on stops that have a booking page (restaurants, hotels), so the stage-2 objection (a fort is not a заведение) does not apply to this key. The reader's «на сайте заведения» is not taken: the source says page, and it may not be a full website.", "edit": "trip.book: «Бронирование — на странице заведения»" },
+    { "n": 4, "ruling": "source_defect", "reason": "«60 мин» instead of «1 ч» follows the pack's hard rule (number + undeclined unit) and the template; the unlabelled district is the layout item B5; whether the duration is advice or a slot, and whether it shows on hotels, is not in the source. Logged, item B10." },
+    { "n": 5, "ruling": "applied", "reason": "The tail was reread. It is cut; «напрямую», set against «из внешних источников», carries “with the venue”. «В самом заведении» is not taken: this line covers every stop, including forts and museums. «На месте» would mean on arrival, the source says before going. The content half (which hours and prices are external is not visible in the board) is logged, item B11.", "edit": "trip.verify: «Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую.»" },
+    { "n": 6, "ruling": "applied", "reason": "These are screen-reader names; without the picture the object is needed, and the Arabic has it. The reader's «выше / ниже» is not taken (the Arabic speaks of time); his verb «передвинуть» is.", "edit": "trip.up: «Передвинуть точку раньше»; trip.down: «Передвинуть точку позже»" },
+    { "n": 7, "ruling": "rejected", "reason": "These are different things in the source and must stay apart: a stop of the plan (محطة, «точка маршрута», published), a sight (معالم), and the published list «Сохранённые места». Merging them would erase a distinction the Arabic makes; the narrower set the reader suspected is real (only sights are saved)." },
+    { "n": 8, "ruling": "applied", "reason": "Two wordings for one thing: the button returns to «из плана», the same as the confirmation; the round-1 saving of 3 characters is withdrawn, the button wraps either way. Shortening the confirmation to «Добавлено в сохранённые места: {n}» is rejected: both en and ar name the sights, the number counts sights only, not all stops, and that reading is exactly what the round-1 reader lost (obs 25). The content half (why only sights) is already logged, item B7.", "edit": "trip.save: «Добавить достопримечательности из плана в сохранённые места»" },
+    { "n": 9, "ruling": "applied", "reason": "The idiom echo is real. Bare «Оставить мой план» is what the round-1 reader misread as abandon; «как есть» closes that reading. «Свой» matches the neighbour «Сделать этот план своим». The consequence for the existing plan is already logged, item B8.", "edit": "trip.keepMine: «Оставить свой план как есть»" },
+    { "n": 10, "ruling": "source_defect", "reason": "The source is a bare label; what the date is used for is not stated. Logged, item B12." },
+    { "n": 11, "ruling": "source_defect", "reason": "Which calendar, what is added, and the dependence on the date are not in the source. «Добавить в календарь» is the standard label. Logged with item B12." },
+    { "n": 12, "ruling": "source_defect", "reason": "Language fine by the reader's account. Whether the plan exists anywhere else (a recipient of the link, another device) is not said: extends item B6." },
+    { "n": 13, "ruling": "applied", "reason": "Second reader in a row to trip on «на картах». Singular follows the English source and published «Показать на карте»; naming the service is still rejected (not in the source).", "edit": "advisor.stPlace: «Ищет на карте…»" },
+    { "n": 14, "ruling": "rejected", "reason": "Published chips 1 and 3 both carry «мне»; the fourth follows the pattern, and the reader calls it nothing more than noticeable." }
+  ],
+  "rulings_count": { "applied": 6, "rejected": 2, "source_defect": 6 },
+  "edits": [
+    { "key": "advisor.stPlace", "before": "Ищет на картах…", "after": "Ищет на карте…" },
+    { "key": "trip.up", "before": "Поставить раньше", "after": "Передвинуть точку раньше" },
+    { "key": "trip.down", "before": "Поставить позже", "after": "Передвинуть точку позже" },
+    { "key": "trip.verify", "before": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую — там, куда собираетесь.", "after": "Если часы работы и цены взяты из внешних источников, перед поездкой уточните их напрямую." },
+    { "key": "trip.save", "before": "Добавить достопримечательности плана в сохранённые места", "after": "Добавить достопримечательности из плана в сохранённые места" },
+    { "key": "trip.keepMine", "before": "Остаться при своём плане", "after": "Оставить свой план как есть" },
+    { "key": "trip.book", "before": "Бронирование — на странице самого места", "after": "Бронирование — на странице заведения" }
+  ],
+  "notes": "Approve stands at 93 (round 2 was 92). trip.saved decided: it keeps the sights and the list name, see ruling 8. trip.save is 59 characters again and wraps at 400px. tm-additions.json regenerated from the new final (42 pairs); termbase-additions.json: «заведение» added for trip.book only, button forms of «точка» updated; scores-row.csv and source-issues.md updated. No correction loop: judge edits only."
+}
