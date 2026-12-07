@@ -17,7 +17,7 @@ export const NBSP = String.fromCodePoint(0xA0); // قبل : ; ! ? وداخل « 
 export const NNBSP = NBSP; // قرار: U+00A0 وحدها (U+202F غائبة عن ملفات الخطوط المحمّلة)
 const APOS = '’';
 
-const UNITS = 'km|m|cm|mm|h|min|s|ha|kg|g|t|l|°C|%|SAR|€|\\$|ans|an|mois|jours|jour|heures|heure|minutes|minute|siècles|siècle|mètres|mètre|kilomètres|kilomètre|hectares|hectare|millions|million|milliards|milliard';
+const UNITS = String.raw`km|m|cm|mm|h|min|s|ha|kg|g|t|l|°C|%|SAR|€|\$|ans|an|mois|jours|jour|heures|heure|minutes|minute|siècles|siècle|mètres|mètre|kilomètres|kilomètre|hectares|hectare|millions|million|milliards|milliard`;
 
 /**
  * [start, end) ranges of the elements tagged with an Arabic-script language (`<span lang="ar" dir="rtl">…</span>`):
@@ -79,13 +79,13 @@ function normalizeProse(s) {
   // علامتا التنصيص الفرنسيتان
   t = t.replace(/«[   ]*/g, `«${NBSP}`).replace(/[   ]*»/g, `${NBSP}»`);
   // ; ! ? — مسافة رفيعة غير منقسمة قبلها (لا تُمسّ إن التصقت بحرف بعدها: ليست علامة ترقيم نثرية)
-  t = t.replace(/([^\s\u00A0\u202F(«;!?])[ \u00A0\u202F]*([;!?])(?=$|[\s»)\]*_"”…;!?])/gmu, `$1${NNBSP}$2`);
+  t = t.replace(/([^\s(«;!?])[ \u00A0\u202F]*([;!?])(?=$|[\s»)\]*_"”…;!?])/gmu, `$1${NNBSP}$2`);
   // النقطتان — مسافة غير منقسمة قبلهما (لا الساعات 10:30 ولا النِّسب 1:2)
   t = t.replace(/(\P{Zs})[   ]*:(?=$|\s)/gmu, `$1${NBSP}:`);
   // خانات الآلاف: 16 000 ← مسافة رفيعة غير منقسمة
   t = t.replace(/(?<![\d,.])(\d{1,3})((?: \d{3})+)(?!\d)/g, (m, a, b) => a + b.replaceAll(' ', NNBSP));
   // العدد ووحدته، وصيغة الساعة «16 h 30»
-  t = t.replace(new RegExp(`(\\d) (?=(?:${UNITS})(?!\\p{L}))`, 'gu'), `$1${NBSP}`);
+  t = t.replace(new RegExp(String.raw`(\d) (?=(?:${UNITS})(?!\p{L}))`, 'gu'), `$1${NBSP}`);
   t = t.replace(/(\d[  ]h) (?=\d{2}(?!\d))/g, (m, a) => `${a.replace(' ', NBSP)}${NBSP}`);
   // n° و p. قبل رقم، وn° قبل حرف كبير (n° M/19)
   t = t.replace(/\b(n°|p\.) (?=\d)/g, `$1${NBSP}`);
@@ -111,33 +111,66 @@ export function loadMarkers() {
 // source check below throws on a literal that drifts from its text.
 const MARKER_RE = new Map([
   [String.raw`nich[ée]e?s?\s+(?:au\s+c(?:œ|oe)ur|dans|au\s+creux|au\s+pied)`, /nich[ée]e?s?\s+(?:au\s+c(?:œ|oe)ur|dans|au\s+creux|au\s+pied)/giu],
-  [String.raw`v[ée]ritables?\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?|perles?|bijoux?|invitations?|voyages?)`, /v[ée]ritables?\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?|perles?|bijoux?|invitations?|voyages?)/giu],
-  [String.raw`joyaux?\s+cach[ée]s?|tr[ée]sors?\s+cach[ée]s?|perles?\s+(?:rares?|cach[ée]es?)|secrets?\s+(?:les\s+)?mieux\s+gard[ée]s?`, /joyaux?\s+cach[ée]s?|tr[ée]sors?\s+cach[ée]s?|perles?\s+(?:rares?|cach[ée]es?)|secrets?\s+(?:les\s+)?mieux\s+gard[ée]s?/giu],
+  [String.raw`v[ée]ritables?\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?)`, /v[ée]ritables?\s+(?:joyaux?|tr[ée]sors?|havres?|[ée]crins?)/giu],
+  [String.raw`v[ée]ritables?\s+(?:perles?|bijoux?|invitations?|voyages?)`, /v[ée]ritables?\s+(?:perles?|bijoux?|invitations?|voyages?)/giu],
+  [String.raw`joyaux?\s+cach[ée]s?`, /joyaux?\s+cach[ée]s?/giu],
+  [String.raw`tr[ée]sors?\s+cach[ée]s?`, /tr[ée]sors?\s+cach[ée]s?/giu],
+  [String.raw`perles?\s+(?:rares?|cach[ée]es?)`, /perles?\s+(?:rares?|cach[ée]es?)/giu],
+  [String.raw`secrets?\s+(?:les\s+)?mieux\s+gard[ée]s?`, /secrets?\s+(?:les\s+)?mieux\s+gard[ée]s?/giu],
   [String.raw`plonge[zr]\s+(?:dans|au\s+c(?:œ|oe)ur|en\s+plein)`, /plonge[zr]\s+(?:dans|au\s+c(?:œ|oe)ur|en\s+plein)/giu],
   [String.raw`laissez-vous\s+(?:s[ée]duire|envo[uû]ter|surprendre|tenter|porter|charmer|transporter|guider|bercer|emporter)`, /laissez-vous\s+(?:s[ée]duire|envo[uû]ter|surprendre|tenter|porter|charmer|transporter|guider|bercer|emporter)/giu],
   [String.raw`que\s+vous\s+soyez\b`, /que\s+vous\s+soyez\b/giu],
   [String.raw`[àa]\s+couper\s+le\s+souffle`, /[àa]\s+couper\s+le\s+souffle/giu],
-  [String.raw`hors\s+du\s+temps|voyage\s+dans\s+le\s+temps|remonte[zr]\s+le\s+temps|le\s+temps\s+semble\s+s’[êe]tre\s+arr[êe]t[ée]`, /hors\s+du\s+temps|voyage\s+dans\s+le\s+temps|remonte[zr]\s+le\s+temps|le\s+temps\s+semble\s+s’[êe]tre\s+arr[êe]t[ée]/giu],
-  [String.raw`havres?\s+de\s+paix|[ée]crins?\s+de\s+verdure|oasis\s+de\s+(?:paix|s[ée]r[ée]nit[ée]|calme)`, /havres?\s+de\s+paix|[ée]crins?\s+de\s+verdure|oasis\s+de\s+(?:paix|s[ée]r[ée]nit[ée]|calme)/giu],
-  [String.raw`entre\s+tradition\s+et\s+modernit[ée]|o[uù]\s+(?:le\s+pass[ée]|l’histoire)\s+(?:rencontre|c[ôo]toie)|alliant\s+tradition`, /entre\s+tradition\s+et\s+modernit[ée]|o[uù]\s+(?:le\s+pass[ée]|l’histoire)\s+(?:rencontre|c[ôo]toie)|alliant\s+tradition/giu],
-  [String.raw`ne\s+manquez\s+(?:pas|surtout\s+pas|sous\s+aucun)|sous\s+aucun\s+pr[ée]texte|[àa]\s+ne\s+(?:pas|surtout\s+pas)\s+manquer`, /ne\s+manquez\s+(?:pas|surtout\s+pas|sous\s+aucun)|sous\s+aucun\s+pr[ée]texte|[àa]\s+ne\s+(?:pas|surtout\s+pas)\s+manquer/giu],
-  [String.raw`exp[ée]riences?\s+(?:inoubliables?|uniques?|authentiques?|immersives?|hors\s+du\s+commun|in[ée]dites?)`, /exp[ée]riences?\s+(?:inoubliables?|uniques?|authentiques?|immersives?|hors\s+du\s+commun|in[ée]dites?)/giu],
-  [String.raw`souvenirs?\s+(?:inoubliables?|imp[ée]rissables?)|moments?\s+(?:inoubliables?|magiques?|d’exception)`, /souvenirs?\s+(?:inoubliables?|imp[ée]rissables?)|moments?\s+(?:inoubliables?|magiques?|d’exception)/giu],
-  [String.raw`riche\s+(?:patrimoine|histoire|h[ée]ritage)|patrimoine\s+(?:riche|d’une\s+richesse)`, /riche\s+(?:patrimoine|histoire|h[ée]ritage)|patrimoine\s+(?:riche|d’une\s+richesse)/giu],
+  [String.raw`hors\s+du\s+temps`, /hors\s+du\s+temps/giu],
+  [String.raw`voyage\s+dans\s+le\s+temps`, /voyage\s+dans\s+le\s+temps/giu],
+  [String.raw`remonte[zr]\s+le\s+temps`, /remonte[zr]\s+le\s+temps/giu],
+  [String.raw`le\s+temps\s+semble\s+s’[êe]tre\s+arr[êe]t[ée]`, /le\s+temps\s+semble\s+s’[êe]tre\s+arr[êe]t[ée]/giu],
+  [String.raw`havres?\s+de\s+paix`, /havres?\s+de\s+paix/giu],
+  [String.raw`[ée]crins?\s+de\s+verdure`, /[ée]crins?\s+de\s+verdure/giu],
+  [String.raw`oasis\s+de\s+(?:paix|s[ée]r[ée]nit[ée]|calme)`, /oasis\s+de\s+(?:paix|s[ée]r[ée]nit[ée]|calme)/giu],
+  [String.raw`entre\s+tradition\s+et\s+modernit[ée]`, /entre\s+tradition\s+et\s+modernit[ée]/giu],
+  [String.raw`o[uù]\s+(?:le\s+pass[ée]|l’histoire)\s+(?:rencontre|c[ôo]toie)`, /o[uù]\s+(?:le\s+pass[ée]|l’histoire)\s+(?:rencontre|c[ôo]toie)/giu],
+  [String.raw`alliant\s+tradition`, /alliant\s+tradition/giu],
+  [String.raw`ne\s+manquez\s+(?:pas|surtout\s+pas|sous\s+aucun)`, /ne\s+manquez\s+(?:pas|surtout\s+pas|sous\s+aucun)/giu],
+  [String.raw`sous\s+aucun\s+pr[ée]texte`, /sous\s+aucun\s+pr[ée]texte/giu],
+  [String.raw`[àa]\s+ne\s+(?:pas|surtout\s+pas)\s+manquer`, /[àa]\s+ne\s+(?:pas|surtout\s+pas)\s+manquer/giu],
+  [String.raw`exp[ée]riences?\s+(?:inoubliables?|uniques?|authentiques?)`, /exp[ée]riences?\s+(?:inoubliables?|uniques?|authentiques?)/giu],
+  [String.raw`exp[ée]riences?\s+(?:immersives?|hors\s+du\s+commun|in[ée]dites?)`, /exp[ée]riences?\s+(?:immersives?|hors\s+du\s+commun|in[ée]dites?)/giu],
+  [String.raw`souvenirs?\s+(?:inoubliables?|imp[ée]rissables?)`, /souvenirs?\s+(?:inoubliables?|imp[ée]rissables?)/giu],
+  [String.raw`moments?\s+(?:inoubliables?|magiques?|d’exception)`, /moments?\s+(?:inoubliables?|magiques?|d’exception)/giu],
+  [String.raw`riche\s+(?:patrimoine|histoire|h[ée]ritage)`, /riche\s+(?:patrimoine|histoire|h[ée]ritage)/giu],
+  [String.raw`patrimoine\s+(?:riche|d’une\s+richesse)`, /patrimoine\s+(?:riche|d’une\s+richesse)/giu],
   [String.raw`pr[êe]t(?:e|s|es|\(e\)s?)?\s+[àa]\s+[^.?!]{0,60}\?`, /pr[êe]t(?:e|s|es|\(e\)s?)?\s+[àa]\s+[^.?!]{0,60}\?/giu],
-  [String.raw`n’attendez\s+plus|sans\s+plus\s+attendre|alors,?\s+qu’attendez-vous`, /n’attendez\s+plus|sans\s+plus\s+attendre|alors,?\s+qu’attendez-vous/giu],
-  [String.raw`il\s+convient\s+de\s+noter|il\s+est\s+important\s+de\s+(?:noter|souligner)|il\s+va\s+sans\s+dire|force\s+est\s+de\s+constater`, /il\s+convient\s+de\s+noter|il\s+est\s+important\s+de\s+(?:noter|souligner)|il\s+va\s+sans\s+dire|force\s+est\s+de\s+constater/giu],
+  [String.raw`n’attendez\s+plus`, /n’attendez\s+plus/giu],
+  [String.raw`sans\s+plus\s+attendre`, /sans\s+plus\s+attendre/giu],
+  [String.raw`alors,?\s+qu’attendez-vous`, /alors,?\s+qu’attendez-vous/giu],
+  [String.raw`il\s+convient\s+de\s+noter`, /il\s+convient\s+de\s+noter/giu],
+  [String.raw`il\s+est\s+important\s+de\s+(?:noter|souligner)`, /il\s+est\s+important\s+de\s+(?:noter|souligner)/giu],
+  [String.raw`il\s+va\s+sans\s+dire`, /il\s+va\s+sans\s+dire/giu],
+  [String.raw`force\s+est\s+de\s+constater`, /force\s+est\s+de\s+constater/giu],
   [String.raw`(?:^|[.!?]\s)(?:en\s+somme|en\s+conclusion|en\s+d[ée]finitive|pour\s+conclure|en\s+r[ée]sum[ée]),`, /(?:^|[.!?]\s)(?:en\s+somme|en\s+conclusion|en\s+d[ée]finitive|pour\s+conclure|en\s+r[ée]sum[ée]),/giu],
   [String.raw`non\s+seulement[^.]{0,120}mais\s+(?:aussi|[ée]galement|encore)`, /non\s+seulement[^.]{0,120}mais\s+(?:aussi|[ée]galement|encore)/giu],
   [String.raw`(?:ce\s+n’est|n’est)\s+pas\s+(?:seulement|qu’un|qu’une|simplement)[^.]{0,80},?\s+(?:c’est|mais)`, /(?:ce\s+n’est|n’est)\s+pas\s+(?:seulement|qu’un|qu’une|simplement)[^.]{0,80},?\s+(?:c’est|mais)/giu],
   [String.raw`(?:bien\s+)?plus\s+qu’une?\s+(?:simple\s+)?[^,.]{2,40},`, /(?:bien\s+)?plus\s+qu’une?\s+(?:simple\s+)?[^,.]{2,40},/giu],
   [String.raw`imaginez(?:-vous)?\b`, /imaginez(?:-vous)?\b/giu],
-  [String.raw`vous\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\s+ses\s+secrets)|(?:murmure|chuchote)nt?\s+(?:leurs?|ses|son)\s+histoires?`, /vous\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\s+ses\s+secrets)|(?:murmure|chuchote)nt?\s+(?:leurs?|ses|son)\s+histoires?/giu],
-  [String.raw`(?:un|le)\s+must(?:-see)?\b|must-have|\bspot\b|instagrammable|\bbucket\s+list`, /(?:un|le)\s+must(?:-see)?\b|must-have|\bspot\b|instagrammable|\bbucket\s+list/giu],
-  [String.raw`pour\s+les\s+(?:petits|grands)\s+(?:et|comme\s+pour)\s+les\s+(?:grands|petits)|pour\s+le\s+plus\s+grand\s+(?:plaisir|bonheur)`, /pour\s+les\s+(?:petits|grands)\s+(?:et|comme\s+pour)\s+les\s+(?:grands|petits)|pour\s+le\s+plus\s+grand\s+(?:plaisir|bonheur)/giu],
-  [String.raw`(?:saura|sauront)\s+(?:vous\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)|ravira\s+les|comblera\s+les`, /(?:saura|sauront)\s+(?:vous\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)|ravira\s+les|comblera\s+les/giu],
+  [String.raw`vous\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\s+ses\s+secrets)`, /vous\s+(?:murmure|chuchote|raconte|conte|d[ée]voile\s+ses\s+secrets)/giu],
+  [String.raw`(?:murmure|chuchote)nt?\s+(?:leurs?|ses|son)\s+histoires?`, /(?:murmure|chuchote)nt?\s+(?:leurs?|ses|son)\s+histoires?/giu],
+  [String.raw`(?:un|le)\s+must(?:-see)?\b`, /(?:un|le)\s+must(?:-see)?\b/giu],
+  ["must-have", /must-have/giu],
+  [String.raw`\bspot\b`, /\bspot\b/giu],
+  ["instagrammable", /instagrammable/giu],
+  [String.raw`\bbucket\s+list`, /\bbucket\s+list/giu],
+  [String.raw`pour\s+les\s+(?:petits|grands)\s+(?:et|comme\s+pour)\s+les\s+(?:grands|petits)`, /pour\s+les\s+(?:petits|grands)\s+(?:et|comme\s+pour)\s+les\s+(?:grands|petits)/giu],
+  [String.raw`pour\s+le\s+plus\s+grand\s+(?:plaisir|bonheur)`, /pour\s+le\s+plus\s+grand\s+(?:plaisir|bonheur)/giu],
+  [String.raw`(?:saura|sauront)\s+(?:vous\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)`, /(?:saura|sauront)\s+(?:vous\s+)?(?:s[ée]duire|ravir|charmer|combler|conqu[ée]rir)/giu],
+  [String.raw`ravira\s+les`, /ravira\s+les/giu],
+  [String.raw`comblera\s+les`, /comblera\s+les/giu],
   [String.raw`invitation\s+(?:au\s+voyage|[àa]\s+la\s+(?:d[ée]couverte|fl[âa]nerie|contemplation|d[ée]tente))`, /invitation\s+(?:au\s+voyage|[àa]\s+la\s+(?:d[ée]couverte|fl[âa]nerie|contemplation|d[ée]tente))/giu],
-  [String.raw`tapisserie|kal[ée]idoscope|symphonie\s+de|mosa[ïi]que\s+de\s+(?:cultures|saveurs|couleurs)|ballet\s+de`, /tapisserie|kal[ée]idoscope|symphonie\s+de|mosa[ïi]que\s+de\s+(?:cultures|saveurs|couleurs)|ballet\s+de/giu],
+  ["tapisserie", /tapisserie/giu],
+  ["kal[ée]idoscope", /kal[ée]idoscope/giu],
+  [String.raw`symphonie\s+de`, /symphonie\s+de/giu],
+  [String.raw`mosa[ïi]que\s+de\s+(?:cultures|saveurs|couleurs)`, /mosa[ïi]que\s+de\s+(?:cultures|saveurs|couleurs)/giu],
+  [String.raw`ballet\s+de`, /ballet\s+de/giu],
   ["incontournables?", /incontournables?/giu],
   ["authentiques?|authenticit[ée]", /authentiques?|authenticit[ée]/giu],
   ["embl[ée]matiques?", /embl[ée]matiques?/giu],
@@ -170,7 +203,7 @@ const HARD_RULES = [
   { id: 'TU', re: /(?<![\p{L}’'-])(?:tu|toi|tes|ta|t’(?=[aeiouyhéèê]))(?![\p{L}’'-])/iu, msg: 'مخاطبة بالمفرد (tu) — الموقع كله vous' },
   { id: 'TIME', re: /(?<![\d:])\d{1,2}:\d{2}(?![\d:])/u, msg: 'ساعة بنقطتين — الصيغة «16 h 30»' },
   { id: 'AMPM', re: /\d\s?(?:AM|PM|am|pm|a\.m\.|p\.m\.)(?!\p{L})/u, msg: 'AM/PM — نظام 24 ساعة' },
-  { id: 'DEC', re: /(?<![\d.,/-])\d{1,3}\.\d{1,2}(?![\d.]|\s?(?:x|×))/u, msg: 'فاصلة عشرية بنقطة — الصيغة «12,5»' },
+  { id: 'DEC', re: /(?<![\d.,/-])\d{1,3}\.\d{1,2}(?![\d.]|\s?[x×])/u, msg: 'فاصلة عشرية بنقطة — الصيغة «12,5»' },
   { id: 'THOU', re: /(?<![\d.,])\d{1,3},\d{3}(?!\d)/u, msg: 'فاصل آلاف بفاصلة — الصيغة «16 000»' },
   { id: 'MEDIAN', re: /\p{L}[·•.]\p{L}+[·•.]s(?!\p{L})|\p{L}·\p{L}/u, msg: 'كتابة شاملة بالنقطة الوسطى' },
   { id: 'EMDASH', re: /—/u, msg: 'شرطة طويلة (—) — الجملة الاعتراضية بفاصلتين أو قوسين' },
@@ -205,7 +238,7 @@ export function lintFr(text, opt = {}) {
     if (m) out.push({ id: 'MARK', level: 'error', msg: `عبارة ممنوعة: ${b.why}`, at: ctx(m.index) });
   }
   for (const l of markers.limited) {
-    const n = (clean.match(markerRe(l.re)) ?? []).length;
+    const n = [...clean.matchAll(markerRe(l.re))].length;
     if (n > l.max) out.push({ id: 'MARK', level: 'warn', msg: `عبارة مقيَّدة وردت ${n} (الحد ${l.max}): ${l.why}`, at: '' });
   }
   return out;

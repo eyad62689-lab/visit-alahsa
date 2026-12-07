@@ -315,8 +315,12 @@ function storesPageSummary(n: number): L {
 // نصوص هذه الصفحات تُنقل كما تُنشر (بلغة كل نسخة من ملفها المعتمد)، فلا يقول المستشار إن الموقع
 // لم ينشر ما هو منشور فيها. لا رقم هنا من خارج ملفات البيانات نفسها.
 const langsOf = <T,>(rec: Partial<Record<Lang, T>>): Lang[] => L_ALL.filter((l) => rec[l] !== undefined);
+const transportPart = (x: Exclude<TransportPara, string>[number]): string => {
+  if (typeof x === 'string') return x;
+  return 'tel' in x ? x.tel : x.t;
+};
 const transportPara = (p: TransportPara): string =>
-  typeof p === 'string' ? p : p.map((x) => (typeof x === 'string' ? x : 'tel' in x ? x.tel : x.t)).join('');
+  typeof p === 'string' ? p : p.map(transportPart).join('');
 const rich = (r: Rich): string => r.map((x) => (typeof x === 'string' ? x : x.t)).join('');
 
 function transportEntries(): KbEntry[] {
@@ -328,7 +332,7 @@ function transportEntries(): KbEntry[] {
     for (const l of langs) {
       const base = (TRANSPORT_ALT as Partial<Record<Lang, string>>)[l];
       const s = flat(l)[i];
-      if (!base || !s || s.id !== sec.id || isUnlisted(base)) continue;
+      if (!base || s?.id !== sec.id || isUnlisted(base)) continue;
       href[l] = `${base}#${s.id}`;
       name[l] = s.h;
       summary[l] = [...s.paras.map(transportPara), ...(s.after ?? [])].join(' ');

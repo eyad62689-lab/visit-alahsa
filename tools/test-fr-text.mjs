@@ -20,8 +20,10 @@ const run = (label, mutate, { expect = true, needle = null } = {}) => {
   const r = checkFrText(c);
   const caught = needle ? r.problems.some((p) => p.includes(needle)) : r.problems.length > 0;
   const good = caught === expect;
-  const tag = good ? (expect ? 'caught' : 'passes') : expect ? 'MISSED' : 'FALSE POSITIVE';
-  console.log(`  ${tag} ${label}${!good && r.problems.length ? ` — ${r.problems[0]}` : ''}`);
+  const goodTag = expect ? 'caught' : 'passes';
+  const badTag = expect ? 'MISSED' : 'FALSE POSITIVE';
+  const detail = !good && r.problems.length ? ' — ' + r.problems[0] : '';
+  console.log(`  ${good ? goodTag : badTag} ${label}${detail}`);
   ok &&= good;
 };
 const pass = { expect: false };

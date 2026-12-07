@@ -1516,7 +1516,7 @@ async function main() {
         answerPages++;
         if (found.length !== 1 || found[0] !== want) { problems.push(`${p}: فقرة الإجابة المنشورة لا تطابق المصدر`); continue; }
         const words = wc(want);
-        const [wMin, wMax] = l === 'ru' ? [ANSWER_WORDS_RU.min, ANSWER_WORDS_RU.max] : l === 'de' ? [ANSWER_WORDS_DE.min, ANSWER_WORDS_DE.max] : l === 'fr' ? [ANSWER_WORDS_FR.min, ANSWER_WORDS_FR.max] : [35, 45];
+        const { min: wMin, max: wMax } = { ru: ANSWER_WORDS_RU, de: ANSWER_WORDS_DE, fr: ANSWER_WORDS_FR }[l] ?? { min: 35, max: 45 };
         if (words < wMin || words > wMax) problems.push(`${p}: فقرة الإجابة ${words} كلمة — المطلوب ${wMin}–${wMax}`);
         const desc = unesc(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
         // ru/de without description_ru/_de: the meta description is the published summary (DetailView), never the answer
