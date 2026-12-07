@@ -14,7 +14,7 @@ export const TRIP = {
     fr: "Feuille de route",
   },
   empty: {
-    ar: "لا خطة بعد. اطلب من بلبل أن يرتّب لك رحلة وستظهر هنا.",
+    ar: "لا خطة بعد. اطلب من بُلْبُل أن يرتّب لك رحلة وستظهر هنا.",
     en: "No plan yet. Ask Bulbul to plan your trip and it will appear here.",
     zh: "还没有行程。让布勒布勒帮您安排一份，就会显示在这里。",
     de: "Noch kein Plan. Bitten Sie Bulbul, Ihre Reise zu planen – der Plan erscheint dann hier.",
@@ -314,7 +314,7 @@ export const TRIP = {
     fr: "Votre programme est enregistré dans votre navigateur.",
   },
   card: {
-    ar: "لديك خطة رحلة رتّبها بلبل.",
+    ar: "لديك خطة رحلة رتّبها بُلْبُل.",
     en: "You have a trip plan arranged with Bulbul.",
     zh: "您有一份布勒布勒安排的行程。",
     de: "Bulbul hat einen Reiseplan für Sie zusammengestellt.",
