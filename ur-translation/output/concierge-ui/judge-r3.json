@@ -1,0 +1,304 @@
+{
+  "batch": "concierge-ui",
+  "stage": 7,
+  "round": 3,
+  "date": "2026-12-07",
+  "score": 91,
+  "breakdown": {
+    "accuracy": 28,
+    "nativeness": 26,
+    "compliance": 18,
+    "fit": 9,
+    "structure": 10,
+    "method": "Scored on the 42 strings AFTER the rulings below (field `strings`), five axes of 07-judge.md. One page (the interface block), so batch score = this score. Threshold 90 (config.json pass_threshold). Round 1: 88 (28/24/18/8/10). Round 2: 89 (28/25/17/9/10).",
+    "accuracy_note": "-2, as round 2; nothing fell away and nothing was added to the total. -1 for departures of form: trip.updating ('the route is being calculated again' for the sources' 'updating'), advisor.chip4 ('for me' left to the benefactive), trip.google (the two nouns in reverse order), and now trip.up / trip.down, which name the move by the screen direction (up / down, one step) where both sources say earlier / later; the operation is the same one (the list is vertical, the icons are up and down arrows, move(i,-1) / move(i,+1) in trip-board.ts), 'one step' is the key's role and the code, not the source strings; logged as SD-C13 with the literal fallback. Against that, round 2's «ترتیب میں» (also from the role only) is gone, so the pair is not farther from the sources in substance than it was, only in the word. -1 for the recorded choices where English and Arabic diverge (SD-C9) and for «منصوبہ» beside the board's name in advisor.stPlan and trip.cardOpen. No fact, number, time, price or name added; placeholders intact.",
+    "nativeness_note": "-4 (round 2: -5). FELL AWAY: the charge for nine unread keys. The fresh reader passed advisor.notice sentence 1 («سب سے پہلے»), trip.saved, trip.google and trip.cardOpen without remark and trip.updating as clear (a C on voice only); advisor.stPlan and trip.save are now read (B each, for causes charged separately below, and in both he says the marks help). Only trip.up / trip.down are again unread in place, and their wording is the phrase all three readers wrote themselves. REMAIN, kept by binding precedent and charged as before (-2): «اشتراک» in three keys (sixth independent reader), «چھاپیں», «پڑاؤ» in five keys (again first heard as an overnight halt), the officialese of the published sentence 2 of advisor.notice. REMAIN (-1): «برقرار رکھیں», «ماخذ … درج ہوتا ہے», «محدود انداز میں», «دورانیہ» (bookish, all understood). REMAIN or NEW (-1): the near-synonym pair «خاکہ» / «منصوبہ» (B until the heading is met), the length of trip.save with «مقامات» twice (B), and new in this round the bare «اوقات» of trip.verify read for a moment as travel times after trip.google (B; the site's published word for opening hours, kept). The reader named 18 of 42 items clear and natural (round 2: 15).",
+    "compliance_note": "-2 (round 2: -3). FELL AWAY: the charge for N89 carried unread into a status line and two buttons; the reader met the marks in all three places and said twice that they help. REMAIN: six pending entries carry visible text («سفر کا خاکہ», «بکنگ», «سروس», «PDF» with unverified gender, «کیلنڈر», «ٹریفک», the last also beside published emergency strings that write «گاڑیوں کی آمد و رفت»); trip.saved has one template for every number, so «1 مقامات … ہو گئے» at n = 1 (SD-C12). NEW, folded into the same charge: «ایک درجہ» for one place in a list, a sense loop 2 did not find on the dictionary page of «درجہ», written on the evidence of three readers. Letterforms, digits, punctuation, honorific, feminine agreement with «بلبل», the saved-places names and the brands are clean (scan.cjs, field `scan`).",
+    "fit_note": "-1, as round 2. Every control can be operated, and the two arrow buttons now say what the arrows show. The traveller still is not told whose page the booking link opens (weighted A by this reader; SD-C5), what 'make it my plan' and 'keep my plan' discard (SD-C4), or how a plan kept in his browser travels by link or to another device (SD-C11): all three the sources' silence, each with an owner option.",
+    "structure_note": "42 keys, same set and order as pack.json; {n} {km} {min} intact and in the same keys as the English; U+2026 final in exactly the five status keys; final stop in exactly the nine keys whose English ends with one; 40 keys byte for byte judge-r2.json (checked by script)."
+  },
+  "decision": "APPROVE",
+  "flagged": false,
+  "return_to_stage": null,
+  "blind_reader_rulings": [
+    {
+      "obs": 1,
+      "weight": "B",
+      "keys": ["trip.up", "trip.down"],
+      "ruling": "applied (the readers' own wording; P23, repair of form)",
+      "reason": "Third independent reader of three to read the earlier/later build as postponement («بعد میں رکھیں», «بعد میں لے جائیں», «بعد میں کریں»: 'keep / take / do it later'). Three builds on the sources' adverb have failed for one cause: in Urdu «بعد میں» with an imperative is first of all 'afterwards, not now', and no frame tried («ایک درجہ», «ایک نمبر», «ترتیب میں») shut that out. All three readers, without seeing one another, wrote the same remedy: «ایک درجہ اوپر / نیچے» (r1 and r2 with «کریں», r3 with «لے جائیں»). Applied in the form round 1 put on record as its fallback: «پڑاؤ کو ایک درجہ اوپر کریں» / «پڑاؤ کو ایک درجہ نیچے کریں». Why this is form and not content (P23, condition 1): the stops are a vertical list whose order is the order of the day, the two buttons carry an up arrow and a down arrow and call move(i,-1) and move(i,+1) (src/scripts/trip-board.ts, lines 50, 241, 242), so 'one step up' and 'one place earlier in the day' are the same press with the same result; no fact, number or claim enters or leaves. «ایک درجہ» is the key's role ('one place earlier') and answers this reader's second doubt (to the very top, or one step?). Rounds 1 and 2 refused up/down as erasing the sources' earlier/later; the ground to change is the third failure of every alternative and the unanimity of the readers: the Arabic's earlier/later is a way of naming the move, not a distinction between two things, and nothing a visitor can do or learn is lost. Loop 2's objection to «درجہ» (no sense of a place in a sequence on the dictionary page) yields to three readers who wrote the word unprompted and none who misread it (it stood in round 1's text and the r2 reader raised nothing against the word). «کو» is kept so that «پڑاؤ کرنا» (to camp) cannot arise; the readers wrote the phrase without it. P23 condition 2: logged as SD-C13 with the literal fallback «پڑاؤ کو ترتیب میں پہلے کریں» / «پڑاؤ کو ترتیب میں بعد میں کریں». P23 condition 3, stated plainly: the applied text has not itself been put before a reader, there is no further loop; its warrant is that it is the readers' own phrase three times over. His second form («فہرست میں آگے لائیں / پیچھے لے جائیں») is not written: 'forward' in a list can be either end, and no other reader proposed it.",
+      "before": "پڑاؤ کو ترتیب میں پہلے کریں | پڑاؤ کو ترتیب میں بعد میں کریں",
+      "after": "پڑاؤ کو ایک درجہ اوپر کریں | پڑاؤ کو ایک درجہ نیچے کریں"
+    },
+    {
+      "obs": 2,
+      "weight": "A",
+      "keys": ["trip.book"],
+      "ruling": "source (SD-C5)",
+      "reason": "As round 1 obs 15 and round 2 obs 11: whose page it is and whether one can book there stands in neither source string; «اس ویب سائٹ پر» would be a fact from the key's role, not from the sources. Third reader, now weighted A: owner_options 5, marked as the first to settle.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 3,
+      "weight": "B",
+      "keys": ["trip.shared", "trip.useShared", "trip.keepMine"],
+      "ruling": "source (SD-C4); rejected (register of trip.keepMine)",
+      "reason": "As round 2 obs 2: what each press loses is the sources' silence; 'what if I have no plan' is a reading-tool artefact (the buttons show only when a plan of the visitor's own exists). «رہنے دیں» was misread in round 1 and «اپنا» is in neither source.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 4,
+      "weight": "B",
+      "keys": ["trip.stops", "trip.up", "trip.down", "trip.remove", "trip.book", "trip.verify", "trip.save", "trip.saved"],
+      "ruling": "rejected (N526, N734, N790; published trails strings)",
+      "reason": "As round 1 obs 4 and round 2 obs 8: three words for three things of the sources (stops, sights, venue). Fourth reader in two batches to hear a camp; charged under nativeness.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 5,
+      "weight": "B",
+      "keys": ["advisor.stPlan", "trip.title", "trip.cardOpen"],
+      "ruling": "rejected (the Arabic's distinction; N89 stands as applied in round 2)",
+      "reason": "The stumble resolved at the heading; he says the marks help and that the card button 'reads fine'. What remains is that the status line can come before the heading and that «خاکہ» and «منصوبہ» are near-synonyms: one word for board and plan erases the distinction of both sources (owner_options 4). No wording proposed. Charged under nativeness.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 6,
+      "weight": "B",
+      "keys": ["advisor.notice"],
+      "ruling": "rejected (published sentence; P25); source for the unexplained name (SD-C2)",
+      "reason": "As round 1 obs 10 (a) and round 2 obs 4. His form changes how the site states its own claim ('processed by' becomes 'a service is used to prepare the answer').",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 7,
+      "weight": "B",
+      "keys": ["advisor.notice"],
+      "ruling": "source (SD-C1, SD-C2); his wording rejected (P25)",
+      "reason": "As round 2 obs 5 and 6. The tension between 'processed by an outside service' and 'stay in your browser', the summary 'of what', and the bare 'language' are the sources' own text. «براؤزر ہی میں محفوظ رہتے ہیں» adds 'only' to the site's privacy claim and «گفتگو کا … گفتگو کی زبان» specifies what the sources leave open.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 8,
+      "weight": "C",
+      "keys": ["advisor.notice", "advisor.ext"],
+      "ruling": "rejected (taste; termbase word); source for the tag (SD-C3)",
+      "reason": "As round 2 obs 7.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 9,
+      "weight": "B",
+      "keys": ["trip.verify"],
+      "ruling": "rejected (published frame; the Arabic's wording); logged as an owner option",
+      "reason": "New weight (C in round 2): after trip.google's «سفر کا وقت» he read «اوقات» for a moment as travel times. Bare «اوقات» is the site's published word for opening hours in exactly this caution frame (det.hoursNotice, plan.printNote, advisor.chip2 in src/i18n/ui.ts; «کھلنے کے اوقات» occurs nowhere on the Urdu site or in the termbase) and is the Arabic's bare «أوقات»; the English 'opening hours' is the divergence of SD-C9, where the Arabic was followed. One reader, resolved on the second reading, and a change would leave a new unread key with no loop left. His «کھلنے کے اوقات» goes to the owner as option 10. «متعلقہ جگہ» and 'prices of what' as round 2 obs 16.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 10,
+      "weight": "C/B",
+      "keys": ["trip.shared", "trip.share", "trip.wa"],
+      "ruling": "rejected (P16-test, N3, N738; published plan.copy, plan.share, plan.shared.d)",
+      "reason": "As round 1 obs 6 and round 2 obs 12. Sixth independent reader: owner_options 1.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 11,
+      "weight": "B",
+      "keys": ["trip.save"],
+      "ruling": "rejected (the Arabic's object; published list name)",
+      "reason": "As round 2 obs 13: «یہ مقامات» drops «معالم الخطة», and the length is the published name of the list. The marks of round 2 did their work ('the quotation marks help'). Width in the 400px panel unmeasured; fallback form C of round 1 on record.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 12,
+      "weight": "C",
+      "keys": ["trip.pdf"],
+      "ruling": "rejected (N732, N738; published plan.print, trails.print)",
+      "reason": "As round 2 obs 21. owner_options 8.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 13,
+      "weight": "C",
+      "keys": ["trip.day"],
+      "ruling": "rejected",
+      "reason": "As round 2 obs 18: one template cannot produce ordinal words.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 14,
+      "weight": "C",
+      "keys": ["trip.mins"],
+      "ruling": "rejected",
+      "reason": "As round 2 obs 19: «دورانیہ» is the Arabic «المدة» and published trails.duration; «ٹھہرنے» brings back the lodging sense.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 15,
+      "weight": "C",
+      "keys": ["advisor.reduced"],
+      "ruling": "rejected (taste); source (SD-C8)",
+      "reason": "As round 2 obs 17.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 16,
+      "weight": "C",
+      "keys": ["advisor.stSearch", "advisor.reduced", "advisor.notice", "advisor.ext"],
+      "ruling": "rejected (no stumble; two shapes for two relations)",
+      "reason": "«سے باہر تلاش» is where the search goes, «کے باہر سے» is where the information comes from; the reader saw why and was not confused. The tag repeats the note's own words on purpose (round 1 obs 11).",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 17,
+      "weight": "C",
+      "keys": ["trip.updating"],
+      "ruling": "rejected (clear; the doer differs)",
+      "reason": "The four active lines are the bird at work in the chat; this line is the board recomputing the route after the visitor's own press, and neither source names a doer. The active forms were the ones misread in rounds 1 and 2.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 18,
+      "weight": "C",
+      "keys": ["trip.clearAsk", "trip.stored"],
+      "ruling": "source (SD-C11, widened)",
+      "reason": "Both read clear and natural. Whether the plan is there on another phone or browser no string says.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 19,
+      "weight": "C",
+      "keys": ["trip.ics", "trip.date"],
+      "ruling": "source (SD-C7)",
+      "reason": "Clear. Which calendar, and that the date must be set first, is the sources' silence.",
+      "before": null,
+      "after": null
+    },
+    {
+      "obs": 20,
+      "weight": "C",
+      "keys": ["trip.date"],
+      "ruling": "rejected",
+      "reason": "Understood at once; «پہلے دن کی تاریخ» is the ordinary phrase and the context settles it by his own word.",
+      "before": null,
+      "after": null
+    }
+  ],
+  "p16_test_rulings": "NC1 «کیلنڈر» and NC2 «ٹریفک» stand exactly as ruled in judge-r2.json (entries pending). The round-3 reader passed trip.ics as clear and trip.google without remark. «شیئر», «پرنٹ», «اپ ڈیٹ» not reopened.",
+  "source_defects": [
+    "SD-C1 advisor.notice: 'questions are processed by Anthropic's service' beside 'your conversation and plan stay in your browser, and we keep a summary'; the reader asks whether the conversation leaves the browser, and a summary of what. Arabic and English alike.",
+    "SD-C2 advisor.notice: 'Anthropic' named with no word saying what it is; the bracket's bare 'language' does not say which.",
+    "SD-C3 advisor.notice / advisor.ext: the note promises a source for outside information; the tag says only 'from outside the site'.",
+    "SD-C4 trip.useShared / trip.keepMine: neither button says what is lost ('Make it my plan' overwrites the visitor's plan with no question; 'Keep my plan' discards the shared one). Weighted A in round 2, B in round 3.",
+    "SD-C5 trip.book: 'To book: the venue's page' does not say that the page is this site's page about the business, nor whether one can book there. Three readers; weighted A in round 3.",
+    "SD-C6 trip.drive: the day line does not say it is the day's total, beside the leg line in the same units.",
+    "SD-C7 trip.ics: does not say that a calendar file is downloaded, nor that the date of the first day must be set first (the button is disabled until then).",
+    "SD-C8 advisor.reduced: names outside search and distances as off but not the map lookup, and gives neither reason nor end.",
+    "SD-C9 English against Arabic: trip.card (by / with Bulbul; Urdu follows the Arabic), trip.saved (the plan's sights; Arabic), trip.mins (English detail with the Arabic's noun), trip.verify ('opening hours' vs bare «أوقات», imperative vs passive; Arabic's noun), advisor.stPlace ('on the map' vs the map service).",
+    "SD-C10 trip.stops / trip.saved: the form 'label: number' invites reading the number as an ordinal; the Urdu moved the number (form only).",
+    "SD-C11 trip.stored against trip.share and trip.clearAsk: 'saved in your browser' beside 'copy share link'; no string says that the link itself carries the plan, nor that the plan is absent on another device or browser (widened in round 3).",
+    "SD-C12 trip.saved: one template for every number; the count-first Urdu has no singular string, so «1 مقامات … ہو گئے» at n = 1. Left as it is: no wording safe for every n has been read.",
+    "SD-C13 (new, P23 record; not a fault of the Arabic or English as such) trip.up / trip.down: the sources name the move by time ('Move earlier' / 'Move later', «قدّم» / «أخّر») on buttons that show an up and a down arrow in a vertical list. In Urdu every build on earlier/later was read by three readers of three as postponement, so the Urdu names the screen direction and the one step. Literal fallback on record: «پڑاؤ کو ترتیب میں پہلے کریں» / «پڑاؤ کو ترتیب میں بعد میں کریں»."
+  ],
+  "owner_options": [
+    "1. «اشتراک» → «شیئر» site-wide: now six independent readers (three of the saved-places page, three here). P16-test (1) fails, so only the owner can open it, as one site-wide amendment.",
+    "2. trip.ics: «کیلنڈر» is written (NC1, pending). To refuse it: «تقویم میں شامل کریں».",
+    "3. trip.google: «ٹریفک» is written (NC2, pending). Either refuse it («ان میں گاڑیوں کی موجودہ آمد و رفت شامل نہیں۔») or let the emergency page follow in one site-wide amendment.",
+    "4. Board and plan as one word («سفری منصوبہ» for trip.title, advisor.stPlan, trip.cardOpen): what three readers would find simplest; it erases the board/plan distinction of the sources.",
+    "5. trip.book → «بکنگ کے لیے: اس ویب سائٹ پر اس جگہ کا صفحہ» (better repaired in the sources, SD-C5). The only A of round 3: first to settle.",
+    "6. trip.drive → «گاڑی کا کل سفر: …» if 'total' is to be said (SD-C6).",
+    "7. trip.useShared / trip.keepMine: wording that states the replacement or the discard, only with a source change (SD-C4).",
+    "8. trip.pdf → «پرنٹ کریں یا PDF محفوظ کریں», with plan.print and trails.print, site-wide.",
+    "9. trip.saved: a singular string («منصوبے کا 1 مقام … شامل ہو گیا») needs a second key in the template (SD-C12).",
+    "10. trip.verify: «جو کھلنے کے اوقات اور قیمتیں …» (the English's 'opening hours') in place of the bare «اوقات»; then det.hoursNotice and plan.printNote should be weighed with it.",
+    "11. trip.up / trip.down: if the owner wants the sources' earlier/later kept in Urdu whatever the readers say, the literal pair of SD-C13 is ready."
+  ],
+  "changed_vs_round2": [
+    {
+      "key": "trip.up",
+      "before": "پڑاؤ کو ترتیب میں پہلے کریں",
+      "after": "پڑاؤ کو ایک درجہ اوپر کریں",
+      "why": "obs 1: third reader of three to misread earlier/later; the wording all three readers proposed, in the fallback form recorded by round 1 (P23, SD-C13)."
+    },
+    {
+      "key": "trip.down",
+      "before": "پڑاؤ کو ترتیب میں بعد میں کریں",
+      "after": "پڑاؤ کو ایک درجہ نیچے کریں",
+      "why": "obs 1: «بعد میں کریں» was read as 'do it later, postpone'; same remedy, one verb for the pair."
+    }
+  ],
+  "scan": "node scan.cjs judge-r3.json, 2026-12-07: CLEAN: 42 keys (forbidden code points incl. U+064A U+0643 U+0629 U+0647 U+0649 U+0623 U+0625 U+06C3 and invisible characters, non-Latin digits, placeholders, ellipsis and final-stop parity, punctuation, Latin tokens, brands, spacing, address, list names). Break test on a temporary copy (U+06C1 of trip.up replaced by U+0647): the scan reported trip.up U+647 and exited 1; the copy was deleted. By script: exactly 2 keys differ from judge-r2.json (trip.up, trip.down), key order identical.",
+  "notes": [
+    "DECISION: APPROVE, score 91 against the threshold 90. Third and last correction loop; not flagged. No Arabic letterform and no non-Latin digit (stage-5 scan of this loop and the judge's own run of scan.cjs on this file).",
+    "WHY THE SCORE MOVED FROM 89: (a) nativeness +1: the charge for nine unread keys fell away for seven of them (five passed clean or with a C; advisor.stPlan and trip.save were read, their B is charged on its own cause); (b) compliance +1: N89 in a status line and two buttons is now read and the reader says the marks help. Not everything round 2 hoped for came true: the condition 'no A or B on the nine keys' was not met for advisor.stPlan, trip.save and trip.up / trip.down, and a new B appeared on trip.verify; these are charged. Accuracy, fit and structure unchanged.",
+    "KEYS CHANGED BY THE JUDGE (2): trip.up, trip.down. UNREAD IN PLACE and there is no further loop; their warrant is that the phrase is the one all three blind readers wrote on their own («ایک درجہ اوپر / نیچے»), with «کو» added by the judge. A spot reading of these two names is advisable when the page is next read for any reason; if it fails, the literal pair of SD-C13 is the fallback. The other 40 keys are byte for byte judge-r2.json.",
+    "TALLY of the 20 observations, by first ruling: applied 1 (obs 1) · rejected 13 (obs 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 20; of these 6 and 8 also logged as source, 9 as an owner option) · source 6 (obs 2, 3, 7, 15, 18, 19; obs 3, 7 and 15 also reject a wording). None left unruled.",
+    "PROPOSED RULING IDS (none entered in termbase.json by the judge): NC1 «کیلنڈر» stands; NC2 «ٹریفک» stands; NC3 (N89 extended to a status line and a button label) stands and is now read; NC4 REPLACED AGAIN: moving an item one place in a vertical list whose order is the order of time is «… کو ایک درجہ اوپر کریں / نیچے کریں»; the screen direction may name the move when earlier/later has been misread and the two are the same operation (P23); NC5 «… کا حساب دوبارہ لگایا جا رہا ہے» stands and is read. The notes of the pending entries in termbase-additions.json should be brought to this wording before they are entered.",
+    "FOR THE ORCHESTRATOR (07-judge.md, APPROVE): the final strings are field `strings`; writing them to src/i18n/ui.ts, appending the pairs to memory/tm.json and the row to memory/scores.csv is not done by the judge in this run (forbidden paths). The quoted labels in advisor.stPlan and trip.cardOpen are byte for byte trip.title, and in trip.save byte for byte nav.myTrip: no build check ties them.",
+    "OPEN ITEMS of _meta.open_items: none is settled by this text. BRAND untouched.",
+    "READ FOR THIS ROUND: 07-judge.md; judge-r2.json whole; blind-reader.r3.md; blind-input.r3.txt; pack.json (roles and sources of trip.up, trip.down, trip.save, trip.saved, trip.book, trip.verify); judge-r1.json (source_defects, owner_options, rulings on trip.up / trip.down); the lines on these two items in blind-reader.r1.md and r2.md; P23 and N89 by query from termbase.json; src/scripts/trip-board.ts lines 50, 241, 242 and the «اوقات» lines of src/i18n/ui.ts (read only).",
+    "NOT VERIFIED by the judge: no web lookup; the P16 evidence is stage 4's record of loop 2; the width of any string in the built 400px panel; the dictionary page of «درجہ» was not re-read (loop 2's finding is taken as written and overruled on the readers' evidence). No file under src/, netlify/ or tools/ was edited; termbase.json, tm.json and scores.csv were not touched; nothing was built or committed."
+  ],
+  "strings": {
+    "advisor.notice": "بلبل سب سے پہلے اس ویب سائٹ کے مواد سے جواب دیتی ہے، اور جو بات ویب سائٹ کے باہر سے آئے اس کے ساتھ اس کا ماخذ درج ہوتا ہے۔ آپ کے سوالات کی پراسیسنگ Anthropic کی سروس کے ذریعے کی جاتی ہے۔ آپ کی گفتگو اور سفری منصوبہ آپ کے براؤزر میں رہتے ہیں، اور ویب سائٹ کو بہتر بنانے کے لیے ہم ایک خلاصہ (موضوعات اور زبان) محفوظ کرتے ہیں، جس میں کوئی ذاتی ڈیٹا نہیں ہوتا۔",
+    "advisor.ext": "ویب سائٹ کے باہر سے",
+    "advisor.extLink": "بیرونی لنک",
+    "advisor.reduced": "بلبل ابھی محدود انداز میں کام کر رہی ہے: صرف ویب سائٹ کے مواد سے جواب دیتی ہے، ویب سائٹ سے باہر تلاش نہیں کرتی اور فاصلے نہیں بتاتی۔",
+    "advisor.stSearch": "ویب سائٹ سے باہر تلاش کر رہی ہے…",
+    "advisor.stPlace": "نقشے پر تلاش کر رہی ہے…",
+    "advisor.stRoute": "فاصلہ معلوم کر رہی ہے…",
+    "advisor.stPlan": "“سفر کا خاکہ” میں منصوبہ ترتیب دے رہی ہے…",
+    "advisor.chip4": "دو دن کا سفری منصوبہ بنا دیں",
+    "trip.title": "سفر کا خاکہ",
+    "trip.empty": "ابھی کوئی سفری منصوبہ نہیں بنا۔ بلبل سے کہیں کہ آپ کے لیے منصوبہ بنا دے، پھر وہ یہاں نظر آئے گا۔",
+    "trip.day": "دن {n}",
+    "trip.stops": "{n} پڑاؤ",
+    "trip.drive": "گاڑی کا سفر: {km} کلومیٹر، {min} منٹ",
+    "trip.leg": "گاڑی سے {km} کلومیٹر، {min} منٹ",
+    "trip.mins": "رکنے کا دورانیہ: {n} منٹ",
+    "trip.up": "پڑاؤ کو ایک درجہ اوپر کریں",
+    "trip.down": "پڑاؤ کو ایک درجہ نیچے کریں",
+    "trip.remove": "پڑاؤ ہٹائیں",
+    "trip.map": "نقشے پر راستہ دکھائیں",
+    "trip.mapHide": "نقشہ چھپائیں",
+    "trip.gmaps": "گوگل میپس پر راستہ کھولیں",
+    "trip.google": "گاڑی کے سفر کا وقت اور فاصلے گوگل میپس سے لیے گئے ہیں۔ ان میں موجودہ ٹریفک شامل نہیں۔",
+    "trip.verify": "جو اوقات اور قیمتیں ویب سائٹ کے باہر سے آئی ہیں، جانے سے پہلے خود اس جگہ سے ان کی تصدیق کر لیں۔",
+    "trip.pdf": "چھاپیں یا PDF محفوظ کریں",
+    "trip.share": "اشتراک کا لنک کاپی کریں",
+    "trip.copied": "لنک کاپی ہو گیا",
+    "trip.wa": "واٹس ایپ پر اشتراک کریں",
+    "trip.ics": "کیلنڈر میں شامل کریں",
+    "trip.date": "پہلے دن کی تاریخ",
+    "trip.save": "منصوبے کے مقامات “میرے محفوظ کردہ مقامات” میں شامل کریں",
+    "trip.saved": "منصوبے کے {n} مقامات آپ کے محفوظ کردہ مقامات میں شامل ہو گئے",
+    "trip.clear": "منصوبہ مٹائیں",
+    "trip.clearAsk": "یہ منصوبہ اس براؤزر سے مٹ جائے گا۔ کیا آپ اسے مٹانا چاہتے ہیں؟",
+    "trip.shared": "یہ منصوبہ آپ کو اشتراک کے لنک سے ملا ہے۔",
+    "trip.useShared": "اسے میرا منصوبہ بنائیں",
+    "trip.keepMine": "میرا منصوبہ برقرار رکھیں",
+    "trip.book": "بکنگ کے لیے: اس جگہ کا صفحہ",
+    "trip.updating": "راستے کا حساب دوبارہ لگایا جا رہا ہے…",
+    "trip.stored": "منصوبہ آپ کے براؤزر میں محفوظ ہے۔",
+    "trip.card": "آپ کے پاس بلبل کا بنایا ہوا ایک سفری منصوبہ ہے۔",
+    "trip.cardOpen": "“سفر کا خاکہ” میں منصوبہ کھولیں"
+  }
+}
