@@ -500,7 +500,9 @@ const TOPIC_WORDS = {
 }
 
 // @fr-apply:begin advisor-fr-topics
-// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json
+// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json.
+// A French question (lang fr) is matched against this list alone, and this list never tags another language:
+// keywords of other languages (German quelle*, English site) would otherwise tag common French words.
 const TOPIC_WORDS_FR = {
   plan: ['itinéraire*', 'programme*', 'voyage*', 'visiter', 'visite*', 'journée*', 'vacances'],
   hours: ['horaire*', 'tarif*', 'ouvert*', 'fermé*', 'gratuit*', 'entrée', 'prix'],
@@ -516,7 +518,6 @@ const TOPIC_WORDS_FR = {
   contact: ['contact*', 'signaler', 'erreur*', 'numéro*'],
   visa: ['visa*'],
 }
-for (const [topic, words] of Object.entries(TOPIC_WORDS_FR)) TOPIC_WORDS[topic].push(...words)
 
 // @fr-apply:end advisor-fr-topics
 /** تطبيع للمطابقة: حروف صغيرة، وحذف التشكيل والتطويل والنقطة المركّبة (İ التركية)، وتوحيد الألف والتاء
@@ -534,11 +535,14 @@ function normalizeAr(s) {
 
 const LATIN_WORD = /^[\p{Script=Latin}-]+\*?$/u
 /** كل كلمة مطبَّعة مرة واحدة مع طريقة مطابقتها: كلمة كاملة، أو بادئة، أو احتواء */
-const TOPIC_MATCHERS = Object.entries(TOPIC_WORDS).map(([topic, words]) => [topic, words.map((w) => {
+const toMatchers = (table) => Object.entries(table).map(([topic, words]) => [topic, words.map((w) => {
   const n = normalizeAr(w)
   if (!LATIN_WORD.test(n)) return { mode: 'sub', w: n }
   return n.endsWith('*') ? { mode: 'prefix', w: n.slice(0, -1) } : { mode: 'word', w: n }
 })])
+const TOPIC_MATCHERS = toMatchers(TOPIC_WORDS)
+// fr: French questions use the French list alone (TOPIC_WORDS_FR)
+const TOPIC_MATCHERS_FR = toMatchers(TOPIC_WORDS_FR)
 
 function matches(m, norm, tokens) {
   if (m.mode === 'sub') return norm.includes(m.w)
@@ -547,11 +551,11 @@ function matches(m, norm, tokens) {
   return false
 }
 
-/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS) */
-export function classifyTopics(text) {
+/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS); lang 'fr' uses TOPIC_WORDS_FR alone */
+export function classifyTopics(text, lang) {
   const norm = normalizeAr(text)
   const tokens = new Set(norm.split(/[^\p{L}\p{M}-]+/u).filter(Boolean))
-  return TOPIC_MATCHERS.filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)
+  return (lang === 'fr' ? TOPIC_MATCHERS_FR : TOPIC_MATCHERS).filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)
 }
 
 /** سطر الإحصاء: لا نصّ سؤال ولا جواب ولا عنوان ولا تجزئة عنوان */
@@ -564,7 +568,7 @@ export function usageStat({ src, env, lang, page, messages = [], cards = [], out
     lang,
     page: typeof page === 'string' && page.startsWith('/') ? page.split(/[?#]/)[0] : '',
     turn: messages.filter((m) => m.role === 'user').length,
-    topics: classifyTopics(last),
+    topics: classifyTopics(last, lang),
     kinds: [...new Set(cards.map((c) => c.kind))],
     ids: cards.map((c) => c.id),
     outcome,

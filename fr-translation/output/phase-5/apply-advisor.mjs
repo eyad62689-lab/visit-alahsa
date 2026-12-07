@@ -54,12 +54,22 @@ const FR_TOPICS = {
   if (missing.length) throw new Error(`French topic words not in the termbase: ${missing.join(', ')}`);
 }
 region(CORE, 'advisor-fr-topics', [
-  '// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json',
+  '// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json.',
+  '// A French question (lang fr) is matched against this list alone, and this list never tags another language:',
+  '// keywords of other languages (German quelle*, English site) would otherwise tag common French words.',
   `const TOPIC_WORDS_FR = {\n${Object.entries(FR_TOPICS).map(([k, ws]) => `  ${k}: [${ws.map((w) => q(w).replaceAll('"', "'")).join(', ')}],`).join('\n')}\n}`,
-  'for (const [topic, words] of Object.entries(TOPIC_WORDS_FR)) TOPIC_WORDS[topic].push(...words)',
   '',
   '',
 ].join('\n'), '/** تطبيع للمطابقة: ');
+edit(CORE, "const TOPIC_MATCHERS = Object.entries(TOPIC_WORDS).map(([topic, words]) => [topic, words.map((w) => {\n  const n = normalizeAr(w)\n  if (!LATIN_WORD.test(n)) return { mode: 'sub', w: n }\n  return n.endsWith('*') ? { mode: 'prefix', w: n.slice(0, -1) } : { mode: 'word', w: n }\n})])\n",
+  "const toMatchers = (table) => Object.entries(table).map(([topic, words]) => [topic, words.map((w) => {\n  const n = normalizeAr(w)\n  if (!LATIN_WORD.test(n)) return { mode: 'sub', w: n }\n  return n.endsWith('*') ? { mode: 'prefix', w: n.slice(0, -1) } : { mode: 'word', w: n }\n})])\nconst TOPIC_MATCHERS = toMatchers(TOPIC_WORDS)\n// fr: French questions use the French list alone (TOPIC_WORDS_FR)\nconst TOPIC_MATCHERS_FR = toMatchers(TOPIC_WORDS_FR)\n");
+edit(CORE, "/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS) */\nexport function classifyTopics(text) {",
+  "/** مواضيع السؤال من كلمات مفتاحية (قواعد المطابقة فوق TOPIC_WORDS); lang 'fr' uses TOPIC_WORDS_FR alone */\nexport function classifyTopics(text, lang) {");
+edit(CORE, '  return TOPIC_MATCHERS.filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)',
+  "  return (lang === 'fr' ? TOPIC_MATCHERS_FR : TOPIC_MATCHERS).filter(([, ms]) => ms.some((m) => matches(m, norm, tokens))).map(([topic]) => topic)");
+edit(CORE, '    topics: classifyTopics(last),', '    topics: classifyTopics(last, lang),');
+edit('netlify/functions/advisor/advisor.mjs', "topics: classifyTopics(messages[messages.length - 1].content) })",
+  "topics: classifyTopics(messages[messages.length - 1].content, lang) })");
 
 // ───────────── Advisor.astro: /fr/ pages send their own language ─────────────
 const ADV = 'src/components/Advisor.astro';
@@ -105,7 +115,9 @@ edit(T, "ok(pageContext(kb, 'tr', '/tr/attractions/jabal-al-qarah/').includes('[
   "const frCard = renderKb(kb, 'fr');\n" +
   "ok(frCard.includes('/fr/attractions/') && !/\\/en\\/(attractions|events|plan-your-trip|souqs-parks-farms|food|fruits|stay|restaurants-cafes)\\/(?=[\\s)\\]]|$)/m.test(frCard), 'بطاقة الفرنسية تحيل إلى فهارسها لا إلى الإنجليزية');\n" +
   "ok(pageContext(kb, 'fr', '/fr/attractions/jabal-al-qarah/').includes('[jabal-al-qarah]'), 'سياق الصفحة الفرنسية يطابق معلمها');\n");
-edit(T, "// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع السبع", '// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع الثماني');
+// TOPIC_CASES and FALSE_FRIENDS keep the seven languages classified without a language; the French questions
+// are classified with lang 'fr' in their own region (French has its own keyword list).
+edit(T, '// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع الثماني', "// سؤال طبيعي لكل موضوع بكل لغة من لغات الموقع السبع");
 const FR_CASES = {
   plan: 'Pouvez-vous proposer un programme de deux jours ?',
   hours: 'Quels sont les horaires du musée ?',
@@ -121,17 +133,28 @@ const FR_CASES = {
   contact: 'Comment vous contacter ?',
   visa: 'Ai-je besoin d’un visa ?',
 };
-{
-  const o = rd(T);
-  for (const [topic, frq] of Object.entries(FR_CASES)) {
-    const re = new RegExp(String.raw`(\n  ${topic}: \[[^\n]*?)(, ${q(frq).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})?\],\n`);
-    const m = re.exec(o.s);
-    if (!m) throw new Error(`${T}: TOPIC_CASES.${topic} not found`);
-    o.s = o.s.slice(0, m.index) + `${m[1]}, ${q(frq)}],\n` + o.s.slice(m.index + m[0].length);
-  }
-}
-edit(T, '(${Object.keys(TOPIC_CASES).length} موضوعاً × 7 لغات)', '(${Object.keys(TOPIC_CASES).length} موضوعاً × 8 لغات)');
-edit(T, "  ['热门景点', 'weather'],\n];", "  ['热门景点', 'weather'],\n  ['Le musée ferme à 18 h ?', 'nature'], ['Il a été fermé hier', 'weather'], ['Un parcours à pied', 'nature'],\n];");
+for (const frq of Object.values(FR_CASES)) drop(T, `, ${q(frq)}`);
+edit(T, '(${Object.keys(TOPIC_CASES).length} موضوعاً × 8 لغات)', '(${Object.keys(TOPIC_CASES).length} موضوعاً × 7 لغات)');
+drop(T, "  ['Le musée ferme à 18 h ?', 'nature'], ['Il a été fermé hier', 'weather'], ['Un parcours à pied', 'nature'],\n");
+// French false friends: «quelle»/«quel» (German quelle*), «ferme» (closes, not farm), «été» (been, not summer),
+// «parcours» (not parc*); and the French list must not tag a question in another language.
+const FR_FALSE = [
+  ['Le musée ferme à quelle heure ?', 'nature'], ['Quelle est l’heure d’ouverture du musée ?', 'nature'], ['Quel temps fait-il ?', 'nature'],
+  ['Il a été fermé hier', 'weather'], ['Un parcours à pied', 'nature'],
+];
+region(T, 'advisor-fr-topics-test', [
+  '// French questions are classified with lang fr against the French keyword list (classifyTopics(text, \'fr\'))',
+  `const FR_TOPIC_CASES = {\n${Object.entries(FR_CASES).map(([k, v]) => `  ${k}: ${q(v)},`).join('\n')}\n};`,
+  "const frMissed = Object.entries(FR_TOPIC_CASES).filter(([topic, q]) => !classifyTopics(q, 'fr').includes(topic)).map(([topic, q]) => `${topic}: ${q}`);",
+  "ok(frMissed.length === 0, `كل موضوع يُلتقط بالفرنسية (${Object.keys(FR_TOPIC_CASES).length} موضوعاً)`, frMissed.join(' | '));",
+  `const FR_FALSE_FRIENDS = [\n${FR_FALSE.map(([s, t]) => `  [${q(s)}, ${q(t)}],`).join('\n')}\n];`,
+  "const frWrong = FR_FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q, 'fr').includes(topic)).map(([q, topic]) => `${topic}: ${q}`);",
+  "ok(frWrong.length === 0, `لا وسم فرنسي بكلمة لغة أخرى أو بكلمة شائعة (${FR_FALSE_FRIENDS.length} حالة)`, frWrong.join(' | '));",
+  `ok(classifyTopics(${q(FR_FALSE[1][0])}, 'fr').includes('hours'), 'سؤال «Quelle est…» عن المواعيد يُوسم hours لا nature');`,
+  "ok(classifyTopics('Quelle est la plus belle source ?', 'de').includes('nature'), 'بلا lang fr تبقى القوائم كما هي (quelle* الألمانية)');",
+  "ok(classifyTopics('Le prix du vol', 'en').length === 0 && classifyTopics('Le prix du vol', 'fr').length === 2, 'القائمة الفرنسية لا توسم لغة أخرى');",
+  '',
+].join('\n'), "const secret = 'رقمي 0551234567 وأبي مطعم';");
 
 reportUnused(B, {});
 await verifyUiBlocks([['ar', 'advisor.open', src('src/i18n/ui.ts').match(/\n {4}'advisor\.open': '([^']*)'/)[1]], ['fr', 'advisor.title', B.FR['ui:advisor.title']]]);
