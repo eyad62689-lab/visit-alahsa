@@ -156,20 +156,29 @@ export function enLinksWithFrTwin(html, frBuilt) {
     const href = /\shref="([^"]*)"/i.exec(attrs)?.[1];
     if (href === undefined) continue;
     anchors++;
-    // a language switch names its target language: hreflang, or lang other than fr
-    if (/\shreflang="/i.test(attrs)) continue;
-    const lang = /\slang="([^"]*)"/i.exec(attrs)?.[1];
-    if (lang !== undefined && lang.split('-')[0].toLowerCase() !== 'fr') continue;
+    if (isLanguageSwitch(attrs)) continue;
     const fr = frTwinOf(href, frBuilt);
     if (fr) out.push({ kind: 'a', href, fr });
   }
-  for (const s of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
-    for (const m of s[1].matchAll(/"(?:url|item|@id)"\s*:\s*"([^"]+)"/g)) {
-      const fr = frTwinOf(m[1].replace(/\\\//g, '/'), frBuilt);
-      if (fr) out.push({ kind: 'json-ld', href: m[1], fr });
-    }
+  for (const href of jsonLdUrls(html)) {
+    const fr = frTwinOf(href.replaceAll(String.raw`\/`, '/'), frBuilt);
+    if (fr) out.push({ kind: 'json-ld', href, fr });
   }
   return { links: out, anchors };
+}
+/** A language switch names its target language: hreflang, or lang other than fr. */
+function isLanguageSwitch(attrs) {
+  if (/\shreflang="/i.test(attrs)) return true;
+  const lang = /\slang="([^"]*)"/i.exec(attrs)?.[1];
+  return lang !== undefined && lang.split('-')[0].toLowerCase() !== 'fr';
+}
+/** Values of url / item / @id in the JSON-LD blocks of a page, as written. */
+function jsonLdUrls(html) {
+  const urls = [];
+  for (const s of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const m of s[1].matchAll(/"(?:url|item|@id)"\s*:\s*"([^"]+)"/g)) urls.push(m[1]);
+  }
+  return urls;
 }
 
 /**

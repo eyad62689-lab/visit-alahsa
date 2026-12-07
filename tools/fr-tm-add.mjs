@@ -16,7 +16,14 @@ if (!/^[a-z0-9-]{1,60}$/.test(batch ?? '')) {
   console.error('usage: node tools/fr-tm-add.mjs <batch-name>');
   process.exit(2);
 }
-const batchDir = path.join(root, 'output', batch);
+// the batch folder is taken from the listing of output/, never built from the argument itself
+const outDir = path.join(root, 'output');
+const listed = readdirSync(outDir, { withFileTypes: true }).find((d) => d.isDirectory() && d.name === batch);
+if (!listed) {
+  console.error('no such batch');
+  process.exit(2);
+}
+const batchDir = path.join(outDir, listed.name);
 // files and folders are read without a prior existence check: a missing one reads as null
 const MISSING = new Set(['ENOENT', 'ENOTDIR']);
 const readJsonOrNull = (file) => {
@@ -27,14 +34,7 @@ const readJsonOrNull = (file) => {
     throw e;
   }
 };
-let pages;
-try {
-  pages = readdirSync(batchDir).sort();
-} catch (e) {
-  if (e.code !== 'ENOENT') throw e;
-  console.error(`no batch ${batch}`);
-  process.exit(2);
-}
+const pages = readdirSync(batchDir).sort();
 
 const tm = readJsonOrNull(TM_FILE) ?? { pairs: [] };
 if (!Array.isArray(tm.pairs)) tm.pairs = [];

@@ -112,7 +112,7 @@ run('regression: leisure hub JSON-LD breadcrumb to /en/souqs-parks-farms/',
 run('a[href] to /en/attractions/ in body', (c) => page0(c, intoMain('<a href="/en/attractions/">Sites</a>')), EN_TWIN);
 run('absolute a[href] with fragment', (c) => page0(c, intoMain('<a href="https://visit-alahsa.com/en/souqs-parks-farms/#cat-market">Souks</a>')), EN_TWIN);
 run('JSON-LD breadcrumb item to /en/', (c) => page0(c, intoMain('<script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":2,"name":"Souks","item":"https://visit-alahsa.com/en/souqs-parks-farms/"}]}</script>')), EN_TWIN);
-run('JSON-LD url with escaped slashes', (c) => page0(c, intoMain('<script type="application/ld+json">{"url":"https:\\/\\/visit-alahsa.com\\/en\\/attractions\\/"}</script>')), EN_TWIN);
+run('JSON-LD url with escaped slashes', (c) => page0(c, intoMain(String.raw`<script type="application/ld+json">{"url":"https:\/\/visit-alahsa.com\/en\/attractions\/"}</script>`)), EN_TWIN);
 run('a[href] with lang="fr" to /en/', (c) => page0(c, intoMain('<a lang="fr" href="/en/attractions/">Sites</a>')), EN_TWIN);
 run('control: /en/ page with no /fr/ counterpart (tour guides)', (c) => page0(c, intoMain('<a href="/en/tour-guides/">Guides</a>')), pass);
 run('control: language switcher item (lang="en")', (c) => page0(c, intoMain('<a class="lang-item" href="/en/attractions/" lang="en" dir="ltr">English</a>')), pass);
