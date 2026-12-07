@@ -43,6 +43,6 @@ Terminez votre journée au [souk Al-Qaisariyah](/fr/attractions/qaisariyah/), à
 ## Conseils pratiques
 
 - La **voiture** est le moyen le plus pratique pour aller d’une étape à l’autre, car certaines sont au centre d’Al-Hofuf et d’autres en bordure de l’oasis. Si vous n’avez pas de voiture, la page [Accès et déplacements](/fr/getting-around/) présente les bus, les taxis, les applications de transport et la location de voitures.
-- Ajoutez vos étapes à [Mes lieux enregistrés](/en/plan/) depuis la page de chaque lieu, obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps, et aidez-vous de la [carte des lieux](/en/map/) pour organiser votre journée.
+- Ajoutez vos étapes à [Mes lieux enregistrés](/fr/plan/) depuis la page de chaque lieu, obtenez un itinéraire tout prêt qui s’ouvre dans Google Maps, et aidez-vous de la [carte des lieux](/fr/map/) pour organiser votre journée.
 - **Vous restez une nuit ?** Passez au [programme de deux jours (48 heures)](/fr/blog/48-hours-in-al-ahsa/), qui ajoute la ferme du citron vert Hasawi en saison et la côte d’Al-Uqair.
-- Première fois à Al-Ahsa ? La page [Préparer votre voyage](/en/plan-your-trip/) réunit l’essentiel pour vous y rendre et vous déplacer.
+- Première fois à Al-Ahsa ? La page [Préparer votre voyage](/fr/plan-your-trip/) réunit l’essentiel pour vous y rendre et vous déplacer.

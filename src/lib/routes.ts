@@ -150,6 +150,12 @@ export const TRANSPORT_ALL = { ar: '/النقل-والمواصلات/', en: '/en
 
 /** الطوارئ والمساعدة (2026-11-15) — مسارات كل اللغات؛ المبنيّ منها فعلاً يقرّره
  *  src/data/emergency-i18n.ts (EMERGENCY_LANGS) بعد اعتماد خط كل لغة. */
+/** «خطّط لرحلتك» and «رحلتي» (saved places) in every language, with trailing slash. */
+export const PLAN_TRIP_ALL = { ar: '/خطط/', en: '/en/plan-your-trip/', zh: '/zh/plan-your-trip/', de: '/de/plan-your-trip/', ru: '/ru/plan-your-trip/', ur: '/ur/plan-your-trip/', tr: '/tr/plan-your-trip/', fr: '/fr/plan-your-trip/' } as const;
+export const planTripHref = (lang: Lang): string => PLAN_TRIP_ALL[lang];
+export const MY_TRIP_ALL = { ar: '/رحلتي/', en: '/en/plan/', zh: '/zh/plan/', de: '/de/plan/', ru: '/ru/plan/', ur: '/ur/plan/', tr: '/tr/plan/', fr: '/fr/plan/' } as const;
+export const myTripHref = (lang: Lang): string => MY_TRIP_ALL[lang];
+
 export const EMERGENCY_ALL = { ar: '/الطوارئ/', en: '/en/emergency/', zh: '/zh/emergency/', de: '/de/emergency/', ru: '/ru/emergency/', ur: '/ur/emergency/', tr: '/tr/emergency/', fr: '/fr/emergency/' } as const;
 
 /** ألعاب الاكتشاف (التلوين والذاكرة و2048) وفهرسها — عربي/إنجليزي فقط كأدوات السفر،

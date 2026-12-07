@@ -8,7 +8,7 @@ import Footer from '../Footer.astro';
 import PageHero from '../PageHero.astro';
 import { titleSep, useTranslations, type AltLinks } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
-import { TOOLS_ALT } from '../../lib/routes';
+import { TOOLS_ALT, planTripHref } from '../../lib/routes';
 import { VISA_LANGS, visaHref } from '../../lib/visa-guide.mjs';
 import { SITE, breadcrumb } from '../../lib/schema';
 import { CITIES, CITIES_FR, CURRENCIES, PAGE, RUNTIME, TOOL_IDS, type ToolsLang } from '../../data/travel-tools';
@@ -20,7 +20,7 @@ const ar = L === 'ar';
 const t = useTranslations(lang);
 const C = PAGE[L];
 const selfPath = TOOLS_ALT[L];
-const planHref = ar ? '/خطط/' : '/en/plan-your-trip/';
+const planHref = planTripHref(L);
 
 const curName = new Intl.DisplayNames([L], { type: 'currency' });
 const currencies = CURRENCIES.map((c) => [c, `${curName.of(c) ?? c} · ${c}`] as const)

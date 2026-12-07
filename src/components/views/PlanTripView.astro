@@ -11,7 +11,7 @@ import DataTable from '../DataTable.astro';
 import { practicalTable } from '../../lib/tables';
 import { VISA_LANGS, visaHref } from '../../lib/visa-guide.mjs';
 import { getCollection } from 'astro:content';
-import { aboutHref, blogHref, guidesHref, toolsHref } from '../../lib/routes';
+import { aboutHref, blogHref, guidesHref, toolsHref, myTripHref } from '../../lib/routes';
 import { TRANSPORT_LANGS, transportHref } from '../../data/transport-i18n';
 import { guidesListed } from '../../lib/guides';
 import ChapterPlan from '../home/ChapterPlan.astro';
@@ -624,7 +624,7 @@ const ur = lang === 'ur';
 const tr = lang === 'tr';
 const fr = lang === 'fr';
 const browseHref = ar ? '/معالم/' : zh ? '/zh/attractions/' : ru ? '/ru/attractions/' : de ? '/de/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/';
-const tripHref = ar ? '/رحلتي/' : zh ? '/zh/plan/' : ru ? '/ru/plan/' : de ? '/de/plan/' : lang === 'ur' ? '/ur/plan/' : tr ? '/tr/plan/' : fr ? '/fr/plan/' : '/en/plan/';
+const tripHref = myTripHref(lang);
 // رابط الفهرس تحت جواب سؤال الإقامة أو المطاعم (الحقل more في البند): التسمية من مفاتيح القائمة القائمة،
 // والجواب نفسه يبقى نصاً خاماً فلا يتغير FAQPage.
 const moreHref = { stay: ar ? '/إقامة/' : `/${lang}/stay/`, dining: ar ? '/مطاعم-ومقاهي/' : `/${lang}/restaurants-cafes/` };

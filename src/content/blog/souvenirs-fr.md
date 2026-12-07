@@ -43,4 +43,4 @@ La visite complète de l’artisanat (où il se fabrique et comment le voir à l
 
 ## Terminez votre journée par les achats
 
-Les souks traditionnels s’animent le soir ; c’est pourquoi les [programmes de visite](/fr/blog/48-hours-in-al-ahsa/) les placent en fin de journée : les sites de jour d’abord, puis Al-Qaisariyah et les souks voisins quand les boutiques ouvrent leurs portes. Ajoutez vos étapes à [Mes lieux enregistrés](/en/plan/) et terminez votre voyage avec une valise qui emporte l’oasis avec vous.
+Les souks traditionnels s’animent le soir ; c’est pourquoi les [programmes de visite](/fr/blog/48-hours-in-al-ahsa/) les placent en fin de journée : les sites de jour d’abord, puis Al-Qaisariyah et les souks voisins quand les boutiques ouvrent leurs portes. Ajoutez vos étapes à [Mes lieux enregistrés](/fr/plan/) et terminez votre voyage avec une valise qui emporte l’oasis avec vous.

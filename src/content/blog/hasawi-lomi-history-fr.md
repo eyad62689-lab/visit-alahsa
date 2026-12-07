@@ -103,7 +103,7 @@ Voilà pourquoi l’héritage agricole du lomi à Al-Ahsa est à la fois précie
 - « Citron vert Hasawi », « citron vert Qatifi », « Bin Zuhairi » et « lomi » sont les noms d’un même fruit, comme le confirment les sources saoudiennes officielles.
 - Rien ne permet d’attribuer l’origine du fruit à Al-Ahsa ni à Al-Qatif ; la vraie valeur des deux oasis réside dans leur héritage agricole et culturel accumulé.
 
-Si vous voulez rencontrer ce fruit vous-même, sa saison est l’été, comme l’indique la page [Fruits d’Al-Ahsa](/fr/fruits/) ; l’[article sur le lomi d’Al-Ahsa](/fr/blog/hasawi-lomi-lime/) vous présente ses caractéristiques et son exposition annuelle, et la page [Préparer votre voyage](/en/plan-your-trip/) vous aide à réunir jardins et souks dans un même itinéraire.
+Si vous voulez rencontrer ce fruit vous-même, sa saison est l’été, comme l’indique la page [Fruits d’Al-Ahsa](/fr/fruits/) ; l’[article sur le lomi d’Al-Ahsa](/fr/blog/hasawi-lomi-lime/) vous présente ses caractéristiques et son exposition annuelle, et la page [Préparer votre voyage](/fr/plan-your-trip/) vous aide à réunir jardins et souks dans un même itinéraire.
 
 ## Sources
 

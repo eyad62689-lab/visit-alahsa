@@ -4,7 +4,7 @@ import PalmMotif from './PalmMotif.astro';
 import { useTranslations, titleSep } from '../i18n/utils';
 import { catLabel } from '../lib/categories';
 import { EMERGENCY_LANGS, emergencyHref } from '../data/emergency-i18n';
-import { staticHref, aboutHref, storesHref, guidesHref, toolsHref, playHref } from '../lib/routes';
+import { staticHref, aboutHref, storesHref, guidesHref, toolsHref, playHref, planTripHref, myTripHref } from '../lib/routes';
 import { TRANSPORT_LANGS, transportHref } from '../data/transport-i18n';
 import { guidesListed } from '../lib/guides';
 import { ORG_EMAIL, ORG_WHATSAPP_URL, orgSocialLinks } from '../lib/schema';
@@ -28,14 +28,13 @@ const ru = lang === 'ru';
 const ur = lang === 'ur';
 // التركية: فهرس المعالم وحده مبنيّ تحت /tr/ (النواة)، وكل رابط آخر إلى الإنجليزية.
 const tr = lang === 'tr';
-// fr: the home, the attractions index, the policies, the error report and the about page are built under /fr/;
-// every other link goes to English until its batch lands.
+// fr: links follow the pages built under /fr/ (src/lib/routes.ts); a page not built yet links to English.
 const fr = lang === 'fr';
 // دليل المرشدين: عربي/إنجليزي فقط، ولا يُربط إلا متى وُجد مرشد منشور واحد على الأقل
 const showGuides = (ar || lang === 'en') && (await guidesListed());
 const listBase = ar ? '/معالم/' : zh ? '/zh/attractions/' : de ? '/de/attractions/' : ru ? '/ru/attractions/' : ur ? '/ur/attractions/' : tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/';
 const leisureBase = ar ? '/أسواق-ومنتزهات-ومزارع/' : zh ? '/zh/souqs-parks-farms/' : de ? '/de/souqs-parks-farms/' : ru ? '/ru/souqs-parks-farms/' : ur ? '/ur/souqs-parks-farms/' : lang === 'tr' ? '/tr/souqs-parks-farms/' : fr ? '/fr/souqs-parks-farms/' : '/en/souqs-parks-farms/';
-const planTrip = ar ? '/خطط/' : zh ? '/zh/plan-your-trip/' : de ? '/de/plan-your-trip/' : ru ? '/ru/plan-your-trip/' : ur ? '/ur/plan-your-trip/' : lang === 'tr' ? '/tr/plan-your-trip/' : '/en/plan-your-trip/';
+const planTrip = planTripHref(lang);
 const cols = [
   {
     h: t('foot.col.discover'),
@@ -77,8 +76,8 @@ const cols = [
       ...(EMERGENCY_LANGS.includes(lang) ? [{ label: t('foot.l.emergency'), href: emergencyHref(lang) }] : []),
       // ألعاب الاكتشاف عربي/إنجليزي فقط للسبب نفسه
       ...(ar || lang === 'en' || fr ? [{ label: t('foot.l.play'), href: playHref(lang) }] : []),
-      { label: t('nav.myTrip'), href: ar ? '/رحلتي/' : zh ? '/zh/plan/' : de ? '/de/plan/' : ru ? '/ru/plan/' : ur ? '/ur/plan/' : lang === 'tr' ? '/tr/plan/' : '/en/plan/' },
-      { label: t('nav.map'), href: ar ? '/خريطة/' : zh ? '/zh/map/' : de ? '/de/map/' : ru ? '/ru/map/' : ur ? '/ur/map/' : lang === 'tr' ? '/tr/map/' : '/en/map/' },
+      { label: t('nav.myTrip'), href: myTripHref(lang) },
+      { label: t('nav.map'), href: staticHref('map', lang) },
     ],
   },
   {

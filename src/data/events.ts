@@ -1566,7 +1566,7 @@ const TEXT_FR: TranslatedTexts = {
       },
       {
         "label": "Préparer votre voyage à Al-Ahsa",
-        "href": "/en/plan-your-trip/"
+        "href": "/fr/plan-your-trip/"
       }
     ],
     "seoTitle": "Exposition du lomi Hasawi 2026 : dates, billets et lieu",

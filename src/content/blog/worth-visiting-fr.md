@@ -38,11 +38,11 @@ Al-Ahsa ne rivalise ni avec les tours de Riyad ni avec les rochers sculptés d�
 ## Côté pratique
 
 - **Temps nécessaire :** l’essentiel tient en [une journée bien remplie](/fr/blog/one-day-in-al-ahsa/) ; pour l’ensemble (le cœur patrimonial avec l’eau, les fermes et la côte), comptez [deux jours](/fr/blog/48-hours-in-al-ahsa/).
-- **Déplacements :** la voiture est la solution la plus pratique ; planifiez vos étapes avec la [carte des lieux](/en/map/) et l’outil [Mes lieux enregistrés](/en/plan/).
+- **Déplacements :** la voiture est la solution la plus pratique ; planifiez vos étapes avec la [carte des lieux](/fr/map/) et l’outil [Mes lieux enregistrés](/fr/plan/).
 - **Face à la chaleur :** l’été est chaud, mais les grottes du Jabal Al-Qarah restent fraîches à l’intérieur ; réservez les étapes en plein air pour le matin et le coucher du soleil, et le souk pour le soir.
 - **Horaires et tarifs :** ils varient selon les saisons et les fêtes ; les informations vérifiées figurent sur la page de chaque site, et les canaux officiels font foi.
 - **Où manger :** le guide [Restaurants et cafés](/fr/restaurants-cafes/) et la page [Cuisine d’Al-Ahsa](/fr/food/) font le tour de la gastronomie locale, des dattes de l’oasis et du célèbre citron vert d’Al-Ahsa jusqu’aux plats traditionnels.
 
 ## En bref
 
-Si voyager, pour vous, consiste à cocher des sites sur une liste, Al-Ahsa vous offrira deux journées qui en valent la peine. S’il s’agit plutôt d’entrer dans un lieu où l’eau, les palmiers et les hommes restent fidèles au même rendez-vous depuis des milliers d’années, alors Al-Ahsa est le but même du voyage. Commencez par la page [Préparer votre voyage](/en/plan-your-trip/) et composez votre itinéraire.
+Si voyager, pour vous, consiste à cocher des sites sur une liste, Al-Ahsa vous offrira deux journées qui en valent la peine. S’il s’agit plutôt d’entrer dans un lieu où l’eau, les palmiers et les hommes restent fidèles au même rendez-vous depuis des milliers d’années, alors Al-Ahsa est le but même du voyage. Commencez par la page [Préparer votre voyage](/fr/plan-your-trip/) et composez votre itinéraire.
