@@ -126,7 +126,7 @@ moduleAdd('blocks:copy', BLOCKS_COPY.ar, BLOCKS_COPY.en, 'blocks', 'src/data/pla
   const en = BLOCKS_COPY.en.piece;
   add('blocks:copy.piece.0', lits[0], en, 'blocks', 'src/data/play-blocks.ts');
   add('blocks:copy.piece.1', lits[1], en, 'blocks', 'src/data/play-blocks.ts');
-  add('blocks:copy.piece.tpl', tpl[1].replace('${index + 3}', '{x1}'), en, 'blocks', 'src/data/play-blocks.ts');
+  add('blocks:copy.piece.tpl', tpl[1].replace('$' + '{index + 3}', '{x1}'), en, 'blocks', 'src/data/play-blocks.ts');
 }
 for (const f of ['name', 'short_name', 'description']) add(`blocksManifest:${f}`, MANIFEST_AR[f], MANIFEST_EN[f], 'blocks', 'public/oasis-blocks/manifest.ar.webmanifest');
 
@@ -260,7 +260,7 @@ for (const a of ALWAN_ART) addCand(a.ar, 'رسمة في ألوان الأحسا�
 for (const p of EXPLORER_PLACES) addCand(p.ar.title, 'بطاقة في مستكشف الأحساء الصغير');
 for (const s of MERGE_STAGES) addCand(s.ar.name, 'محطة في رحلة الدمج');
 const stripAl = (s) => s.replace(/^ال/, '');
-const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (s) => String(s).replaceAll('\\', '\\\\').replaceAll('|', '\\|').replaceAll('\n', ' ');
 const rows = [];
 for (const c of cands) {
   const n = norm(c.ar);
@@ -301,9 +301,14 @@ const blocks = {
     ...batches.map((b, i) => `| ${i + 1} | \`${b.name}\` | ${b.surfaces.map((s) => SURFACE_LABEL[s]).join('، ')} | ${b.items.length} | ${count(b.items).words} |`),
   ].join('\n'),
 };
+// a missing file reads as null (no existence check before the read)
+const readOrNull = (p) => {
+  try { return fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+};
 const invPath = path.join(OUT, 'INVENTORY.md');
-if (fs.existsSync(invPath)) {
-  let inv = fs.readFileSync(invPath, 'utf8').replace(/\r\n/g, '\n');
+const invCur = readOrNull(invPath);
+if (invCur !== null) {
+  let inv = invCur;
   for (const [name, body] of Object.entries(blocks)) {
     const re = new RegExp(`(<!-- ${name}:begin -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
     if (!re.test(inv)) throw new Error(`INVENTORY.md: markers for ${name} missing`);
@@ -316,7 +321,7 @@ if (fs.existsSync(invPath)) {
 let diff = 0;
 for (const [rel, content] of files) {
   const p = path.join(OUT, rel);
-  const cur = fs.existsSync(p) ? fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n') : null;
+  const cur = readOrNull(p);
   if (cur === content) continue;
   if (CHECK) { diff++; console.log(`DIFF ${rel}`); continue; }
   fs.mkdirSync(path.dirname(p), { recursive: true });
