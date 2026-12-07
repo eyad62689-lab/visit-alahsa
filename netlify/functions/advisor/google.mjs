@@ -11,9 +11,9 @@ export const googleAvailable = (env = process.env) => Boolean(key(env))
 /** HTTP status of the last call to each service (0: no key, timeout or network error), for diagnostics outside production */
 export const lastStatus = { places: null, routes: null }
 
-async function post(url, fieldMask, body, env) {
+async function post(service, url, fieldMask, body, env) {
   const r = await call(url, fieldMask, body, env)
-  lastStatus[url.includes('places.googleapis.com') ? 'places' : 'routes'] = r.status
+  lastStatus[service] = r.status
   return r
 }
 
@@ -41,7 +41,7 @@ async function call(url, fieldMask, body, env) {
 /** Places inside Al-Ahsa matching a text query → [{ ref, name, address, maps }] (at most 3), or null on failure.
  *  The search is restricted to the Al-Ahsa rectangle of config.json, so it cannot return a venue elsewhere. */
 export async function findPlaces(query, lang, env = process.env) {
-  const r = await post('https://places.googleapis.com/v1/places:searchText',
+  const r = await post('places', 'https://places.googleapis.com/v1/places:searchText',
     'places.id,places.displayName,places.formattedAddress,places.googleMapsUri',
     { textQuery: query, languageCode: lang, regionCode: 'SA', maxResultCount: 3, locationRestriction: { rectangle: cfg.area } }, env)
   if (!r.ok) return null
@@ -57,7 +57,7 @@ export async function findPlaces(query, lang, env = process.env) {
  *  one per consecutive pair, or null on failure. Traffic-unaware, so the cheapest routing tier applies. */
 export async function driveLegs(waypoints, lang, env = process.env) {
   if (!Array.isArray(waypoints) || waypoints.length < 2 || waypoints.length > 12) return null
-  const r = await post('https://routes.googleapis.com/directions/v2:computeRoutes',
+  const r = await post('routes', 'https://routes.googleapis.com/directions/v2:computeRoutes',
     'routes.legs.distanceMeters,routes.legs.duration',
     {
       origin: waypoints[0],
