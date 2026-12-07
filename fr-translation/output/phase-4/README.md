@@ -12,6 +12,8 @@ node fr-translation/output/phase-4/extract-blog.mjs --stats   كلمات ومف�
 
 السكربت حتمي وقابل للإعادة، يقرأ frontmatter بحزمة `yaml` والمتن من `src/content/blog/*-ar.md`، ولا يقبل مساراً من سطر الأوامر. الجدول ونتيجة مقارنة العينة أدناه يكتبهما السكربت بين العلامات.
 
+**لقطة مجمّدة (2026-12-07):** مجلدات الدفعات هنا لقطة الاستخراج كما كان وقت الترجمة، وقد طُبّقت المقالات ونُشرت. بعد المراحل اللاحقة (صفحات فرنسية جديدة تغيّر `fr_exists` والمسارات في `context.json`، وأحكام تغيّر `constraints.md`، ومفاتيح واجهة دخلت كتلة `fr` فتغيب عن `blog-ui/ar.json`) يُبلغ `--check` بفروق في هذه الملفات، وهي متوقعة لا تعني تغيّر مصدر عربي. تتبّع المصادر العربية بعد النشر في `fr-translation/memory/source-lock.json` (`node tools/check-fr-coverage.mjs --report`، حالة STALE). لا تُعِد التوليد: الكتابة تمحو اللقطة التي تُحال إليها `final.json` وملاحظات الدفعات وجولات التقييم.
+
 لكل دفعة `blog-x/`:
 - `ar.json` — كائن مسطّح، مفاتيحه `<اسم الملف بلا -ar>::<مفتاح القالب>` بترتيب ثابت. مفاتيح القالب مفاتيح `sample-1/blog-worth-visiting/ar.json` نفسها: `fm.title` · `fm.seoTitle` · `fm.description` · `fm.seoDescription` · `fm.topic` · `fm.tags.N` · `fm.faq.N.q|a`، ثم المتن `body.NN.<النوع>` (NN ترقيم متصل للمتن، بعرض خانتين أو ثلاث حين تجاوز الكتل 99). القيمة سطر الماركداون كما هو ببادئته وروابطه وتشديده.
 - `context.json` — لكل مقال: `key` المشترك، والملف العربي واسم الملف الفرنسي المنتظر `<stem>-fr.md`، و`slug` العربي و`slug_en`/`slug_de`/`slug_tr`، و`slug_fr_proposed`، و`pubDate`/`updatedDate`، و`heroImage`، و`links`: كل هدف داخلي في المتن والأسئلة بمفاتيحه، وصفحته، ومساره الفرنسي، و`fr_exists` (الحال اليوم في `src/pages/fr/**` وحقل `body_fr` للمعالم).
