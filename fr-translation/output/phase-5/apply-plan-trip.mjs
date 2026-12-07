@@ -47,7 +47,7 @@ region(V, 'PlanTripView-fr', `  // fr-translation phase 5 (apply-plan-trip.mjs; 
 
 edit(V, "const tr = lang === 'tr';\nconst browseHref", "const tr = lang === 'tr';\nconst fr = lang === 'fr';\nconst browseHref");
 edit(V, "tr ? '/tr/attractions/' : '/en/attractions/';", "tr ? '/tr/attractions/' : fr ? '/fr/attractions/' : '/en/attractions/';");
-edit(V, "tr ? '/tr/plan/' : '/en/plan/';", "tr ? '/tr/plan/' : fr ? '/fr/plan/' : '/en/plan/';");
+// tripHref: set by apply-links.mjs (myTripHref from src/lib/routes.ts), which runs after this script.
 edit(V, "ur ? '/ur/' : tr ? '/tr/' : '/en/', siteUrl).href },", "ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/', siteUrl).href },");
 edit(V, "        {/* أدوات السفر — عربي/إنجليزي فقط (src/lib/routes.ts TOOLS_ALT) */}\n        {(lang === 'ar' || lang === 'en') && (",
   "        {/* travel tools: the languages of src/lib/routes.ts TOOLS_ALT (ar, en, fr) */}\n        {(lang === 'ar' || lang === 'en' || lang === 'fr') && (");
