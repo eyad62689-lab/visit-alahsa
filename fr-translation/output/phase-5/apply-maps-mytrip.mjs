@@ -29,10 +29,10 @@ edit(MAP, "ur ? 'ur' : tr ? 'tr' : 'en'));", "ur ? 'ur' : tr ? 'tr' : fr ? 'fr' 
 region(MAP, 'MapView-fr', [
   '// French lead (fr-translation phase 5, apply-maps-mytrip.mjs): pre/link from p5-maps-mytrip/final.json, the',
   '// count noun lieu/lieux from RULINGS.md (ruling 12), the link to the French getting-around page.',
-  `const FR_LOC = { word: points.length === 1 ? 'lieu' : 'lieux', phrase: '', pre: ${q(take(B, 'MapView@loc.pre'))}, link: ${q(take(B, 'MapView@loc.link'))}, post: '.', href: TRANSPORT_ALL.fr };`,
+  `const LOC_FR = { word: points.length === 1 ? 'lieu' : 'lieux', phrase: '', pre: ${q(take(B, 'MapView@loc.pre'))}, link: ${q(take(B, 'MapView@loc.link'))}, post: '.', href: TRANSPORT_ALL.fr };`,
   '',
 ].join('\n'), 'const loc = ar\n');
-edit(MAP, "href: TRANSPORT_ALL.de }\n        : null;", "href: TRANSPORT_ALL.de }\n        : fr\n          ? FR_LOC\n          : null;");
+edit(MAP, "href: TRANSPORT_ALL.de }\n        : null;", "href: TRANSPORT_ALL.de }\n        : fr\n          ? LOC_FR\n          : null;");
 edit(MAP, "ur ? '/ur/' : tr ? '/tr/' : '/en/', siteUrl).href },", "ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/', siteUrl).href },");
 
 // ───────────── TerrainMapView ─────────────
@@ -42,13 +42,13 @@ edit(TMAP, "      : lang === 'tr' ? (e.data.title_tr ?? e.data.title_en ?? e.dat
 edit(TMAP, '    href: attractionHref(e.data, lang),\n', "    // fr: an attraction page exists once it carries body_fr\n    href: attractionHref(e.data, lang === 'fr' && !e.data.body_fr ? 'en' : lang),\n");
 region(TMAP, 'TerrainMapView-fr', [
   '// French tab title and H1 (fr-translation phase 5, apply-maps-mytrip.mjs; p5-maps-mytrip/final.json)',
-  `const FR_TMAP = { seoCore: ${q(take(B, 'TerrainMapView@seoCore'))}, h1: ${q(take(B, 'TerrainMapView@markup.0'))} };`,
+  `const TMAP_FR = { seoCore: ${q(take(B, 'TerrainMapView@seoCore'))}, h1: ${q(take(B, 'TerrainMapView@markup.0'))} };`,
   '',
 ].join('\n'), 'const seoCore = ');
 edit(TMAP, ": lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : t('tmap.title');",
-  ": lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : lang === 'fr' ? FR_TMAP.seoCore : t('tmap.title');");
+  ": lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : lang === 'fr' ? TMAP_FR.seoCore : t('tmap.title');");
 edit(TMAP, ": lang === 'de' ? 'Geländekarte von Al-Ahsa' : t('tmap.title')}</h1>",
-  ": lang === 'de' ? 'Geländekarte von Al-Ahsa' : lang === 'fr' ? FR_TMAP.h1 : t('tmap.title')}</h1>");
+  ": lang === 'de' ? 'Geländekarte von Al-Ahsa' : lang === 'fr' ? TMAP_FR.h1 : t('tmap.title')}</h1>");
 
 // landmarks GeoJSON and its type: French name when the card is translated, French link when the page is built
 const GEO = 'src/pages/data/landmarks.geojson.ts';

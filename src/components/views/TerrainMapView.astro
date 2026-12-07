@@ -91,9 +91,9 @@ const siteUrl = 'https://visit-alahsa.com';
 // عنوان التبويب العربي والإنجليزي يضيف معالم الخريطة المذكورة في وصفها (جبل القارة والنخيل والرمال)؛ اللغات الأخرى: tmap.title
 // @fr-apply:begin TerrainMapView-fr
 // French tab title and H1 (fr-translation phase 5, apply-maps-mytrip.mjs; p5-maps-mytrip/final.json)
-const FR_TMAP = { seoCore: "Carte du relief d’Al-Ahsa : Jabal Al-Qarah, palmiers, sables", h1: "Carte du relief d’Al-Ahsa" };
+const TMAP_FR = { seoCore: "Carte du relief d’Al-Ahsa : Jabal Al-Qarah, palmiers, sables", h1: "Carte du relief d’Al-Ahsa" };
 // @fr-apply:end TerrainMapView-fr
-const seoCore = lang === 'ar' ? 'الخريطة التضاريسية للأحساء: جبل القارة والنخيل والرمال' : lang === 'en' ? 'Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы: Джабаль-эль-Кара, пальмы и дюны' : lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : lang === 'fr' ? FR_TMAP.seoCore : t('tmap.title');
+const seoCore = lang === 'ar' ? 'الخريطة التضاريسية للأحساء: جبل القارة والنخيل والرمال' : lang === 'en' ? 'Terrain Map of Al-Ahsa: Jabal Al-Qarah, Palms and Dunes' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы: Джабаль-эль-Кара, пальмы и дюны' : lang === 'de' ? 'Al-Ahsa-Geländekarte mit dem Jabal al-Qarah' : lang === 'fr' ? TMAP_FR.seoCore : t('tmap.title');
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: t('crumb.home'), item: new URL(ar ? '/' : `/${lang}/`, siteUrl).href },
@@ -106,7 +106,7 @@ const jsonLd = [
   <main class="tmap-page" id="main">
     <div class="container tmap-head">
       <span class="eyebrow">{t('map.eyebrow')}</span>
-      <h1 class="tmap-title">{lang === 'ar' ? 'خريطة تضاريس الأحساء' : lang === 'en' ? 'Al-Ahsa Terrain Map' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы' : lang === 'de' ? 'Geländekarte von Al-Ahsa' : lang === 'fr' ? FR_TMAP.h1 : t('tmap.title')}</h1>
+      <h1 class="tmap-title">{lang === 'ar' ? 'خريطة تضاريس الأحساء' : lang === 'en' ? 'Al-Ahsa Terrain Map' : lang === 'ru' ? 'Карта рельефа Аль-Ахсы' : lang === 'de' ? 'Geländekarte von Al-Ahsa' : lang === 'fr' ? TMAP_FR.h1 : t('tmap.title')}</h1>
       <p class="tmap-lead">{t('tmap.lead')}</p>
       <p class="tmap-lead">{t('tmap.howto')}</p>
       <p class="tmap-alt"><a href={classicHref}>{t('tmap.classic')} <span aria-hidden="true">{rtl ? '←' : '→'}</span></a></p>
