@@ -96,7 +96,7 @@ const arPlacesN = arPlaces(points.length);
 // @fr-apply:begin MapView-fr
 // French lead (fr-translation phase 5, apply-maps-mytrip.mjs): pre/link from p5-maps-mytrip/final.json, the
 // count noun lieu/lieux from RULINGS.md (ruling 12), the link to the French getting-around page.
-const LOC_FR = { word: points.length === 1 ? 'lieu' : 'lieux', phrase: '', pre: " à Al-Ahsa, dans la Province orientale de l’Arabie saoudite : recherchez ou choisissez une catégorie, puis sélectionnez un lieu pour ouvrir sa fiche, et consultez ", link: "les moyens d’accès", post: '.', href: TRANSPORT_ALL.fr };
+const LOC_FR = { word: points.length === 1 ? 'lieu' : 'lieux', phrase: '', pre: " à Al-Ahsa, dans la Province orientale d’Arabie saoudite : faites une recherche ou choisissez une catégorie, puis sélectionnez un lieu pour ouvrir sa fiche, et consultez ", link: "les moyens d’accès", post: '.', href: TRANSPORT_ALL.fr };
 // @fr-apply:end MapView-fr
 const loc = ar
   ? { word: /^\d/.test(arPlacesN) ? arPlacesN.replace(/^\d+ /, '') : null, phrase: arPlacesN, pre: ' في الأحساء بالمنطقة الشرقية من السعودية: ابحث أو اختر فئة، واضغط أي مكان لفتح بطاقته، وانظر ', link: 'طرق الوصول', post: '.', href: TRANSPORT_ALL.ar }

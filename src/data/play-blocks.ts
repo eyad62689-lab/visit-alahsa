@@ -93,7 +93,7 @@ export const BLOCKS_COPY = {
     board: "Grille de 8 rangées et 8 colonnes",
     tray: "Plateau de pièces",
     instructions: "Faites glisser une pièce sur la grille, ou sélectionnez-la puis appuyez sur la case de départ.",
-    keyboard: "Choisissez une pièce avec les touches 1–3 et déplacez-la avec les flèches. Posez-la avec Entrée ou Espace, et annulez la sélection avec Échap.",
+    keyboard: "Choisissez une pièce avec les touches 1 à 3 et déplacez-la avec les flèches. Posez-la avec Entrée ou Espace, et annulez la sélection avec Échap.",
     rules: "Remplissez des rangées ou des colonnes pour les effacer. Posez les 3 pièces pour obtenir un nouveau plateau de pièces. La partie se termine quand la grille ne peut plus accueillir aucune des pièces restantes.",
     passport: "Passeport de voyage",
     stamps: "Tampons",

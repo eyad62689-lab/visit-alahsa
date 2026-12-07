@@ -39,7 +39,7 @@ const postHref = (key: string) => { const p = posts.find((x) => x.data.key === k
 // French itineraries block (fr-translation phase 5, apply-plan-trip.mjs; p5-plan-trip/final.json)
 const FR_ITIN = {
   h: "Quel programme choisir pour vos journées à Al-Ahsa ?",
-  lead: "Trois façons d’organiser vos journées : un programme d’une journée, un programme de deux jours et un planificateur qui vous construit un itinéraire d’un à trois jours.",
+  lead: "Trois façons d’organiser vos journées : un programme d’une journée, un programme de deux jours et un planificateur qui construit pour vous un itinéraire d’un à trois jours.",
   items: [
     { href: postHref('24-hours-itinerary'), h: "Une journée à Al-Ahsa", d: "Programme de 24 heures pour un visiteur de passage." },
     { href: postHref('48-hours-itinerary'), h: "48 heures à Al-Ahsa", d: "Programme de deux jours : Al-Hofuf et son patrimoine, puis l’oasis et son littoral." },
@@ -544,12 +544,12 @@ const C = localize(lang, {
       {
         more: ["srcAr", "srcEn"],
         q: "Comment s’appelle Al-Ahsa en anglais ?",
-        a: "En anglais, on écrit Al-Ahsa, et c’est sous ce nom que l’oasis a été inscrite sur la Liste du patrimoine mondial de l’UNESCO (Al-Ahsa Oasis). On l’écrit aussi parfois Al-Hasa, et « Al-Hasa » est l’un des noms courants que lui donnent ses habitants.",
+        a: "En anglais, on écrit Al-Ahsa, et c’est sous ce nom que l’oasis a été inscrite sur la Liste du patrimoine mondial de l’UNESCO (Al-Ahsa Oasis). On rencontre aussi la graphie Al-Hasa, qui est également l’un des noms courants que lui donnent ses habitants.",
       },
       {
         more: ["day1", "day2"],
         q: "Combien de jours suffisent pour visiter Al-Ahsa ?",
-        a: "Une journée suffit pour un circuit intensif des principaux sites, et deux jours vous permettent de visiter Al-Hofuf et son patrimoine le premier jour, puis l’oasis et son littoral le lendemain. Si vous disposez de trois jours, le planificateur de voyage, en haut de cette page, vous compose un itinéraire d’un à trois jours selon ce qui vous attire.",
+        a: "Une journée suffit pour un circuit condensé des principaux sites, et deux jours vous permettent de visiter Al-Hofuf et son patrimoine le premier jour, puis l’oasis et son littoral le lendemain. Si vous disposez de trois jours, le planificateur de voyage, en haut de cette page, vous compose un itinéraire d’un à trois jours selon ce qui vous attire.",
       },
       {
         q: "Quels sont les principaux sites touristiques d’Al-Ahsa ?",
@@ -557,7 +557,7 @@ const C = localize(lang, {
       },
       {
         q: "Quels sont les horaires d’ouverture du Jabal Al-Qarah ?",
-        a: "Le Jabal Al-Qarah est ouvert tous les jours de 8 h à 23 h (les horaires peuvent être prolongés pendant les congés), et l’entrée coûte 50 SAR par adulte, avec des billets à réserver via « Terre des civilisations ». Mieux vaut confirmer les horaires avant la visite, car ils peuvent changer selon la saison.",
+        a: "Le Jabal Al-Qarah est ouvert tous les jours de 8 h à 23 h (les horaires peuvent être prolongés pendant les vacances), et l’entrée coûte 50 SAR par adulte, avec des billets à réserver via « Terre des civilisations ». Mieux vaut confirmer les horaires avant la visite, car ils peuvent changer selon la saison.",
       },
       {
         q: "Quand le souk Al-Qaisariyah d’Al-Ahsa est-il ouvert ?",
@@ -565,7 +565,7 @@ const C = localize(lang, {
       },
       {
         q: "Quelle est la meilleure période pour visiter Al-Ahsa ?",
-        a: "Une destination à visiter toute l’année ; le climat est plus doux d’octobre à mars, la période la plus propice pour visiter les sites et les forteresses, tandis que l’été est la saison des dattes fraîches, des fruits frais, des sorties en soirée et des parcs. C’est en début d’année qu’a lieu le Festival des dattes.",
+        a: "Al-Ahsa se visite toute l’année ; le climat est plus doux d’octobre à mars, la période la plus propice pour visiter les sites et les forteresses, tandis que l’été est la saison des dattes fraîches et des fruits frais, des sorties en soirée et des promenades dans les parcs. C’est en début d’année qu’a lieu le Festival des dattes.",
       },
       {
         q: "À quelle distance de Riyad se trouve Al-Ahsa ? Comment s’y rendre ?",
@@ -577,7 +577,7 @@ const C = localize(lang, {
       },
       {
         q: "Comment réserver le train Riyad–Al-Ahsa ?",
-        a: "Le train se réserve auprès de Saudi Arabia Railways (SAR), sur son application officielle ou sur son site sar.com.sa, ou aux guichets des gares. La ligne relie Riyad à Al-Hofuf et à Dammam ; il est conseillé de réserver tôt en haute saison et pendant les congés.",
+        a: "Le train se réserve auprès de Saudi Arabia Railways (SAR), sur son application officielle ou sur son site sar.com.sa, ou aux guichets des gares. La ligne relie Riyad à Al-Hofuf et à Dammam ; il est conseillé de réserver tôt en haute saison et pendant les vacances.",
       },
       {
         q: "Quel est le code postal d’Al-Ahsa ?",
@@ -590,11 +590,11 @@ const C = localize(lang, {
       },
       {
         q: "Qu’est-ce qui fait la réputation d’Al-Ahsa en matière de cuisine et de produits locaux ?",
-        a: "Al-Ahsa est réputée pour ses dattes Khalas dorées (sa variété la plus célèbre) et son riz Hasawi rouge, un riz local cultivé à Al-Ahsa. Elle l’est aussi pour ses plats populaires : le harees, plat de blé et de viande longuement mijotés, le balaleet et le pain aux dattes, ou pain rouge. Parmi les fruits de l’oasis figurent la figue d’Al-Ahsa, le lomi (citron vert d’Al-Ahsa), le kanar (fruit du jujubier) et la grenade Suwari. Côté artisanat, le bisht Hasawi, manteau d’apparat traditionnel brodé de fils « zari », se distingue, aux côtés de la poterie, de la vannerie en feuilles de palmier, de l’encens et des parfums du souk Al-Qaisariyah.",
+        a: "Al-Ahsa est réputée pour ses dattes Khalas dorées (la plus célèbre de ses variétés) et son riz Hasawi rouge, un riz local cultivé à Al-Ahsa. Elle l’est aussi pour ses plats populaires : le harees, plat de blé et de viande longuement mijotés, le balaleet et le pain aux dattes, ou pain rouge. Parmi les fruits de l’oasis figurent la figue d’Al-Ahsa, le lomi (citron vert d’Al-Ahsa), le kanar (fruit du jujubier) et la grenade Suwari. Côté artisanat, le bisht Hasawi, manteau d’apparat traditionnel brodé de fils « zari », se distingue, aux côtés de la poterie, de la vannerie en feuilles de palmier, de l’encens et des parfums du souk Al-Qaisariyah.",
       },
       {
         q: "Pourquoi Al-Ahsa porte-t-elle ce nom ?",
-        a: "« Al-Ahsa » est le pluriel de « hisy » : l’eau douce qui coule et s’accumule sous une fine couche de sable, et qui jaillit dès que la main la dégage. C’est une description exacte de cette terre, une oasis généreuse par ses sources, ses canaux d’irrigation et ses eaux souterraines, qui ont fait d’elle la plus grande oasis du monde.",
+        a: "« Al-Ahsa » est le pluriel de « hisy » : l’eau douce qui coule et s’accumule sous une fine couche de sable, et qui jaillit dès que la main la dégage. C’est une description exacte de cette terre, une oasis généreuse en sources, en canaux d’irrigation et en eaux souterraines, qui ont fait d’elle la plus grande oasis du monde.",
       },
       {
         more: ["about"],
@@ -603,7 +603,7 @@ const C = localize(lang, {
       },
       {
         more: "dining",
-        q: "Quels sont les meilleurs restaurants de petit-déjeuner traditionnel à Al-Ahsa ?",
+        q: "Quels sont les meilleurs restaurants pour un petit-déjeuner traditionnel à Al-Ahsa ?",
         a: "Le petit-déjeuner d’Al-Ahsa et les plats populaires (le riz Hasawi rouge, le balaleet, le harees, le pain aux dattes, ou pain rouge) sont servis dans plusieurs restaurants traditionnels d’Al-Hofuf, et certaines fermes proposent un petit-déjeuner d’Al-Ahsa au milieu de la nature. Pour faire le meilleur choix aujourd’hui, nous vous conseillons de consulter les avis locaux récents. (Nous ne recommandons aucun restaurant en particulier, afin de préserver la neutralité de l’information.)",
       },
     ],

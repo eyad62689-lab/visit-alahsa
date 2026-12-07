@@ -53,7 +53,7 @@ export const PLAY_PAGE = {
     games: {
       alwan: [
         "Couleurs d’Al-Ahsa",
-        "30 dessins à colorier sur les lieux, la nature, l’artisanat et les fruits de l’oasis, avec crayon de bois, craie grasse et aquarelle ; chaque dessin s’enregistre au nom de l’enfant.",
+        "30 dessins à colorier sur les lieux, la nature, l’artisanat et les fruits de l’oasis, avec crayon de couleur, craie grasse et aquarelle ; chaque dessin s’enregistre au nom de l’enfant.",
       ],
       explorer: [
         "Le Petit Explorateur d’Al-Ahsa",
@@ -61,7 +61,7 @@ export const PLAY_PAGE = {
       ],
       blocks: [
         "Blocs de l’oasis",
-        "Placez les blocs pour effacer lignes et colonnes et collectionner les tampons de 12 lieux, ou jouez sans objectif précis en mode Classique.",
+        "Placez les blocs pour effacer rangées et colonnes et collectionner les tampons de 12 lieux, ou jouez sans objectif précis en mode Classique.",
       ],
       merge: [
         "Voyage de fusion 2048",
