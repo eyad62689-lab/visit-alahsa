@@ -746,7 +746,15 @@ async function main() {
       { lang: 'de', re: /zwischen\s+Oasen\s+und\s+Dattelpalmen/ },
       { lang: 'ru', re: /среди\s+оазисов\s+и\s+пальм/i },
     ];
-    const OK_CLAIM = /أكبر واحة[ٍ]? (?:في العالم|على وجه الأرض)|largest oasis (?:on earth|in the world)|最大的绿洲|größten Oase der Welt|крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)|la\s+plus\s+grande\s+oasis\s+du\s+monde/i;
+    // the claim as worded in each language (ar, en, zh, de, ru, fr): one pattern per wording
+    const OK_CLAIMS = [
+      /أكبر واحةٍ? (?:في العالم|على وجه الأرض)/i,
+      /largest oasis (?:on earth|in the world)/i,
+      /最大的绿洲/i,
+      /größten Oase der Welt/i,
+      /крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)/i,
+      /la\s+plus\s+grande\s+oasis\s+du\s+monde/i,
+    ];
     const offenders = [];
     let carriers = 0;
     for (const f of htmlFiles) {
@@ -754,7 +762,7 @@ async function main() {
       for (const { lang, re } of PALM_CLAIM) {
         if (re.test(html)) offenders.push(`${path.relative(DIST, f)} (${lang})`);
       }
-      if (OK_CLAIM.test(html)) carriers++;
+      if (OK_CLAIMS.some((re) => re.test(html))) carriers++;
     }
     // Web app manifests carry the claim too (install prompt, store listings): scan every
     // site.webmanifest in dist (root Arabic one and the per-language ones).
@@ -1705,12 +1713,18 @@ async function main() {
       for (const [l, p, fp] of pagesA) {
         const html = await readText(fp);
         const sec = html.match(/<section class="nearby-sec near-dining"[\s\S]*?<\/section>/)?.[0] ?? '';
-        if (!nearLangs.has(l)) { if (sec) problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); continue; }
+        if (!nearLangs.has(l)) {
+          if (sec) { problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); }
+          continue;
+        }
         const all = diningRecs.filter((r) => r.built[l] && ((r.dist && r.dist === meta.district) || r.near.includes(id)));
         const want = new Set(all.map((r) => r.built[l]));
         const explicit = new Set(all.filter((r) => r.near.includes(id)).map((r) => r.built[l]));
         const got = hrefsOf(sec);
-        if (!want.size) { if (sec) problems.push(`${p}: قسم مطاعم قريبة بلا مطعم مبنيّ في حيّه أو في near`); continue; }
+        if (!want.size) {
+          if (sec) { problems.push(`${p}: قسم مطاعم قريبة بلا مطعم مبنيّ في حيّه أو في near`); }
+          continue;
+        }
         if (!sec) { problems.push(`${p}: لا قسم للمطاعم القريبة رغم ${want.size} مطعماً مبنياً`); continue; }
         nearDiningPages++; nearDiningLinks += got.size;
         const extra = [...got].filter((x) => !want.has(x));
@@ -1823,7 +1837,8 @@ async function main() {
     if (problems.length) fail('C28', `دليل التأشيرات: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
     else {
       const per = (f) => VISA_LANGS.map((l) => stats[l]?.[f] ?? 0).join('/');
-      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وقسم سفارة روسيا برابطه في /ru/emergency/، وملاحظة المعاينة ${!context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`}`);
+      const previewNote = !context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`;
+      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وقسم سفارة روسيا برابطه في /ru/emergency/، وملاحظة المعاينة ${previewNote}`);
     }
   }
 
