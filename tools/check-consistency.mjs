@@ -1532,13 +1532,13 @@ async function main() {
       }
     }
 
-    // (د) صفحة مكوّنات اليونسكو بلغاتها السبع: المكوّنات الاثنا عشر كلها من src/data/unesco-components.ts
+    // (د) صفحة مكوّنات اليونسكو بلغاتها الثماني: المكوّنات الاثنا عشر كلها من src/data/unesco-components.ts
     //     تعريفاً بلا روابط معالم، وItemList بعددها، وصور الغير بإسنادها، وhreflang متبادل، وداخل sitemap.
     //     (كانت zh/de/ru/ur/tr حتى دفعات unesco-comp-* على الصفحة القديمة: ما يحمل unesco من المعالم بروابطه.)
     const smXml24 = existsSync(smPath) ? await readText(smPath) : '';
     const unescoAll = [...(await readText(path.join(process.cwd(), 'src/data/unesco-components.ts'))).matchAll(/\bid: '(1563-\d{3})'/g)].map((m) => m[1]);
     if (unescoAll.length !== 12) problems.push(`src/data/unesco-components.ts يحمل ${unescoAll.length} مكوّناً لا 12`);
-    for (const [l, p] of [['ar', '/اليونسكو/'], ['en', '/en/unesco/'], ...['zh', 'de', 'ru', 'ur', 'tr'].map((x) => [x, `/${x}/unesco/`])]) {
+    for (const [l, p] of [['ar', '/اليونسكو/'], ['en', '/en/unesco/'], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((x) => [x, `/${x}/unesco/`])]) {
       const fp = path.join(DIST, p, 'index.html');
       let html;
       try { html = await readText(fp); } catch { problems.push(`صفحة اليونسكو ${p} مفقودة`); continue; }
@@ -1572,7 +1572,7 @@ async function main() {
     if (tables < 6 || attrPages < 100 || ldCount < 300 || answerPages < 30 || unescoAll.length < 12 || descPages < 100) fail('C24', `الحارس صار فارغاً: ${tables} جداول، ${attrPages} صفحة معلم، ${ldCount} كتلة ld+json، ${answerPages} فقرة إجابة، ${descPages} وصفاً مخصّصاً، ${unescoAll.length} مكوّن يونسكو — المتوقع ≥6 و≥100 و≥300 و≥30 و≥100 و≥12`);
     else if (hoursPages < 16 || feePages < 40) fail('C24', `المواعيد المبنيَنة في ${hoursPages} صفحة والرسوم في ${feePages} — المتوقع ≥16 و≥40 (تراجع في المصدر؟)`);
     else if (problems.length) fail('C24', `الجداول/المواعيد المبنيَنة/الإجابات/اليونسكو: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة (و${offSeasonPrePages} وصفاً لما بعد النسخة جمله من ملخص صفحته ومتنها، و${kbEditionCards} بطاقة مستشار بإجابتها أو بدونها)؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
+    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة (و${offSeasonPrePages} وصفاً لما بعد النسخة جمله من ملخص صفحته ومتنها، و${kbEditionCards} بطاقة مستشار بإجابتها أو بدونها)؛ صفحة اليونسكو باللغات الثماني تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
   }
 
   // ── C25: الربط الداخلي (الخطوة 9 من خطة التفاعل العالمي، ف4) ──
