@@ -146,14 +146,14 @@ async function buildPairs(): Promise<Pair[]> {
     // صفحات الفعاليات المفردة — تُقرن بالمعرّف id لا بالترتيب؛ النسخة الصينية كاملة
     ...EVENTS_AR.map((e) => ({
       ar: '/فعاليات/' + e.slug + '/',
-      en: EVENTS_EN.find((x) => x.id === e.id) ? '/en/events/' + EVENTS_EN.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      zh: EVENTS_ZH.find((x) => x.id === e.id) ? '/zh/events/' + EVENTS_ZH.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      de: EVENTS_DE.find((x) => x.id === e.id) ? '/de/events/' + EVENTS_DE.find((x) => x.id === e.id)!.slug + '/' : undefined,
-      ru: EVENTS_RU.find((x) => x.id === e.id) ? '/ru/events/' + EVENTS_RU.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      en: EVENTS_EN.some((x) => x.id === e.id) ? '/en/events/' + EVENTS_EN.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      zh: EVENTS_ZH.some((x) => x.id === e.id) ? '/zh/events/' + EVENTS_ZH.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      de: EVENTS_DE.some((x) => x.id === e.id) ? '/de/events/' + EVENTS_DE.find((x) => x.id === e.id)!.slug + '/' : undefined,
+      ru: EVENTS_RU.some((x) => x.id === e.id) ? '/ru/events/' + EVENTS_RU.find((x) => x.id === e.id)!.slug + '/' : undefined,
       // الأوردو: المواسم المتكرّرة وحدها (لا نصّ أوردي للفعالية المؤقتة، كاللغات الثلاث)
-      ur: eventsFor('ur').find((x) => x.id === e.id && !x.oneOff) ? '/ur/events/' + eventsFor('ur').find((x) => x.id === e.id)!.slug + '/' : undefined,
-      tr: eventsFor('tr').find((x) => x.id === e.id && !x.oneOff) ? '/tr/events/' + eventsFor('tr').find((x) => x.id === e.id)!.slug + '/' : undefined,
-      fr: eventsFor('fr').find((x) => x.id === e.id && !x.oneOff) ? '/fr/events/' + eventsFor('fr').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      ur: eventsFor('ur').some((x) => x.id === e.id && !x.oneOff) ? '/ur/events/' + eventsFor('ur').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      tr: eventsFor('tr').some((x) => x.id === e.id && !x.oneOff) ? '/tr/events/' + eventsFor('tr').find((x) => x.id === e.id)!.slug + '/' : undefined,
+      fr: eventsFor('fr').some((x) => x.id === e.id && !x.oneOff) ? '/fr/events/' + eventsFor('fr').find((x) => x.id === e.id)!.slug + '/' : undefined,
       lastmod: dateOf('src/data/events.ts', `${V}EventDetailView.astro`),
       perPage: false as const,
       image: e.img,

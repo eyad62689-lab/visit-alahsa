@@ -24,7 +24,7 @@ export const BASELINE_PATH_DE = join(dirname(fileURLToPath(import.meta.url)), 's
 //   node tools/check-seo-meta.mjs dist --lang fr [--write-baseline]
 // The blog articles are never tolerated: a /fr/blog/ page outside the limits fails even if listed (FR_STRICT).
 export const BASELINE_PATH_FR = join(dirname(fileURLToPath(import.meta.url)), 'seo-head-baseline.fr.json');
-const FR_STRICT = /^\/fr\/blog\//;
+const FR_STRICT = '/fr/blog/';
 const BASELINES = { de: BASELINE_PATH_DE, fr: BASELINE_PATH_FR };
 /** أرضية عدد الصفحات المفحوصة: دونها يكون الحارس فارغاً لا ناجحاً. */
 export const MIN_PAGES = 100;
@@ -103,7 +103,7 @@ export function checkSeoMeta(rows, baseline) {
   let tolerated = 0;
   for (const c of cur) {
     const b = base.get(c.path);
-    if (FR_STRICT.test(c.path)) { problems.push(`${c.path}: مقال فرنسي خارج الحدود (عنوان ${c.titleLen}، وصف ${c.descLen}) — لا يُقبل في الأساس`); continue; }
+    if (c.path.startsWith(FR_STRICT)) { problems.push(`${c.path}: مقال فرنسي خارج الحدود (عنوان ${c.titleLen}، وصف ${c.descLen}) — لا يُقبل في الأساس`); continue; }
     if (!b) { problems.push(`${c.path}: مخالفة جديدة غير مدرجة في الأساس (عنوان ${c.titleLen}، وصف ${c.descLen})`); continue; }
     if (gap(c.titleLen, L.titleMin, L.titleMax) > gap(b.titleLen, L.titleMin, L.titleMax)) problems.push(`${c.path}: العنوان ازداد سوءاً (${b.titleLen} ← ${c.titleLen})`);
     else if (gap(c.descLen, L.descMin, L.descMax) > gap(b.descLen, L.descMin, L.descMax)) problems.push(`${c.path}: الوصف ازداد سوءاً (${b.descLen} ← ${c.descLen})`);
@@ -156,7 +156,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const rows = auditSeoMeta(distDir, lang);
   if (process.argv.includes('--write-baseline')) {
     // a French article is never written into the baseline (FR_STRICT): it must meet the limits
-    const v = violators(rows).filter((x) => !FR_STRICT.test(x.path));
+    const v = violators(rows).filter((x) => !x.path.startsWith(FR_STRICT));
     const out = BASELINES[lang] ?? BASELINE_PATH;
     writeFileSync(out, '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
     console.log(`baseline: ${v.length} violators of ${rows.length} pages written to ${out}`);

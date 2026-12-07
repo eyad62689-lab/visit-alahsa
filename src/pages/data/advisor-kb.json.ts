@@ -17,7 +17,7 @@ import { ui, type Lang } from '../../i18n/ui';
 import { LANGS } from '../../i18n/langs';
 import manifest from '../../data/image-widths.json';
 import { isUnlisted } from '../../i18n/unlisted';
-import { attractionHref, diningHref, blogHref, staticHref, storesHref, guidesHref, aboutHref } from '../../lib/routes';
+import { attractionHref, diningHref, blogHref, staticHref, storesHref, guidesHref, aboutHref, MARKETS_ALT } from '../../lib/routes';
 import { isThinAttraction, hasDiningPage } from '../../lib/publish';
 import { eventsFor, eventAlt, evView, venueEditionOver } from '../../data/events';
 import { TRAILS, trailText, stopText, type TrailLang } from '../../data/trails';
@@ -31,7 +31,6 @@ import type { Para as TransportPara } from '../../data/transport';
 import { EMERGENCY_PAGES, EMERGENCY_ALT } from '../../data/emergency-i18n';
 import { VISA_GUIDE, type Rich } from '../../data/visa-guide';
 import { MARKETS, PAGE as MARKETS_PAGE } from '../../data/farmers-markets';
-import { MARKETS_ALT } from '../../lib/routes';
 
 /** نصّ بلغات متعددة — المفاتيح الموجودة وحدها (لا قيمة فارغة ولا تراجع هنا؛ التراجع في الدالة). */
 type L = Partial<Record<Lang, string>>;

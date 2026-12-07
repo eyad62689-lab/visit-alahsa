@@ -83,7 +83,7 @@ const stripUntilStable = (html, re) => {
 const ENT = { '&amp;': '&', '&quot;': '"', '&#39;': "'", '&#x27;': "'", '&apos;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' };
 const decode = (s) => s.replace(/&(?:amp|quot|#39|#x27|apos|lt|gt|nbsp);|&#(\d+);|&#x([\da-f]+);/gi, (e, d, h) => {
   if (d) return String.fromCodePoint(Number(d));
-  if (h) return String.fromCodePoint(parseInt(h, 16));
+  if (h) return String.fromCodePoint(Number.parseInt(h, 16));
   return ENT[e.toLowerCase()] ?? e;
 });
 const textAttrs = (html) => [...html.matchAll(/\s(?:alt|title|aria-label|placeholder|content)="([^"]*)"/g)].map((m) => m[1]);
@@ -273,7 +273,7 @@ export function loadFrContext(root, dist) {
   const smPath = path.join(dist, 'sitemap.xml');
   const sitemapFr = existsSync(smPath) ? [...readLf(smPath).matchAll(/<loc>https:\/\/visit-alahsa\.com\/fr\//g)].length : 0;
   const enHtml = (href) => {
-    if (!/^\/en\//.test(href)) return null;
+    if (!href.startsWith('/en/')) return null;
     const f = path.join(dist, decodeURIComponent(href), 'index.html');
     return f.startsWith(path.join(dist, 'en')) && existsSync(f) ? readLf(f) : null;
   };
