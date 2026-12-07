@@ -13,8 +13,12 @@
 //   (ج) لا U+2014 في العنوان (title وog/twitter) وسطر الحقوق في كل صفحة /fr/ (يُركَّبان بفاصل اللغة)، ولا في
 //       الأوصاف (description وog/twitter) في الصفحات المعلَنة (غير المعلَنة تحمل وصفها الإنجليزي حتى دفعتها)،
 //       ولا U+202F في أي نص. وتحذير (لا إخفاق) عند فاصلة عليا ASCII بين حرفين في النص المرئي (الطباعة ’).
+//   (د) No /fr/ page links (a[href], or url/item/@id in JSON-LD) to an /en/… URL whose /fr/… counterpart is built
+//       in dist: a language branch that omits fr sends the French reader to English (souqs-parks-farms, 2026-12-07).
+//       Language switches are excluded: <link rel="alternate"> (not an <a>), and an <a> carrying hreflang or a
+//       lang other than fr (language switcher items, language suggestion banner).
 //   حارس إيجابي: كل صفحات /fr/ في dist مفحوصة وعددها لا ينزل عن MIN_FR_PAGES، وكتلة fr في 404 موجودة،
-//   وعدد المعلَن المفحوص في (ب) يساوي عدد صفوف /fr/ في sitemap.xml.
+//   وعدد المعلَن المفحوص في (ب) يساوي عدد صفوف /fr/ في sitemap.xml، والبند (د) رأى روابط في كل صفحة.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { cutBlocks } from './check-visit-card.mjs';
@@ -134,6 +138,49 @@ export function notFoundFrBlock(html) {
   return html.slice(s, ends.length ? Math.min(...ends) : html.length);
 }
 
+const SITE_ORIGIN = /^https:\/\/visit-alahsa\.com(?=\/)/;
+const safeDecodeUri = (s) => { try { return decodeURI(s); } catch { return s; } };
+/** The /fr/ counterpart of an /en/ href when it is among the built /fr/ paths, else null. */
+export function frTwinOf(href, frBuilt) {
+  const u = safeDecodeUri(decode(href).replace(SITE_ORIGIN, '')).split(/[?#]/)[0];
+  if (!u.startsWith('/en/')) return null;
+  const fr = `/fr/${u.slice(4)}`;
+  return frBuilt.has(fr) ? fr : null;
+}
+/** Links of a page to /en/ URLs that have a built /fr/ counterpart: a[href] outside language switches, and JSON-LD url/item/@id. */
+export function enLinksWithFrTwin(html, frBuilt) {
+  const out = [];
+  let anchors = 0;
+  for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const href = /\shref="([^"]*)"/i.exec(attrs)?.[1];
+    if (href === undefined) continue;
+    anchors++;
+    if (isLanguageSwitch(attrs)) continue;
+    const fr = frTwinOf(href, frBuilt);
+    if (fr) out.push({ kind: 'a', href, fr });
+  }
+  for (const href of jsonLdUrls(html)) {
+    const fr = frTwinOf(href.replaceAll(String.raw`\/`, '/'), frBuilt);
+    if (fr) out.push({ kind: 'json-ld', href, fr });
+  }
+  return { links: out, anchors };
+}
+/** A language switch names its target language: hreflang, or lang other than fr. */
+function isLanguageSwitch(attrs) {
+  if (/\shreflang="/i.test(attrs)) return true;
+  const lang = /\slang="([^"]*)"/i.exec(attrs)?.[1];
+  return lang !== undefined && lang.split('-')[0].toLowerCase() !== 'fr';
+}
+/** Values of url / item / @id in the JSON-LD blocks of a page, as written. */
+function jsonLdUrls(html) {
+  const urls = [];
+  for (const s of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const m of s[1].matchAll(/"(?:url|item|@id)"\s*:\s*"([^"]+)"/g)) urls.push(m[1]);
+  }
+  return urls;
+}
+
 /**
  * @param {{
  *   pages: { path: string, html: string }[],       صفحات /fr/ (path بصيغة /fr/…/)
@@ -148,74 +195,117 @@ export function notFoundFrBlock(html) {
 export function checkFrText(ctx) {
   const problems = [];
   const warnings = [];
-  let foreign = 0, listed = 0, blocksSeen = 0, footers = 0;
-  const checkArabic = (where, blocks) => {
-    for (const b of blocks) {
-      const m = ARABIC_CHAR.exec(b);
-      if (m) { problems.push(`${where}: حرف عربي خارج عنصر موسوم ⇐ «${snip(b, m.index)}»`); return; }
-    }
-  };
-  const checkNnbsp = (where, blocks) => {
-    for (const b of blocks) {
-      const i = b.indexOf(NNBSP);
-      if (i !== -1) { problems.push(`${where}: U+202F ⇐ «${snip(b, i)}»`); return; }
-    }
-  };
-  for (const { path: p, html } of ctx.pages) {
-    const { blocks, foreign: f } = frTextBlocks(html);
-    foreign += f;
-    blocksSeen += blocks.length;
-    checkArabic(p, blocks);
-    checkNnbsp(p, blocks);
-    const isUnlisted = ctx.unlisted.some((u) => u.path === p);
-    const hasHreflang = /<link rel="alternate" hreflang=/.test(html);
-    const noindex = /<meta name="robots" content="noindex/.test(html);
-    const advertised = !isUnlisted && hasHreflang && !noindex;
-    // العنوان وسطر الحقوق يُركَّبان بفاصل اللغة (titleSep) فيُفحصان في كل صفحة؛ والأوصاف نصّ مترجَم،
-    // وصفحةٌ غير معلَنة تحمل وصفها الإنجليزي المتراجَع إليه حتى دفعتها، فتُفحص أوصاف المعلَنة وحدها.
-    for (const [k, v] of headTexts(html)) {
-      const isTitle = k === 'title' || k === 'og:title' || k === 'twitter:title';
-      if ((isTitle || advertised) && v.includes(EM_DASH)) problems.push(`${p}: U+2014 في ${k} ⇐ «${v.slice(0, 60)}»`);
-    }
-    const copy = /class="container ft-bar"[^>]*>\s*<span[^>]*>([^<]*)<\/span>/.exec(html)?.[1];
-    if (copy !== undefined) {
-      footers++;
-      const line = decode(copy).replace(/\s+/g, ' ').trim();
-      if (line.includes(EM_DASH)) problems.push(`${p}: U+2014 في سطر الحقوق ⇐ «${line}»`);
-    }
-    const apos = blocks.find((b) => /\p{L}'\p{L}/u.test(b));
-    if (apos) warnings.push(`${p}: فاصلة عليا ASCII بين حرفين ⇐ «${apos.slice(0, 50)}»`);
+  const tally = { foreign: 0, listed: 0, blocks: 0, footers: 0 };
+  for (const page of ctx.pages) checkFrPage(ctx, page, { problems, warnings }, tally);
+  checkNotFoundBlock(ctx.notFound, problems);
+  const { enTwinLinks, anchorless } = checkEnTwinLinks(ctx.pages, problems);
+  checkCoverage(ctx, tally, anchorless, problems);
+  return { problems, warnings, stats: { pages: ctx.pages.length, listed: tally.listed, blocks: tally.blocks, foreign: tally.foreign, footers: tally.footers, enTwinLinks } };
+}
 
-    // (ب) المعلَنة وحدها
-    if (!advertised) continue;
-    listed++;
-    const enHref = /hreflang="en" href="https:\/\/visit-alahsa\.com([^"]+)"/.exec(html)?.[1];
-    const en = enHref ? ctx.enHtml(enHref) : null;
-    if (!en) { problems.push(`${p}: معلَنة بلا نظيرة إنجليزية مبنية`); continue; }
-    const enSet = new Set(c22Chunks(en, ctx.names).filter((t) => /[A-Za-z]{2,}/.test(t)));
-    const same = c22Chunks(html, ctx.names).filter((t) => /[A-Za-z]{2,}/.test(t) && enSet.has(t));
-    if (same.length) problems.push(`${p}: ${same.length} كتلة إنجليزية في صفحة معلَنة ⇐ «${same[0].slice(0, 50)}»`);
+// (أ) أول كتلة فيها حرف عربي: مشكلة واحدة لكل موضع
+function checkArabic(problems, where, blocks) {
+  for (const b of blocks) {
+    const m = ARABIC_CHAR.exec(b);
+    if (m) { problems.push(`${where}: حرف عربي خارج عنصر موسوم ⇐ «${snip(b, m.index)}»`); return; }
   }
-
-  // كتلة fr في 404: (أ) و(ج) على نصّها وعلى data-title (يصير عنوان الصفحة بالسكربت)
-  const nf = ctx.notFound === null ? null : notFoundFrBlock(ctx.notFound);
-  if (!nf) problems.push('404.html: كتلة fr مفقودة');
-  else {
-    const { blocks } = frTextBlocks(nf);
-    const title = decode(/data-title="([^"]*)"/.exec(nf)?.[1] ?? '');
-    checkArabic('404.html#fr', [...blocks, title]);
-    checkNnbsp('404.html#fr', [...blocks, title]);
-    if (!title) problems.push('404.html#fr: بلا data-title');
-    else if (title.includes(EM_DASH)) problems.push(`404.html#fr: U+2014 في العنوان ⇐ «${title}»`);
+}
+// (ج) أول كتلة فيها U+202F: مشكلة واحدة لكل موضع
+function checkNnbsp(problems, where, blocks) {
+  for (const b of blocks) {
+    const i = b.indexOf(NNBSP);
+    if (i !== -1) { problems.push(`${where}: U+202F ⇐ «${snip(b, i)}»`); return; }
   }
+}
 
-  // الحرّاس الإيجابية
+/** صفحة معلَنة: ليست في unlisted.ts، وتحمل hreflang، وليست noindex. */
+function isAdvertised(ctx, p, html) {
+  const isUnlisted = ctx.unlisted.some((u) => u.path === p);
+  const hasHreflang = /<link rel="alternate" hreflang=/.test(html);
+  const noindex = /<meta name="robots" content="noindex/.test(html);
+  return !isUnlisted && hasHreflang && !noindex;
+}
+
+// (ج) العنوان وسطر الحقوق يُركَّبان بفاصل اللغة (titleSep) فيُفحصان في كل صفحة؛ والأوصاف نصّ مترجَم،
+// وصفحةٌ غير معلَنة تحمل وصفها الإنجليزي المتراجَع إليه حتى دفعتها، فتُفحص أوصاف المعلَنة وحدها.
+function checkHeadDashes(problems, p, html, advertised) {
+  for (const [k, v] of headTexts(html)) {
+    const isTitle = k === 'title' || k === 'og:title' || k === 'twitter:title';
+    if ((isTitle || advertised) && v.includes(EM_DASH)) problems.push(`${p}: U+2014 في ${k} ⇐ «${v.slice(0, 60)}»`);
+  }
+}
+
+/** (ج) سطر الحقوق في التذييل؛ يعيد true إن وُجد السطر. */
+function checkFooterLine(problems, p, html) {
+  const copy = /class="container ft-bar"[^>]*>\s*<span[^>]*>([^<]*)<\/span>/.exec(html)?.[1];
+  if (copy === undefined) return false;
+  const line = decode(copy).replace(/\s+/g, ' ').trim();
+  if (line.includes(EM_DASH)) problems.push(`${p}: U+2014 في سطر الحقوق ⇐ «${line}»`);
+  return true;
+}
+
+// (ب) صفحة معلَنة: لا كتلة مطابقة حرفياً لكتلة في نظيرتها الإنجليزية
+function checkEnglishBlocks(problems, ctx, p, html) {
+  const enHref = /hreflang="en" href="https:\/\/visit-alahsa\.com([^"]+)"/.exec(html)?.[1];
+  const en = enHref ? ctx.enHtml(enHref) : null;
+  if (!en) { problems.push(`${p}: معلَنة بلا نظيرة إنجليزية مبنية`); return; }
+  const enSet = new Set(c22Chunks(en, ctx.names).filter((t) => /[A-Za-z]{2,}/.test(t)));
+  const same = c22Chunks(html, ctx.names).filter((t) => /[A-Za-z]{2,}/.test(t) && enSet.has(t));
+  if (same.length) problems.push(`${p}: ${same.length} كتلة إنجليزية في صفحة معلَنة ⇐ «${same[0].slice(0, 50)}»`);
+}
+
+// (أ) و(ب) و(ج) على صفحة /fr/ واحدة
+function checkFrPage(ctx, { path: p, html }, { problems, warnings }, tally) {
+  const { blocks, foreign } = frTextBlocks(html);
+  tally.foreign += foreign;
+  tally.blocks += blocks.length;
+  checkArabic(problems, p, blocks);
+  checkNnbsp(problems, p, blocks);
+  const advertised = isAdvertised(ctx, p, html);
+  checkHeadDashes(problems, p, html, advertised);
+  if (checkFooterLine(problems, p, html)) tally.footers++;
+  const apos = blocks.find((b) => /\p{L}'\p{L}/u.test(b));
+  if (apos) warnings.push(`${p}: فاصلة عليا ASCII بين حرفين ⇐ «${apos.slice(0, 50)}»`);
+  // (ب) المعلَنة وحدها
+  if (!advertised) return;
+  tally.listed++;
+  checkEnglishBlocks(problems, ctx, p, html);
+}
+
+// كتلة fr في 404: (أ) و(ج) على نصّها وعلى data-title (يصير عنوان الصفحة بالسكربت)
+function checkNotFoundBlock(notFound, problems) {
+  const nf = notFound === null ? null : notFoundFrBlock(notFound);
+  if (!nf) { problems.push('404.html: كتلة fr مفقودة'); return; }
+  const { blocks } = frTextBlocks(nf);
+  const title = decode(/data-title="([^"]*)"/.exec(nf)?.[1] ?? '');
+  checkArabic(problems, '404.html#fr', [...blocks, title]);
+  checkNnbsp(problems, '404.html#fr', [...blocks, title]);
+  if (!title) problems.push('404.html#fr: بلا data-title');
+  else if (title.includes(EM_DASH)) problems.push(`404.html#fr: U+2014 في العنوان ⇐ «${title}»`);
+}
+
+// (d) /en/ links with a built /fr/ counterpart
+function checkEnTwinLinks(pages, problems) {
+  const frBuilt = new Set(pages.map((pg) => pg.path));
+  let enTwinLinks = 0, anchorless = 0;
+  for (const { path: p, html } of pages) {
+    const { links, anchors } = enLinksWithFrTwin(html, frBuilt);
+    if (anchors === 0) anchorless++;
+    if (!links.length) continue;
+    enTwinLinks += links.length;
+    problems.push(`${p}: ${links.length} رابطاً إلى /en/ ونظيره الفرنسي مبنيّ ⇐ ${links[0].kind} ${links[0].href} ← ${links[0].fr}`);
+  }
+  return { enTwinLinks, anchorless };
+}
+
+// الحرّاس الإيجابية
+function checkCoverage(ctx, { listed, footers }, anchorless, problems) {
+  if (anchorless) problems.push(`${anchorless} صفحة /fr/ بلا أي رابط <a href> — فحص الروابط الإنجليزية (د) صار فارغاً`);
   if (ctx.pages.length !== ctx.distFrCount) problems.push(`فُحصت ${ctx.pages.length} صفحة /fr/ من ${ctx.distFrCount} في dist`);
   if (ctx.pages.length < MIN_FR_PAGES) problems.push(`${ctx.pages.length} صفحة /fr/ فقط (الحدّ الأدنى ${MIN_FR_PAGES}) — الحارس صار فارغاً`);
   if (listed < MIN_FR_LISTED) problems.push(`${listed} صفحة /fr/ معلَنة فقط (الحدّ الأدنى ${MIN_FR_LISTED}) — الفحص (ب) صار فارغاً`);
   if (listed < ctx.sitemapFr) problems.push(`فُحصت ${listed} صفحة /fr/ معلَنة و${ctx.sitemapFr} في sitemap.xml`);
   if (footers < ctx.pages.length) problems.push(`سطر الحقوق في ${footers} صفحة /fr/ من ${ctx.pages.length} — حارس التذييل صار فارغاً`);
-  return { problems, warnings, stats: { pages: ctx.pages.length, listed, blocks: blocksSeen, foreign, footers } };
 }
 
 function listHtml(dir) {
@@ -241,15 +331,50 @@ export function loadFrContext(root, dist) {
   const unlistedSrc = readLf(path.join(root, 'src/i18n/unlisted.ts'));
   const unlisted = [...unlistedSrc.matchAll(/\{\s*path:\s*'([^']+)',\s*noindex:\s*(true|false)/g)].map((m) => ({ path: m[1], noindex: m[2] === 'true' }));
   const names = new Set([...FR_NAMES, ...FR_INVARIANT]);
+  addFrontMatterNames(names, root);
+  addDataNames(names, root);
+  const smPath = path.join(dist, 'sitemap.xml');
+  const sitemapFr = existsSync(smPath) ? [...readLf(smPath).matchAll(/<loc>https:\/\/visit-alahsa\.com\/fr\//g)].length : 0;
+  const enHtml = (href) => {
+    if (!href.startsWith('/en/')) return null;
+    const f = path.join(dist, decodeURIComponent(href), 'index.html');
+    return f.startsWith(path.join(dist, 'en')) && existsSync(f) ? readLf(f) : null;
+  };
+  return { pages, notFound: existsSync(nfFile) ? readLf(nfFile) : null, unlisted, names, enHtml, sitemapFr, distFrCount: files.length };
+}
+
+const FRONT_MATTER_NAME_KEY = /^(?:title|title_en|name_en|area_en|kicker_en):/;
+/**
+ * The name on a front-matter line («key: value», the value optionally in double quotes), trimmed; null when the
+ * line is not a name line or its value is empty or holds an inner double quote. `line` is one line (no "\n").
+ * Whitespace-only values give '' (as the earlier single regex did).
+ */
+export function frontMatterName(line) {
+  const key = FRONT_MATTER_NAME_KEY.exec(line);
+  if (!key) return null;
+  const rest = line.slice(key[0].length);
+  const t = rest.trim();
+  if (t === '') return rest === '' ? null : '';
+  if (t === '"') return rest.length > 1 ? '' : null;
+  const inner = t.slice(t.startsWith('"') ? 1 : 0, t.endsWith('"') ? -1 : undefined);
+  if (inner === '' || inner.includes('"')) return null;
+  return inner.trim();
+}
+
+// source names: title/title_en/name_en/area_en/kicker_en of the attraction, dining and stay entries
+function addFrontMatterNames(names, root) {
   for (const dir of ['src/content/attractions', 'src/content/dining', 'src/content/stay']) {
     for (const f of readdirSync(path.join(root, dir)).filter((n) => n.endsWith('.md'))) {
       const head = /^---\n([\s\S]*?)\n---/.exec(readLf(path.join(root, dir, f)))?.[1] ?? '';
       for (const line of head.split('\n')) {
-        const m = /^(title|title_en|name_en|area_en|kicker_en):\s*"?([^"\n]+?)"?\s*$/.exec(line);
-        if (m) names.add(m[2].trim());
+        const name = frontMatterName(line);
+        if (name !== null) names.add(name);
       }
     }
   }
+}
+
+function addDataNames(names, root) {
   // the categories C22 already takes as names (tools/check-consistency.mjs): UNESCO photo credits and the
   // satellite source, and the scientific names, photo credits, licences and citations of the Al-Asfar wildlife
   // section; a credit holder is drawn followed by « ·» in the same node
@@ -270,12 +395,4 @@ export function loadFrContext(root, dist) {
   const districts = readLf(path.join(root, 'src/data/districts.ts'));
   const frDistricts = districts.slice(districts.indexOf('\n  fr: {'), districts.indexOf('// @fr-apply:end districts'));
   for (const m of frDistricts.matchAll(/^ {4}"[\w-]+": "([^"]+)",?$/gm)) names.add(m[1]);
-  const smPath = path.join(dist, 'sitemap.xml');
-  const sitemapFr = existsSync(smPath) ? [...readLf(smPath).matchAll(/<loc>https:\/\/visit-alahsa\.com\/fr\//g)].length : 0;
-  const enHtml = (href) => {
-    if (!href.startsWith('/en/')) return null;
-    const f = path.join(dist, decodeURIComponent(href), 'index.html');
-    return f.startsWith(path.join(dist, 'en')) && existsSync(f) ? readLf(f) : null;
-  };
-  return { pages, notFound: existsSync(nfFile) ? readLf(nfFile) : null, unlisted, names, enHtml, sitemapFr, distFrCount: files.length };
 }

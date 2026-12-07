@@ -14,6 +14,7 @@ description: "رسلان مقهى على طريق الخليج بالهفوف، 
 description_en: "Raslan is a coffee house on Al-Khaleej Road in Hofuf — a road known locally as the Qatar Road. Its name is taken from the Raslan dallah."
 seoTitle_de: "Raslan: Café an der Al-Khaleej-Straße, Hofuf"
 description_de: "Raslan ist ein Kaffeehaus an der Al-Khaleej-Straße in Hofuf, die man vor Ort Katar-Straße nennt. Der Name stammt von einer Form der arabischen Kaffeekanne."
+description_fr: "Raslan, café de la route Al-Khaleej (dite localement route du Qatar) à Al-Hofuf, doit son nom à la « dallah Al-Raslan » ; la dallah est la cafetière arabe."
 alt: "أكواب الكرك على صينية خشبية مع أطباق فطور في رسلان"
 alt_en: "Cups of karak on a wooden tray with breakfast dishes at Raslan"
 blurb_zh: "“卡拉克”奶茶倒入小杯，配几样简单的早餐小食。"

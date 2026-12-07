@@ -243,7 +243,7 @@ const seoTitleCore = de && d.seoTitle_de ? d.seoTitle_de
 const shareTitle = seoLang
   ? `${facilityTitleCore(name, C.indexName, titleSep(lang))} ${titleSep(lang)} ${t('site.brand')}`
   : `${ru || de ? `${name} ${titleSep(lang)} ${C.indexName}` : seoTitleCore} ${titleSep(lang)} ${t('site.brand')}`;
-const seoDescription = (ar ? d.description : lang === 'en' ? d.description_en : de ? d.description_de : undefined)
+const seoDescription = (ar ? d.description : lang === 'en' ? d.description_en : de ? d.description_de : fr ? d.description_fr : undefined)
   ?? (seoLang ? composeFacilityDescription(blurb, area || (d.district ? DISTRICT_NAMES[ar ? 'ar' : 'en'][d.district] : undefined), C.kindLabel) : blurb);
 
 const closed = lv?.status === 'CLOSED_PERMANENTLY' ? C.closedPerm

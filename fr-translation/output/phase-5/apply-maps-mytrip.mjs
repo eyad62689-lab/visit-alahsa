@@ -24,7 +24,7 @@ edit(MAP, "tr ? (e.data.title_tr ?? e.data.title_en ?? e.data.title) : (e.data.t
 edit(MAP, "(tr && !e.data.title_tr) ? 'en' : lang),", "(tr && !e.data.title_tr) || (fr && !e.data.body_fr) ? 'en' : lang),");
 edit(MAP, "tr ? (e.data.summary_tr ?? e.data.summary_en ?? e.data.summary) : (e.data.summary_en ?? e.data.summary),",
   "tr ? (e.data.summary_tr ?? e.data.summary_en ?? e.data.summary) : fr ? (e.data.summary_fr ?? e.data.summary_en ?? e.data.summary) : (e.data.summary_en ?? e.data.summary),");
-edit(MAP, "${tr ? ` ${e.data.title_tr ?? ''} ${e.data.area_tr ?? ''}` : ''}`,", "${tr ? ` ${e.data.title_tr ?? ''} ${e.data.area_tr ?? ''}` : ''}${fr ? ` ${e.data.title_fr ?? ''}` : ''}`,");
+edit(MAP, "$" + "{tr ? ` $" + "{e.data.title_tr ?? ''} $" + "{e.data.area_tr ?? ''}` : ''}`,", "$" + "{tr ? ` $" + "{e.data.title_tr ?? ''} $" + "{e.data.area_tr ?? ''}` : ''}$" + "{fr ? ` $" + "{e.data.title_fr ?? ''}` : ''}`,");
 edit(MAP, "ur ? 'ur' : tr ? 'tr' : 'en'));", "ur ? 'ur' : tr ? 'tr' : fr ? 'fr' : 'en'));");
 region(MAP, 'MapView-fr', [
   '// French lead (fr-translation phase 5, apply-maps-mytrip.mjs): pre/link from p5-maps-mytrip/final.json, the',
@@ -77,7 +77,7 @@ edit('src/lib/routes.ts', "const FR_STATIC: ReadonlySet<StaticPage> = new Set<St
   "const FR_STATIC: ReadonlySet<StaticPage> = new Set<StaticPage>(['legal', 'report', 'reportThanks', 'unesco', 'map', 'terrainMap']);");
 edit('src/lib/routes.ts', ' *  thank-you page since phase 2, the UNESCO components page since phase 3; any page not listed here links to English. */',
   ' *  thank-you page since phase 2, the UNESCO components page since phase 3, the two maps since phase 5; any page not\n *  listed here links to English. */');
-edit('src/lib/page-dates.ts', "ur: '/ur/map/', tr: '/tr/map/', lastmod: dateOf(`${V}MapView.astro`", "ur: '/ur/map/', tr: '/tr/map/', fr: '/fr/map/', lastmod: dateOf(`${V}MapView.astro`");
+edit('src/lib/page-dates.ts', "ur: '/ur/map/', tr: '/tr/map/', lastmod: dateOf(`$" + "{V}MapView.astro`", "ur: '/ur/map/', tr: '/tr/map/', fr: '/fr/map/', lastmod: dateOf(`$" + "{V}MapView.astro`");
 
 const crlfOf = (rel) => rd(rel).crlf;
 gen('src/pages/fr/map/index.astro', [

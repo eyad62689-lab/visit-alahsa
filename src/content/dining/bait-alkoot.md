@@ -14,6 +14,7 @@ description: "في وسط الهفوف التاريخي، على مقربة من
 description_en: "Bait Al-Koot sits in the historic centre of Hofuf, a short way from Qasr Ibrahim and the Qaisariyah Souq. It opened in May 2024."
 seoTitle_de: "Bait Al-Koot: Café im alten Hofuf"
 description_de: "Bait Al-Koot liegt im historischen Zentrum von Hofuf, unweit von Qasr Ibrahim und dem Qaisariyah-Souk – mit Spezialitätenkaffee, Tee und Süßspeisen."
+description_fr: "Ouvert en mai 2024 près de Qasr Ibrahim et du souk Al-Qaisariyah, à Al-Hofuf, Bait Al-Koot met en avant le café de spécialité, le thé et les desserts."
 alt: "واجهة بيت الكوت بإضاءتها المتدلية عند المساء"
 alt_en: "Bait Al-Koot’s façade with hanging lights at dusk"
 blurb_zh: "哈萨风格的宅子，上方垂挂着灯饰，坐落在胡富夫历史城区的中心。"
@@ -48,7 +49,7 @@ body_zh: "拜特库特（Bait Al-Koot）位于胡富夫历史城区，距易卜�
 area_fr: "Centre historique d’Al-Hofuf"
 blurb_fr: "Une maison de style d’Al-Ahsa, sous des luminaires suspendus, au cœur historique d’Al-Hofuf."
 alt_fr: "Façade de Bait Al-Koot et ses luminaires suspendus, le soir"
-body_fr: "Dans le centre historique d’Al-Hofuf, à proximité de Qasr Ibrahim, ou fort Ibrahim, et du souk Al-Qaisariyah, se trouve Bait Al-Koot. Il a ouvert en mai 2024 ; le bureau de conseil en ingénierie qui l’a conçu, Al-Shayeb, a annoncé son ouverture en situant l’établissement « au cœur de la ville historique d’Al-Hofuf ». Il se présente par le café de spécialité, le thé et les desserts.\n\nSon nom vient du quartier Al-Koot, le plus ancien d’Al-Hofuf, qui abrite Qasr Ibrahim et la mosquée Al-Jabri et s’étend jusqu’au souk Al-Qaisariyah. Trois établissements de ce quartier portent « Al-Koot » dans leur nom sans avoir de lien entre eux : Bait Al-Koot, Ratio Al-Koot, à l’intérieur du souk Al-Qaisariyah, et Al-Koot Heritage Hotel, face au fort."
+body_fr: "Dans le centre historique d’Al-Hofuf, à proximité de Qasr Ibrahim, ou fort Ibrahim, et du souk Al-Qaisariyah, se trouve Bait Al-Koot. Il a ouvert en mai 2024 ; le bureau de conseil en ingénierie qui l’a conçu, Al-Shayeb, a annoncé son ouverture en situant l’établissement « au cœur de la ville historique d’Al-Hofuf ». Il met en avant le café de spécialité, le thé et les desserts.\n\nSon nom vient du quartier Al-Koot, le plus ancien d’Al-Hofuf, qui abrite Qasr Ibrahim et la mosquée Al-Jabri et s’étend jusqu’au souk Al-Qaisariyah. Trois établissements de ce quartier portent « Al-Koot » dans leur nom sans avoir de lien entre eux : Bait Al-Koot, Ratio Al-Koot, à l’intérieur du souk Al-Qaisariyah, et Al-Koot Heritage Hotel, face au fort."
 # @fr-apply:end fr
 ---
 

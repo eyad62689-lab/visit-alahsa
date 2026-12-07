@@ -1,0 +1,26 @@
+[
+  {
+    "batch": "p6-dining-desc",
+    "key": "dining/7st#description",
+    "from": "7st. Speciality Coffee, qui écrit son nom « Maqha Shari’ 7 | 7st », jouxte Qasr Ibrahim, à Al-Hofuf. Il met en avant le café de spécialité et l’espresso.",
+    "to": "7st. Speciality Coffee, dont le nom s’écrit « Maqha Shari’ 7 | 7st », jouxte Qasr Ibrahim, à Al-Hofuf. Il met en avant le café de spécialité et l’espresso.",
+    "source": "gemini, lechat",
+    "reason": "Arabic «ويكتب اسمه بالصيغتين معاً «مقهى شارع 7 | 7st»»: idiomatic passive; the joined quoted form keeps «معاً». Neither «aussi» (lechat) nor «enseigne» (gemini) is in the Arabic. 155 code points."
+  },
+  {
+    "batch": "p6-dining-desc",
+    "key": "dining/ammo#description",
+    "from": "Ammo, ouvert en 2024 route du Roi-Abdullah, à Al-Mazrou’, Al-Hofuf, met en avant une cuisine internationale variée et sert brunch, déjeuner et dîner.",
+    "to": "Ammo, restaurant d’Al-Hofuf ouvert en 2024 sur la route du Roi-Abdullah, met en avant une cuisine internationale variée et sert brunch, déjeuner et dîner.",
+    "source": "chatgpt, gemini, lechat",
+    "reason": "Arabic «آمو مطعم على طريق الملك عبدالله»: category restored, «sur la route» restored, telegraphic «Al-Mazrou’, Al-Hofuf» removed. The limit forces dropping the district (shown in area_fr); every variant keeping it is 156-171. 154 code points."
+  },
+  {
+    "batch": "p6-dining-desc",
+    "key": "dining/baithana#description",
+    "from": "Dans la vieille ville d’Al-Hofuf, Baithana se dit « à côté de Qasr Ibrahim ». Café et restaurant de petit-déjeuner, il occupe une vieille maison d’Al-Ahsa.",
+    "to": "Dans la vieille ville d’Al-Hofuf, Baithana se dit voisin de Qasr Ibrahim. Café et restaurant de petit-déjeuner, il occupe une maison ancienne d’Al-Ahsa.",
+    "source": "chatgpt, gemini, lechat",
+    "reason": "Arabic «ويعرّف موقعه بنفسه بأنه «جانب قصر إبراهيم»»: «se dire» + adjective is idiomatic and keeps the self-attribution; «se dit « à côté de… »» is not. «maison ancienne» (not «ancienne maison», which means a former house) avoids «vieille» twice. 152 code points."
+  }
+]

@@ -14,6 +14,7 @@ description: "مقهى بيذانه في الهفوف القديمة، ويعر�
 description_en: "The café places itself, in its own words, beside Qasr Ibrahim. It operates as both a café and a breakfast restaurant, housed in an old Al-Ahsa house."
 seoTitle_de: "Baithana: Frühstückscafé im alten Hofuf"
 description_de: "Baithana ist ein Café in einem lehmverputzten Haus im alten Hofuf, nach eigenen Angaben neben Qasr Ibrahim, und stellt sich vor allem mit seinem Frühstück vor."
+description_fr: "Dans la vieille ville d’Al-Hofuf, Baithana se dit voisin de Qasr Ibrahim. Café et restaurant de petit-déjeuner, il occupe une maison ancienne d’Al-Ahsa."
 alt: "مدخل مقهى بيذانه بجدرانه الطينية وبابه الخشبي في حارة تراثية"
 alt_en: "Baithana’s mud-plastered entrance and wooden door in a heritage lane"
 blurb_zh: "泥墙木门的房子，位于胡富夫老城的一条小巷里。"
@@ -48,7 +49,7 @@ body_zh: "拜扎纳咖啡馆（Baithana）坐落在胡富夫老城。它自称�
 area_fr: "Quartier Al-Rifaa Nord, Al-Hofuf"
 blurb_fr: "Une maison en terre crue à la porte en bois, dans l’un des vieux quartiers d’Al-Hofuf."
 alt_fr: "Entrée du café Baithana, avec ses murs en terre crue et sa porte en bois, dans un quartier traditionnel"
-body_fr: "Baithana se trouve dans la vieille ville d’Al-Hofuf. Le café se situe lui-même « à côté de Qasr Ibrahim » (ou fort Ibrahim), et son adresse sur Google Maps le place dans le quartier Al-Rifaa Nord, voisin du quartier Al-Koot. C’est à la fois un café et un restaurant de petit-déjeuner, installé dans une vieille maison d’Al-Ahsa.\n\nLe café se présente d’abord par le petit-déjeuner : sa devise est « Une saveur matinale raffinée commence ici », et la première chose vers laquelle renvoie sa page de liens est la carte du petit-déjeuner.\n\nNous n’avons trouvé aucune source fiable qui indique l’année de son ouverture ou qui explique son nom. Il ne faut pas le confondre avec Bethanah Chalet, à Al-Ahsa, un autre établissement, qui a son propre profil."
+body_fr: "Baithana se trouve dans la vieille ville d’Al-Hofuf. Le café se situe lui-même « à côté de Qasr Ibrahim » (ou fort Ibrahim), et son adresse sur Google Maps le place dans le quartier Al-Rifaa Nord, voisin du quartier Al-Koot. C’est à la fois un café et un restaurant de petit-déjeuner, installé dans une vieille maison d’Al-Ahsa.\n\nLe café met d’abord en avant le petit-déjeuner : sa devise est « Une saveur matinale raffinée commence ici », et la première chose vers laquelle renvoie sa page de liens est la carte du petit-déjeuner.\n\nNous n’avons trouvé aucune source fiable qui indique l’année de son ouverture ou qui explique son nom. Il ne faut pas le confondre avec Bethanah Chalet, à Al-Ahsa, un autre établissement, qui a son propre profil."
 # @fr-apply:end fr
 ---
 

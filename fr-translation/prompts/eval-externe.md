@@ -32,7 +32,8 @@ Consignes de la commande (à ne pas compter comme des fautes) :
 - dans les jeux, la carte et le planificateur, la plupart des segments sont des libellés très courts contraints par la place (boutons, états, infobulles) ; les jetons entre accolades (`{n}`, `{s}`…) sont des variables à conserver telles quelles ; les noms des jeux (« Couleurs d'Al-Ahsa », « Le Petit Explorateur d'Al-Ahsa », « Blocs de l'oasis », « Voyage de fusion 2048 ») et le nom de l'assistant (« Bulbul ») sont fixés par le glossaire ;
 - l'arabe distingue singulier, duel et pluriels : plusieurs segments arabes différents reçoivent donc volontairement le même pluriel français ;
 - une flèche « ← » de l'arabe (lecture de droite à gauche) devient « → » en français ;
-- les champs `seoTitle`, `seoDesc`, `meta.*.title`, `meta.*.desc` et la description d'un manifeste d'application sont soumis aux limites de 60 et 155 caractères : une condensation sans affirmation fausse y est voulue.
+- les champs `seoTitle`, `seoDesc`, `meta.*.title`, `meta.*.desc` et la description d'un manifeste d'application sont soumis aux limites de 60 et 155 caractères : une condensation sans affirmation fausse y est voulue ;
+- la description d'une fiche de restaurant ou de café (`dining/<nom>#description`) est une méta-description de 120 à 155 caractères : l'arabe y est plus long, et un fait montré ailleurs sur la page peut donc être omis ; le nom de l'établissement est repris dans sa graphie d'enseigne (« 7st. Speciality Coffee », « le Sharq Restaurant », « Soulaf Coffee ») ; le site rapporte ce que l'établissement dit de lui-même, sans jugement de qualité.
 
 Pour CHAQUE page ci-dessous, notez la traduction sur 10 pour chacun des six critères, puis donnez une note finale sur 10 pour la page :
 1. Exactitude et fidélité à l'original arabe (ni ajout, ni omission, ni contresens)

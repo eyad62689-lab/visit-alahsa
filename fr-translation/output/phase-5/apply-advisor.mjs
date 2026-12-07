@@ -10,7 +10,7 @@
 // Each one is a French form found in fr-translation/glossary/termbase.json, checked below on every run.
 import fs from 'node:fs';
 import path from 'node:path';
-import { q, take, loadBatches, reportUnused, region, edit, rd, src, uiRegion, verifyUiBlocks, REPO, finish } from './_apply-lib.mjs';
+import { q, sq, take, loadBatches, reportUnused, region, edit, rd, src, uiRegion, verifyUiBlocks, REPO, finish } from './_apply-lib.mjs';
 
 /** Removes `text` (a stale comment) when present; nothing on a re-run. */
 const drop = (rel, text) => { const o = rd(rel); if (o.s.split(text).length > 2) throw new Error(`${rel}: text to drop found more than once`); o.s = o.s.replace(text, ''); };
@@ -57,7 +57,7 @@ region(CORE, 'advisor-fr-topics', [
   '// French keywords (fr-translation phase 5, apply-advisor.mjs): French forms of fr-translation/glossary/termbase.json.',
   '// A French question (lang fr) is matched against this list alone, and this list never tags another language:',
   '// keywords of other languages (German quelle*, English site) would otherwise tag common French words.',
-  `const TOPIC_WORDS_FR = {\n${Object.entries(FR_TOPICS).map(([k, ws]) => `  ${k}: [${ws.map((w) => q(w).replaceAll('"', "'")).join(', ')}],`).join('\n')}\n}`,
+  `const TOPIC_WORDS_FR = {\n${Object.entries(FR_TOPICS).map(([k, ws]) => `  ${k}: [${ws.map((w) => sq(w)).join(', ')}],`).join('\n')}\n}`,
   '',
   '',
 ].join('\n'), '/** تطبيع للمطابقة: ');
@@ -84,8 +84,8 @@ edit(KB, "// اللغات السبع كلها في قاعدة المعرفة (ا
   "// اللغات الثماني كلها في قاعدة المعرفة (التركية منذ دفعة advisor-ui بخطها، والفرنسية منذ دفعة p5-advisor).\nconst L_ALL: readonly Lang[] = LANGS;");
 edit(KB, "      if (!isUnlisted(h)) href[l] = h;\n    }\n  }\n  const thin = isThinAttraction(e);",
   "      if (!isUnlisted(h)) href[l] = h;\n    }\n  }\n  // fr: an attraction page exists once it carries body_fr (title_fr alone is a translated card)\n  if (e.data.body_fr) { const h = attractionHref(e.data, 'fr'); if (!isUnlisted(h)) href.fr = h; }\n  const thin = isThinAttraction(e);");
-edit(KB, "  for (const l of ['zh', 'de', 'ru', 'ur', 'tr'] as const) {\n    const body = d[`body_${l}`];",
-  "  for (const l of ['zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const) {\n    const body = d[`body_${l}`];");
+edit(KB, "  for (const l of ['zh', 'de', 'ru', 'ur', 'tr'] as const) {\n    const body = d[`body_$" + "{l}`];",
+  "  for (const l of ['zh', 'de', 'ru', 'ur', 'tr', 'fr'] as const) {\n    const body = d[`body_$" + "{l}`];");
 edit(KB, "tr: '/tr/restaurants-cafes/', fr: '/en/restaurants-cafes/' }; // fr: falls back to English until its batch lands",
   "tr: '/tr/restaurants-cafes/', fr: '/fr/restaurants-cafes/' };");
 edit(KB, "tr: '/tr/stay/', fr: '/en/stay/' };", "tr: '/tr/stay/', fr: '/fr/stay/' };");
@@ -95,7 +95,7 @@ edit(KB, "tr: '/tr/food/', fr: '/en/food/' };", "tr: '/tr/food/', fr: '/fr/food/
 edit(KB, "tr: '/tr/fruits/', fr: '/en/fruits/' };", "tr: '/tr/fruits/', fr: '/fr/fruits/' };");
 edit(KB, 'DISH_GROUPS_UR, DISH_GROUPS_TR, type DishGroup }', 'DISH_GROUPS_UR, DISH_GROUPS_TR, DISH_GROUPS_FR, type DishGroup }');
 edit(KB, 'tr: DISH_GROUPS_TR, fr: DISH_GROUPS_EN };', 'tr: DISH_GROUPS_TR, fr: DISH_GROUPS_FR };');
-edit(KB, 'tr: `/tr/${latin}`, fr: `/en/${latin}`,', 'tr: `/tr/${latin}`, fr: `/fr/${latin}`,');
+edit(KB, 'tr: `/tr/$' + '{latin}`, fr: `/en/$' + '{latin}`,', 'tr: `/tr/$' + '{latin}`, fr: `/fr/$' + '{latin}`,');
 edit(KB, "ru: '/ru/', ur: '/ur/', tr: '/tr/' } },", "ru: '/ru/', ur: '/ur/', tr: '/tr/', fr: '/fr/' } },");
 edit(KB, "ru: '/ru/plan/', tr: '/tr/plan/' } },", "ru: '/ru/plan/', tr: '/tr/plan/', fr: '/fr/plan/' } },");
 edit(KB, "(['ar', 'en', 'zh', 'de', 'ru', 'ur', 'tr'] as TrailLang[]).map((l) => [l, trailsIndexHref(l)])",
@@ -134,7 +134,7 @@ const FR_CASES = {
   visa: 'Ai-je besoin d’un visa ?',
 };
 for (const frq of Object.values(FR_CASES)) drop(T, `, ${q(frq)}`);
-edit(T, '(${Object.keys(TOPIC_CASES).length} موضوعاً × 8 لغات)', '(${Object.keys(TOPIC_CASES).length} موضوعاً × 7 لغات)');
+edit(T, '($' + '{Object.keys(TOPIC_CASES).length} موضوعاً × 8 لغات)', '($' + '{Object.keys(TOPIC_CASES).length} موضوعاً × 7 لغات)');
 drop(T, "  ['Le musée ferme à 18 h ?', 'nature'], ['Il a été fermé hier', 'weather'], ['Un parcours à pied', 'nature'],\n");
 // French false friends: «quelle»/«quel» (German quelle*), «ferme» (closes, not farm), «été» (been, not summer),
 // «parcours» (not parc*); and the French list must not tag a question in another language.
@@ -145,11 +145,11 @@ const FR_FALSE = [
 region(T, 'advisor-fr-topics-test', [
   '// French questions are classified with lang fr against the French keyword list (classifyTopics(text, \'fr\'))',
   `const FR_TOPIC_CASES = {\n${Object.entries(FR_CASES).map(([k, v]) => `  ${k}: ${q(v)},`).join('\n')}\n};`,
-  "const frMissed = Object.entries(FR_TOPIC_CASES).filter(([topic, q]) => !classifyTopics(q, 'fr').includes(topic)).map(([topic, q]) => `${topic}: ${q}`);",
-  "ok(frMissed.length === 0, `كل موضوع يُلتقط بالفرنسية (${Object.keys(FR_TOPIC_CASES).length} موضوعاً)`, frMissed.join(' | '));",
+  "const frMissed = Object.entries(FR_TOPIC_CASES).filter(([topic, q]) => !classifyTopics(q, 'fr').includes(topic)).map(([topic, q]) => `$" + "{topic}: $" + "{q}`);",
+  "ok(frMissed.length === 0, `كل موضوع يُلتقط بالفرنسية ($" + "{Object.keys(FR_TOPIC_CASES).length} موضوعاً)`, frMissed.join(' | '));",
   `const FR_FALSE_FRIENDS = [\n${FR_FALSE.map(([s, t]) => `  [${q(s)}, ${q(t)}],`).join('\n')}\n];`,
-  "const frWrong = FR_FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q, 'fr').includes(topic)).map(([q, topic]) => `${topic}: ${q}`);",
-  "ok(frWrong.length === 0, `لا وسم فرنسي بكلمة لغة أخرى أو بكلمة شائعة (${FR_FALSE_FRIENDS.length} حالة)`, frWrong.join(' | '));",
+  "const frWrong = FR_FALSE_FRIENDS.filter(([q, topic]) => classifyTopics(q, 'fr').includes(topic)).map(([q, topic]) => `$" + "{topic}: $" + "{q}`);",
+  "ok(frWrong.length === 0, `لا وسم فرنسي بكلمة لغة أخرى أو بكلمة شائعة ($" + "{FR_FALSE_FRIENDS.length} حالة)`, frWrong.join(' | '));",
   `ok(classifyTopics(${q(FR_FALSE[1][0])}, 'fr').includes('hours'), 'سؤال «Quelle est…» عن المواعيد يُوسم hours لا nature');`,
   "ok(classifyTopics('Quelle est la plus belle source ?', 'de').includes('nature'), 'بلا lang fr تبقى القوائم كما هي (quelle* الألمانية)');",
   "ok(classifyTopics('Le prix du vol', 'en').length === 0 && classifyTopics('Le prix du vol', 'fr').length === 2, 'القائمة الفرنسية لا توسم لغة أخرى');",

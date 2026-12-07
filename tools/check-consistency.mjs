@@ -442,14 +442,14 @@ async function main() {
       else pass('C77', `أحكام المعايرة التركية في ${tr.stats.fields} حقلاً تركياً (الحدّ الأدنى ${TR_MIN_FIELDS}): ${tr.stats.suffixes} لاحقة بعلامة U+0027 وحدها، و«El-Ahsa» و«Arap Körfezi» والأوقات «08.00»، ولا i بنقطة مركّبة`);
     }
     // ── C88: نصّ الصفحات الفرنسية المبنية — لا عربي خارج عنصر موسوم، ولا كتلة إنجليزية في صفحة /fr/ معلَنة،
-    // ولا U+2014 في العنوان والأوصاف وسطر الحقوق ولا U+202F في أي نص، بحرّاس إيجابية. المنطق في
+    // ولا U+2014 في العنوان والأوصاف وسطر الحقوق ولا U+202F في أي نص، ولا رابط /en/ له نظير /fr/ مبنيّ، بحرّاس إيجابية. المنطق في
     // tools/check-fr-text.mjs، وحلقة كسره tools/test-fr-text.mjs.
     {
       const fr = checkFrText(loadFrContext(ROOT, DIST));
       const s = fr.stats;
       for (const w of fr.warnings.slice(0, 3)) warn('C88', `فاصلة عليا ASCII في نصّ فرنسي (الطباعة ’): ${w}`);
       if (fr.problems.length) fail('C88', `النص الفرنسي: ${fr.problems.length} مشكلة — ${fr.problems.slice(0, 4).join(' · ')}`);
-      else pass('C88', `${s.pages} صفحة /fr/ وكتلة fr في 404 بلا حرف عربي خارج ${s.foreign} عنصراً موسوماً، ولا U+2014 في العناوين والأوصاف وسطر الحقوق (${s.footers})، ولا U+202F؛ و${s.listed} صفحة معلَنة بلا كتلة إنجليزية (الحدّ الأدنى ${FR_MIN_PAGES} صفحة)`);
+      else pass('C88', `${s.pages} صفحة /fr/ وكتلة fr في 404 بلا حرف عربي خارج ${s.foreign} عنصراً موسوماً، ولا U+2014 في العناوين والأوصاف وسطر الحقوق (${s.footers})، ولا U+202F؛ و${s.listed} صفحة معلَنة بلا كتلة إنجليزية، ولا رابط /en/ له نظير فرنسي مبنيّ (الحدّ الأدنى ${FR_MIN_PAGES} صفحة)`);
     }
     // ── C78: رؤوس HTTP مصدرها public/_headers وحده — لا [[headers]] في netlify.toml، وdist/_headers
     // يحمل رؤوس التخزين والأمان وCSP كاملةً بلا تكرار. المنطق في tools/check-headers.mjs (دالة نقية
@@ -746,7 +746,15 @@ async function main() {
       { lang: 'de', re: /zwischen\s+Oasen\s+und\s+Dattelpalmen/ },
       { lang: 'ru', re: /среди\s+оазисов\s+и\s+пальм/i },
     ];
-    const OK_CLAIM = /أكبر واحة[ٍ]? (?:في العالم|على وجه الأرض)|largest oasis (?:on earth|in the world)|最大的绿洲|größten Oase der Welt|крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)|la\s+plus\s+grande\s+oasis\s+du\s+monde/i;
+    // the claim as worded in each language (ar, en, zh, de, ru, fr): one pattern per wording
+    const OK_CLAIMS = [
+      /أكبر واحةٍ? (?:في العالم|على وجه الأرض)/i,
+      /largest oasis (?:on earth|in the world)/i,
+      /最大的绿洲/i,
+      /größten Oase der Welt/i,
+      /крупнейш[а-яё]+\s+оазис[а-яё]*\s+(?:в\s+мире|мира)/i,
+      /la\s+plus\s+grande\s+oasis\s+du\s+monde/i,
+    ];
     const offenders = [];
     let carriers = 0;
     for (const f of htmlFiles) {
@@ -754,7 +762,7 @@ async function main() {
       for (const { lang, re } of PALM_CLAIM) {
         if (re.test(html)) offenders.push(`${path.relative(DIST, f)} (${lang})`);
       }
-      if (OK_CLAIM.test(html)) carriers++;
+      if (OK_CLAIMS.some((re) => re.test(html))) carriers++;
     }
     // Web app manifests carry the claim too (install prompt, store listings): scan every
     // site.webmanifest in dist (root Arabic one and the per-language ones).
@@ -1532,13 +1540,13 @@ async function main() {
       }
     }
 
-    // (د) صفحة مكوّنات اليونسكو بلغاتها السبع: المكوّنات الاثنا عشر كلها من src/data/unesco-components.ts
+    // (د) صفحة مكوّنات اليونسكو بلغاتها الثماني: المكوّنات الاثنا عشر كلها من src/data/unesco-components.ts
     //     تعريفاً بلا روابط معالم، وItemList بعددها، وصور الغير بإسنادها، وhreflang متبادل، وداخل sitemap.
     //     (كانت zh/de/ru/ur/tr حتى دفعات unesco-comp-* على الصفحة القديمة: ما يحمل unesco من المعالم بروابطه.)
     const smXml24 = existsSync(smPath) ? await readText(smPath) : '';
     const unescoAll = [...(await readText(path.join(process.cwd(), 'src/data/unesco-components.ts'))).matchAll(/\bid: '(1563-\d{3})'/g)].map((m) => m[1]);
     if (unescoAll.length !== 12) problems.push(`src/data/unesco-components.ts يحمل ${unescoAll.length} مكوّناً لا 12`);
-    for (const [l, p] of [['ar', '/اليونسكو/'], ['en', '/en/unesco/'], ...['zh', 'de', 'ru', 'ur', 'tr'].map((x) => [x, `/${x}/unesco/`])]) {
+    for (const [l, p] of [['ar', '/اليونسكو/'], ['en', '/en/unesco/'], ...['zh', 'de', 'ru', 'ur', 'tr', 'fr'].map((x) => [x, `/${x}/unesco/`])]) {
       const fp = path.join(DIST, p, 'index.html');
       let html;
       try { html = await readText(fp); } catch { problems.push(`صفحة اليونسكو ${p} مفقودة`); continue; }
@@ -1572,7 +1580,7 @@ async function main() {
     if (tables < 6 || attrPages < 100 || ldCount < 300 || answerPages < 30 || unescoAll.length < 12 || descPages < 100) fail('C24', `الحارس صار فارغاً: ${tables} جداول، ${attrPages} صفحة معلم، ${ldCount} كتلة ld+json، ${answerPages} فقرة إجابة، ${descPages} وصفاً مخصّصاً، ${unescoAll.length} مكوّن يونسكو — المتوقع ≥6 و≥100 و≥300 و≥30 و≥100 و≥12`);
     else if (hoursPages < 16 || feePages < 40) fail('C24', `المواعيد المبنيَنة في ${hoursPages} صفحة والرسوم في ${feePages} — المتوقع ≥16 و≥40 (تراجع في المصدر؟)`);
     else if (problems.length) fail('C24', `الجداول/المواعيد المبنيَنة/الإجابات/اليونسكو: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
-    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة (و${offSeasonPrePages} وصفاً لما بعد النسخة جمله من ملخص صفحته ومتنها، و${kbEditionCards} بطاقة مستشار بإجابتها أو بدونها)؛ صفحة اليونسكو باللغات السبع تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
+    else pass('C24', `${tables} جداول (${cells} خلية) أرقامها كلها من مصادرها؛ ${ldCount} كتلة ld+json صالحة؛ مواعيد مبنيَنة في ${hoursPages} صفحة معلم ورسوم في ${feePages} مطابقة لمصدرها؛ ${answerPages} فقرة إجابة (35–45 كلمة) مطابقة لمصدرها وأرقامها من صفحتها؛ ${descPages} وصفاً مخصّصاً (120–158) مطابقاً لمصدره وجمله حرفية من إجابة صفحته وأرقامه من صفحتها؛ ${editionPages} صفحة معلم تقام فيه نسخة فعالية مؤرَّخة بعنوانها ووصفها وإجابتها بحسب انتهاء النسخة (و${offSeasonPrePages} وصفاً لما بعد النسخة جمله من ملخص صفحته ومتنها، و${kbEditionCards} بطاقة مستشار بإجابتها أو بدونها)؛ صفحة اليونسكو باللغات الثماني تعرّف بالمكوّنات الاثني عشر بلا روابط معالم وصور الغير فيها بمصدرها ورخصتها`);
   }
 
   // ── C25: الربط الداخلي (الخطوة 9 من خطة التفاعل العالمي، ف4) ──
@@ -1705,12 +1713,18 @@ async function main() {
       for (const [l, p, fp] of pagesA) {
         const html = await readText(fp);
         const sec = html.match(/<section class="nearby-sec near-dining"[\s\S]*?<\/section>/)?.[0] ?? '';
-        if (!nearLangs.has(l)) { if (sec) problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); continue; }
+        if (!nearLangs.has(l)) {
+          if (sec) { problems.push(`${p}: قسم المطاعم القريبة في لغة بلا مفاتيحه`); }
+          continue;
+        }
         const all = diningRecs.filter((r) => r.built[l] && ((r.dist && r.dist === meta.district) || r.near.includes(id)));
         const want = new Set(all.map((r) => r.built[l]));
         const explicit = new Set(all.filter((r) => r.near.includes(id)).map((r) => r.built[l]));
         const got = hrefsOf(sec);
-        if (!want.size) { if (sec) problems.push(`${p}: قسم مطاعم قريبة بلا مطعم مبنيّ في حيّه أو في near`); continue; }
+        if (!want.size) {
+          if (sec) { problems.push(`${p}: قسم مطاعم قريبة بلا مطعم مبنيّ في حيّه أو في near`); }
+          continue;
+        }
         if (!sec) { problems.push(`${p}: لا قسم للمطاعم القريبة رغم ${want.size} مطعماً مبنياً`); continue; }
         nearDiningPages++; nearDiningLinks += got.size;
         const extra = [...got].filter((x) => !want.has(x));
@@ -1823,7 +1837,8 @@ async function main() {
     if (problems.length) fail('C28', `دليل التأشيرات: ${problems.length} مشكلة — ${problems.slice(0, 4).join(' · ')}`);
     else {
       const per = (f) => VISA_LANGS.map((l) => stats[l]?.[f] ?? 0).join('/');
-      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وقسم سفارة روسيا برابطه في /ru/emergency/، وملاحظة المعاينة ${!context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`}`);
+      const previewNote = !context || context === 'production' ? 'غائبة (إنتاج)' : `حاضرة (${context})`;
+      pass('C28', `دليل التأشيرات بلغاته (${VISA_LANGS.join('/')}): ${per('words')} كلمة بلا عبارة شك ولا رسم ولا عملة، ${per('external')} رابطاً خارجياً كلها رسمية بـtarget=_blank rel=noopener، ${per('faq')} أسئلة مطابقة لـFAQPage، ${per('internal')} روابط داخلية بشرطة ختامية، العنوان ${per('title')} والوصف ${per('desc')} حرفاً ضمن الحدود، hreflang متبادل في الصفحة وsitemap، وقسم سفارة روسيا برابطه في /ru/emergency/، وملاحظة المعاينة ${previewNote}`);
     }
   }
 

@@ -14,6 +14,7 @@ description: "سُلاف مقهى في حي الروضة بالهفوف، على
 description_en: "Soulaf is a coffee house in Al-Rawdah, Hofuf. Its name is a classical Arabic word: sulaf and sulafah mean the first pressing of a thing."
 seoTitle_de: "Soulaf Coffee: Café in Al-Rawdah, Hofuf"
 description_de: "Soulaf Coffee ist ein Kaffeehaus in Al-Rawdah, Hofuf, an der König-Abdullah-Straße. Sein Name ist ein klassisches arabisches Wort für die erste Pressung."
+description_fr: "Soulaf Coffee est un café d’Al-Rawdah, à Al-Hofuf, route du Roi-Abdullah. En arabe classique, son nom désigne le premier jus d’une chose, sa quintessence."
 alt: "داخلية مقهى سلاف العصرية بشجرة الزيتون وسقفها الخشبي"
 alt_en: "Soulaf Coffee’s modern interior with an olive tree and slatted ceiling"
 blurb_zh: "静谧的现代室内，正中一棵橄榄树，上方开着天窗。"

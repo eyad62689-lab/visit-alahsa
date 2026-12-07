@@ -78,8 +78,8 @@ for (const l of ['خطط', 'en', 'zh', 'de', 'ru', 'ur', 'tr']) {
   const rel = l === 'خطط' ? 'src/pages/خطط/index.astro' : `src/pages/${l}/plan-your-trip/index.astro`;
   edit(rel, "tr: '/tr/plan-your-trip/' };", "tr: '/tr/plan-your-trip/', fr: '/fr/plan-your-trip/' };");
 }
-edit('src/lib/page-dates.ts', "tr: '/tr/plan-your-trip/', lastmod: dateOf(`${V}PlanTripView.astro`)",
-  "tr: '/tr/plan-your-trip/', fr: '/fr/plan-your-trip/', lastmod: dateOf(`${V}PlanTripView.astro`)");
+edit('src/lib/page-dates.ts', "tr: '/tr/plan-your-trip/', lastmod: dateOf(`$" + "{V}PlanTripView.astro`)",
+  "tr: '/tr/plan-your-trip/', fr: '/fr/plan-your-trip/', lastmod: dateOf(`$" + "{V}PlanTripView.astro`)");
 
 reportUnused(B, {
   'HomeEventsNow@C.': 'the seasonal events block shows on ar/en only (evLang), as on the Turkish page',

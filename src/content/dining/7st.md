@@ -15,6 +15,7 @@ description: "مقهى شارع 7، ويكتب اسمه بالصيغتين مع�
 description_en: "7st — which writes its name in both scripts at once, as Maqha Shari' 7 alongside 7st — sits in the North Al-Rifaa district of Hofuf, beside Qasr Ibrahim."
 seoTitle_de: "7st. Speciality Coffee: Café in Hofuf"
 description_de: "7st ist ein Café im Al-Rifaa-Nord-Viertel von Hofuf, neben Qasr Ibrahim. Es wurde 2025 eröffnet und setzt auf Spezialitätenkaffee und Espresso."
+description_fr: "7st. Speciality Coffee, dont le nom s’écrit « Maqha Shari’ 7 | 7st », jouxte Qasr Ibrahim, à Al-Hofuf. Il met en avant le café de spécialité et l’espresso."
 alt: "ركن جلوس بكراسٍ جلدية ونافذة زجاج ملون داخل مقهى 7st"
 alt_en: "A sitting corner with leather armchairs and a stained-glass window at 7st"
 blurb_zh: "精品咖啡，古典风格的座位区，皮椅配彩色玻璃窗。"
@@ -52,7 +53,7 @@ body_zh: "7st 咖啡馆的店名同时用阿拉伯文（音译 Maqha Shari' 7）
 area_fr: "Quartier Al-Rifaa Nord, Al-Hofuf"
 blurb_fr: "Du café de spécialité dans un coin salon classique, avec ses sièges en cuir et ses vitraux."
 alt_fr: "Coin salon avec sièges en cuir et vitrail, à l’intérieur de 7st. Speciality Coffee"
-body_fr: "7st. Speciality Coffee, qui écrit son nom sous ses deux formes réunies, « Maqha Shari’ 7 | 7st », se trouve dans le quartier Al-Rifaa Nord à Al-Hofuf, à côté de Qasr Ibrahim, ou fort Ibrahim ; il a ouvert en 2025.\n\nIl se présente par le café de spécialité et l’espresso. Il compte deux succursales à Al-Ahsa, qu’il nomme lui-même : « Shari’ 7 Al-Bait », celle qui jouxte le fort, et « Shari’ 7 Al-Kinnah », dans le quartier Al-Salam du secteur de la Ceinture dorée.\n\nLe café est voisin du quartier Al-Koot, le plus ancien d’Al-Hofuf, qui abrite Qasr Ibrahim et la mosquée Al-Jabri et s’étend jusqu’au souk Al-Qaisariyah. Outre son café de spécialité, il propose un choix varié de boissons et de douceurs."
+body_fr: "7st. Speciality Coffee, qui écrit son nom sous ses deux formes réunies, « Maqha Shari’ 7 | 7st », se trouve dans le quartier Al-Rifaa Nord à Al-Hofuf, à côté de Qasr Ibrahim, ou fort Ibrahim ; il a ouvert en 2025.\n\nIl met en avant le café de spécialité et l’espresso. Il compte deux succursales à Al-Ahsa, qu’il nomme lui-même : « Shari’ 7 Al-Bait », celle qui jouxte le fort, et « Shari’ 7 Al-Kinnah », dans le quartier Al-Salam du secteur de la Ceinture dorée.\n\nLe café est voisin du quartier Al-Koot, le plus ancien d’Al-Hofuf, qui abrite Qasr Ibrahim et la mosquée Al-Jabri et s’étend jusqu’au souk Al-Qaisariyah. Outre son café de spécialité, il propose un choix varié de boissons et de douceurs."
 # @fr-apply:end fr
 ---
 
