@@ -54,7 +54,7 @@ area: "مدينة العمران، شرق الهفوف، عند جبل القا�
 area_en: "Al-Omran, east of Hofuf — by Al-Qarah Mountain"
 practical:
   - { label: "المواعيد", value: "يومياً 8:00 ص – 12 منتصف الليل (قد تُمدّد في العطلات)", label_en: "Hours", value_en: "Daily 8:00 am – midnight (may be extended on holidays)", label_ru: "Часы работы", value_ru: "Ежедневно 8:00–24:00 (в праздники может быть открыто дольше)", label_zh: "开放时间", value_zh: "每日 8:00–24:00（节假日与旺季可能延长）", label_de: "Öffnungszeiten", value_de: "Täglich 8:00–24:00 Uhr (an Feiertagen möglicherweise länger)", label_ur: "اوقات", value_ur: "روزانہ صبح 8 بجے سے رات 12 بجے تک (چھٹیوں میں زیادہ دیر تک کھلا رہ سکتا ہے)", label_tr: "Ziyaret saatleri", value_tr: "Her gün 08.00–24.00 (tatillerde uzatılabilir)", label_fr: "Horaires", value_fr: "Tous les jours, 8 h – minuit (horaires pouvant être prolongés pendant les vacances)", source: "تأكيد فريق زوروا الأحساء", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-12-07", verified: true }
-  - { label: "الرسوم", value: "57 ريالاً للبالغين و23 ريالاً للأطفال من 4 إلى 12 سنة، ومجاناً لمن هم دون 4 سنوات؛ تذكرة واحدة تشمل أرض الحضارات وجبل القارة", label_en: "Fees", value_en: "SAR 57 for adults and SAR 23 for children aged 4 to 12, free for children under 4 — one ticket covers the Land of Civilisations and Jabal Al-Qarah", label_ru: "Стоимость входа", value_ru: "57 саудовских риялов (SAR) для взрослых; один билет на «Землю цивилизаций» и Джабаль-эль-Кара", label_zh: "门票", value_zh: "成人 57 沙特里亚尔（SAR）、儿童 23 里亚尔，一张门票同时涵盖文明之地和卡拉山", label_de: "Eintritt", value_de: "57 Saudi-Riyal (SAR) für Erwachsene – ein Ticket gilt für „Land of Civilisations“ und den Qarah-Berg", label_ur: "فیس", value_ur: "بڑوں کے لیے 57 سعودی ریال۔ ایک ٹکٹ میں “ارض الحضارات” اور جبل القارہ شامل ہیں", label_tr: "Ücretler", value_tr: "Yetişkinler için 57 Suudi riyali (SAR), çocuklar için 23 SAR — tek bilet Medeniyetler Diyarı'nı ve Cebel el-Kare'yi kapsar", label_fr: "Tarifs", value_fr: "57 SAR par adulte et 23 SAR par enfant ; un billet unique, valable pour « Terre des civilisations » et le Jabal Al-Qarah", source: "تأكيد فريق زوروا الأحساء", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-12-07", verified: true }
+  - { label: "الرسوم", value: "57 ريالاً للبالغين و23 ريالاً للأطفال من 4 إلى 12 سنة، ومجاناً لمن هم دون 4 سنوات؛ تذكرة واحدة تشمل أرض الحضارات وجبل القارة", label_en: "Fees", value_en: "SAR 57 for adults and SAR 23 for children aged 4 to 12, free for children under 4 — one ticket covers the Land of Civilisations and Jabal Al-Qarah", label_ru: "Стоимость входа", value_ru: "57 саудовских риялов (SAR) для взрослых, 23 рияла для детей от 4 до 12 лет, детям младше 4 лет вход бесплатный; один билет на «Землю цивилизаций» и Джабаль-эль-Кара", label_zh: "门票", value_zh: "成人 57 沙特里亚尔（SAR）、4 至 12 岁儿童 23 里亚尔，未满 4 岁免费；一张门票同时涵盖文明之地和卡拉山", label_de: "Eintritt", value_de: "57 Saudi-Riyal (SAR) für Erwachsene, 23 SAR für Kinder von 4 bis 12 Jahren, Kinder unter 4 Jahren frei – ein Ticket gilt für „Land of Civilisations“ und den Qarah-Berg", label_ur: "فیس", value_ur: "بڑوں کے لیے 57 سعودی ریال، 4 سے 12 سال کے بچوں کے لیے 23 ریال، اور 4 سال سے کم عمر بچوں کے لیے داخلہ مفت۔ ایک ٹکٹ میں “ارض الحضارات” اور جبل القارہ شامل ہیں", label_tr: "Ücretler", value_tr: "Yetişkinler için 57 Suudi riyali (SAR), 4-12 yaş arası çocuklar için 23 SAR, 4 yaşından küçükler için ücretsiz — tek bilet Medeniyetler Diyarı'nı ve Cebel el-Kare'yi kapsar", label_fr: "Tarifs", value_fr: "57 SAR par adulte, 23 SAR par enfant de 4 à 12 ans, gratuit pour les moins de 4 ans ; un billet unique, valable pour « Terre des civilisations » et le Jabal Al-Qarah", source: "تأكيد فريق زوروا الأحساء", source_en: "Confirmed by the Visit Al-Ahsa team", verifiedAt: "2026-12-07", verified: true }
 hoursSpec:
   - { days: "Mo Tu We Th Fr Sa Su", opens: "08:00", closes: "23:59" }
 fee: { amount: 57, currency: SAR }
@@ -102,17 +102,17 @@ faq:
     q_en: "How much is entry to the Land of Civilisations?"
     a_en: "SAR 57 for adults and SAR 23 for children aged 4 to 12, free for children under 4, and tickets include the Al-Qarah Mountain caves experience."
     q_zh: "文明之地门票多少钱？"
-    a_zh: "成人 57 沙特里亚尔，门票含卡拉山洞穴体验。"
+    a_zh: "成人 57 沙特里亚尔，4 至 12 岁儿童 23 里亚尔，未满 4 岁免费；门票含卡拉山洞穴体验。"
     q_de: "Wie hoch ist der Eintritt für „Land of Civilisations“?"
-    a_de: "57 SAR für Erwachsene; das Ticket schließt das Höhlenerlebnis am Jabal al-Qarah ein."
+    a_de: "57 SAR für Erwachsene, 23 SAR für Kinder von 4 bis 12 Jahren, Kinder unter 4 Jahren frei; das Ticket schließt das Höhlenerlebnis am Jabal al-Qarah ein."
     q_ru: "Сколько стоит вход в «Землю цивилизаций»?"
-    a_ru: "57 саудовских риялов для взрослых, а в билет входит и посещение пещер горы Эль-Кара."
+    a_ru: "57 саудовских риялов для взрослых, 23 рияла для детей от 4 до 12 лет, детям младше 4 лет вход бесплатный. В билет входит и посещение пещер горы Эль-Кара."
     q_ur: "“ارض الحضارات” میں داخلے کی فیس کتنی ہے؟"
-    a_ur: "بڑوں کے لیے 57 سعودی ریال، اور ٹکٹ میں جبل القارہ کے غاروں کی سیر بھی شامل ہے۔"
+    a_ur: "بڑوں کے لیے 57 سعودی ریال، 4 سے 12 سال کے بچوں کے لیے 23 ریال، اور 4 سال سے کم عمر بچوں کے لیے داخلہ مفت۔ ٹکٹ میں جبل القارہ کے غاروں کی سیر بھی شامل ہے۔"
     q_tr: "Medeniyetler Diyarı'na giriş ücreti ne kadar?"
-    a_tr: "Yetişkinler için 57 SAR, çocuklar için 23 SAR; biletler Cebel el-Kare'deki mağara deneyimini de kapsar."
+    a_tr: "Yetişkinler için 57 SAR, 4-12 yaş arası çocuklar için 23 SAR, 4 yaşından küçükler için ücretsiz; biletler Cebel el-Kare'deki mağara deneyimini de kapsar."
     q_fr: "Combien coûte l’entrée à « Terre des civilisations » ?"
-    a_fr: "57 SAR par adulte et 23 SAR par enfant ; les billets incluent la visite des grottes du Jabal Al-Qarah."
+    a_fr: "57 SAR par adulte, 23 SAR par enfant de 4 à 12 ans, gratuit pour les moins de 4 ans ; les billets incluent la visite des grottes du Jabal Al-Qarah."
   - q: "ما أرض الحضارات؟"
     a: "قرية تراثية ومعرض عند سفح جبل القارة، تستعرض مراحل الحضارة في المنطقة."
     q_en: "What is the Land of Civilisations?"
