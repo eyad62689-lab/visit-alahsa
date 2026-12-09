@@ -212,8 +212,7 @@ function lineOf(rel, re, fn, label) {
     },
     arrow: '→',
     sep: ' ',
-    // built under /fr/ in phase 2: the attractions index; the rest goes to English until its batch lands
-    paths: { attractions: '/fr/attractions/', map: '/en/map/', plan: '/en/plan-your-trip/', myTrip: '/en/plan/', trails: '/en/trails/' },
+    paths: { attractions: '/fr/attractions/', map: '/fr/map/', plan: '/fr/plan-your-trip/', myTrip: '/fr/plan/', trails: '/fr/trails/' },
     gate: {
       title: ${H('gate.title')},
       lead: ${H('gate.lead')},
