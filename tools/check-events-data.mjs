@@ -151,7 +151,13 @@ export function checkEventsData({ meta, texts, attractionSlugs }) {
     } else if (confirmed) problems.push(`${id}: مؤكدة بلا startISO/endISO`);
 
     // (د) ما يخص النسخة الجارية
-    if (!confirmed) for (const k of EDITION_ONLY) if (m[k] !== undefined) problems.push(`${id}: ${k} في فعالية غير مؤكدة — لا يسقط بانقضاء نسخة`);
+    // ‏register في موسمٍ غير مؤكد يسقط بـregisterUntil (تاريخ حقيقي إلزامي معه) بدل endISO
+    const regDated = m.registerUntil !== undefined && !!parseISODay(m.registerUntil);
+    if (!confirmed) for (const k of EDITION_ONLY) if (m[k] !== undefined && !(k === 'register' && regDated)) problems.push(`${id}: ${k} في فعالية غير مؤكدة — لا يسقط بانقضاء نسخة`);
+    if (m.registerUntil !== undefined) {
+      if (!parseISODay(m.registerUntil)) problems.push(`${id}: registerUntil «${String(m.registerUntil)}» ليس تاريخاً YYYY-MM-DD حقيقياً`);
+      if (m.register === undefined) problems.push(`${id}: registerUntil بلا register`);
+    }
 
     // (هـ) الأسعار
     if (m.priceRange !== undefined) {

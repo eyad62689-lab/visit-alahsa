@@ -292,7 +292,8 @@ const C = localize(lang, {
 });
 
 // نصوص الفعالية المؤقتة (oneOff) — عربية وإنجليزية فقط: صفحاتها لا تُبنى بغيرهما
-// (events.ts)، فلا كتلة zh/de/ru هنا خارج خطوط الترجمة.
+// (events.ts)، فلا كتلة zh/de/ru هنا خارج خطوط الترجمة. وزرّ تسجيل العارضين منها يُعرض أيضاً
+// لموسمٍ متكرر بالعربية والإنجليزية وحدهما (showReg أدناه).
 const O = localize(lang, {
   ar: {
     eyebrow: 'فعالية مؤقتة',
@@ -356,6 +357,10 @@ const enSeoDe = de && DE_SEASON_SUFFIX ? EVENTS_EN.find((x) => x.id === ev.id)?.
 const deSeason = de && DE_SEASON_SUFFIX && !ev.seoTitle && enSeoDe?.endsWith(' in Al-Ahsa: Season & Location') && !/Al-Ahsa|^Saison/.test(ev.name)
   && titleLen(`${ev.name}${DE_SEASON_SUFFIX}`) <= SEO_LIMITS.titleMax ? `${ev.name}${DE_SEASON_SUFFIX}` : undefined;
 const fr = lang === 'fr';
+// تسجيل العارضين: للفعالية المؤقتة كما هو (يسقط بختامها، data-ev-dated)، وللموسم غير المؤكد بالعربية
+// والإنجليزية وحدهما (قاموس O) حتى registerUntil — يغيب في البناء بعده، ويخفيه المتصفّح (data-ev-until).
+const regClosed = !!ev.registerUntil && Date.now() > Date.parse(`${ev.registerUntil}T23:59:59+03:00`);
+const showReg = !!ev.register && (ev.oneOff || ((ar || lang === 'en') && !!ev.registerUntil && !regClosed));
 const listHref = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/';
 const homeHref = ar ? '/' : zh ? '/zh/' : de ? '/de/' : ru ? '/ru/' : ur ? '/ur/' : tr ? '/tr/' : fr ? '/fr/' : '/en/';
 const detailBase = ar ? '/فعاليات/' : zh ? '/zh/events/' : de ? '/de/events/' : ru ? '/ru/events/' : ur ? '/ur/events/' : tr ? '/tr/events/' : fr ? '/fr/events/' : '/en/events/';
@@ -498,9 +503,9 @@ if (ev.faq?.length) {
             <a class="btn btn--turq evd-reg-btn" href={cta.url} target="_blank" rel="noopener" data-track="outbound_click" data-track-kind="cta" data-track-item-id={ev.id}>{cta.label}</a>
           </div>
         )}
-        {/* بوابة تسجيل العارضين — للفعالية المؤقتة (تسميتها في O)، وخاصة بالنسخة فتسقط بختامها */}
-        {ev.register && ev.oneOff && (
-          <div class="evd-reg" data-ev-dated>
+        {/* بوابة تسجيل العارضين (تسميتها في O) — خاصة بالنسخة: تسقط بختامها أو بانقضاء registerUntil */}
+        {showReg && (
+          <div class="evd-reg" data-ev-dated={ev.oneOff ? '' : undefined} data-ev-until={ev.oneOff ? undefined : ev.registerUntil}>
             <p class="evd-reg-note">{O.regNote}</p>
             <a class="btn btn--turq evd-reg-btn" href={ev.register} target="_blank" rel="noopener" data-track="outbound_click" data-track-kind="register" data-track-item-id={ev.id}>{O.regBtn}</a>
           </div>

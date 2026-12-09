@@ -97,9 +97,13 @@ export type Ev = {
   /** واتساب «للحجز والاستفسار» كما في الإعلان الرسمي — أرقام دولية بلا + ولا يُعرض نصاً،
    *  زرّاً فقط (wa.me) يحمل data-track. خاص بالنسخة فيسقط بانقضائها. */
   whatsapp?: string;
-  /** بوابة التسجيل الرسمية للعارضين — للفعالية المؤقتة وحدها (تسميته في قاموس O)،
-   *  ورابط الجهة المنظّمة نفسها لا وسيط. خاص بالنسخة فيسقط بانقضائها. */
+  /** بوابة التسجيل الرسمية للعارضين (تسميته في قاموس O) — رابط الجهة المنظّمة أو مشغّلها لا وسيط.
+   *  خاص بالنسخة فيسقط بانقضائها: في الفعالية المؤكدة بـendISO، وفي الموسم غير المؤكد بـregisterUntil
+   *  (إلزامي معه، C: check-events-data). في الموسم المتكرر يُعرض بالعربية والإنجليزية وحدهما. */
   register?: string;
+  /** آخر يوم ISO يُعرض فيه register لموسمٍ غير مؤكد — من إعلان التسجيل الرسمي؛ بعده يغيب في البناء
+   *  وفي متصفّح الزائر ([data-ev-until] في EventEdition). لا يُضاف بلا register. */
+  registerUntil?: string;
 };
 
 /** انقضت النسخة المؤكدة؟ — بنهاية اليوم الأخير بتوقيت السعودية (UTC+3، بلا توقيت صيفي) */
@@ -135,7 +139,7 @@ export const evStatus = (ev: Ev, now: Date = new Date()): 'confirmed' | 'expecte
 
 // ── الحقول البنيوية — مرة واحدة لكل فعالية ──────────────────────────────────
 /** ما يشترك فيه كل الأنواع (انظر Ev لشرح كل حقل). */
-type MetaCommon = Pick<Ev, 'img' | 'start' | 'end' | 'ramadan' | 'openUntil' | 'map' | 'ticket' | 'shop' | 'live' | 'social' | 'coords' | 'priceRange' | 'venue' | 'poster' | 'whatsapp' | 'register'>;
+type MetaCommon = Pick<Ev, 'img' | 'start' | 'end' | 'ramadan' | 'openUntil' | 'map' | 'ticket' | 'shop' | 'live' | 'social' | 'coords' | 'priceRange' | 'venue' | 'poster' | 'whatsapp' | 'register' | 'registerUntil'>;
 /** النسخة المؤكدة تلزمها تواريخ ISO وحالةُ ما بعد الانقضاء؛ وسواها لا تحمل شيئاً منها.
  *  اتحادٌ مميَّز: لا يمكن كتابة status: 'confirmed' بلا afterStatus، ولا تواريخ ISO بلا تأكيد. */
 type EventMeta = MetaCommon & (
@@ -150,7 +154,14 @@ const EVENT_META = {
   bisht: { img: '/img/event-bisht', start: 12, end: 12, venue: 'qasr-ibrahim' },
   'qaisariyah-nights': { img: '/img/event-qaisariyah-nights', start: 2, end: 3, venue: 'qaisariyah' },
   'kafu-nights': { img: '/img/event-kafu-nights', start: 13, ramadan: true, venue: 'king-abdullah-park' },
-  'dates-festival': { img: '/img/event-dates-festival', start: 1, end: 2 },
+  // تسجيل العارضين لنسخة 2027 (مهرجان تمور الأحساء المصنعة): الرابط من رمز QR في إعلان «احجز ركنك الآن»
+  // الذي قدّمه إياد (2026-12-09)، بلا وسوم التتبع، وصفحته تعرض المهرجان موقعاً للركن (مقروءة 2026-12-09).
+  // موعد المهرجان لم يُعلن (إياد 2026-12-10)، فالموسم يبقى متوقعاً؛ والإعلان يحمل «ديسمبر 2026 · التسجيل
+  // مفتوح»، فيبقى الرابط حتى آخر ديسمبر 2026 ويُمدَّد بإعلان جديد.
+  'dates-festival': {
+    img: '/img/event-dates-festival', start: 1, end: 2,
+    register: 'https://wahaevents.hozma.tech/booth-registration', registerUntil: '2026-12-31',
+  },
   // نسخة 2026–2027: 11 نوفمبر 2026 – 28 فبراير 2027 — من صفحة حجز التذاكر الرسمية (واحة للفعاليات،
   // مقروءة 2026-11-07؛ رابطها من رمز QR في إعلان قدّمه إياد، والبداية يؤكدها منشور هيئة تطوير الأحساء).
   // لا priceRange: الصفحة تعرض «ابتداءً من» لكل يوم بلا حدّ أعلى. الساعات (hours في نصوص كل لغة)
