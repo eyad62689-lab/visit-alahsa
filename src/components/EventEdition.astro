@@ -29,6 +29,7 @@
 //   وخارج أي نطاق:
 //     [data-ev-open-until]           شارة حالة موسمٍ وُثّق انطلاقه بلا ختام معلن: بعد هذا اليوم
 //                                    ISO يعود نصّها إلى data-ev-open-label وصنفها إلى expected
+//     [data-ev-until]                عنصر يُخفى بعد هذا اليوم ISO (تسجيل العارضين لموسمٍ غير مؤكد)
 interface Props { cd: Record<string, unknown>; }
 const { cd } = Astro.props;
 ---
@@ -167,6 +168,14 @@ const { cd } = Astro.props;
       });
     }
 
+    // عنصر محدود بيومٍ (تسجيل العارضين لموسمٍ غير مؤكد): يُخفى بعد ذلك اليوم بتوقيت السعودية
+    function untilDays() {
+      document.querySelectorAll('[data-ev-until]').forEach(function (el) {
+        var until = isoDay(el.getAttribute('data-ev-until') || '');
+        if (until !== null && ksaDay(Date.now()) > until) el.hidden = true;
+      });
+    }
+
     function strings() {
       var el = document.querySelector('[data-ev-cd-strings]');
       if (!el) return null;
@@ -179,6 +188,7 @@ const { cd } = Astro.props;
       LIVE = (CD && CD.live) || null;
       if (CD) document.querySelectorAll('[data-ev-edition]').forEach(function (root) { if (tick(root)) live = true; });
       openSeasons();
+      untilDays();
       if (live && !timer) timer = setInterval(function () { if (!document.hidden) run(); }, 1000);
       else if (!live && timer) { clearInterval(timer); timer = null; }
     }
