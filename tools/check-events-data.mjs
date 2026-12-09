@@ -112,6 +112,19 @@ export const parseISODay = (s) => {
 
 const EDITION_ONLY = ['ticket', 'register', 'whatsapp', 'priceRange'];
 
+/** (د) ما يخص النسخة الجارية في فعالية غير مؤكدة — يسقط بانقضاء نسخة لا تملكها؛ واستثناؤه الوحيد
+ *  register في موسمٍ غير مؤكد يحمل registerUntil (تاريخاً حقيقياً) يسقط به بدل endISO. */
+function editionOnlyProblems(id, m, confirmed) {
+  const out = [];
+  const untilOk = m.registerUntil !== undefined && !!parseISODay(m.registerUntil);
+  if (m.registerUntil !== undefined && !untilOk) out.push(`${id}: registerUntil «${String(m.registerUntil)}» ليس تاريخاً YYYY-MM-DD حقيقياً`);
+  if (m.registerUntil !== undefined && m.register === undefined) out.push(`${id}: registerUntil بلا register`);
+  if (confirmed) return out;
+  const exempt = untilOk ? 'register' : undefined;
+  for (const k of EDITION_ONLY) if (k !== exempt && m[k] !== undefined) out.push(`${id}: ${k} في فعالية غير مؤكدة — لا يسقط بانقضاء نسخة`);
+  return out;
+}
+
 /**
  * @param {{ meta: Record<string, any> | undefined, texts: Record<string, Record<string, any>>, attractionSlugs: Set<string> }} input
  * @returns {{ problems: string[], stats: { events: number, confirmed: number, timeChecks: number, langs: number } }}
@@ -151,13 +164,7 @@ export function checkEventsData({ meta, texts, attractionSlugs }) {
     } else if (confirmed) problems.push(`${id}: مؤكدة بلا startISO/endISO`);
 
     // (د) ما يخص النسخة الجارية
-    // ‏register في موسمٍ غير مؤكد يسقط بـregisterUntil (تاريخ حقيقي إلزامي معه) بدل endISO
-    const regDated = m.registerUntil !== undefined && !!parseISODay(m.registerUntil);
-    if (!confirmed) for (const k of EDITION_ONLY) if (m[k] !== undefined && !(k === 'register' && regDated)) problems.push(`${id}: ${k} في فعالية غير مؤكدة — لا يسقط بانقضاء نسخة`);
-    if (m.registerUntil !== undefined) {
-      if (!parseISODay(m.registerUntil)) problems.push(`${id}: registerUntil «${String(m.registerUntil)}» ليس تاريخاً YYYY-MM-DD حقيقياً`);
-      if (m.register === undefined) problems.push(`${id}: registerUntil بلا register`);
-    }
+    problems.push(...editionOnlyProblems(id, m, confirmed));
 
     // (هـ) الأسعار
     if (m.priceRange !== undefined) {
