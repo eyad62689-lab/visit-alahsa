@@ -71,10 +71,6 @@ export const GET: APIRoute = async () => {
 
   const attractionCount = attractions.length;
   // listed pages only (not thin/noindex, not unlisted), the same rule as the per-language lists below
-  const listedIn = (lang: 'zh' | 'de' | 'ru') => attractions.filter((e) => e.data[`title_${lang}`] && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, lang))).length;
-  const zhCount = listedIn('zh');
-  const deCount = listedIn('de');
-  const ruCount = listedIn('ru');
   const trCount = attractions.filter((e) => e.data.title_tr && !isThinAttraction(e) && !isUnlisted(attractionHref(e.data, 'tr'))).length;
   // الأوردو: العدد مشتقّ من title_ur، ويُحسب المعلَن وحده — صفحةٌ في src/i18n/unlisted.ts لا تُذكر
   // هنا كما لا تُذكر في hreflang ولا sitemap، فيظهر سطر النسخة الأوردية وقسمها يوم تُعلَن أول صفحة.
@@ -161,24 +157,36 @@ export const GET: APIRoute = async () => {
     ...posts.filter((p) => p.data.lang === lang && !p.data.draft).map((p) => `- [${p.data.title}](${SITE}${encodeURI(blogHref(p.data))})`),
   ].join('\n');
 
+  // one-off events wording (Arabic dual/plural, English singular/plural), kept out of the template below
+  const arOneOff = (n: number): string => {
+    if (n === 1) return 'فعالية مؤقتة';
+    if (n === 2) return 'فعاليتان مؤقتتان';
+    return arCount(n, 'فعاليات مؤقتة', 'فعاليةً مؤقتة');
+  };
+  const oneOffAr = oneOffCount ? ` و${arOneOff(oneOffCount)}` : '';
+  const oneOffEnNoun = oneOffCount === 1 ? 'event' : 'events';
+  const oneOffEn = oneOffCount ? ` and ${oneOffCount} one-off ${oneOffEnNoun}` : '';
+  const urIndexLine = urIndexes.length ? `- ${idx(urIndexes)}\n` : '';
+  const trIndexLine = trIndexes.length ? `- ${idx(trIndexes)}\n` : '';
+
   const body = `# زوروا الأحساء — Visit Al-Ahsa
 
 > دليل سياحي رقمي مستقل لمحافظة الأحساء في المنطقة الشرقية بالسعودية — أكبر واحة في العالم وموقع تراث عالمي مسجل في اليونسكو منذ 2018. المحتوى موثق: المواعيد والرسوم لا تُنشر إلا بعد التحقق، وما لم يتأكد يوسم «بانتظار التأكيد».
 
 زوروا الأحساء مبادرة مستقلة — ليست جهة حكومية ولا تمثل أي هيئة رسمية. Visit Al-Ahsa is an independent initiative, not a government body. من نحن: ${SITE}/من-نحن/ | About: ${SITE}/en/about/ | البريد: info@visit-alahsa.com
 
-النسخة العربية على الجذر، والإنجليزية تحت \`/en/\`، ونسخة صينية جزئية تحت \`/zh/\` (${zhCount} معلماً حتى الآن)، ونسخة ألمانية جزئية تحت \`/de/\` (${deCount} ${deCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)، ونسخة روسية جزئية تحت \`/ru/\` (${ruCount} ${ruCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)${urCount ? `، ونسخة أوردية جزئية تحت \`/ur/\` (${urCount} ${urCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)` : ''}${trCount ? `، ونسخة تركية جزئية تحت \`/tr/\` (${trCount} ${trCount === 1 ? 'معلم' : 'معلماً'} حتى الآن)` : ''}.
+النسخة العربية على الجذر، والإنجليزية تحت \`/en/\`، والفرنسية تحت \`/fr/\`، والصينية تحت \`/zh/\`، والألمانية تحت \`/de/\`، والروسية تحت \`/ru/\`، والأوردية تحت \`/ur/\`، والتركية تحت \`/tr/\`.
 
 ## الأقسام الرئيسية — Main sections
 
 - [المعالم (${attractionCount} معلماً بصفحات مفردة)](${SITE}/معالم/) | [Attractions](${SITE}/en/attractions/): جبل القارة، قصر إبراهيم، مسجد جواثا، العقير، المتاحف، العيون والبحيرات.
 - [الأسواق والمنتزهات والمزارع](${SITE}/أسواق-ومنتزهات-ومزارع/) | [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/): سوق القيصرية، الحدائق، مزارع النخيل والليمون الحساوي.
-- [الفعاليات والمواسم (${arCount(eventCount, 'مواسم متكررة', 'موسماً متكرراً')}${oneOffCount ? ` و${oneOffCount === 1 ? 'فعالية مؤقتة' : oneOffCount === 2 ? 'فعاليتان مؤقتتان' : arCount(oneOffCount, 'فعاليات مؤقتة', 'فعاليةً مؤقتة')}` : ''})](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
+- [الفعاليات والمواسم (${arCount(eventCount, 'مواسم متكررة', 'موسماً متكرراً')}${oneOffAr})](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
 - [ثمار الواحة](${SITE}/ثمار/) | [Oasis Fruits](${SITE}/en/fruits/): تمور الخلاص، الليمون الأحسائي، ومواسم القطاف.
 - [المطبخ الأحسائي](${SITE}/أكلات/) | [Al-Ahsa Cuisine](${SITE}/en/food/): الأرز الأحسائي، المندي، الهريس، خبز التمر وحلويات الواحة.
 - [المطاعم والمقاهي (${diningCount} منشأة بمواقع خرائط قوقل)](${SITE}/مطاعم-ومقاهي/) | [Restaurants & Cafés](${SITE}/en/restaurants-cafes/)
 - [إقامتك في الأحساء (${arCount(stayCount, 'أماكن', 'مكاناً')} بمواقع خرائط قوقل)](${SITE}/إقامة/) | [Places to Stay](${SITE}/en/stay/): نُزلٌ تراثي في حي الكوت، وفندقٌ على ساحل العقير، وشاليهات بمسابح خاصة في الهفوف — بطاقات وصفية لا ترشيحات.
-- [المدونة (${arCount(topicCount, 'مقالات', 'مقالاً')} بالعربية والإنجليزية)](${SITE}/مدونة/) | [Blog](${SITE}/en/blog/): مسارات 24 و48 ساعة، الحرف اليدوية، الهدايا، وهل تستحق الأحساء الزيارة.
+- [المدونة (${arCount(topicCount, 'مقالات', 'مقالاً')})](${SITE}/مدونة/) | [Blog](${SITE}/en/blog/): مسارات 24 و48 ساعة، الحرف اليدوية، الهدايا، وهل تستحق الأحساء الزيارة.
 - [خطط لرحلتك](${SITE}/خطط/) | [Plan your trip](${SITE}/en/plan-your-trip/): كيفية الوصول ومسارات مقترحة وأسئلة شائعة.
 - [دليل التأشيرات: تأشيرة زيارة السعودية لرحلة الأحساء](${SITE}${VISA_GUIDE_ALT.ar}) | [Visa guide](${SITE}${VISA_GUIDE_ALT.en}): 8 مسارات، لمن كل مسار وصلاحيته ورابط التقديم الرسمي — بلا رسوم ولا معلومة غير مؤكدة.
 - [${TRANSPORT_PAGE.ar.title}](${SITE}${TRANSPORT_ALT.ar}) | [${TRANSPORT_PAGE.en.title}](${SITE}${TRANSPORT_ALT.en})
@@ -194,12 +202,12 @@ export const GET: APIRoute = async () => {
 
 - [Attractions](${SITE}/en/attractions/) — ${attractionCount} places with individual pages: Jabal Al-Qarah, Qasr Ibrahim, Jawatha Mosque, Al-Uqair, museums, springs and lakes. Each page carries verified opening hours and fees where confirmed (structured as openingHoursSpecification / isAccessibleForFree).
 - [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/) — Al-Qaisariyah Souq, gardens, date-palm and Hasawi-lime farms.
-- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffCount ? ` and ${oneOffCount} one-off ${oneOffCount === 1 ? 'event' : 'events'}` : ''}; dates of an edition are published only once officially confirmed.
+- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffEn}; dates of an edition are published only once officially confirmed.
 - [Oasis Fruits](${SITE}/en/fruits/) — Khalas dates, the Hasawi lime and harvest seasons, with a season table.
 - [Al-Ahsa Cuisine](${SITE}/en/food/) — Hasawi rice, mandi, harees, date bread and oasis sweets.
 - [Restaurants & Cafés](${SITE}/en/restaurants-cafes/) — ${diningCount} places with Google Maps locations; no prices, no rankings.
 - [Places to Stay](${SITE}/en/stay/) — ${stayCount} places with Google Maps locations; descriptive cards, not recommendations.
-- [Blog](${SITE}/en/blog/) — ${topicCount} topics in Arabic and English: 24- and 48-hour itineraries, handicrafts, gifts, and whether Al-Ahsa is worth the visit.
+- [Blog](${SITE}/en/blog/) — ${topicCount} topics: 24- and 48-hour itineraries, handicrafts, gifts, and whether Al-Ahsa is worth the visit.
 - [Plan your trip](${SITE}/en/plan-your-trip/) — getting there, suggested routes, FAQ, and a table of verified hours and fees.
 - [${TRANSPORT_PAGE.en.title}](${SITE}${TRANSPORT_ALT.en})
 - [${EMERGENCY_PAGE.en.title}](${SITE}${EMERGENCY_ALT.en})
@@ -241,12 +249,11 @@ ${langList('ru')}
 ${urCount || urIndexes.length ? `
 ## ${LANG_META.ur.native}
 
-${urIndexes.length ? `- ${urIndexes.map((p) => `[${SITE}${p}](${SITE}${p})`).join(' · ')}\n` : ''}${langList('ur')}
+${urIndexLine}${langList('ur')}
 ` : ''}${trCount || trIndexes.length ? `
 ## ${LANG_META.tr.native} — ${ui.tr['nav.attractions']}
 
-${trIndexes.length ? `- ${idx(trIndexes)}
-` : ''}${langList('tr')}
+${trIndexLine}${langList('tr')}
 ` : ''}
 ## حقائق أساسية — Key facts
 
