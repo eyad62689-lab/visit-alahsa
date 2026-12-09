@@ -346,7 +346,7 @@ const TEXT_AR: EventTexts = {
   },
   'dates-festival': {
     slug: 'مهرجان-التمور-المصنعة',
-    name: 'مهرجان التمور المصنّعة', place: 'قلعة أمانة الأحساء، الهفوف',
+    name: 'مهرجان التمور المصنّعة', place: 'قرية النخيل، حي محيرس، المبرز',
     seoTitle: 'مهرجان التمور المصنّعة في الأحساء: الموسم والموقع',
     season: 'الشتاء', time: 'يناير – فبراير', span: 'عدة أسابيع',
     org: 'أمانة الأحساء، هيئة تطوير الأحساء',
@@ -586,7 +586,7 @@ const TEXT_EN: EventTexts = {
   },
   'dates-festival': {
     slug: 'processed-dates-festival',
-    name: 'Processed Dates Festival', place: 'Al-Ahsa Municipality Fort, Hofuf',
+    name: 'Processed Dates Festival', place: 'Palm Village, Muhairis district, Al-Mubarraz',
     seoTitle: 'Processed Dates Festival in Al-Ahsa: Season & Location',
     season: 'Winter', time: 'January – February', span: 'Several weeks',
     org: 'Al-Ahsa Municipality, Al-Ahsa Development Authority',
@@ -816,7 +816,7 @@ const TEXT_ZH: TranslatedTexts = {
   },
   'dates-festival': {
     slug: 'processed-dates-festival',
-    name: '椰枣制品节', place: '胡富夫哈萨市政局城堡',
+    name: '椰枣制品节', place: '穆巴拉兹的穆海里斯区椰枣村',
     season: '冬季', time: '1 月至 2 月', span: '为期数周',
     org: '哈萨市政局、哈萨发展管理局',
     acts: ['品鉴与选购展馆', '椰枣深加工产品展馆', '文化工作坊', '各类竞赛'],
@@ -934,7 +934,7 @@ const TEXT_RU: TranslatedTexts = {
   },
   'dates-festival': {
     slug: 'processed-dates-festival',
-    name: 'Фестиваль переработки фиников', place: 'Форт муниципалитета Аль-Ахсы, Эль-Хуфуф',
+    name: 'Фестиваль переработки фиников', place: 'Пальмовая деревня, район Мухайрис, Эль-Мубарраз',
     season: 'Зима', time: 'Январь–февраль', span: 'Несколько недель',
     org: 'Муниципалитет Аль-Ахсы, Управление по развитию Аль-Ахсы',
     acts: ['Павильон дегустации и покупок', 'Павильоны продукции из переработанных фиников', 'Культурные мастер-классы', 'Конкурсы'],
@@ -1048,10 +1048,10 @@ const TEXT_DE: TranslatedTexts = {
   },
   'dates-festival': {
     slug: 'processed-dates-festival',
-    name: 'Festival der verarbeiteten Datteln', place: 'Festung der Kommunalverwaltung von Al-Ahsa, Hofuf',
+    name: 'Festival der verarbeiteten Datteln', place: 'Palmendorf, Muhairis-Viertel, Al-Mubarraz',
     season: 'Winter', time: 'Januar–Februar', span: 'Mehrere Wochen',
     org: 'Kommunalverwaltung von Al-Ahsa, Al-Ahsa-Entwicklungsbehörde',
-    seoDesc: 'Festival der verarbeiteten Datteln – Festung der Kommunalverwaltung von Al-Ahsa, Hofuf. Winter · Januar–Februar. Verkostungs- und Einkaufspavillon, Wettbewerbe.',
+    seoDesc: 'Festival der verarbeiteten Datteln – Palmendorf, Muhairis-Viertel, Al-Mubarraz. Winter · Januar–Februar. Verkostungs- und Einkaufspavillon, Wettbewerbe.',
     acts: ['Verkostungs- und Einkaufspavillon', 'Pavillons für verarbeitete Dattelerzeugnisse', 'Kulturelle Workshops', 'Wettbewerbe'],
   },
   'palm-village': {
@@ -1174,7 +1174,7 @@ const TEXT_UR: TranslatedTexts = {
   'dates-festival': {
     slug: 'processed-dates-festival',
     name: 'کھجور کی مصنوعات کا میلہ',
-    place: 'الاحساء کی بلدیہ کا قلعہ، ہفوف',
+    place: 'کھجور کے درختوں کا گاؤں، محلہ محیرس، المبرز',
     season: 'سردیاں',
     time: 'جنوری سے فروری تک',
     span: 'کئی ہفتے',
@@ -1309,7 +1309,7 @@ const TEXT_TR: TranslatedTexts = {
   'dates-festival': {
     slug: 'processed-dates-festival',
     name: 'Hurma Ürünleri Festivali',
-    place: 'El-Ahsa Belediye Kalesi, Hüfuf',
+    place: 'Hurma Köyü, Muheyris mahallesi, Müberrez',
     season: 'Kış',
     time: 'Ocak–şubat',
     span: 'Birkaç hafta',
@@ -1476,7 +1476,7 @@ const TEXT_FR: TranslatedTexts = {
   "dates-festival": {
     "slug": "processed-dates-festival",
     "name": "Festival des produits à base de dattes",
-    "place": "Forteresse de la municipalité d’Al-Ahsa, Al-Hofuf",
+    "place": "Village des palmiers, Muhairis, Al-Mubarraz",
     "season": "Hiver",
     "time": "Janvier – février",
     "span": "Plusieurs semaines",
