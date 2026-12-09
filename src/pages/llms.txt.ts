@@ -157,6 +157,18 @@ export const GET: APIRoute = async () => {
     ...posts.filter((p) => p.data.lang === lang && !p.data.draft).map((p) => `- [${p.data.title}](${SITE}${encodeURI(blogHref(p.data))})`),
   ].join('\n');
 
+  // one-off events wording (Arabic dual/plural, English singular/plural), kept out of the template below
+  const arOneOff = (n: number): string => {
+    if (n === 1) return 'فعالية مؤقتة';
+    if (n === 2) return 'فعاليتان مؤقتتان';
+    return arCount(n, 'فعاليات مؤقتة', 'فعاليةً مؤقتة');
+  };
+  const oneOffAr = oneOffCount ? ` و${arOneOff(oneOffCount)}` : '';
+  const oneOffEnNoun = oneOffCount === 1 ? 'event' : 'events';
+  const oneOffEn = oneOffCount ? ` and ${oneOffCount} one-off ${oneOffEnNoun}` : '';
+  const urIndexLine = urIndexes.length ? `- ${idx(urIndexes)}\n` : '';
+  const trIndexLine = trIndexes.length ? `- ${idx(trIndexes)}\n` : '';
+
   const body = `# زوروا الأحساء — Visit Al-Ahsa
 
 > دليل سياحي رقمي مستقل لمحافظة الأحساء في المنطقة الشرقية بالسعودية — أكبر واحة في العالم وموقع تراث عالمي مسجل في اليونسكو منذ 2018. المحتوى موثق: المواعيد والرسوم لا تُنشر إلا بعد التحقق، وما لم يتأكد يوسم «بانتظار التأكيد».
@@ -169,7 +181,7 @@ export const GET: APIRoute = async () => {
 
 - [المعالم (${attractionCount} معلماً بصفحات مفردة)](${SITE}/معالم/) | [Attractions](${SITE}/en/attractions/): جبل القارة، قصر إبراهيم، مسجد جواثا، العقير، المتاحف، العيون والبحيرات.
 - [الأسواق والمنتزهات والمزارع](${SITE}/أسواق-ومنتزهات-ومزارع/) | [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/): سوق القيصرية، الحدائق، مزارع النخيل والليمون الحساوي.
-- [الفعاليات والمواسم (${arCount(eventCount, 'مواسم متكررة', 'موسماً متكرراً')}${oneOffCount ? ` و${oneOffCount === 1 ? 'فعالية مؤقتة' : oneOffCount === 2 ? 'فعاليتان مؤقتتان' : arCount(oneOffCount, 'فعاليات مؤقتة', 'فعاليةً مؤقتة')}` : ''})](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
+- [الفعاليات والمواسم (${arCount(eventCount, 'مواسم متكررة', 'موسماً متكرراً')}${oneOffAr})](${SITE}/فعاليات/) | [Events](${SITE}/en/events/): مهرجانات الواحة على مدار السنة — مواعيد النسخ تُنشر عند تأكيدها رسمياً فقط.
 - [ثمار الواحة](${SITE}/ثمار/) | [Oasis Fruits](${SITE}/en/fruits/): تمور الخلاص، الليمون الأحسائي، ومواسم القطاف.
 - [المطبخ الأحسائي](${SITE}/أكلات/) | [Al-Ahsa Cuisine](${SITE}/en/food/): الأرز الأحسائي، المندي، الهريس، خبز التمر وحلويات الواحة.
 - [المطاعم والمقاهي (${diningCount} منشأة بمواقع خرائط قوقل)](${SITE}/مطاعم-ومقاهي/) | [Restaurants & Cafés](${SITE}/en/restaurants-cafes/)
@@ -190,7 +202,7 @@ export const GET: APIRoute = async () => {
 
 - [Attractions](${SITE}/en/attractions/) — ${attractionCount} places with individual pages: Jabal Al-Qarah, Qasr Ibrahim, Jawatha Mosque, Al-Uqair, museums, springs and lakes. Each page carries verified opening hours and fees where confirmed (structured as openingHoursSpecification / isAccessibleForFree).
 - [Souqs, Parks & Farms](${SITE}/en/souqs-parks-farms/) — Al-Qaisariyah Souq, gardens, date-palm and Hasawi-lime farms.
-- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffCount ? ` and ${oneOffCount} one-off ${oneOffCount === 1 ? 'event' : 'events'}` : ''}; dates of an edition are published only once officially confirmed.
+- [Events](${SITE}/en/events/) — ${eventCount} recurring seasons${oneOffEn}; dates of an edition are published only once officially confirmed.
 - [Oasis Fruits](${SITE}/en/fruits/) — Khalas dates, the Hasawi lime and harvest seasons, with a season table.
 - [Al-Ahsa Cuisine](${SITE}/en/food/) — Hasawi rice, mandi, harees, date bread and oasis sweets.
 - [Restaurants & Cafés](${SITE}/en/restaurants-cafes/) — ${diningCount} places with Google Maps locations; no prices, no rankings.
@@ -237,12 +249,11 @@ ${langList('ru')}
 ${urCount || urIndexes.length ? `
 ## ${LANG_META.ur.native}
 
-${urIndexes.length ? `- ${urIndexes.map((p) => `[${SITE}${p}](${SITE}${p})`).join(' · ')}\n` : ''}${langList('ur')}
+${urIndexLine}${langList('ur')}
 ` : ''}${trCount || trIndexes.length ? `
 ## ${LANG_META.tr.native} — ${ui.tr['nav.attractions']}
 
-${trIndexes.length ? `- ${idx(trIndexes)}
-` : ''}${langList('tr')}
+${trIndexLine}${langList('tr')}
 ` : ''}
 ## حقائق أساسية — Key facts
 
